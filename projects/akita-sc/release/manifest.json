@@ -8,8 +8,8 @@
     "arc58/account/AbstractedAccount": {
       "name": "AbstractedAccount",
       "approval": {
-        "bytes": 8918,
-        "sha256": "fbfe767457c0b2c1b28a3080650c48b1ce0f19822c98f7fa51ef78bed113ec08"
+        "bytes": 8923,
+        "sha256": "563faadca582e47ff01c3f315671d0f8ec661081628f934c13d1c861a01c475d"
       },
       "clear": {
         "bytes": 4,
@@ -166,8 +166,8 @@
     "arc58/guilds/core/Guild": {
       "name": "Guild",
       "approval": {
-        "bytes": 12943,
-        "sha256": "7c7b5e430c4b06f1af4fbddff41800bae006f52678dfb0438f65b545c962b15d"
+        "bytes": 12958,
+        "sha256": "ce51d5d8130ecaddbeadcb22bc3b76071b0898feff905254ce1696239ea3470d"
       },
       "clear": {
         "bytes": 4,
@@ -1060,8 +1060,8 @@
       "name": "MockBigWallet",
       "testOnly": true,
       "approval": {
-        "bytes": 11337,
-        "sha256": "ac24d654dc49e466805a1bfd90ae3af666f5fd87b721c86d842f00336495bdea"
+        "bytes": 11342,
+        "sha256": "1d60378d7f4f9093ff0a0cab6336675acdd7e95211135688250038c145468f8c"
       },
       "clear": {
         "bytes": 4,
