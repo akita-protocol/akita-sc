@@ -198,12 +198,19 @@ export declare abstract class DualStakePluginParamsFactory {
     /**
      * Constructs a no op call for the mint(uint64,bool,uint64,uint64)void ABI method
      *
+    * Myth's pool reads its deposit by group position: `mint` first, the ALGO payment right after it, and
+    (when the rate is above 0) the paired ASA transfer after that. `get_rate` runs in its own inner group
+    before them, because no inner call can start while another inner group is open.
+  
+     *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static mint(params: CallParams<DualStakePluginArgs['obj']['mint(uint64,bool,uint64,uint64)void'] | DualStakePluginArgs['tuple']['mint(uint64,bool,uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the redeem(uint64,bool,uint64,uint64)void ABI method
+     *
+     * Myth's `redeem` reads the dualSTAKE token transfer from the transaction right before it.
      *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
@@ -572,6 +579,11 @@ export declare class DualStakePluginClient {
         /**
          * Makes a call to the DualStakePlugin smart contract using the `mint(uint64,bool,uint64,uint64)void` ABI method.
          *
+        * Myth's pool reads its deposit by group position: `mint` first, the ALGO payment right after it, and
+        (when the rate is above 0) the paired ASA transfer after that. `get_rate` runs in its own inner group
+        before them, because no inner call can start while another inner group is open.
+    
+         *
          * @param params The params for the smart contract call
          * @returns The call params
          */
@@ -580,6 +592,8 @@ export declare class DualStakePluginClient {
         }) => Promise<AppCallMethodCall>;
         /**
          * Makes a call to the DualStakePlugin smart contract using the `redeem(uint64,bool,uint64,uint64)void` ABI method.
+         *
+         * Myth's `redeem` reads the dualSTAKE token transfer from the transaction right before it.
          *
          * @param params The params for the smart contract call
          * @returns The call params
@@ -602,6 +616,11 @@ export declare class DualStakePluginClient {
         /**
          * Makes a call to the DualStakePlugin smart contract using the `mint(uint64,bool,uint64,uint64)void` ABI method.
          *
+        * Myth's pool reads its deposit by group position: `mint` first, the ALGO payment right after it, and
+        (when the rate is above 0) the paired ASA transfer after that. `get_rate` runs in its own inner group
+        before them, because no inner call can start while another inner group is open.
+    
+         *
          * @param params The params for the smart contract call
          * @returns The call transaction
          */
@@ -614,6 +633,8 @@ export declare class DualStakePluginClient {
         }>;
         /**
          * Makes a call to the DualStakePlugin smart contract using the `redeem(uint64,bool,uint64,uint64)void` ABI method.
+         *
+         * Myth's `redeem` reads the dualSTAKE token transfer from the transaction right before it.
          *
          * @param params The params for the smart contract call
          * @returns The call transaction
@@ -640,6 +661,11 @@ export declare class DualStakePluginClient {
         /**
          * Makes a call to the DualStakePlugin smart contract using the `mint(uint64,bool,uint64,uint64)void` ABI method.
          *
+        * Myth's pool reads its deposit by group position: `mint` first, the ALGO payment right after it, and
+        (when the rate is above 0) the paired ASA transfer after that. `get_rate` runs in its own inner group
+        before them, because no inner call can start while another inner group is open.
+    
+         *
          * @param params The params for the smart contract call
          * @returns The call result
          */
@@ -657,6 +683,8 @@ export declare class DualStakePluginClient {
         }>;
         /**
          * Makes a call to the DualStakePlugin smart contract using the `redeem(uint64,bool,uint64,uint64)void` ABI method.
+         *
+         * Myth's `redeem` reads the dualSTAKE token transfer from the transaction right before it.
          *
          * @param params The params for the smart contract call
          * @returns The call result
@@ -705,6 +733,11 @@ export type DualStakePluginComposer<TReturns extends [...any[]] = []> = {
     /**
      * Calls the mint(uint64,bool,uint64,uint64)void ABI method.
      *
+    * Myth's pool reads its deposit by group position: `mint` first, the ALGO payment right after it, and
+    (when the rate is above 0) the paired ASA transfer after that. `get_rate` runs in its own inner group
+    before them, because no inner call can start while another inner group is open.
+  
+     *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
@@ -712,6 +745,8 @@ export type DualStakePluginComposer<TReturns extends [...any[]] = []> = {
     mint(params?: CallParams<DualStakePluginArgs['obj']['mint(uint64,bool,uint64,uint64)void'] | DualStakePluginArgs['tuple']['mint(uint64,bool,uint64,uint64)void']>): DualStakePluginComposer<[...TReturns, DualStakePluginReturns['mint(uint64,bool,uint64,uint64)void'] | undefined]>;
     /**
      * Calls the redeem(uint64,bool,uint64,uint64)void ABI method.
+     *
+     * Myth's `redeem` reads the dualSTAKE token transfer from the transaction right before it.
      *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call

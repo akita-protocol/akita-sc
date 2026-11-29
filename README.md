@@ -278,7 +278,7 @@ new ID automatically and update this table; older entries are never replaced.
 | `asaManagerPlugin` | [`777358657`](https://lora.algokit.io/testnet/application/777358657) | [`3783368908`](https://lora.algokit.io/mainnet/application/3783368908) |
 | `auctionPlugin` | [`777358513`](https://lora.algokit.io/testnet/application/777358513) | [`3783367996`](https://lora.algokit.io/mainnet/application/3783367996) |
 | `daoPlugin` | [`777356844`](https://lora.algokit.io/testnet/application/777356844) | [`3783316919`](https://lora.algokit.io/mainnet/application/3783316919) |
-| `dualStakePlugin` | [`763128877`](https://lora.algokit.io/testnet/application/763128877) | [`3569561317`](https://lora.algokit.io/mainnet/application/3569561317) |
+| `dualStakePlugin` | [`763128877`](https://lora.algokit.io/testnet/application/763128877) | [`3786400319`](https://lora.algokit.io/mainnet/application/3786400319) |
 | `gatePlugin` | [`777358603`](https://lora.algokit.io/testnet/application/777358603) | [`3783368632`](https://lora.algokit.io/mainnet/application/3783368632) |
 | `haystackRouterPlugin` | [`763128851`](https://lora.algokit.io/testnet/application/763128851) | [`3783369023`](https://lora.algokit.io/mainnet/application/3783369023) |
 | `hyperSwapPlugin` | [`777358238`](https://lora.algokit.io/testnet/application/777358238) | [`3783361853`](https://lora.algokit.io/mainnet/application/3783361853) |
