@@ -330,6 +330,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
   dualStakePlugin: [
     { appId: 3368399386n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
     { appId: 3569561317n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
+    { appId: 3786400319n, version: '2.0.1', deployedAt: '2026-11-29T20:34:04.727Z' },
   ],
   gatePlugin: [
     { appId: 3368399411n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
