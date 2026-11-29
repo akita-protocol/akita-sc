@@ -317,8 +317,8 @@
     "arc58/plugins/dual-stake/DualStakePlugin": {
       "name": "DualStakePlugin",
       "approval": {
-        "bytes": 610,
-        "sha256": "eccd774c629abee58cabcdc56b9a7928c1a675b459d3a1903b395678b3cca3b7"
+        "bytes": 620,
+        "sha256": "fd235ff31939f4672e0a7ff10d7a3af5a1e4398fee9896ed14a93023e831fa88"
       },
       "clear": {
         "bytes": 4,
@@ -1114,6 +1114,19 @@
       "approval": {
         "bytes": 217,
         "sha256": "90f8d0518ac549ff5e36b47340ab52c0e53b799e5ae5152d35c2c33e525c66df"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
+    "mocks/dual-stake/MockDualStake": {
+      "name": "MockDualStake",
+      "testOnly": true,
+      "approval": {
+        "bytes": 464,
+        "sha256": "1fc97a1f36dd62804405f1307706ae267fbc447ee2c20cfd53cd2e875f7a869b"
       },
       "clear": {
         "bytes": 4,
