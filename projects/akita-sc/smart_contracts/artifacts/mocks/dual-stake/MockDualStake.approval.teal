@@ -1,0 +1,454 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 1 4
+    bytecblock "staked" "asa_id" "rate_precision" "lst_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:9
+    // export class MockDualStake extends Contract {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@11
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    assert
+    pushbytess 0xa0cadf8a 0x8d44d1f3 0x5588dcb4 0x27172f4a // method "bootstrap(uint64)void", method "get_rate()uint64", method "mint()void", method "redeem()void"
+    txna ApplicationArgs 0
+    match bootstrap get_rate mint redeem
+    err
+
+main___algots__.defaultCreate@11:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:9
+    // export class MockDualStake extends Contract {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    return
+
+
+// smart_contracts/mocks/dual-stake/contract.algo.ts::MockDualStake.bootstrap[routing]() -> void:
+bootstrap:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:15
+    // bootstrap(asa: Asset): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:16
+    // assert(Txn.sender === Global.creatorAddress)
+    txn Sender
+    global CreatorAddress
+    ==
+    assert
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:10
+    // asaId = GlobalState<uint64>({ key: 'asa_id' })
+    bytec_1 // "asa_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:17
+    // this.asaId.value = asa.id
+    dig 1
+    app_global_put
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:12
+    // ratePrecision = GlobalState<uint64>({ key: 'rate_precision' })
+    bytec_2 // "rate_precision"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:18
+    // this.ratePrecision.value = 10_000_000_000
+    pushint 10000000000
+    app_global_put
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:13
+    // staked = GlobalState<uint64>({ key: 'staked' })
+    bytec_0 // "staked"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:19
+    // this.staked.value = 0
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:20
+    // itxn.assetTransfer({ assetReceiver: Global.currentApplicationAddress, xferAsset: asa, assetAmount: 0 }).submit()
+    itxn_begin
+    global CurrentApplicationAddress
+    intc_0 // 0
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    itxn_field XferAsset
+    intc_2 // 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:21-23
+    // this.lstId.value = itxn
+    //   .assetConfig({ total: 1_000_000_000_000_000, decimals: 6, unitName: 'dsMOCK', assetName: 'Mock dualSTAKE' })
+    //   .submit().createdAsset.id
+    itxn_begin
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:22
+    // .assetConfig({ total: 1_000_000_000_000_000, decimals: 6, unitName: 'dsMOCK', assetName: 'Mock dualSTAKE' })
+    pushbytes "Mock dualSTAKE"
+    itxn_field ConfigAssetName
+    pushbytes "dsMOCK"
+    itxn_field ConfigAssetUnitName
+    pushint 6
+    itxn_field ConfigAssetDecimals
+    pushint 1000000000000000
+    itxn_field ConfigAssetTotal
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:21-22
+    // this.lstId.value = itxn
+    //   .assetConfig({ total: 1_000_000_000_000_000, decimals: 6, unitName: 'dsMOCK', assetName: 'Mock dualSTAKE' })
+    pushint 3
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:21-23
+    // this.lstId.value = itxn
+    //   .assetConfig({ total: 1_000_000_000_000_000, decimals: 6, unitName: 'dsMOCK', assetName: 'Mock dualSTAKE' })
+    //   .submit().createdAsset.id
+    itxn_submit
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:11
+    // lstId = GlobalState<uint64>({ key: 'lst_id' })
+    bytec_3 // "lst_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:21-23
+    // this.lstId.value = itxn
+    //   .assetConfig({ total: 1_000_000_000_000_000, decimals: 6, unitName: 'dsMOCK', assetName: 'Mock dualSTAKE' })
+    //   .submit().createdAsset.id
+    itxn CreatedAssetID
+    app_global_put
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:15
+    // bootstrap(asa: Asset): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/mocks/dual-stake/contract.algo.ts::MockDualStake.get_rate[routing]() -> void:
+get_rate:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:27
+    // return this.rate()
+    callsub rate
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:26
+    // get_rate(): uint64 {
+    itob
+    pushbytes 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/mocks/dual-stake/contract.algo.ts::MockDualStake.mint[routing]() -> void:
+mint:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:31
+    // const payment = gtxn.Transaction(Txn.groupIndex + 1)
+    txn GroupIndex
+    intc_1 // 1
+    +
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:32
+    // assert(payment.type === TransactionType.Payment, 'ERR PAY')
+    dup
+    gtxns TypeEnum
+    intc_1 // 1
+    ==
+    assert // ERR PAY
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:33
+    // assert(payment.receiver === Global.currentApplicationAddress, 'ERR PAY')
+    dup
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    assert // ERR PAY
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:34
+    // assert(payment.amount >= 1_000_000, 'ERR MIN AMT')
+    gtxns Amount
+    dup
+    pushint 1000000
+    >=
+    assert // ERR MIN AMT
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:36
+    // const rate = this.rate()
+    callsub rate
+    dup
+    cover 2
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:37
+    // if (rate > 0) {
+    bz mint_after_if_else@3
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:38
+    // const deposit = gtxn.Transaction(Txn.groupIndex + 2)
+    txn GroupIndex
+    pushint 2
+    +
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:39
+    // assert(deposit.type === TransactionType.AssetTransfer, 'ERR PAY')
+    dup
+    gtxns TypeEnum
+    intc_2 // 4
+    ==
+    assert // ERR PAY
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:40
+    // assert(deposit.assetReceiver === Global.currentApplicationAddress, 'ERR PAY')
+    dup
+    gtxns AssetReceiver
+    global CurrentApplicationAddress
+    ==
+    assert // ERR PAY
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:41
+    // assert(deposit.xferAsset.id === this.asaId.value, 'ERR AID')
+    dup
+    gtxns XferAsset
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:10
+    // asaId = GlobalState<uint64>({ key: 'asa_id' })
+    bytec_1 // "asa_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:41
+    // assert(deposit.xferAsset.id === this.asaId.value, 'ERR AID')
+    app_global_get_ex
+    assert // check GlobalState exists
+    ==
+    assert // ERR AID
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:42
+    // const required: uint64 = op.divw(...op.mulw(payment.amount, rate), this.ratePrecision.value) + 1
+    dig 1
+    dig 3
+    mulw
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:12
+    // ratePrecision = GlobalState<uint64>({ key: 'rate_precision' })
+    bytec_2 // "rate_precision"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:42
+    // const required: uint64 = op.divw(...op.mulw(payment.amount, rate), this.ratePrecision.value) + 1
+    app_global_get_ex
+    assert // check GlobalState exists
+    divw
+    intc_1 // 1
+    +
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:43
+    // assert(deposit.assetAmount >= required, 'ERR RATE')
+    swap
+    gtxns AssetAmount
+    <=
+    assert // ERR RATE
+
+mint_after_if_else@3:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:46
+    // this.staked.value += payment.amount
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:13
+    // staked = GlobalState<uint64>({ key: 'staked' })
+    bytec_0 // "staked"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:46
+    // this.staked.value += payment.amount
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 1
+    +
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:13
+    // staked = GlobalState<uint64>({ key: 'staked' })
+    bytec_0 // "staked"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:46
+    // this.staked.value += payment.amount
+    swap
+    app_global_put
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:47
+    // itxn.assetTransfer({ assetReceiver: Txn.sender, xferAsset: this.lstId.value, assetAmount: payment.amount }).submit()
+    itxn_begin
+    txn Sender
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:11
+    // lstId = GlobalState<uint64>({ key: 'lst_id' })
+    bytec_3 // "lst_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:47
+    // itxn.assetTransfer({ assetReceiver: Txn.sender, xferAsset: this.lstId.value, assetAmount: payment.amount }).submit()
+    app_global_get_ex
+    assert // check GlobalState exists
+    uncover 2
+    itxn_field AssetAmount
+    itxn_field XferAsset
+    itxn_field AssetReceiver
+    intc_2 // 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:30
+    // mint(): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/mocks/dual-stake/contract.algo.ts::MockDualStake.redeem[routing]() -> void:
+redeem:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:51
+    // const tokens = gtxn.Transaction(Txn.groupIndex - 1)
+    txn GroupIndex
+    intc_1 // 1
+    -
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:52
+    // assert(tokens.type === TransactionType.AssetTransfer, 'ERR PAY')
+    dup
+    gtxns TypeEnum
+    intc_2 // 4
+    ==
+    assert // ERR PAY
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:53
+    // assert(tokens.assetReceiver === Global.currentApplicationAddress, 'ERR PAY')
+    dup
+    gtxns AssetReceiver
+    global CurrentApplicationAddress
+    ==
+    assert // ERR PAY
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:54
+    // assert(tokens.xferAsset.id === this.lstId.value, 'ERR AID')
+    dup
+    gtxns XferAsset
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:11
+    // lstId = GlobalState<uint64>({ key: 'lst_id' })
+    bytec_3 // "lst_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:54
+    // assert(tokens.xferAsset.id === this.lstId.value, 'ERR AID')
+    app_global_get_ex
+    assert // check GlobalState exists
+    ==
+    assert // ERR AID
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:56
+    // const amount = tokens.assetAmount
+    gtxns AssetAmount
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:57
+    // const [asaBalance] = op.AssetHolding.assetBalance(Global.currentApplicationAddress, this.asaId.value)
+    global CurrentApplicationAddress
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:10
+    // asaId = GlobalState<uint64>({ key: 'asa_id' })
+    bytec_1 // "asa_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:57
+    // const [asaBalance] = op.AssetHolding.assetBalance(Global.currentApplicationAddress, this.asaId.value)
+    app_global_get_ex
+    assert // check GlobalState exists
+    asset_holding_get AssetBalance
+    pop
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:58
+    // const asaShare: uint64 = op.divw(...op.mulw(asaBalance, amount), this.staked.value)
+    dig 1
+    mulw
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:13
+    // staked = GlobalState<uint64>({ key: 'staked' })
+    bytec_0 // "staked"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:58
+    // const asaShare: uint64 = op.divw(...op.mulw(asaBalance, amount), this.staked.value)
+    app_global_get_ex
+    assert // check GlobalState exists
+    cover 2
+    dig 2
+    divw
+    dup
+    cover 3
+    cover 3
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:59
+    // this.staked.value -= amount
+    dig 1
+    -
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:13
+    // staked = GlobalState<uint64>({ key: 'staked' })
+    bytec_0 // "staked"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:59
+    // this.staked.value -= amount
+    swap
+    app_global_put
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:60
+    // itxn.payment({ receiver: Txn.sender, amount }).submit()
+    itxn_begin
+    txn Sender
+    itxn_field Receiver
+    itxn_field Amount
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:61
+    // if (asaShare > 0) {
+    bz redeem_after_if_else@5
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:62
+    // itxn.assetTransfer({ assetReceiver: Txn.sender, xferAsset: this.asaId.value, assetAmount: asaShare }).submit()
+    itxn_begin
+    txn Sender
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:10
+    // asaId = GlobalState<uint64>({ key: 'asa_id' })
+    bytec_1 // "asa_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:62
+    // itxn.assetTransfer({ assetReceiver: Txn.sender, xferAsset: this.asaId.value, assetAmount: asaShare }).submit()
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 2
+    itxn_field AssetAmount
+    itxn_field XferAsset
+    itxn_field AssetReceiver
+    intc_2 // 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+redeem_after_if_else@5:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:50
+    // redeem(): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/mocks/dual-stake/contract.algo.ts::MockDualStake.rate() -> uint64:
+rate:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:67
+    // if (this.staked.value === 0) return 0
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:13
+    // staked = GlobalState<uint64>({ key: 'staked' })
+    bytec_0 // "staked"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:67
+    // if (this.staked.value === 0) return 0
+    app_global_get_ex
+    assert // check GlobalState exists
+    bnz rate_after_if_else@2
+    intc_0 // 0
+    retsub
+
+rate_after_if_else@2:
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:68
+    // const [asaBalance] = op.AssetHolding.assetBalance(Global.currentApplicationAddress, this.asaId.value)
+    global CurrentApplicationAddress
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:10
+    // asaId = GlobalState<uint64>({ key: 'asa_id' })
+    bytec_1 // "asa_id"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:68
+    // const [asaBalance] = op.AssetHolding.assetBalance(Global.currentApplicationAddress, this.asaId.value)
+    app_global_get_ex
+    assert // check GlobalState exists
+    asset_holding_get AssetBalance
+    pop
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:69
+    // return op.divw(...op.mulw(this.ratePrecision.value, asaBalance), this.staked.value)
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:12
+    // ratePrecision = GlobalState<uint64>({ key: 'rate_precision' })
+    bytec_2 // "rate_precision"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:69
+    // return op.divw(...op.mulw(this.ratePrecision.value, asaBalance), this.staked.value)
+    app_global_get_ex
+    assert // check GlobalState exists
+    mulw
+    intc_0 // 0
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:13
+    // staked = GlobalState<uint64>({ key: 'staked' })
+    bytec_0 // "staked"
+    // smart_contracts/mocks/dual-stake/contract.algo.ts:69
+    // return op.divw(...op.mulw(this.ratePrecision.value, asaBalance), this.staked.value)
+    app_global_get_ex
+    assert // check GlobalState exists
+    divw
+    retsub
