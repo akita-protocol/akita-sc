@@ -1,12 +1,13 @@
 import {
   Account, Application, Bytes, bytes, clone, contract, Global, GlobalState, gtxn, itxn,
-  loggedAssert, match, OnCompleteAction, op, Txn, uint64,
+  loggedAssert, match, OnCompleteAction, op, TransactionType, Txn, uint64,
 } from '@algorandfoundation/algorand-typescript'
-import { abiCall, abimethod, compileArc4, decodeArc4 } from '@algorandfoundation/algorand-typescript/arc4'
+import { abiCall, abimethod, compileArc4, decodeArc4, methodSelector } from '@algorandfoundation/algorand-typescript/arc4'
 import { AkitaDAOGlobalStateKeysGuildFees } from '../../dao/constants'
 import type { GuildFees } from '../../dao/types'
 import { GlobalStateKeyAkitaEscrow } from '../../../constants'
 import { errNotAkitaDao } from '../../../errors'
+import { errInvalidCallOrder } from '../../../utils/errors'
 import { getAkitaAppList } from '../../../utils/functions'
 import {
   GLOBAL_STATE_KEY_BYTES_COST, GLOBAL_STATE_KEY_UINT_COST, FactoryGlobalStateMaxBytes,
@@ -17,7 +18,7 @@ import type { EscrowConfig } from '../../../utils/base-contracts/base'
 import { GuildGlobalStateKeyCreator, GuildNumGlobalBytes, GuildNumGlobalUints } from '../core/constants'
 import { errGuildCreatorOnly } from '../core/errors'
 import type { GuildBaseConfig, GuildDeployment } from '../core/types'
-import { GuildFactoryGuildProgramKey } from './constants'
+import { GuildFactoryGuildProgramKey, GuildFactoryPushChunkSize, MAX_GUILD_APPROVAL_PROGRAM_SIZE } from './constants'
 import {
   errGuildFactoryGuildFeesUnset, errGuildFactoryInvalidConfig,
   errGuildFactoryInvalidPayment, errGuildFactoryInvalidType, errGuildFactoryInvalidVersion,
@@ -82,6 +83,54 @@ export class GuildFactory extends GuildProgramRegistry {
   updateAkitaDAOEscrow(config: EscrowConfig): void {
     loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
     this.akitaDAOEscrow.value = clone(config)
+  }
+
+  // DAO PROGRAM PUSH -----------------------------------------------------------------------------
+
+  /**
+   * The Update plugin's child push (`updateFactoryChildContract`), which the DAO uses for every factory:
+   * the DAO wallet restages the registered Guild program. It only replaces a program that is already
+   * registered, and every chunk must follow in the same group, so the program is never left half written.
+   * The factory pays any growth of the box from its own balance.
+   */
+  initBoxedContract(version: string, size: uint64): void {
+    loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    loggedAssert(version !== '', errGuildFactoryInvalidVersion)
+    loggedAssert(size > 0 && size <= MAX_GUILD_APPROVAL_PROGRAM_SIZE, errGuildFactoryInvalidConfig)
+    this.requireProgram(GuildFactoryGuildProgramKey)
+
+    const chunks: uint64 = (size + GuildFactoryPushChunkSize - 1) / GuildFactoryPushChunkSize
+    loggedAssert(Txn.groupIndex + chunks < Global.groupSize, errInvalidCallOrder)
+    for (let i: uint64 = 0; i < chunks; i += 1) {
+      const txn = gtxn.Transaction(Txn.groupIndex + i + 1)
+      const remaining: uint64 = size - i * GuildFactoryPushChunkSize
+      const chunkSize: uint64 = remaining > GuildFactoryPushChunkSize ? GuildFactoryPushChunkSize : remaining
+      loggedAssert(
+        txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+        txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+        txn.appArgs(0) === methodSelector(this.loadBoxedContract) &&
+        op.btoi(txn.appArgs(1)) === i * GuildFactoryPushChunkSize && txn.appArgs(2).length === chunkSize + 2,
+        errInvalidCallOrder,
+      )
+    }
+
+    this.childContractVersion.value = version
+    this.programs(GuildFactoryGuildProgramKey).resize(size)
+  }
+
+  /** One chunk of the push that the preceding `initBoxedContract` in this group authorized. */
+  loadBoxedContract(offset: uint64, data: bytes): void {
+    loggedAssert(offset % GuildFactoryPushChunkSize === 0, errInvalidCallOrder)
+    const previousCalls: uint64 = offset / GuildFactoryPushChunkSize + 1
+    loggedAssert(Txn.groupIndex >= previousCalls, errInvalidCallOrder)
+    const txn = gtxn.Transaction(Txn.groupIndex - previousCalls)
+    loggedAssert(
+      txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+      txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+      txn.appArgs(0) === methodSelector(this.initBoxedContract),
+      errInvalidCallOrder,
+    )
+    this.programs(GuildFactoryGuildProgramKey).replace(offset, data)
   }
 
   // GUILD FACTORY METHODS ------------------------------------------------------------------------

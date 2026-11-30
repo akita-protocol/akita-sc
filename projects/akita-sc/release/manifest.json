@@ -178,14 +178,14 @@
     "arc58/guilds/factory/GuildFactory": {
       "name": "GuildFactory",
       "approval": {
-        "bytes": 2012,
-        "sha256": "4ebbbc17fcace5b4970bce36dd34b395803cc5f3cbee7d5242ca32f25a3d6429"
+        "bytes": 2421,
+        "sha256": "e7caa376f114e286dcc72d80c65010d8481c7a063774c5539f5f585c8a273aaf"
       },
       "clear": {
         "bytes": 4,
         "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
       },
-      "extraPages": 0
+      "extraPages": 1
     },
     "arc58/guilds/tests/MockGuildAccountFactory": {
       "name": "MockGuildAccountFactory",

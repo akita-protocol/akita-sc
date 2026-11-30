@@ -3,10 +3,14 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 import algosdk from 'algosdk'
-import { getNetworkAppIds } from 'akita-sdk'
+import { getNetworkAppIds, sendPrepared } from 'akita-sdk'
+import { ProposalActionEnum } from 'akita-sdk/dao'
+import { CallerType } from 'akita-sdk/wallet'
 import { microAlgo } from '@algorandfoundation/algokit-utils'
 import { bootstrapDaoTestContext, type DaoTestContext } from '../smart_contracts/arc58/dao/tests/utils'
 import { GuildConsensusFactoryFactory } from '../smart_contracts/artifacts/arc58/guilds/consensus/GuildConsensusFactoryClient'
+import { GuildFactoryFactory } from '../smart_contracts/artifacts/arc58/guilds/factory/GuildFactoryClient'
+import { proposeAndExecute } from '../scripts/utils'
 import { type ScriptContext } from '../scripts/script-base'
 import { assertProgram, CONSENSUS_PROGRAMS, compileGuildDeployment, deployGuildFactories, GUILD_PROGRAM } from '../scripts/lib/guild-deployment'
 import { uploadGuildProgram } from '../scripts/lib/guild-programs'
@@ -95,6 +99,51 @@ describe('Guild factory and Meta deployment receipts', () => {
     await expect(deployGuildFactories(ctx, { revenueEscrow, manifest: file, register: true })).rejects.toThrow(`Factory ${consensusFactoryId} "fixed-signers" is not the expected program`)
     expect(receiptOf(file).apps.GuildFactory).toBeUndefined()
     expect(receiptOf(file).registered).toBeUndefined()
+  })
+
+  test('the DAO restages the Guild program through the Update plugin\'s child push', async () => {
+    const file = path.join(dir, 'guild-push.json')
+    const { guildFactory } = (await deployGuildFactories(ctx, { revenueEscrow, manifest: file }))!
+    const factory = new GuildFactoryFactory({ algorand: ctx.algorand, defaultSender: ctx.sender, defaultSigner: ctx.signer })
+      .getAppClientById({ appId: guildFactory })
+    const { programs } = await compileGuildDeployment(ctx)
+    await ctx.dao.getWallet()
+    const daoWallet = ctx.dao.wallet
+
+    /** One UpgradeApp proposal on the factory whose group is the Update plugin's push of `program`. */
+    const push = async (program: Uint8Array, version: string) => {
+      const programMbr = 2_500n + 400n * (2n + BigInt(program.length))
+      await ctx.algorand.send.payment({ sender: ctx.sender, signer: ctx.signer, receiver: ctx.updatePlugin.client.appAddress, amount: microAlgo(programMbr) })
+      await factory.appClient.fundAppAccount({ amount: microAlgo(programMbr) })
+      // usePlugin simulates as the DAO wallet's admin, the DAO app, which pays that simulation's fees.
+      await ctx.dao.client.appClient.fundAppAccount({ amount: microAlgo(1_000_000n) })
+      const execution = await daoWallet.build.usePlugin({
+        sender: ctx.sender, signer: ctx.signer, lease: `gfac_${version}_${Date.now() % 1_000_000}`, windowSize: 2000n, callerType: CallerType.Global,
+        calls: [ctx.updatePlugin.updateFactoryChildContract({ sender: ctx.sender, signer: ctx.signer, factoryAppId: guildFactory, version, data: program })],
+      })
+      const walletMbr = await daoWallet.getMbr({ escrow: '', methodCount: 0n, plugin: '', groups: BigInt(execution.windows.length) })
+      await daoWallet.client.appClient.fundAppAccount({ amount: microAlgo(walletMbr.plugins + walletMbr.executions + 2_000_000n) })
+      await proposeAndExecute(ctx.algorand, ctx.dao, [{
+        type: ProposalActionEnum.UpgradeApp, app: guildFactory,
+        executionKey: execution.lease, groups: execution.ids, firstValid: execution.firstValid, lastValid: execution.lastValid,
+      }])
+      for (const window of execution.windows) await sendPrepared(window, ctx.algorand.client.algod)
+    }
+
+    // A program of another length, then the Guild program again: the box is resized and fully rewritten each time.
+    const other = programs['locked-token']
+    await push(other, 'push-test-1')
+    await assertProgram(ctx, guildFactory, GUILD_PROGRAM, other)
+    expect(await factory.state.global.childContractVersion()).toBe('push-test-1')
+    await push(programs.guild, 'push-test-2')
+    await assertProgram(ctx, guildFactory, GUILD_PROGRAM, programs.guild)
+    expect(await factory.state.global.childContractVersion()).toBe('push-test-2')
+
+    // Only the DAO wallet may push, even with every chunk in the group.
+    const composer = factory.newGroup().initBoxedContract({ args: { version: 'outsider', size: 2032 }, maxFee: microAlgo(10_000) })
+      .loadBoxedContract({ args: { offset: 0, data: new Uint8Array(2032) }, maxFee: microAlgo(10_000) })
+    await expect(composer.send({ coverAppCallInnerTransactionFees: true, populateAppCallResources: true })).rejects.toThrow('errNdao')
+    await assertProgram(ctx, guildFactory, GUILD_PROGRAM, programs.guild)
   })
 
   test('deploys Meta once per receipt and leaves aal.metaMerkles alone', async () => {

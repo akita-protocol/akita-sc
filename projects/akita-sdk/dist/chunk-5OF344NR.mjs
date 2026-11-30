@@ -35,7 +35,7 @@ import {
 import {
   GuildClient,
   GuildFactoryClient
-} from "./chunk-Y4D6J34G.mjs";
+} from "./chunk-DUGISEMV.mjs";
 import {
   AllowanceInfoTranslate,
   AllowancesToTuple,
@@ -36484,4 +36484,4 @@ export {
   SunsetPluginSDK,
   WalletSDK
 };
-//# sourceMappingURL=chunk-BZIPW553.mjs.map
+//# sourceMappingURL=chunk-5OF344NR.mjs.map

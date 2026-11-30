@@ -111,7 +111,7 @@ export async function readRolloutStatus(ctx: ScriptContext): Promise<{ rows: Rol
         const appId = (ctx.appIds as unknown as Record<string, bigint>)[t.appIdKey]
         const app = await runsTree(t.name, appId, t.artifact)
         if (!t.child) return app
-        const child = same(await readFactoryChild(ctx, appId), loadCompiled(t.child.artifact).approval)
+        const child = same(await readFactoryChild(ctx, appId, t.child.boxKey), loadCompiled(t.child.artifact).approval)
         return { done: app.done && child, detail: `${app.detail}; staged ${t.child.name} ${child ? 'is' : 'is not'} the tree child` }
       } })
   }

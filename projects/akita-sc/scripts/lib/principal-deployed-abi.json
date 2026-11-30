@@ -295,6 +295,25 @@
         "updateAkitaDAO(uint64)void",
         "opUp()void"
       ]
+    },
+    "4ebbbc17fcace5b4970bce36dd34b395803cc5f3cbee7d5242ca32f25a3d6429": {
+      "contract": "GuildFactory",
+      "source": "main 6f2d953 artifact = MainNet app 3783381069 (read 2026-11-30)",
+      "signatures": [
+        "initProgram(pay,string,uint64)void",
+        "create(string,uint64,(string,uint64),uint64)void",
+        "updateAkitaDAOEscrow((string,uint64))void",
+        "updateGuild(uint64)void",
+        "newGuild(pay,string,(uint64,((uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64))),byte[])(uint64,uint64)",
+        "guildCreateFee()uint64",
+        "cost(string)uint64",
+        "loadProgram(uint64,byte[])void",
+        "programMbr(string,uint64)uint64",
+        "programFunding(string,uint64)uint64",
+        "update(string)void",
+        "updateAkitaDAO(uint64)void",
+        "opUp()void"
+      ]
     }
   }
 }

@@ -110,10 +110,10 @@ export async function readDaoBindingMode(ctx: Pick<ScriptContext, 'algorand' | '
   return daoBindingMode((await readLiveApp(ctx, ctx.dao.appId)).approval)
 }
 
-/** The factory's staged child program (box `bc`), or undefined when none is staged. */
-export async function readFactoryChild(ctx: Pick<ScriptContext, 'algorand'>, factoryId: bigint): Promise<Uint8Array | undefined> {
+/** The factory's staged child program (box `bc` unless the target names another), or undefined when none is staged. */
+export async function readFactoryChild(ctx: Pick<ScriptContext, 'algorand'>, factoryId: bigint, boxKey: string = BOXED_CONTRACT_KEY): Promise<Uint8Array | undefined> {
   try {
-    return await ctx.algorand.app.getBoxValue(factoryId, BOXED_CONTRACT_KEY)
+    return await ctx.algorand.app.getBoxValue(factoryId, boxKey)
   } catch {
     return undefined
   }
@@ -362,7 +362,7 @@ export async function planTarget(ctx: ScriptContext, target: Phase2Target, optio
   const next = loadCompiled(target.artifact)
   const child = target.child ? loadCompiled(target.child.artifact) : undefined
   const appUpToDate = options.childOnly || (sameBytes(live.approval, next.approval) && sameBytes(live.clear, next.clear))
-  const childUpToDate = child ? sameBytes(await readFactoryChild(ctx, appId), child.approval) : true
+  const childUpToDate = child ? sameBytes(await readFactoryChild(ctx, appId, target.child!.boxKey), child.approval) : true
   const plan = planAppUpdate(live, next)
   const app = appUpToDate ? undefined : { approvalSize: next.approval.length, withClear: true }
   const groups = !app && (!child || childUpToDate) ? undefined : planGroups(app, child && !childUpToDate ? child.approval.length : undefined, options.splitChild)
@@ -682,7 +682,7 @@ async function fundTarget(ctx: ScriptContext, p: TargetPlan, groups: number, log
   const staged = Math.max(p.appUpToDate ? 0 : p.next.approval.length, p.child && !p.childUpToDate ? p.child.approval.length : 0)
   await pay(ctx.updatePlugin.client.appAddress.toString(), boxMbr(BOXED_CONTRACT_KEY.length, staged), 0n, 'the Update plugin (staging box)')
   if (p.child && !p.childUpToDate) {
-    await pay(algosdk.getApplicationAddress(p.appId).toString(), boxMbr(BOXED_CONTRACT_KEY.length, p.child.approval.length), 0n, `${p.target.name} (child box)`)
+    await pay(algosdk.getApplicationAddress(p.appId).toString(), boxMbr((p.target.child!.boxKey ?? BOXED_CONTRACT_KEY).length, p.child.approval.length), 0n, `${p.target.name} (child box)`)
   }
 }
 
@@ -699,7 +699,7 @@ async function verifyTarget(ctx: ScriptContext, p: TargetPlan): Promise<void> {
     const state = await ctx.algorand.app.getGlobalState(p.appId)
     if (state.version?.value !== ctx.options.version) throw new Error(`${p.target.name}: version is ${state.version?.value}`)
   }
-  if (p.child && !p.childUpToDate && !sameBytes(await readFactoryChild(ctx, p.appId), p.child.approval)) {
+  if (p.child && !p.childUpToDate && !sameBytes(await readFactoryChild(ctx, p.appId, p.target.child!.boxKey), p.child.approval)) {
     throw new Error(`${p.target.name}: staged child ${p.child.name} does not match the artifact`)
   }
 }
