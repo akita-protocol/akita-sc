@@ -1,7 +1,7 @@
 import {
   GuildFactory,
   GuildFactoryFactory
-} from "./chunk-SA6NGPPZ.mjs";
+} from "./chunk-DUGISEMV.mjs";
 import {
   assertEscrowCanBeDeleted
 } from "./chunk-6V4OENI7.mjs";
@@ -6368,4 +6368,4 @@ export {
   SubscriptionGuildConsensusSDK,
   guildBallotOutcome
 };
-//# sourceMappingURL=chunk-ZAL5BG3E.mjs.map
+//# sourceMappingURL=chunk-RV5GPA5E.mjs.map

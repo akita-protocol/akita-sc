@@ -70,14 +70,14 @@ import {
 } from "./chunk-BGTKWMIA.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-H4HU64T6.mjs";
+} from "./chunk-HHV4O74X.mjs";
 import "./chunk-JGTO3CDP.mjs";
 import {
   WalletFactorySDK,
   WalletSDK,
   prepareGroup,
   sendPrepared
-} from "./chunk-R4ZDEJ35.mjs";
+} from "./chunk-5OF344NR.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes
@@ -192,8 +192,8 @@ import {
   removeFixedSignerMemberAction,
   setFixedSignerMemberWeightAction,
   subscriptionVotingOpensAt
-} from "./chunk-ZAL5BG3E.mjs";
-import "./chunk-SA6NGPPZ.mjs";
+} from "./chunk-RV5GPA5E.mjs";
+import "./chunk-DUGISEMV.mjs";
 import "./chunk-6V4OENI7.mjs";
 import "./chunk-HQZ3RGI2.mjs";
 import {

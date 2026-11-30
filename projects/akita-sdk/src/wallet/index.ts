@@ -722,9 +722,10 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     // Get the plugin app ID from the SDK client
     const plugin = client.appId;
 
-    // ACC-02: the wallet refuses fee cover on a grant anyone can call (callers choose their own fee)
-    if (callerType === CallerType.Global && coverFees) {
-      throw new Error('A plugin anyone can call cannot cover fees; give fee cover to a specific caller');
+    // ACC-02: the wallet refuses fee cover on a grant anyone can call (callers choose their own fee),
+    // unless each use runs a group the admin approved (an execution key), which fixes its fees.
+    if (callerType === CallerType.Global && coverFees && !useExecutionKey) {
+      throw new Error('A plugin anyone can call cannot cover fees unless each use is approved with an execution key; give fee cover to a specific caller');
     }
 
     if (callerType === CallerType.Global) {

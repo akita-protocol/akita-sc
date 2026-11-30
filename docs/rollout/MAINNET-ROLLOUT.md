@@ -314,6 +314,29 @@ Thirteen independent audits were read over the release tree, one per system, and
 - **G4 done on both networks (2026-11-26).** `REGISTRY_WRITES_STOPPED` and `SOCIAL_HINTED_TARGETS` are `true` for TestNet and MainNet, in the commit that records the ids `--register` wrote on both. That commit also sets `daoProposalValidator` in `networks.ts` and the README to the validator B2 deployed (777354623 on TestNet, 3783316415 on MainNet): B2 repoints the DAO and does not write that key, and nothing reads it, since the SDK asks the DAO. Tests that pinned the state before the rollout pin the new one: the two switches (`src/social/index.test.ts`, `src/wallet/principal-phase3.test.ts`), the latest NFD plugin (`src/networks.test.ts`) and the Guild factory id (`tests/release-deployments.test.ts`). Each switch keeps a test of its off position. What is left is I2.
 - **Main is merged in, and the SDK is 2.0.0 (2026-11-26).** `main` had seven commits the release branch never took. They are merged: the release's side is kept where it already carried the change (the `@akita-protocol` scope and the publish workflow), main's rewrite of the Lora App Lab import is taken with the release's edits on top, and main's inference PaySilo deploy script is left out because PaySilo was removed on 2026-11-21. `main` can now be fast-forwarded to the release. The SDK package is version 2.0.0 (the owner, 2026-11-26): 1.5.0-canary.2 was already on npm. The built `dist/` does not carry the version, so it is unchanged.
 
+## Update 2026-11-30: fee cover for grants used through a vote, and the guild factory's program push
+
+A plugin grant that anyone may call and that runs only through execution keys may now cover fees, in the wallet and in the Guild. Each use is a group the admin (for a Guild, a vote) approved, whose ID fixes every fee in it, and only once, so the caller picks no fee of its own. An open grant without execution keys still may not cover fees (ACC-02). The owner chose this on 2026-11-29 ("By vote" installs in akita-rn).
+
+- **Programs.** AbstractedAccount 8,918 → 8,923 bytes and Guild 12,943 → 12,958 (the relaxed checks). GuildFactory 2,012 → 2,421, and it needs one extra program page (0 → 1): it gains `initBoxedContract(string,uint64)void` and `loadBoxedContract(uint64,byte[])void`. No method is removed.
+- **Why the guild factory changes.** The deployed GuildFactory takes a new Guild program only through its own `initProgram`, sent by the DAO wallet, and no plugin on the DAO wallet sends that call: the Update plugin's child push (`updateFactoryChildContract`) speaks the wallet factory's `initBoxedContract`/`loadBoxedContract`. The tree factory accepts that push too, from the DAO wallet only, only to replace the registered Guild program (box `pguild`), and only with every chunk in the same group. The Phase 2 runner gains the ride-along target `GuildFactory` with the child `Guild`: the first run upgrades the factory and pushes the Guild program in one group of 16 transactions, through one UpgradeApp proposal. The DAO wallet becomes the factory's size sponsor (3,128,000 µALGO; 3,028,000 goes back to the previous sponsor). The deployed factory's ABI is in the snapshot, so no `--accept-unknown-abi` is needed.
+- **Live wallets and guilds.** Wallets update from the factory as before (`updateWallet`; F2 for those set to update automatically). A live Guild is not touched by the factory push: it upgrades itself through a voted UpgradeApp proposal, and its wallet through an UpdateWallet action. Guilds created after the push run the new program.
+- **Steps, signed by the DAO creator with the DAO in Draft.** Both were planned on MainNet on 2026-11-30 with `--dry-run` and plan cleanly. From `projects/akita-sc`:
+
+```bash
+export CREATOR=R2MOGXW7CILK33VEET2F2DN5ENGNWGSKXG3I4U5KGP7I26TZTHDVOP6BLE
+read -rs NODELY_API_KEY && export NODELY_API_KEY
+# 1. The wallet factory stages the new AbstractedAccount (one 9-transaction group).
+npm run update:wallet-factory -- -n mainnet -v 2.0.1 --dry-run --sender "$CREATOR"
+npm run update:wallet-factory -- -n mainnet -v 2.0.1 --confirm
+# 2. The guild factory is upgraded and stages the new Guild (one 16-transaction group).
+npx ts-node --transpile-only scripts/principal-phase2-upgrade-targets.ts -n mainnet -v 2.0.1 --target GuildFactory --dry-run --sender "$CREATOR"
+npx ts-node --transpile-only scripts/principal-phase2-upgrade-targets.ts -n mainnet -v 2.0.1 --target GuildFactory --confirm
+```
+
+- **Tests.** `guild-factory-push.e2e.spec.ts` creates the deployed GuildFactory from its MainNet bytes with the deployed Guild program staged, then runs the Phase 2 runner on it: one proposal upgrades it to the tree program with one more page and stages the tree Guild, and a second run finds both up to date. `release-deployments.e2e.spec.ts` pushes two programs of different lengths through the Update plugin and checks that an outsider's push is refused (`errNdao`).
+- **Manifest.** `release/manifest.json` is regenerated (161 programs).
+
 ## Live state (read 2026-10-10)
 
 - MainNet DAO 3569556034 is in Draft (initialized = 0, version 0.0.3). Only the creator proposes; proposals store as Approved and execute immediately.

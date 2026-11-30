@@ -36,6 +36,8 @@ export const GLOBAL_UINT_MBR = 28_500n
 export const GLOBAL_BYTES_MBR = 50_000n
 /** Box key of the staged program, in the update plugin and in every factory (`BoxKeyBoxedContract`). */
 export const BOXED_CONTRACT_KEY = 'bc'
+/** GuildFactory keeps its Guild program in its program registry: prefix `p` + name `guild`. */
+export const GUILD_PROGRAM_BOX_KEY = 'pguild'
 
 /**
  * The tree DAO's lease index (DAO-03). The Phase 2a Update plugin reads it by default (box
@@ -523,14 +525,14 @@ export type Phase2Target = {
   name: string
   /** `getNetworkAppIds()` key of the deployed singleton. */
   appIdKey: 'social' | 'socialGraph' | 'subscriptions' | 'marketplace' | 'stakingPoolFactory' | 'auctionFactory' | 'raffleFactory' | 'walletFactory' | 'dao'
-    | 'hyperSwap' | 'pollFactory'
+    | 'hyperSwap' | 'pollFactory' | 'guildFactory'
   artifact: string
   leasePrefix: string
   /**
    * The program the factory stages for new children. It always ships with its factory (ACCT-3): a factory
    * paired with a child it cannot create stops all creation. `atomic`: the two must land in one group.
    */
-  child?: { name: string; artifact: string; atomic?: boolean }
+  child?: { name: string; artifact: string; atomic?: boolean; boxKey?: string }
   /** Apps the pushed programs call: every called selector must be routed live before the push (ROLLOUT-1). */
   dependencies?: readonly Phase3Dependency[]
   /**
@@ -610,6 +612,13 @@ export const PHASE2_RIDE_ALONG_TARGETS: readonly Phase2Target[] = [
   { name: 'HyperSwap', appIdKey: 'hyperSwap', artifact: 'hyper-swap/HyperSwap.arc56.json', leasePrefix: 'p2_hs', lockstep: ['HyperSwapPlugin'] },
   // MISC-6: newPollCost now charges the Poll's program pages; the deployed PollPlugin pays one page.
   { name: 'PollFactory', appIdKey: 'pollFactory', artifact: 'poll/PollFactory.arc56.json', leasePrefix: 'p2_poll', lockstep: ['PollPluginContract'] },
+  // The guild factory keeps its Guild program in box `pguild`. The deployed factory takes a new one only
+  // through its own initProgram, which the Update plugin cannot send, so the first push upgrades the
+  // factory to the tree program (which also accepts the plugin's push) in the same group.
+  {
+    name: 'GuildFactory', appIdKey: 'guildFactory', artifact: 'arc58/guilds/factory/GuildFactory.arc56.json', leasePrefix: 'p2_gfac',
+    child: { name: 'Guild', artifact: 'arc58/guilds/core/Guild.arc56.json', atomic: true, boxKey: GUILD_PROGRAM_BOX_KEY },
+  },
 ]
 
 /** Every app the Phase 2 runner upgrades; the generic `runUpdate` refuses these (ROLLOUT-3). */

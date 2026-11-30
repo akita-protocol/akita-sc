@@ -99,7 +99,7 @@ import {
   translateWalletError,
   voteOnGuildProposal,
   walletControlledAddress
-} from "../chunk-R4ZDEJ35.mjs";
+} from "../chunk-5OF344NR.mjs";
 import "../chunk-LHUPJJI4.mjs";
 import "../chunk-TWVKGIBP.mjs";
 import "../chunk-C5XM3R7G.mjs";
@@ -109,7 +109,7 @@ import "../chunk-RUHR54B7.mjs";
 import "../chunk-PIP2UFSF.mjs";
 import "../chunk-XN5GRW52.mjs";
 import "../chunk-GOQ4H3PG.mjs";
-import "../chunk-SA6NGPPZ.mjs";
+import "../chunk-DUGISEMV.mjs";
 import "../chunk-6V4OENI7.mjs";
 import "../chunk-HQZ3RGI2.mjs";
 import "../chunk-LALLNVVD.mjs";

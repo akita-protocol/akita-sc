@@ -63,7 +63,7 @@ export const WALLET_ERROR_MESSAGES: Record<string, string> = withErrorCodeAliase
   APNE: 'Admin plugins cannot use escrows',
   ZADT: 'Delegation type must not be self for global plugins',
   UEKG: 'Using an execution key requires a global plugin',
-  CFGL: 'A plugin anyone can call cannot cover fees; give fee cover to a specific caller',
+  CFGL: 'A plugin anyone can call cannot cover fees unless each use is approved with an execution key',
 
   // --- Methods ------------------------------------------------------------
   NMTH: 'Method does not exist',
