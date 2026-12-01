@@ -8,6 +8,11 @@
  * while a bootstrap execution key is still tracked (the DAO would refuse too) and unless the sender is
  * the DAO creator. It plans by default; `--confirm-initialize` sends the call and reads the state back.
  *
+ * It also refuses while stakers could not govern: `dao:governance-check` finds no account able to propose
+ * in some class, or a quorum that every holder voting together could not reach. A DAO launched like that
+ * can never pass a vote, so it can never fix itself (docs/dao-launch/PLAYBOOK.md, step L4).
+ * `--accept-governance-risk` overrides this, for LocalNet rehearsals only.
+ *
  * Usage (from projects/akita-sc):
  *   npm run dao:initialize -- -n mainnet --dry-run
  *   npm run dao:initialize -- -n mainnet --confirm-initialize
@@ -17,6 +22,7 @@ import dotenv from 'dotenv'
 import { parseBaseArgs, runScript, setupContext } from './script-base'
 import { planLaunch } from './lib/dao-launch'
 import { DAO_STATE_FULLY_INITIALIZED } from './lib/dao-wallet-plugin-migration'
+import { assessGovernance, describeGovernance, readLocks, readProposalSettings } from './lib/governance-readiness'
 
 runScript(async () => {
   const args = process.argv.slice(2)
@@ -25,6 +31,7 @@ runScript(async () => {
   dotenv.config({ path: `.env.${value('--network') ?? value('-n')}` })
   const options = parseBaseArgs('initialize-dao.ts', `
   --allow-pending <id[,id]>   rollout:status step ids that may stay unfinished (each needs a vote afterwards)
+  --accept-governance-risk    Launch even if stakers could not pass a vote (rehearsals only)
   --confirm-initialize        Send initialize(); it cannot be undone`)
   const allowPending = (value('--allow-pending') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
   const ctx = await setupContext(options, { minBalance: 1_000_000n })
@@ -37,6 +44,21 @@ runScript(async () => {
   for (const problem of plan.problems) console.log(`  BLOCKED: ${problem}`)
   if (plan.problems.length > 0) throw new Error(`The DAO is not ready to launch: ${plan.problems.length} problem(s) above`)
   console.log('  Every rollout step is done and no bootstrap key is tracked.')
+
+  // Can stakers govern once the creator steps away?
+  const g = ctx.dao.client.state.global
+  const [assets, apps, settings] = await Promise.all([g.akitaAssets(), g.akitaAppList(), readProposalSettings(ctx.dao)])
+  const { lastRound } = await ctx.algorand.client.algod.status().do()
+  const now = BigInt((await ctx.algorand.client.algod.block(lastRound).do()).block.header.timestamp)
+  const locks = await readLocks(ctx.algorand, apps!.staking, [assets!.akta, assets!.bones])
+  const governance = assessGovernance(locks, assets!.akta, assets!.bones, settings, now)
+  for (const line of describeGovernance(governance)) console.log(`  ${line}`)
+  if (governance.problems.length > 0) {
+    if (!args.includes('--accept-governance-risk')) {
+      throw new Error(`Stakers could not govern after launch: ${governance.problems.length} problem(s) above. Lock stake or lower thresholds (npm run dao:set-thresholds) first`)
+    }
+    console.log('  --accept-governance-risk: launching anyway')
+  }
 
   if (options.dryRun || !args.includes('--confirm-initialize')) {
     console.log('\nNothing was sent. Pass --confirm-initialize to launch; it cannot be undone.')
