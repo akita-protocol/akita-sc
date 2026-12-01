@@ -202,6 +202,7 @@ export const TESTNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 751968379n, deployedAt: TESTNET_DECEMBER_DEPLOYED_AT },
     { appId: 763128821n, deployedAt: TESTNET_MAY_DEPLOYED_AT },
     { appId: 777361642n, version: '2.0.0', deployedAt: '2026-11-25T23:05:58.488Z' },
+    { appId: 778738628n, version: '2.3.0', deployedAt: '2026-12-01T20:53:13.285Z' },
   ],
   haystackRouterPlugin: [{ appId: 763128851n, deployedAt: TESTNET_MAY_DEPLOYED_AT }],
   hyperSwapPlugin: [
@@ -305,6 +306,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 3368399056n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
     { appId: 3569560828n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
     { appId: 3783377516n, version: '2.0.0', deployedAt: '2026-11-26T02:22:00.103Z' },
+    { appId: 3794114130n, version: '2.3.0', deployedAt: '2026-12-01T21:01:47.112Z' },
   ],
   haystackRouterPlugin: [{ appId: 3569561003n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3579545659n }, { appId: 3783369023n, version: '2.0.0', deployedAt: '2026-11-26T02:10:51.550Z' }],
   hyperSwapPlugin: [
