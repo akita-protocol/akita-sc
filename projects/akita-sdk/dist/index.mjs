@@ -70,14 +70,15 @@ import {
 } from "./chunk-BGTKWMIA.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-HHV4O74X.mjs";
+} from "./chunk-YJGDJTOR.mjs";
 import "./chunk-JGTO3CDP.mjs";
 import {
   WalletFactorySDK,
   WalletSDK,
   prepareGroup,
-  sendPrepared
-} from "./chunk-5OF344NR.mjs";
+  sendPrepared,
+  waitForGroupConfirmation
+} from "./chunk-6THK5A6J.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes
@@ -436,6 +437,7 @@ export {
   validateWalletConnectRequest,
   validateWalletConnectSession,
   verifyConnectMessage,
+  waitForGroupConfirmation,
   withErrorCodeAliases
 };
 //# sourceMappingURL=index.mjs.map
