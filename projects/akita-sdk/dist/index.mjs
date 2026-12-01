@@ -12,7 +12,7 @@ import {
   HighlightMessage,
   ServiceStatus,
   SubscriptionsSDK
-} from "./chunk-IQKJCN42.mjs";
+} from "./chunk-GQCOT753.mjs";
 import {
   HyperSwapSDK,
   hyperSwapRootBoxName,
@@ -70,14 +70,14 @@ import {
 } from "./chunk-BGTKWMIA.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-QZSHZG2K.mjs";
+} from "./chunk-4PDYF7NT.mjs";
 import "./chunk-JGTO3CDP.mjs";
 import {
   WalletFactorySDK,
   WalletSDK,
   prepareGroup,
   sendPrepared
-} from "./chunk-Q6EWGXJU.mjs";
+} from "./chunk-MWSZPSR6.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes
@@ -106,6 +106,7 @@ import {
   AKITA_PREFERENCES_NAMESPACE,
   AKITA_PREFERENCES_SCOPE,
   AKITA_PREFERENCE_RECORDS,
+  APP_ICON_RECORD,
   APP_THEME_RECORD,
   METADATA_CHUNK_BYTES,
   METADATA_FINAL_PART_BYTES,
@@ -128,6 +129,7 @@ import {
   encodeAccountIcons,
   encodeAccountImageReference,
   encodeAgentAccounts,
+  encodeAppIcon,
   encodeAppTheme,
   encodeMetadataJson,
   encodeReceiveQrAccountStyles,
@@ -136,6 +138,7 @@ import {
   isAccountIconsV1,
   isAccountImageReferenceV1,
   isAgentAccountsV1,
+  isAppIconV1,
   isAppThemeV1,
   isReceiveQrAccountStylesV1,
   isReceiveQrStyleV1,
@@ -151,6 +154,7 @@ import {
   parseAccountIcons,
   parseAccountImageReference,
   parseAgentAccounts,
+  parseAppIcon,
   parseAppTheme,
   parseReceiveQrAccountStyles,
   parseReceiveQrStyle,
@@ -159,7 +163,7 @@ import {
   validateMetadataName,
   validateMetadataRecordKey,
   validateMetadataValueSize
-} from "./chunk-F7TXID6D.mjs";
+} from "./chunk-AALWIDVI.mjs";
 import "./chunk-RUHR54B7.mjs";
 import {
   EscrowFactorySDK,
@@ -192,9 +196,9 @@ import {
   removeFixedSignerMemberAction,
   setFixedSignerMemberWeightAction,
   subscriptionVotingOpensAt
-} from "./chunk-RV5GPA5E.mjs";
+} from "./chunk-YCBPUFED.mjs";
 import "./chunk-DUGISEMV.mjs";
-import "./chunk-6V4OENI7.mjs";
+import "./chunk-W5DOKNO6.mjs";
 import "./chunk-HQZ3RGI2.mjs";
 import {
   BYTES_PER_BOX_REFERENCE,
@@ -258,6 +262,7 @@ export {
   AKITA_PREFERENCES_NAMESPACE,
   AKITA_PREFERENCES_SCOPE,
   AKITA_PREFERENCE_RECORDS,
+  APP_ICON_RECORD,
   APP_THEME_RECORD,
   ARC65_ALT_PREFIX,
   ARC65_PREFIX,
@@ -347,6 +352,7 @@ export {
   encodeAccountIcons,
   encodeAccountImageReference,
   encodeAgentAccounts,
+  encodeAppIcon,
   encodeAppTheme,
   encodeConnectUri,
   encodeMetadataJson,
@@ -380,6 +386,7 @@ export {
   isAccountIconsV1,
   isAccountImageReferenceV1,
   isAgentAccountsV1,
+  isAppIconV1,
   isAppThemeV1,
   isPluginSDKReturn,
   isReceiveQrAccountStylesV1,
@@ -400,6 +407,7 @@ export {
   parseAccountIcons,
   parseAccountImageReference,
   parseAgentAccounts,
+  parseAppIcon,
   parseAppTheme,
   parseArc65Code,
   parseP256DerSignature,

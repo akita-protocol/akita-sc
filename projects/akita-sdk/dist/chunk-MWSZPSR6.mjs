@@ -21,7 +21,7 @@ import {
   validateMetadataName,
   validateMetadataRecordKey,
   validateMetadataValueSize
-} from "./chunk-F7TXID6D.mjs";
+} from "./chunk-AALWIDVI.mjs";
 import {
   EscrowFactorySDK
 } from "./chunk-PIP2UFSF.mjs";
@@ -47,7 +47,7 @@ import {
   executionBoxKey,
   executionKeyBoxBytes,
   getTxns
-} from "./chunk-6V4OENI7.mjs";
+} from "./chunk-W5DOKNO6.mjs";
 import {
   BaseSDK
 } from "./chunk-HQZ3RGI2.mjs";
@@ -3751,6 +3751,8 @@ var RegisterEscrowFeeAmount = 2000n;
 var RemoveAllowancesPerCall = 6;
 var ReclaimsPerCall = 4;
 var MaxGroupSize = 16;
+var OptInsPerCall = 4;
+var AssetOptInMinBalance = 100000n;
 function deleteEscrowExtraFee(mintedEscrow, hasExternalControlledAddress, registered = true) {
   if (!mintedEscrow) {
     return 1000n + controlledMbrFee(hasExternalControlledAddress);
@@ -36386,12 +36388,25 @@ var WalletSDK = class extends BaseSDK {
     if (frozen.length > 0) {
       blockers.push(`its holding of ${frozen.join(", ")} is frozen: closeFrozenToCreator gives a frozen holding back to the asset's creator`);
     }
+    let optIns = [];
+    let optInFunding = 0n;
     if (assets.length > 0 && controlledAddress !== void 0) {
       const receiver = await this.algorand.account.getInformation(controlledAddress);
       const receivable = new Set((receiver.assets ?? []).map((holding) => holding.assetId));
-      const missing = assets.filter((asset) => !receivable.has(asset));
+      const missing = assets.filter((asset) => !receivable.has(asset) && !frozen.includes(asset));
       if (missing.length > 0) {
-        blockers.push(`the wallet's account is not opted in to ${missing.join(", ")}, which the escrow holds: opt it in first`);
+        const needed = AssetOptInMinBalance * BigInt(missing.length);
+        const spare = (info) => {
+          const amount = info.balance.microAlgo - info.minBalance.microAlgo;
+          return amount > 0n ? amount : 0n;
+        };
+        const shortfall = needed > spare(receiver) ? needed - spare(receiver) : 0n;
+        if (shortfall > spare(account)) {
+          blockers.push(`the wallet's account is not opted in to ${missing.join(", ")}, which the escrow holds, and needs ${shortfall - spare(account)} more microALGO to opt in: send it that much first`);
+        } else {
+          optIns = missing;
+          optInFunding = shortfall;
+        }
       }
     }
     let registered = false;
@@ -36415,6 +36430,8 @@ var WalletSDK = class extends BaseSDK {
       staleNames,
       allowances: Array.from(allowances.keys()).filter((key) => key.escrow === escrow).map((key) => key.asset),
       assets,
+      optIns,
+      optInFunding,
       blockers,
       warnings: escrowDeleteWarnings(id, address)
     };
@@ -36433,8 +36450,16 @@ var WalletSDK = class extends BaseSDK {
    * for its app and the wallet's own storage for it.
    *
    * A locked escrow is not touched unless `unlock` is set: the group then unlocks it first.
+   * When the escrow holds an asset the wallet's account is not opted in to (`optIns` in the plan),
+   * pass `optIn`: a plugin the wallet's account can use to opt itself in, such as the Self Opt In
+   * plugin. The same group then uses it before the close-outs, as an ordinary plugin use
+   * (`arc58_rekeyToPlugin`, the plugin's calls, `arc58_verifyAuthAddress`). When the wallet's account
+   * has too little ALGO to spare for the opt-ins, the escrow sends it the difference first
+   * (`optInFunding`). Without `optIn`, such an asset stands in the way.
+   *
    * It throws, sending nothing, when something stands in the way that the wallet cannot undo: the
-   * escrow is opted in to an app, or holds an asset the wallet's account cannot receive.
+   * escrow is opted in to an app, or holds an asset the wallet's account cannot opt in to here
+   * (no `optIn`, or neither the wallet's account nor the escrow has the ALGO for it).
    *
    * An escrow made before the wallet counted plugins and allowances is not checked by the wallet when
    * it is deleted. What this removes for such an escrow is what the chain listed when it was called.
@@ -36449,52 +36474,96 @@ var WalletSDK = class extends BaseSDK {
    *
    * @returns one entry for each group sent; the last holds the delete
    */
-  async deleteEscrow({ sender, signer, escrow, unlock = false }) {
+  async deleteEscrow({ sender, signer, escrow, unlock = false, optIn }) {
     const sendParams = this.getSendParams({ sender, signer });
     const hasExternalControlledAddress = await this.hasExternalControlledAddress();
     const mbrFee = microAlgo12(controlledMbrFee(hasExternalControlledAddress));
     const plan = await this.getEscrowTeardown(escrow);
-    assertEscrowCanBeDeleted(plan, unlock);
+    assertEscrowCanBeDeleted(plan, unlock, optIn !== void 0);
     const calls = [];
+    const sizes = /* @__PURE__ */ new Map();
     if (plan.locked) {
-      calls.push((group) => group.arc58ToggleEscrowLock({ ...sendParams, args: { escrow } }));
+      calls.push([(group) => group.arc58ToggleEscrowLock({ ...sendParams, args: { escrow } })]);
     }
     for (const { plugin, caller, escrow: keyEscrow, names } of plan.plugins) {
       if (names.length === 0) {
-        calls.push((group) => group.arc58RemovePlugin({ ...sendParams, args: { plugin, caller, escrow: keyEscrow }, extraFee: mbrFee }));
+        calls.push([(group) => group.arc58RemovePlugin({ ...sendParams, args: { plugin, caller, escrow: keyEscrow }, extraFee: mbrFee })]);
       }
       for (const name of names) {
-        calls.push((group) => group.arc58RemoveNamedPlugin({ ...sendParams, args: { name }, extraFee: mbrFee }));
+        calls.push([(group) => group.arc58RemoveNamedPlugin({ ...sendParams, args: { name }, extraFee: mbrFee })]);
       }
     }
     for (const name of plan.staleNames) {
-      calls.push((group) => group.arc58RemoveNamedPlugin({ ...sendParams, args: { name }, extraFee: mbrFee }));
+      calls.push([(group) => group.arc58RemoveNamedPlugin({ ...sendParams, args: { name }, extraFee: mbrFee })]);
     }
     for (let i = 0; i < plan.allowances.length; i += RemoveAllowancesPerCall) {
       const assets = plan.allowances.slice(i, i + RemoveAllowancesPerCall);
-      calls.push((group) => group.arc58RemoveAllowances({ ...sendParams, args: { escrow, assets }, extraFee: mbrFee }));
+      calls.push([(group) => group.arc58RemoveAllowances({ ...sendParams, args: { escrow, assets }, extraFee: mbrFee })]);
+    }
+    if (plan.optIns.length > 0 && optIn !== void 0) {
+      const { unit, size } = await this.optInControlledCalls({ ...sendParams, escrow, optIn, assets: plan.optIns, funding: plan.optInFunding });
+      calls.push(unit);
+      sizes.set(unit, size);
     }
     for (let i = 0; i < plan.assets.length; i += ReclaimsPerCall) {
       const assets = plan.assets.slice(i, i + ReclaimsPerCall);
-      calls.push((group) => group.arc58Reclaim({
+      calls.push([(group) => group.arc58Reclaim({
         ...sendParams,
         // nothing is named as an amount: the close-out moves whatever the escrow holds when it runs
         args: { escrow, reclaims: assets.map((asset) => [asset, 0n, true]) },
         extraFee: microAlgo12(1000n * BigInt(assets.length))
-      }));
+      })]);
     }
-    calls.push((group) => group.arc58DeleteEscrow({
+    calls.push([(group) => group.arc58DeleteEscrow({
       ...sendParams,
       args: { escrow },
       extraFee: microAlgo12(deleteEscrowExtraFee(plan.id !== 0n, hasExternalControlledAddress, plan.registered))
-    }));
+    })]);
+    const groups = [{ calls: [], size: 0 }];
+    for (const unit of calls) {
+      const size = sizes.get(unit) ?? unit.length;
+      if (groups[groups.length - 1].size + size > MaxGroupSize) groups.push({ calls: [], size: 0 });
+      groups[groups.length - 1].calls.push(...unit);
+      groups[groups.length - 1].size += size;
+    }
     const sent = [];
-    for (let i = 0; i < calls.length; i += MaxGroupSize) {
+    for (const { calls: calls2 } of groups) {
       const group = this.client.newGroup();
-      for (const call of calls.slice(i, i + MaxGroupSize)) call(group);
+      for (const call of calls2) await call(group);
       sent.push(await group.send({ ...sendParams }));
     }
     return sent;
+  }
+  /**
+   * The calls that opt the wallet's account in to `assets` through `optIn`'s plugin, to go into one
+   * group whole: with `funding`, the escrow first sends the wallet's account that much ALGO
+   * (`arc58_reclaim`), then one use of the plugin with a call for every `OptInsPerCall` assets. Only
+   * the last call rekeys the wallet's account back to the wallet.
+   */
+  async optInControlledCalls({ sender, signer, escrow, optIn, assets, funding }) {
+    const sendParams = this.getSendParams({ sender, signer });
+    const { call, ...useParams } = optIn;
+    const batches = [];
+    for (let i = 0; i < assets.length; i += OptInsPerCall) batches.push(assets.slice(i, i + OptInsPerCall));
+    if ((funding > 0n ? 1 : 0) + 2 + batches.length > MaxGroupSize) {
+      throw new Error(`The wallet's account is not opted in to ${assets.length} assets the escrow holds, more than one group can opt it in to: opt it in to some first`);
+    }
+    const { group: use, length } = await this.prepareUsePlugin({
+      ...useParams,
+      calls: batches.map((batch, i) => call(batch, i === batches.length - 1))
+    });
+    const unit = [];
+    if (funding > 0n) {
+      unit.push((group) => {
+        group.arc58Reclaim({ ...sendParams, args: { escrow, reclaims: [[0n, funding, false]] }, extraFee: microAlgo12(1000n) });
+      });
+    }
+    unit.push(async (group) => {
+      const target = await group.composer();
+      const source = await use.composer();
+      target.txns.push(...source.txns);
+    });
+    return { unit, size: (funding > 0n ? 1 : 0) + length };
   }
   async optInEscrow({ sender, signer, ...args }) {
     const sendParams = this.getSendParams({ sender, signer });
@@ -36809,6 +36878,8 @@ export {
   RemoveAllowancesPerCall,
   ReclaimsPerCall,
   MaxGroupSize,
+  OptInsPerCall,
+  AssetOptInMinBalance,
   deleteEscrowExtraFee,
   prepareGroup,
   sendPrepared,
@@ -36913,4 +36984,4 @@ export {
   SunsetPluginSDK,
   WalletSDK
 };
-//# sourceMappingURL=chunk-Q6EWGXJU.mjs.map
+//# sourceMappingURL=chunk-MWSZPSR6.mjs.map
