@@ -7,9 +7,9 @@ import type { MetaPluginScope } from "../wallet/plugins/meta-scope";
  * account that wrote it: through the Meta plugin, the wallet's controlled address.
  *
  * Everything here is public. Clients should apply account groups and per-account QR styles only
- * while the owner's Akita membership is paid up, and premium theme accents under the same rule
- * they use for the viewer's own theme. Account order (in the groups record), account icons and
- * agent account details apply to everyone.
+ * while the owner's Akita membership is paid up, and premium theme accents and subscriber app
+ * icons under the same rule they use for the viewer's own. Account order (in the groups record),
+ * account icons and agent account details apply to everyone.
  */
 /** A Meta record a Meta plugin call addresses by `namespace` and `field`, and a reader by `key`. */
 export type MetaPreferenceRecord = {
@@ -35,7 +35,9 @@ export declare const RECEIVE_QR_ACCOUNTS_RECORD: MetaPreferenceRecord;
 export declare const ACCOUNT_ICONS_RECORD: MetaPreferenceRecord;
 /** The agent each agent sub account was made for: its address, name and avatar (`AgentAccountsV1`). */
 export declare const AGENT_ACCOUNTS_RECORD: MetaPreferenceRecord;
-export declare const AKITA_PREFERENCE_RECORDS: readonly [MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord];
+/** The app icon the owner chose; Akita draws their Prismatic badge in its logo look (`AppIconV1`). */
+export declare const APP_ICON_RECORD: MetaPreferenceRecord;
+export declare const AKITA_PREFERENCE_RECORDS: readonly [MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord, MetaPreferenceRecord];
 /** The Meta plugin scope that lets a grant write exactly the preference records. */
 export declare const AKITA_PREFERENCES_SCOPE: MetaPluginScope;
 export type AppThemeScheme = "light" | "dark" | "system";
@@ -47,6 +49,12 @@ export interface AppThemeV1 {
     accent: string;
 }
 export declare function isAppThemeV1(value: unknown): value is AppThemeV1;
+export interface AppIconV1 {
+    version: 1;
+    /** A client-defined app icon id, e.g. Akita's `night`. Unknown ids fall back to the default. */
+    icon: string;
+}
+export declare function isAppIconV1(value: unknown): value is AppIconV1;
 export declare const ACCOUNT_GROUPS_MAX_GROUPS = 32;
 export declare const ACCOUNT_GROUPS_MAX_ENTRIES = 256;
 export interface AccountGroupV1 {
@@ -105,11 +113,13 @@ export interface AgentAccountsV1 {
 }
 export declare function isAgentAccountsV1(value: unknown): value is AgentAccountsV1;
 export declare const parseAppTheme: (data: Uint8Array) => AppThemeV1 | undefined;
+export declare const parseAppIcon: (data: Uint8Array) => AppIconV1 | undefined;
 export declare const parseAccountGroups: (data: Uint8Array) => AccountGroupsV1 | undefined;
 export declare const parseReceiveQrAccountStyles: (data: Uint8Array) => ReceiveQrAccountStylesV1 | undefined;
 export declare const parseAccountIcons: (data: Uint8Array) => AccountIconsV1 | undefined;
 export declare const parseAgentAccounts: (data: Uint8Array) => AgentAccountsV1 | undefined;
 export declare const encodeAppTheme: (value: AppThemeV1) => Uint8Array<ArrayBufferLike>;
+export declare const encodeAppIcon: (value: AppIconV1) => Uint8Array<ArrayBufferLike>;
 export declare const encodeAccountGroups: (value: AccountGroupsV1) => Uint8Array<ArrayBufferLike>;
 export declare const encodeReceiveQrAccountStyles: (value: ReceiveQrAccountStylesV1) => Uint8Array<ArrayBufferLike>;
 export declare const encodeAccountIcons: (value: AccountIconsV1) => Uint8Array<ArrayBufferLike>;

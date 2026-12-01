@@ -7,15 +7,18 @@ import {
   AKITA_PREFERENCE_RECORDS,
   AKITA_PREFERENCES_NAMESPACE,
   AKITA_PREFERENCES_SCOPE,
+  APP_ICON_RECORD,
   APP_THEME_RECORD,
   encodeAccountGroups,
   encodeAccountIcons,
   encodeAgentAccounts,
+  encodeAppIcon,
   encodeAppTheme,
   encodeReceiveQrAccountStyles,
   parseAccountGroups,
   parseAccountIcons,
   parseAgentAccounts,
+  parseAppIcon,
   parseAppTheme,
   parseReceiveQrAccountStyles,
   readMetaPreference,
@@ -25,6 +28,7 @@ import {
   type AccountGroupsV1,
   type AccountIconsV1,
   type AgentAccountsV1,
+  type AppIconV1,
   type AppThemeV1,
 } from "./preferences";
 import { metadataDataKey, metadataPluginValueLimit } from "./records";
@@ -44,12 +48,13 @@ describe("Meta preference records", () => {
     expect(RECEIVE_QR_ACCOUNTS_RECORD.key).toEqual(metadataDataKey("akita.prefs", "qr-accounts"));
     expect(ACCOUNT_ICONS_RECORD.key).toEqual(metadataDataKey("akita.prefs", "icons"));
     expect(AGENT_ACCOUNTS_RECORD.key).toEqual(metadataDataKey("akita.prefs", "agents"));
+    expect(APP_ICON_RECORD.key).toEqual(metadataDataKey("akita.prefs", "app-icon"));
     for (const record of AKITA_PREFERENCE_RECORDS) {
       expect(record.namespace).toBe(AKITA_PREFERENCES_NAMESPACE);
       expect(metadataPluginValueLimit(record.namespace, record.field)).toBeGreaterThan(16000);
     }
     // The plugin's scope encoding accepts it, in canonical order.
-    expect(metadataScopeArgs(AKITA_PREFERENCES_SCOPE)).toEqual({ namespace: "akita.prefs", keys: ["qr", "icons", "theme", "agents", "groups", "qr-accounts"] });
+    expect(metadataScopeArgs(AKITA_PREFERENCES_SCOPE)).toEqual({ namespace: "akita.prefs", keys: ["qr", "icons", "theme", "agents", "groups", "app-icon", "qr-accounts"] });
   });
 
   test("app theme round-trips and rejects anything else", () => {
@@ -68,6 +73,22 @@ describe("Meta preference records", () => {
     }
     expect(parseAppTheme(new Uint8Array([0xff]))).toBeUndefined();
     expect(() => encodeAppTheme({ ...theme, scheme: "dim" } as never)).toThrow(/app theme/);
+  });
+
+  test("app icon round-trips and rejects anything else", () => {
+    const icon: AppIconV1 = { version: 1, icon: "night" };
+    expect(parseAppIcon(encodeAppIcon(icon))).toEqual(icon);
+    for (const bad of [
+      { ...icon, version: 2 },
+      { ...icon, icon: "" },
+      { ...icon, icon: "has space" },
+      { ...icon, icon: "x".repeat(33) },
+      { ...icon, extra: true },
+      { version: 1 },
+    ]) {
+      expect(parseAppIcon(bytes(bad))).toBeUndefined();
+    }
+    expect(() => encodeAppIcon({ ...icon, icon: "" })).toThrow(/app icon/);
   });
 
   test("account groups round-trip, bounded and with unique ids", () => {

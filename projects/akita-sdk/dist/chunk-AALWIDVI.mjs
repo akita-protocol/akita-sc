@@ -2337,13 +2337,15 @@ var RECEIVE_QR_STYLE_RECORD = preferenceRecord("qr");
 var RECEIVE_QR_ACCOUNTS_RECORD = preferenceRecord("qr-accounts");
 var ACCOUNT_ICONS_RECORD = preferenceRecord("icons");
 var AGENT_ACCOUNTS_RECORD = preferenceRecord("agents");
+var APP_ICON_RECORD = preferenceRecord("app-icon");
 var AKITA_PREFERENCE_RECORDS = [
   APP_THEME_RECORD,
   ACCOUNT_GROUPS_RECORD,
   RECEIVE_QR_STYLE_RECORD,
   RECEIVE_QR_ACCOUNTS_RECORD,
   ACCOUNT_ICONS_RECORD,
-  AGENT_ACCOUNTS_RECORD
+  AGENT_ACCOUNTS_RECORD,
+  APP_ICON_RECORD
 ];
 var AKITA_PREFERENCES_SCOPE = {
   type: "keys",
@@ -2359,6 +2361,9 @@ function hasOnly2(value, keys) {
 }
 function isAppThemeV1(value) {
   return object2(value) && hasOnly2(value, ["version", "scheme", "accent"]) && value.version === 1 && (value.scheme === "light" || value.scheme === "dark" || value.scheme === "system") && typeof value.accent === "string" && accentId.test(value.accent);
+}
+function isAppIconV1(value) {
+  return object2(value) && hasOnly2(value, ["version", "icon"]) && value.version === 1 && typeof value.icon === "string" && accentId.test(value.icon);
 }
 var ACCOUNT_GROUPS_MAX_GROUPS = 32;
 var ACCOUNT_GROUPS_MAX_ENTRIES = 256;
@@ -2429,11 +2434,13 @@ function encode(value, valid, name) {
   return encodeMetadataJson(value);
 }
 var parseAppTheme = (data) => parse2(data, isAppThemeV1);
+var parseAppIcon = (data) => parse2(data, isAppIconV1);
 var parseAccountGroups = (data) => parse2(data, isAccountGroupsV1);
 var parseReceiveQrAccountStyles = (data) => parse2(data, isReceiveQrAccountStylesV1);
 var parseAccountIcons = (data) => parse2(data, isAccountIconsV1);
 var parseAgentAccounts = (data) => parse2(data, isAgentAccountsV1);
 var encodeAppTheme = (value) => encode(value, isAppThemeV1, "app theme v1");
+var encodeAppIcon = (value) => encode(value, isAppIconV1, "app icon v1");
 var encodeAccountGroups = (value) => encode(value, isAccountGroupsV1, "account groups v1");
 var encodeReceiveQrAccountStyles = (value) => encode(value, isReceiveQrAccountStylesV1, "receive QR account styles v1");
 var encodeAccountIcons = (value) => encode(value, isAccountIconsV1, "account icons v1");
@@ -2976,9 +2983,11 @@ export {
   RECEIVE_QR_ACCOUNTS_RECORD,
   ACCOUNT_ICONS_RECORD,
   AGENT_ACCOUNTS_RECORD,
+  APP_ICON_RECORD,
   AKITA_PREFERENCE_RECORDS,
   AKITA_PREFERENCES_SCOPE,
   isAppThemeV1,
+  isAppIconV1,
   ACCOUNT_GROUPS_MAX_GROUPS,
   ACCOUNT_GROUPS_MAX_ENTRIES,
   isAccountGroupsV1,
@@ -2990,11 +2999,13 @@ export {
   AGENT_ACCOUNTS_MAX,
   isAgentAccountsV1,
   parseAppTheme,
+  parseAppIcon,
   parseAccountGroups,
   parseReceiveQrAccountStyles,
   parseAccountIcons,
   parseAgentAccounts,
   encodeAppTheme,
+  encodeAppIcon,
   encodeAccountGroups,
   encodeReceiveQrAccountStyles,
   encodeAccountIcons,
@@ -3002,4 +3013,4 @@ export {
   readMetaPreference,
   MetaSDK
 };
-//# sourceMappingURL=chunk-F7TXID6D.mjs.map
+//# sourceMappingURL=chunk-AALWIDVI.mjs.map
