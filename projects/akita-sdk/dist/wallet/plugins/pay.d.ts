@@ -12,24 +12,134 @@ type ContractArgs = PayPluginArgs["obj"];
 type PayArgs = (Omit<ContractArgs['pay(uint64,bool,(address,uint64,uint64)[])void'], 'wallet' | 'rekeyBack' | 'payments'> & MaybeSigner & {
     rekeyBack?: boolean;
     payments: CreatePaymentParams[];
+    /**
+     * The trees of the grant's merkle policy. With them each payment carries its proofs
+     * (`payWithProofs`); without them the call is `pay`, which a limited grant accepts only when
+     * each tree holds one entry.
+     */
+    limits?: PayLimitTrees;
 });
 export declare class PayPluginSDK extends BaseSDK<PayPluginClient> {
     constructor(params: NewContractSDKParams);
+    /** Without arguments: the selector of `payWithProofs`, for a grant's method restrictions. */
+    payWithProofs(): PluginSDKReturn;
     pay(): PluginSDKReturn;
     pay(args: PayArgs): PluginSDKReturn;
 }
-/** The policy of a delegated PayPlugin grant: the only receivers it may pay, and the only assets (0 is ALGO). */
-export type PayPolicy = {
+/**
+ * Which policy body a PayPlugin deployment reads. `merkle`: the roots of a receivers tree and an
+ * assets tree, any size, with a proof per payment. `list`: the earlier format, up to 8 receivers and
+ * 8 assets listed in the policy itself. Read it with `readPayPolicyFormat`.
+ */
+export type PayPolicyFormat = "merkle" | "list";
+/** First byte of a merkle policy body. */
+export declare const PAY_POLICY_FORMAT_MERKLE = 1;
+/**
+ * Which policy format the PayPlugin at `appId` reads: deployments that set the `policy_format` global
+ * read merkle roots, earlier ones read lists.
+ */
+export declare function readPayPolicyFormat(algorand: {
+    app: {
+        getGlobalState(appId: bigint): Promise<Record<string, unknown>>;
+    };
+}, appId: bigint): Promise<PayPolicyFormat>;
+/** Who a delegated Pay grant may pay, and in which assets (0 is ALGO). */
+export type PayLimits = {
+    recipients: (string | Address)[];
+    assets: (bigint | number)[];
+};
+/** A leaf as PayPlugin computes it: sha256(sha256(value)). */
+export declare function payLeaf(value: Uint8Array): Uint8Array;
+/** A receiver's value in a receivers tree: its 32 address bytes. */
+export declare function payRecipientValue(address: string | Address): Uint8Array;
+/** An asset's value in an assets tree: its ID as 8 big-endian bytes. */
+export declare function payAssetValue(asset: bigint | number): Uint8Array;
+/** What `PayLimitTree.build` yields between, so a long list doesn't block the thread building it. */
+export type PayTreeBuildOptions = {
+    /** Leaves hashed between yields. Default 2,000. */
+    chunk?: number;
+    /** Called between chunks; return a promise to wait on it. Default: a zero timeout. */
+    yieldTo?: () => Promise<void>;
+    /** Stops the build with an AbortError. */
+    signal?: AbortSignal;
+};
+/**
+ * A merkle tree of byte values hashed the way PayPlugin and Meta hash theirs. The values are sorted
+ * and deduplicated first, so the same set gives the same root in any order. Laid out like Meta's
+ * MerkleTree: a complete binary tree in an array, leaves last. One value is its own root, and its
+ * proof is empty.
+ */
+export declare class PayLimitTree {
+    private readonly nodes;
+    private readonly leafAt;
+    readonly size: number;
+    private constructor();
+    private static sorted;
+    private static assemble;
+    /** Builds the tree at once. */
+    static of(values: Uint8Array[]): PayLimitTree;
+    /** Builds the tree a chunk at a time, yielding between chunks. */
+    static build(values: Uint8Array[], options?: PayTreeBuildOptions): Promise<PayLimitTree>;
+    get root(): Uint8Array;
+    has(value: Uint8Array): boolean;
+    /** The proof that `value` is in the tree, or undefined when it isn't. */
+    proof(value: Uint8Array): Uint8Array[] | undefined;
+}
+/** True when `value`'s leaf climbs `proof` to `root`, as PayPlugin checks it. */
+export declare function verifyPayProof(value: Uint8Array, proof: Uint8Array[], root: Uint8Array): boolean;
+/** One payment's proofs: its receiver in the receivers tree, its asset in the assets tree. */
+export type PayProof = {
+    recipient: Uint8Array[];
+    asset: Uint8Array[];
+};
+/**
+ * The two trees of a merkle Pay policy. Keep the limits they were built from (or the trees): a
+ * caller needs them to make the proof each payment carries.
+ */
+export declare class PayLimitTrees {
+    readonly recipients: PayLimitTree;
+    readonly assets: PayLimitTree;
+    private constructor();
+    static of(limits: PayLimits): PayLimitTrees;
+    /** Builds both trees a chunk at a time, for lists long enough to notice. */
+    static build(limits: PayLimits, options?: PayTreeBuildOptions): Promise<PayLimitTrees>;
+    /** The policy body for `MetaPluginSDK.configurePolicy`. */
+    policy(): Uint8Array;
+    allows(receiver: string | Address, asset: bigint | number): boolean;
+    /** The proofs for one payment; throws when the policy doesn't allow it. */
+    proof(receiver: string | Address, asset: bigint | number): PayProof;
+}
+/** The 65-byte merkle policy body: the format byte, the receivers root, the assets root. */
+export declare function encodeMerklePayPolicy(roots: {
+    recipients: Uint8Array;
+    assets: Uint8Array;
+}): Uint8Array;
+/**
+ * Encode a PayPlugin policy body for `MetaPluginSDK.configurePolicy`, in the format the plugin
+ * reads (see `readPayPolicyFormat`). `merkle` (the default) takes any number of receivers and assets;
+ * `list` takes 1 to 8 of each.
+ */
+export declare function encodePayPolicy(limits: PayLimits, format?: PayPolicyFormat): Uint8Array;
+/** A decoded policy body: merkle roots, or an earlier deployment's lists. */
+export type DecodedPayPolicy = {
+    format: "merkle";
+    recipientsRoot: Uint8Array;
+    assetsRoot: Uint8Array;
+} | {
+    format: "list";
     recipients: string[];
     assets: bigint[];
 };
+export declare function decodePayPolicy(body: Uint8Array): DecodedPayPolicy;
+/** True when `body` limits a grant to exactly `limits`, in either format. */
+export declare function payPolicyMatches(body: Uint8Array, limits: PayLimits): boolean;
 /**
- * Encode a PayPlugin policy body for `MetaPluginSDK.configurePolicy`. Sorts both lists and drops
- * repeats, which the plugin's `validatePolicy` requires; each list must hold 1 to 8 entries.
+ * The earlier list format, for PayPlugin deployments without `policy_format`: both lists sorted,
+ * without repeats, 1 to 8 entries each.
  */
-export declare function encodePayPolicy(policy: {
-    recipients: (string | Address)[];
-    assets: (bigint | number)[];
-}): Uint8Array;
-export declare function decodePayPolicy(body: Uint8Array): PayPolicy;
+export declare function encodeListPayPolicy(policy: PayLimits): Uint8Array;
+export declare function decodeListPayPolicy(body: Uint8Array): {
+    recipients: string[];
+    assets: bigint[];
+};
 export {};

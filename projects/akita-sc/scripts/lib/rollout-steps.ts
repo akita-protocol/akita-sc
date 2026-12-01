@@ -17,7 +17,7 @@ import { RewardsSDK } from 'akita-sdk/rewards'
 import { planPowerRescale, powerProblems } from './proposal-power'
 import { planServiceFunding } from './service-account-funding'
 import { planServiceReserve } from './subscription-service-reserve'
-import { payOnlyGrantProblem, payPluginProblem, policyWriterGrantProblem, readDaoGrantPolicy } from './grant-policy-steps'
+import { describePayPolicy, payOnlyGrantProblem, payPluginProblem, policyWriterGrantProblem, readDaoGrantPolicy } from './grant-policy-steps'
 
 type Status = { done: boolean; detail: string }
 type Step = { id: string; stage: string; title: string; requires: readonly string[]; run: string; check: () => Promise<Status> }
@@ -273,8 +273,12 @@ export async function readRolloutStatus(ctx: ScriptContext): Promise<{ rows: Rol
       const policy = await readDaoGrantPolicy(ctx, key).catch(() => undefined)
       // PayPlugin refuses a global grant with no execution key until it has a policy for this install of it.
       if (!policy?.current) return { done: false, detail: `the pay-only grant of PayPlugin ${plugin} on rec_krby has ${policy?.exists ? 'a policy written for an earlier install of it' : 'no policy'}, so it pays nothing` }
-      const { recipients, assets } = decodePayPolicy(policy.body)
-      return { done: recipients.length === 1, detail: `rec_krby pays ${recipients.length === 1 ? 'only ' : ''}${recipients.join(', ')} in assets ${assets.join(', ')} (0 is ALGO); compare the address with the Labs address` }
+      const decoded = decodePayPolicy(policy.body)
+      // A merkle policy holds roots, not addresses: install-pay-policy-grant with the Labs address
+      // (without --confirm) says whether it is the one the policy allows.
+      return decoded.format === 'list'
+        ? { done: decoded.recipients.length === 1, detail: `rec_krby ${describePayPolicy(decoded)}; compare the address with the Labs address` }
+        : { done: true, detail: `rec_krby ${describePayPolicy(decoded)}; run install:pay-policy-grant with the Labs address (without --confirm) to check it` }
     } })
 
   add({ id: 'power', stage: 'I', title: 'Proposal thresholds are in base units', requires: ['dao', 'validator'],

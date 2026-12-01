@@ -48,6 +48,12 @@ export type PayPluginArgs = {
             rekeyBack: boolean;
             payments: [string, bigint | number, bigint | number][];
         };
+        'payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void': {
+            wallet: bigint | number;
+            rekeyBack: boolean;
+            payments: [string, bigint | number, bigint | number][];
+            proofs: [Uint8Array[], Uint8Array[]][];
+        };
         'validatePolicy(byte[])void': {
             body: Uint8Array;
         };
@@ -58,6 +64,7 @@ export type PayPluginArgs = {
     tuple: {
         'create(uint64)void': [registry: bigint | number];
         'pay(uint64,bool,(address,uint64,uint64)[])void': [wallet: bigint | number, rekeyBack: boolean, payments: [string, bigint | number, bigint | number][]];
+        'payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void': [wallet: bigint | number, rekeyBack: boolean, payments: [string, bigint | number, bigint | number][], proofs: [Uint8Array[], Uint8Array[]][]];
         'validatePolicy(byte[])void': [body: Uint8Array];
     };
 };
@@ -67,6 +74,7 @@ export type PayPluginArgs = {
 export type PayPluginReturns = {
     'create(uint64)void': void;
     'pay(uint64,bool,(address,uint64,uint64)[])void': void;
+    'payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void': void;
     'validatePolicy(byte[])void': void;
 };
 /**
@@ -84,6 +92,10 @@ export type PayPluginTypes = {
         argsObj: PayPluginArgs['obj']['pay(uint64,bool,(address,uint64,uint64)[])void'];
         argsTuple: PayPluginArgs['tuple']['pay(uint64,bool,(address,uint64,uint64)[])void'];
         returns: PayPluginReturns['pay(uint64,bool,(address,uint64,uint64)[])void'];
+    }> & Record<'payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void' | 'payWithProofs', {
+        argsObj: PayPluginArgs['obj']['payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void'];
+        argsTuple: PayPluginArgs['tuple']['payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void'];
+        returns: PayPluginReturns['payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void'];
     }> & Record<'validatePolicy(byte[])void' | 'validatePolicy', {
         argsObj: PayPluginArgs['obj']['validatePolicy(byte[])void'];
         argsTuple: PayPluginArgs['tuple']['validatePolicy(byte[])void'];
@@ -95,6 +107,12 @@ export type PayPluginTypes = {
     state: {
         global: {
             keys: {
+                /**
+                * The policy body format this deployment reads: PayPolicyFormatMerkle. Deployments without the key
+                read the earlier format, a list of up to 8 receivers and 8 assets.
+        
+                 */
+                policyFormat: bigint;
                 /**
                  * The Meta registry that stores grant policies.
                  */
@@ -197,14 +215,29 @@ export declare abstract class PayPluginParamsFactory {
     /**
      * Constructs a no op call for the pay(uint64,bool,(address,uint64,uint64)[])void ABI method
      *
+     * Pays without proofs: any grant with no policy, or one whose trees each hold one entry.
+     *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static pay(params: CallParams<PayPluginArgs['obj']['pay(uint64,bool,(address,uint64,uint64)[])void'] | PayPluginArgs['tuple']['pay(uint64,bool,(address,uint64,uint64)[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
+     * Constructs a no op call for the payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void ABI method
+     *
+    * Pays with one proof per payment, in order, that its receiver and asset are in the grant's
+    policy trees. Without a policy the proofs are ignored.
+  
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static payWithProofs(params: CallParams<PayPluginArgs['obj']['payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void'] | PayPluginArgs['tuple']['payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
      * Constructs a no op call for the validatePolicy(byte[])void ABI method
      *
-     * Policy body format: an ARC-4 `(address[],uint64[])` PayPolicy, canonically encoded.
+    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
+    Neither root may be zero.
+  
      *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
@@ -573,6 +606,8 @@ export declare class PayPluginClient {
         /**
          * Makes a call to the PayPlugin smart contract using the `pay(uint64,bool,(address,uint64,uint64)[])void` ABI method.
          *
+         * Pays without proofs: any grant with no policy, or one whose trees each hold one entry.
+         *
          * @param params The params for the smart contract call
          * @returns The call params
          */
@@ -580,11 +615,26 @@ export declare class PayPluginClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
+         * Makes a call to the PayPlugin smart contract using the `payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void` ABI method.
+         *
+        * Pays with one proof per payment, in order, that its receiver and asset are in the grant's
+        policy trees. Without a policy the proofs are ignored.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        payWithProofs: (params: CallParams<PayPluginArgs["obj"]["payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void"] | PayPluginArgs["tuple"]["payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
          * Makes a call to the PayPlugin smart contract using the `validatePolicy(byte[])void` ABI method.
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-         * Policy body format: an ARC-4 `(address[],uint64[])` PayPolicy, canonically encoded.
+        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
+        Neither root may be zero.
+    
          *
          * @param params The params for the smart contract call
          * @returns The call params
@@ -607,6 +657,8 @@ export declare class PayPluginClient {
         /**
          * Makes a call to the PayPlugin smart contract using the `pay(uint64,bool,(address,uint64,uint64)[])void` ABI method.
          *
+         * Pays without proofs: any grant with no policy, or one whose trees each hold one entry.
+         *
          * @param params The params for the smart contract call
          * @returns The call transaction
          */
@@ -618,11 +670,30 @@ export declare class PayPluginClient {
             signers: Map<number, TransactionSigner>;
         }>;
         /**
+         * Makes a call to the PayPlugin smart contract using the `payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void` ABI method.
+         *
+        * Pays with one proof per payment, in order, that its receiver and asset are in the grant's
+        policy trees. Without a policy the proofs are ignored.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        payWithProofs: (params: CallParams<PayPluginArgs["obj"]["payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void"] | PayPluginArgs["tuple"]["payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
          * Makes a call to the PayPlugin smart contract using the `validatePolicy(byte[])void` ABI method.
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-         * Policy body format: an ARC-4 `(address[],uint64[])` PayPolicy, canonically encoded.
+        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
+        Neither root may be zero.
+    
          *
          * @param params The params for the smart contract call
          * @returns The call transaction
@@ -649,6 +720,8 @@ export declare class PayPluginClient {
         /**
          * Makes a call to the PayPlugin smart contract using the `pay(uint64,bool,(address,uint64,uint64)[])void` ABI method.
          *
+         * Pays without proofs: any grant with no policy, or one whose trees each hold one entry.
+         *
          * @param params The params for the smart contract call
          * @returns The call result
          */
@@ -665,11 +738,35 @@ export declare class PayPluginClient {
             transaction: Transaction;
         }>;
         /**
+         * Makes a call to the PayPlugin smart contract using the `payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void` ABI method.
+         *
+        * Pays with one proof per payment, in order, that its receiver and asset are in the grant's
+        policy trees. Without a policy the proofs are ignored.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        payWithProofs: (params: CallParams<PayPluginArgs["obj"]["payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void"] | PayPluginArgs["tuple"]["payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | PayPluginReturns["payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
          * Makes a call to the PayPlugin smart contract using the `validatePolicy(byte[])void` ABI method.
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-         * Policy body format: an ARC-4 `(address[],uint64[])` PayPolicy, canonically encoded.
+        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
+        Neither root may be zero.
+    
          *
          * @param params The params for the smart contract call
          * @returns The call result
@@ -699,7 +796,9 @@ export declare class PayPluginClient {
      *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-     * Policy body format: an ARC-4 `(address[],uint64[])` PayPolicy, canonically encoded.
+    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
+    Neither root may be zero.
+  
      *
      * @param params The params for the smart contract call
      * @returns The call result
@@ -718,6 +817,10 @@ export declare class PayPluginClient {
              */
             getAll: () => Promise<Partial<Expand<GlobalKeysState>>>;
             /**
+             * Get the current value of the policyFormat key in global state
+             */
+            policyFormat: () => Promise<bigint | undefined>;
+            /**
              * Get the current value of the registry key in global state
              */
             registry: () => Promise<bigint | undefined>;
@@ -729,15 +832,31 @@ export type PayPluginComposer<TReturns extends [...any[]] = []> = {
     /**
      * Calls the pay(uint64,bool,(address,uint64,uint64)[])void ABI method.
      *
+     * Pays without proofs: any grant with no policy, or one whose trees each hold one entry.
+     *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     pay(params?: CallParams<PayPluginArgs['obj']['pay(uint64,bool,(address,uint64,uint64)[])void'] | PayPluginArgs['tuple']['pay(uint64,bool,(address,uint64,uint64)[])void']>): PayPluginComposer<[...TReturns, PayPluginReturns['pay(uint64,bool,(address,uint64,uint64)[])void'] | undefined]>;
     /**
+     * Calls the payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void ABI method.
+     *
+    * Pays with one proof per payment, in order, that its receiver and asset are in the grant's
+    policy trees. Without a policy the proofs are ignored.
+  
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    payWithProofs(params?: CallParams<PayPluginArgs['obj']['payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void'] | PayPluginArgs['tuple']['payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void']>): PayPluginComposer<[...TReturns, PayPluginReturns['payWithProofs(uint64,bool,(address,uint64,uint64)[],(byte[32][],byte[32][])[])void'] | undefined]>;
+    /**
      * Calls the validatePolicy(byte[])void ABI method.
      *
-     * Policy body format: an ARC-4 `(address[],uint64[])` PayPolicy, canonically encoded.
+    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
+    Neither root may be zero.
+  
      *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call

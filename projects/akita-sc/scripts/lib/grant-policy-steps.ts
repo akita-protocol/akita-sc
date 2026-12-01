@@ -20,7 +20,7 @@ import path from 'path'
 import algosdk, { ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import type { SDKClient } from 'akita-sdk'
 import { ProposalAction, ProposalActionEnum } from 'akita-sdk/dao'
-import { CallerType, decodePayPolicy, encodePayPolicy, MetaPluginSDK, type PayPluginSDK } from 'akita-sdk/wallet'
+import { CallerType, decodePayPolicy, encodePayPolicy, MetaPluginSDK, payPolicyMatches, readPayPolicyFormat, type DecodedPayPolicy, type PayPluginSDK } from 'akita-sdk/wallet'
 import type { ScriptContext } from '../script-base'
 import { proposeAndExecute } from '../utils'
 import { bootstrapWallet, clearUsedKey, fundWallet, fundWalletAdmin } from './dao-escrow-steps'
@@ -221,6 +221,12 @@ export function payOnlyGrantProblem(info: Pick<GrantInfo, 'useExecutionKey' | 'a
   return undefined
 }
 
+/** A stored Pay policy in words. A merkle policy only holds roots, so it names them. */
+export function describePayPolicy(policy: DecodedPayPolicy): string {
+  if (policy.format === 'list') return `pays ${policy.recipients.length === 1 ? 'only ' : ''}${policy.recipients.join(', ')} in assets ${policy.assets.join(', ')} (0 is ALGO)`
+  return `pays the receivers in merkle root ${hex(policy.recipientsRoot)}, in the assets in merkle root ${hex(policy.assetsRoot)}`
+}
+
 export type PayPolicyGrantResult = { plugin: bigint; escrow: string; recipient: string; assets: bigint[]; installed: boolean; written: boolean; proposalIds: bigint[] }
 
 /**
@@ -253,8 +259,11 @@ export async function installPayPolicyGrant(ctx: ScriptContext, options: { escro
   const held = await holdings(algosdk.getApplicationAddress(BigInt(escrowInfo.id)).toString())
   const wanted = options.assets ?? [0n, ...[ctx.appIds.akta, ctx.appIds.usdc].filter((id) => !!id && id > 0n), ...held]
   const assets = [...new Set(wanted.map((id) => BigInt(id)))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
-  if (assets.length < 1 || assets.length > 8) throw new Error(`A pay policy lists 1 to 8 assets, and this one would list ${assets.length} (${assets.join(', ')}); choose them with --assets`)
-  const body = encodePayPolicy({ recipients: [recipient], assets })
+  // Deployments from before merkle policies read a list of up to 8 assets.
+  const format = await readPayPolicyFormat(ctx.algorand, plugin)
+  if (format === 'list' && (assets.length < 1 || assets.length > 8)) throw new Error(`A pay policy lists 1 to 8 assets, and this one would list ${assets.length} (${assets.join(', ')}); choose them with --assets`)
+  if (assets.length < 1) throw new Error('A pay policy needs at least one asset')
+  const body = encodePayPolicy({ recipients: [recipient], assets }, format)
 
   const client = createPluginClient('payPlugin', ctx, plugin, sender) as unknown as PayPluginSDK
   const paySelector = hex(client.pay()().selectors[0])
@@ -263,8 +272,8 @@ export async function installPayPolicyGrant(ctx: ScriptContext, options: { escro
   if (existing && grantProblem) throw new Error(`The DAO wallet already holds a global PayPlugin ${plugin} grant on "${escrow}" that ${grantProblem}; refusing to reuse it`)
   const before = existing ? await readDaoGrantPolicy(ctx, { plugin, caller: ALGORAND_ZERO_ADDRESS_STRING, escrow, sender }) : undefined
   const same = !!before?.current && hex(before.body) === hex(body)
-  const paysNow = before?.current ? decodePayPolicy(before.body) : undefined
-  log(`  PayPlugin ${plugin} on "${escrow}": pay-only grant ${existing ? 'present' : 'absent'}; policy ${same ? 'already the wanted one' : paysNow ? `pays ${paysNow.recipients.join(', ')} in assets ${paysNow.assets.join(', ')}, to be replaced` : before?.exists ? 'written for an earlier install of the grant' : 'absent'}`)
+  const paysNow = before?.current ? describePayPolicy(decodePayPolicy(before.body)) : undefined
+  log(`  PayPlugin ${plugin} on "${escrow}": pay-only grant ${existing ? 'present' : 'absent'}; policy ${same ? 'already the wanted one' : paysNow ? `${paysNow}, to be replaced` : before?.exists ? 'written for an earlier install of the grant' : 'absent'}`)
   log(`  Wanted: "${escrow}" pays only ${recipient}, in assets ${assets.join(', ')} (0 is ALGO)`)
   for (const id of held.filter((id) => !assets.includes(id))) log(`  Note: "${escrow}" holds asset ${id}, which the policy does not list; it stays in the escrow until a proposal changes the policy`)
   const receiverHolds = await holdings(recipient).catch(() => [] as bigint[])
@@ -289,8 +298,7 @@ export async function installPayPolicyGrant(ctx: ScriptContext, options: { escro
   if (policy.proposalId !== undefined) proposalIds.push(policy.proposalId)
 
   const stored = await readDaoGrantPolicy(ctx, { plugin, caller: ALGORAND_ZERO_ADDRESS_STRING, escrow, sender })
-  const pays = stored.current ? decodePayPolicy(stored.body) : undefined
-  if (!pays || pays.recipients.length !== 1 || pays.recipients[0] !== recipient) throw new Error(`"${escrow}" does not pay only ${recipient} after proposal(s) ${proposalIds.join(', ')}`)
-  log(`  Verified: "${escrow}" pays only ${recipient}, in assets ${pays.assets.join(', ')}`)
+  if (!stored.current || !payPolicyMatches(stored.body, { recipients: [recipient], assets })) throw new Error(`"${escrow}" does not pay only ${recipient} after proposal(s) ${proposalIds.join(', ')}`)
+  log(`  Verified: "${escrow}" pays only ${recipient}, in assets ${assets.join(', ')}`)
   return { ...result, installed: !existing, written: policy.written, proposalIds }
 }

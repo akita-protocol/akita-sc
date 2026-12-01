@@ -25,7 +25,7 @@ import algosdk from 'algosdk'
 import { createHash } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
-import { CallerType, decodePayPolicy, encodePayPolicy, newWallet } from 'akita-sdk/wallet'
+import { CallerType, payPolicyMatches, encodePayPolicy, newWallet } from 'akita-sdk/wallet'
 import { MetaFactory, MetaSDK, SchemaPart } from '../../../../../akita-sdk/src/meta'
 import { newMetaPlugin } from '../../../../../akita-sdk/src/wallet/plugins/meta'
 import { deployAbstractedAccountFactory } from '../../../../tests/fixtures/abstracted-account'
@@ -95,7 +95,7 @@ describe.skipIf(!OUTPUT)('setup for the backend inference billing test (LocalNet
         calls: [writer.configurePolicy({ plugin: pay.appId, caller: billing.addr.toString(), escrow: ESCROW, body, expectedRevision: 0n })],
       })
       const stored = await writer.getPolicy({ wallet: wallet.appId, plugin: pay.appId, caller: billing.addr.toString(), escrow: ESCROW })
-      expect(decodePayPolicy(stored.body)).toEqual({ recipients: [recipient.addr.toString()], assets: [0n] })
+      expect(payPolicyMatches(stored.body, { recipients: [recipient.addr.toString()], assets: [0n] })).toBe(true)
 
       const { id: escrowAppId } = await wallet.getEscrow(ESCROW)
       await algorand.send.payment({ sender: owner, signer, receiver: algosdk.getApplicationAddress(escrowAppId), amount: microAlgo(ESCROW_BALANCE) })

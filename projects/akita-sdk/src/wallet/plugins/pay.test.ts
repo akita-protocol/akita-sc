@@ -1,0 +1,98 @@
+import { randomBytes } from 'node:crypto'
+import algosdk from 'algosdk'
+import { describe, expect, test } from 'vitest'
+import { MerkleTree } from '../../meta/tree'
+import { SchemaPart } from '../../meta/types'
+import {
+  decodePayPolicy,
+  encodeListPayPolicy,
+  encodePayPolicy,
+  PayLimitTree,
+  PayLimitTrees,
+  payAssetValue,
+  payPolicyMatches,
+  payRecipientValue,
+  verifyPayProof,
+} from './pay'
+
+// Random 32-byte keys: generating real accounts is far slower and the trees only see the bytes.
+const addresses = (n: number) => Array.from({ length: n }, () => new algosdk.Address(randomBytes(32)).toString())
+
+describe('Pay limit trees', () => {
+  test('prove every entry, for any size', () => {
+    for (const n of [1, 2, 3, 5, 8, 9, 100, 257]) {
+      const recipients = addresses(n)
+      const tree = PayLimitTree.of(recipients.map(payRecipientValue))
+      expect(tree.size).toBe(n)
+      for (const recipient of recipients) {
+        const value = payRecipientValue(recipient)
+        const proof = tree.proof(value)!
+        expect(proof.length).toBeLessThanOrEqual(Math.ceil(Math.log2(n)))
+        expect(verifyPayProof(value, proof, tree.root)).toBe(true)
+      }
+      const outsider = payRecipientValue(addresses(1)[0])
+      expect(tree.proof(outsider)).toBeUndefined()
+      if (n > 1) expect(verifyPayProof(outsider, tree.proof(payRecipientValue(recipients[0]))!, tree.root)).toBe(false)
+    }
+  })
+
+  test('one entry is its own root and needs no proof', () => {
+    const tree = PayLimitTree.of([payAssetValue(0n)])
+    expect(tree.proof(payAssetValue(0n))).toEqual([])
+  })
+
+  test('give the same root in any order, with repeats dropped', () => {
+    const recipients = addresses(20)
+    const a = PayLimitTrees.of({ recipients, assets: [0n, 31566704n] })
+    const b = PayLimitTrees.of({ recipients: [...recipients].reverse().concat(recipients[3]), assets: [31566704n, 0n, 0n] })
+    expect(b.policy()).toEqual(a.policy())
+  })
+
+  test('hash like Meta, so a Meta tree of the same sorted values has the same root', () => {
+    const recipients = addresses(13).map(payRecipientValue).sort(Buffer.compare)
+    const meta = MerkleTree.ofSimple(recipients, SchemaPart.Address)
+    expect(PayLimitTree.of(recipients).root).toEqual(meta.root)
+  })
+
+  test('build in chunks with the same result, and stop when asked', async () => {
+    const recipients = addresses(20_000)
+    let yields = 0
+    const built = await PayLimitTrees.build({ recipients, assets: [0n] }, { chunk: 2_000, yieldTo: async () => { yields++ } })
+    expect(yields).toBeGreaterThanOrEqual(10)
+    expect(built.policy()).toEqual(PayLimitTrees.of({ recipients, assets: [0n] }).policy())
+    const controller = new AbortController()
+    controller.abort()
+    await expect(PayLimitTree.build(recipients.map(payRecipientValue), { chunk: 100, signal: controller.signal })).rejects.toThrow(/stopped/)
+  })
+
+  test('make the proofs a payment carries, and refuse what the policy does not allow', () => {
+    const [labs, other] = addresses(2)
+    const trees = PayLimitTrees.of({ recipients: [labs, ...addresses(30)], assets: [0n, 7n, 9n] })
+    const proof = trees.proof(labs, 7n)
+    expect(verifyPayProof(payRecipientValue(labs), proof.recipient, trees.recipients.root)).toBe(true)
+    expect(verifyPayProof(payAssetValue(7n), proof.asset, trees.assets.root)).toBe(true)
+    expect(trees.allows(other, 7n)).toBe(false)
+    expect(() => trees.proof(other, 7n)).toThrow(/receivers/)
+    expect(() => trees.proof(labs, 8n)).toThrow(/Asset 8/)
+  })
+})
+
+describe('Pay policy bodies', () => {
+  test('encode merkle roots by default, and decode either format', () => {
+    const recipients = addresses(40)
+    const limits = { recipients, assets: [0n, 5n] }
+    const body = encodePayPolicy(limits)
+    expect(body.length).toBe(65)
+    const decoded = decodePayPolicy(body)
+    expect(decoded.format).toBe('merkle')
+    expect(payPolicyMatches(body, limits)).toBe(true)
+    expect(payPolicyMatches(body, { recipients: recipients.slice(1), assets: [0n, 5n] })).toBe(false)
+
+    const list = encodeListPayPolicy({ recipients: recipients.slice(0, 2), assets: [0n] })
+    expect(encodePayPolicy({ recipients: recipients.slice(0, 2), assets: [0n] }, 'list')).toEqual(list)
+    const legacy = decodePayPolicy(list)
+    expect(legacy.format).toBe('list')
+    expect(payPolicyMatches(list, { recipients: recipients.slice(0, 2).reverse(), assets: [0n] })).toBe(true)
+    expect(() => encodeListPayPolicy({ recipients: addresses(9), assets: [0n] })).toThrow(/1 to 8/)
+  })
+})
