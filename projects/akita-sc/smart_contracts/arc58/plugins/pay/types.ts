@@ -8,7 +8,17 @@ export type PayParams = {
 }
 
 /**
- * Policy body of a delegated PayPlugin grant: a format byte (PayPolicyFormatMerkle), then the root of
+ * A list policy body: the only receivers a grant may pay and the only assets it may send (0 is
+ * ALGO), ARC-4 encoded, both sorted ascending without repeats, at most 1016 bytes (about 30
+ * receivers). Its first byte is 0 (the ARC-4 head), which tells it from a merkle policy.
+ */
+export type PayListPolicy = {
+  recipients: Account[]
+  assets: uint64[]
+}
+
+/**
+ * Merkle policy body of a delegated PayPlugin grant, for lists too long to hold: a format byte (PayPolicyFormatMerkle), then the root of
  * the tree of receivers it may pay and the root of the tree of assets it may send (0 is ALGO).
  *
  * Both trees hash like Meta's: a leaf is sha256(sha256(value)), where value is the receiver's 32

@@ -5,7 +5,7 @@
  */
 import { getNetworkAppIds } from 'akita-sdk'
 import { ProposalActionEnum } from 'akita-sdk/dao'
-import { CallerType, MetaPluginSDK, newMetaPlugin, PayLimitTrees, payPolicyMatches } from 'akita-sdk/wallet'
+import { CallerType, MetaPluginSDK, newMetaPlugin, payPolicyMatches } from 'akita-sdk/wallet'
 import algosdk, { ABIType, ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import { microAlgo } from '@algorandfoundation/algokit-utils'
 import { beforeAll, describe, expect, test } from 'vitest'
@@ -168,7 +168,7 @@ describe('rollout steps: grant policies on the DAO wallet', () => {
       await expect(installPayPolicyGrant(ctx, { escrow: '', recipient, log })).rejects.toThrow('An escrow is required')
       await expect(installPayPolicyGrant(ctx, { escrow: 'rec_missing', recipient, log })).rejects.toThrow('has no escrow')
       await expect(installPayPolicyGrant({ ...ctx, sender: stranger() }, { escrow: labsEscrow, recipient, log })).rejects.toThrow('Only the DAO creator')
-      // A merkle policy has no cap on its assets.
+      // No cap of 8 assets on a deployment that reads merkle policies.
       const many = Array.from({ length: 12 }, (_, i) => BigInt(i))
       expect((await installPayPolicyGrant(ctx, { escrow: labsEscrow, recipient, assets: many, plan: true, log })).assets).toEqual(many)
 
@@ -186,10 +186,9 @@ describe('rollout steps: grant policies on the DAO wallet', () => {
       const stored = await readDaoGrantPolicy(ctx, { plugin: pay.appId, caller: ALGORAND_ZERO_ADDRESS_STRING, escrow: labsEscrow })
       expect(stored.current).toBe(true)
       expect(payPolicyMatches(stored.body, { recipients: [recipient], assets: [0n] })).toBe(true)
-      const rootOf = (address: string) => Buffer.from(PayLimitTrees.of({ recipients: [address], assets: [0n] }).recipients.root).toString('hex')
       const done = await rowOf('labs-pay-policy')
       expect(done.status).toBe('done')
-      expect(done.detail).toContain(`merkle root ${rootOf(recipient)}`)
+      expect(done.detail).toContain(`pays only ${recipient}`)
       expect(await installPayPolicyGrant(ctx, { escrow: labsEscrow, recipient, assets: [0n], log })).toMatchObject({ installed: false, written: false, proposalIds: [] })
 
       // Anyone can trigger a payment. It reaches the listed receiver, in a listed asset, and nothing else.
@@ -212,7 +211,7 @@ describe('rollout steps: grant policies on the DAO wallet', () => {
       await payTo(moved)
       expect((await algorand.account.getInformation(moved)).balance.microAlgos).toBe(250_000n)
       await expect(payTo(recipient)).rejects.toThrow(errPayRecipient)
-      expect((await rowOf('labs-pay-policy')).detail).toContain(`merkle root ${rootOf(moved)}`)
+      expect((await rowOf('labs-pay-policy')).detail).toContain(`pays only ${moved}`)
     })
   })
 })

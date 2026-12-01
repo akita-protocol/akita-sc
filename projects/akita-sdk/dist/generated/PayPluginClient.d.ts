@@ -108,8 +108,8 @@ export type PayPluginTypes = {
         global: {
             keys: {
                 /**
-                * The policy body format this deployment reads: PayPolicyFormatMerkle. Deployments without the key
-                read the earlier format, a list of up to 8 receivers and 8 assets.
+                * PayPolicyFormatMerkle: this deployment reads list policies up to MaxListPolicyBytes and merkle
+                policies. Deployments without the key read only lists, of up to 8 receivers and 8 assets.
         
                  */
                 policyFormat: bigint;
@@ -235,9 +235,12 @@ export declare abstract class PayPluginParamsFactory {
     /**
      * Constructs a no op call for the validatePolicy(byte[])void ABI method
      *
-    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
-    optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
-    Pay). Neither root may be zero.
+    * Policy body, one of:
+    - a list: an ARC-4 `(address[],uint64[])` PayListPolicy, canonically encoded, both lists sorted
+     ascending without repeats and not empty, at most MaxListPolicyBytes in all.
+    - merkle: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then optionally the
+     URI of the lists the roots were built from (up to MaxListUriBytes, not read by Pay). Neither
+     root may be zero.
   
      *
      * @param params Parameters for the call
@@ -633,9 +636,12 @@ export declare class PayPluginClient {
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
-        optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
-        Pay). Neither root may be zero.
+        * Policy body, one of:
+        - a list: an ARC-4 `(address[],uint64[])` PayListPolicy, canonically encoded, both lists sorted
+         ascending without repeats and not empty, at most MaxListPolicyBytes in all.
+        - merkle: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then optionally the
+         URI of the lists the roots were built from (up to MaxListUriBytes, not read by Pay). Neither
+         root may be zero.
     
          *
          * @param params The params for the smart contract call
@@ -693,9 +699,12 @@ export declare class PayPluginClient {
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
-        optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
-        Pay). Neither root may be zero.
+        * Policy body, one of:
+        - a list: an ARC-4 `(address[],uint64[])` PayListPolicy, canonically encoded, both lists sorted
+         ascending without repeats and not empty, at most MaxListPolicyBytes in all.
+        - merkle: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then optionally the
+         URI of the lists the roots were built from (up to MaxListUriBytes, not read by Pay). Neither
+         root may be zero.
     
          *
          * @param params The params for the smart contract call
@@ -767,9 +776,12 @@ export declare class PayPluginClient {
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
-        optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
-        Pay). Neither root may be zero.
+        * Policy body, one of:
+        - a list: an ARC-4 `(address[],uint64[])` PayListPolicy, canonically encoded, both lists sorted
+         ascending without repeats and not empty, at most MaxListPolicyBytes in all.
+        - merkle: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then optionally the
+         URI of the lists the roots were built from (up to MaxListUriBytes, not read by Pay). Neither
+         root may be zero.
     
          *
          * @param params The params for the smart contract call
@@ -800,9 +812,12 @@ export declare class PayPluginClient {
      *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
-    optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
-    Pay). Neither root may be zero.
+    * Policy body, one of:
+    - a list: an ARC-4 `(address[],uint64[])` PayListPolicy, canonically encoded, both lists sorted
+     ascending without repeats and not empty, at most MaxListPolicyBytes in all.
+    - merkle: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then optionally the
+     URI of the lists the roots were built from (up to MaxListUriBytes, not read by Pay). Neither
+     root may be zero.
   
      *
      * @param params The params for the smart contract call
@@ -859,9 +874,12 @@ export type PayPluginComposer<TReturns extends [...any[]] = []> = {
     /**
      * Calls the validatePolicy(byte[])void ABI method.
      *
-    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
-    optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
-    Pay). Neither root may be zero.
+    * Policy body, one of:
+    - a list: an ARC-4 `(address[],uint64[])` PayListPolicy, canonically encoded, both lists sorted
+     ascending without repeats and not empty, at most MaxListPolicyBytes in all.
+    - merkle: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then optionally the
+     URI of the lists the roots were built from (up to MaxListUriBytes, not read by Pay). Neither
+     root may be zero.
   
      *
      * @param args The arguments for the contract call

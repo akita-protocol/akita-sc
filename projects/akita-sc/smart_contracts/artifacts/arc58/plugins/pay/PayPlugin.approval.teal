@@ -4,9 +4,9 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 0 1 2 8
-    bytecblock "ERR:errGctx" 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 0x80 0x002a "registry" 0x0000 "current_plugin" "spending_address" 0x068101 "ERR:errGpms" "rekey_index" 0x5adf338f
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:41-42
+    intcblock 0 1 2 32
+    bytecblock "ERR:errPpen" "ERR:errGctx" "" "ERR:errPprc" "ERR:errPpas" 0x80 0x068101 0x002a "registry" 0x0000 "current_plugin" "spending_address" "ERR:errPpnr" "ERR:errPpna" "ERR:errGpms" "rekey_index" 0x5adf338f
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:51-52
     // @contract({ avmVersion: 13 })
     // export class PayPlugin extends GrantPolicyPlugin {
     txn OnCompletion
@@ -20,13 +20,55 @@ main:
     err
 
 main_create_NoOp@7:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:41-42
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:51-52
     // @contract({ avmVersion: 13 })
     // export class PayPlugin extends GrantPolicyPlugin {
     pushbytes 0x240d2f67 // method "create(uint64)void"
     txna ApplicationArgs 0
     match create
     err
+
+
+// _puya_lib.util.ensure_budget(required_budget: uint64, fee_source: uint64) -> void:
+ensure_budget:
+    proto 2 0
+    frame_dig -2
+    pushint 10
+    +
+
+ensure_budget_while_top@1:
+    dup
+    global OpcodeBudget
+    >
+    bz ensure_budget_after_while@6
+    itxn_begin
+    pushint 6 // appl
+    itxn_field TypeEnum
+    pushint 5 // DeleteApplication
+    itxn_field OnCompletion
+    bytec 6 // 0x068101
+    itxn_field ApprovalProgram
+    bytec 6 // 0x068101
+    itxn_field ClearStateProgram
+    frame_dig -1
+    switch ensure_budget_switch_case_0@3 ensure_budget_switch_case_1@4
+
+ensure_budget_switch_case_next@5:
+    itxn_submit
+    b ensure_budget_while_top@1
+
+ensure_budget_switch_case_1@4:
+    global MinTxnFee
+    itxn_field Fee
+    b ensure_budget_switch_case_next@5
+
+ensure_budget_switch_case_0@3:
+    intc_0 // 0
+    itxn_field Fee
+    b ensure_budget_switch_case_next@5
+
+ensure_budget_after_while@6:
+    retsub
 
 
 // _puya_lib.arc4.dynamic_array_read_dynamic_element(array: bytes, index: uint64) -> bytes:
@@ -149,7 +191,7 @@ grantInfo:
     frame_dig -1
     concat
     swap
-    bytec_3 // 0x002a
+    bytec 7 // 0x002a
     concat
     swap
     concat
@@ -277,17 +319,17 @@ grantInfo_after_for@5:
 
 // smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.create[routing]() -> void:
 create:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:50
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:60
     // @abimethod({ onCreate: 'require' })
     txna ApplicationArgs 1
     dup
     len
-    intc_3 // 8
+    pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     dup
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:52
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:62
     // loggedAssert(registry.id > 0, errInvalidRegistry)
     bnz create_after_assert@3
     pushbytes "ERR:errMreg"
@@ -297,19 +339,19 @@ create:
 create_after_assert@3:
     // smart_contracts/utils/base-contracts/grant-policy.ts:99
     // public registry = GlobalState<Application>({ key: 'registry' })
-    bytec 4 // "registry"
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:53
+    bytec 8 // "registry"
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:63
     // this.registry.value = registry
     swap
     app_global_put
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:48
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:58
     // public policyFormat = GlobalState<uint64>({ key: 'policy_format' })
     pushbytes "policy_format"
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:54
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:64
     // this.policyFormat.value = PayPolicyFormatMerkle
     intc_1 // 1
     app_global_put
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:50
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:60
     // @abimethod({ onCreate: 'require' })
     intc_1 // 1
     return
@@ -317,12 +359,12 @@ create_after_assert@3:
 
 // smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.pay[routing]() -> void:
 pay:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:126
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:152
     // pay(wallet: Application, rekeyBack: boolean, payments: PayParams[]): void {
     txna ApplicationArgs 1
     dup
     len
-    intc_3 // 8
+    pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -346,12 +388,12 @@ pay:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<smart_contracts/arc58/plugins/pay/types.ts::PayParams>
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:127
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:153
     // this.send(wallet, rekeyBack, payments, [])
-    bytec 5 // 0x0000
+    bytec 9 // 0x0000
     callsub send
     popn 2
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:126
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:152
     // pay(wallet: Application, rekeyBack: boolean, payments: PayParams[]): void {
     intc_1 // 1
     return
@@ -359,12 +401,12 @@ pay:
 
 // smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.payWithProofs[routing]() -> void:
 payWithProofs:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:134
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:160
     // payWithProofs(wallet: Application, rekeyBack: boolean, payments: PayParams[], proofs: PayProof[]): void {
     txna ApplicationArgs 1
     dup
     len
-    intc_3 // 8
+    pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -404,7 +446,7 @@ payWithProofs:
     intc_0 // 0
 
 payWithProofs_for_header@1:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:134
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:160
     // payWithProofs(wallet: Application, rekeyBack: boolean, payments: PayParams[], proofs: PayProof[]): void {
     dup
     dig 5
@@ -441,7 +483,7 @@ payWithProofs_for_header@1:
     substring3
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
-    pushint 32
+    intc_3 // 32
     *
     pushint 6
     +
@@ -458,7 +500,7 @@ payWithProofs_for_header@1:
     substring3
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
-    pushint 32
+    intc_3 // 32
     *
     intc_2 // 2
     +
@@ -473,17 +515,17 @@ payWithProofs_after_for@4:
     popn 2
     uncover 2
     pop
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:134
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:160
     // payWithProofs(wallet: Application, rekeyBack: boolean, payments: PayParams[], proofs: PayProof[]): void {
     intc_2 // 2
     +
     ==
     assert // invalid number of bytes for arc4.dynamic_array<smart_contracts/arc58/plugins/pay/types.ts::PayProof>
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:135
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:161
     // this.send(wallet, rekeyBack, payments, proofs)
     callsub send
     popn 2
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:134
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:160
     // payWithProofs(wallet: Application, rekeyBack: boolean, payments: PayParams[], proofs: PayProof[]): void {
     intc_1 // 1
     return
@@ -491,7 +533,9 @@ payWithProofs_after_for@4:
 
 // smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.validatePolicy[routing]() -> void:
 validatePolicy:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:186
+    bytec_2 // ""
+    dupn 3
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:222
     // @abimethod({ readonly: true })
     txna ApplicationArgs 1
     dup
@@ -505,38 +549,285 @@ validatePolicy:
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
     extract 2 0
     dup
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:189
-    // body.length >= PayPolicyBytes && body.length <= PayPolicyBytes + MaxListUriBytes && op.getByte(body, 0) === PayPolicyFormatMerkle,
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:224
+    // loggedAssert(body.length > 0, errPayPolicyEncoding)
     len
     dup
-    pushint 65
-    >=
-    bz validatePolicy_bool_false@5
-    dup
-    pushint 321
-    <=
-    bz validatePolicy_bool_false@5
+    bnz validatePolicy_after_assert@3
+    bytec_0 // "ERR:errPpen"
+    log
+    err // ERR:errPpen
+
+validatePolicy_after_assert@3:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:225
+    // if (op.getByte(body, 0) !== PayPolicyFormatMerkle) {
     dig 1
     intc_0 // 0
     getbyte
+    dup
+    bury 4
     intc_1 // 1
-    ==
-    bz validatePolicy_bool_false@5
+    !=
+    bz validatePolicy_after_if_else@5
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:240
+    // loggedAssert(body.length >= 8 && body.length <= MaxListPolicyBytes, errPayPolicyEncoding)
+    dup
+    pushint 8
+    >=
+    bz validatePolicy_bool_false@21
+    dup
+    pushint 1016
+    <=
+    bz validatePolicy_bool_false@21
     intc_1 // 1
 
-validatePolicy_bool_merge@6:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:188-191
+validatePolicy_bool_merge@22:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:240
+    // loggedAssert(body.length >= 8 && body.length <= MaxListPolicyBytes, errPayPolicyEncoding)
+    bnz validatePolicy_after_assert@24
+    bytec_0 // "ERR:errPpen"
+    log
+    err // ERR:errPpen
+
+validatePolicy_after_assert@24:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:241
+    // const recipientCount = op.extractUint16(body, 4)
+    dig 1
+    dup
+    pushint 4
+    extract_uint16
+    dup
+    cover 3
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:242
+    // const assetsAt: uint64 = 6 + recipientCount * 32
+    intc_3 // 32
+    *
+    pushint 6
+    +
+    cover 2
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:243
+    // loggedAssert(op.extractUint16(body, 0) === 4 && op.extractUint16(body, 2) === assetsAt, errPayPolicyEncoding)
+    intc_0 // 0
+    extract_uint16
+    pushint 4
+    ==
+    bz validatePolicy_bool_false@27
+    dig 3
+    intc_2 // 2
+    extract_uint16
+    dig 2
+    ==
+    bz validatePolicy_bool_false@27
+    intc_1 // 1
+
+validatePolicy_bool_merge@28:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:243
+    // loggedAssert(op.extractUint16(body, 0) === 4 && op.extractUint16(body, 2) === assetsAt, errPayPolicyEncoding)
+    bnz validatePolicy_after_assert@30
+    bytec_0 // "ERR:errPpen"
+    log
+    err // ERR:errPpen
+
+validatePolicy_after_assert@30:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:244
+    // loggedAssert(body.length >= assetsAt + 2, errPayPolicyEncoding)
+    dig 1
+    intc_2 // 2
+    +
+    dup
+    bury 7
+    dig 1
+    <=
+    bnz validatePolicy_after_assert@32
+    bytec_0 // "ERR:errPpen"
+    log
+    err // ERR:errPpen
+
+validatePolicy_after_assert@32:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:245
+    // const assetCount = op.extractUint16(body, assetsAt)
+    dig 3
+    uncover 2
+    extract_uint16
+    dup
+    bury 8
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:246
+    // loggedAssert(body.length === assetsAt + 2 + assetCount * 8, errPayPolicyEncoding)
+    pushint 8
+    *
+    dig 5
+    +
+    ==
+    bnz validatePolicy_after_assert@34
+    bytec_0 // "ERR:errPpen"
+    log
+    err // ERR:errPpen
+
+validatePolicy_after_assert@34:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:247
+    // loggedAssert(recipientCount > 0, errPayPolicyRecipients)
+    dup
+    bnz validatePolicy_after_assert@36
+    bytec_3 // "ERR:errPprc"
+    log
+    err // ERR:errPprc
+
+validatePolicy_after_assert@36:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:248
+    // loggedAssert(assetCount > 0, errPayPolicyAssets)
+    dig 5
+    bnz validatePolicy_after_assert@38
+    bytec 4 // "ERR:errPpas"
+    log
+    err // ERR:errPpas
+
+validatePolicy_after_assert@38:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:249
+    // for (let i: uint64 = 1; i < recipientCount; i += 1) {
+    intc_1 // 1
+
+validatePolicy_while_top@39:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:249
+    // for (let i: uint64 = 1; i < recipientCount; i += 1) {
+    dup
+    dig 2
+    <
+    bz validatePolicy_after_while@43
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:250
+    // loggedAssert(BigUint(op.extract(body, 6 + i * 32, 32)) > BigUint(op.extract(body, 6 + (i - 1) * 32, 32)), errPayPolicyRecipients)
+    dupn 2
+    intc_3 // 32
+    *
+    pushint 6
+    +
+    dig 4
+    dup
+    cover 3
+    swap
+    intc_3 // 32
+    extract3
+    swap
+    intc_1 // 1
+    -
+    intc_3 // 32
+    *
+    pushint 6
+    +
+    uncover 2
+    swap
+    intc_3 // 32
+    extract3
+    b>
+    bnz validatePolicy_after_assert@42
+    bytec_3 // "ERR:errPprc"
+    log
+    err // ERR:errPprc
+
+validatePolicy_after_assert@42:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:249
+    // for (let i: uint64 = 1; i < recipientCount; i += 1) {
+    intc_1 // 1
+    +
+    b validatePolicy_while_top@39
+
+validatePolicy_after_while@43:
+    popn 2
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:252
+    // for (let i: uint64 = 1; i < assetCount; i += 1) {
+    intc_1 // 1
+    bury 4
+
+validatePolicy_while_top@44:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:252
+    // for (let i: uint64 = 1; i < assetCount; i += 1) {
+    dig 3
+    dig 5
+    <
+    bz validatePolicy_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.validatePolicy@17
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:253
+    // loggedAssert(op.extractUint64(body, assetsAt + 2 + i * 8) > op.extractUint64(body, assetsAt + 2 + (i - 1) * 8), errPayPolicyAssets)
+    dig 3
+    dup
+    pushint 8
+    *
+    dig 4
+    dup
+    cover 3
+    +
+    dig 3
+    dup
+    cover 4
+    swap
+    extract_uint64
+    swap
+    intc_1 // 1
+    -
+    pushint 8
+    *
+    uncover 2
+    +
+    uncover 2
+    swap
+    extract_uint64
+    >
+    bnz validatePolicy_after_assert@47
+    bytec 4 // "ERR:errPpas"
+    log
+    err // ERR:errPpas
+
+validatePolicy_after_assert@47:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:252
+    // for (let i: uint64 = 1; i < assetCount; i += 1) {
+    dig 3
+    intc_1 // 1
+    +
+    bury 4
+    b validatePolicy_while_top@44
+
+validatePolicy_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.validatePolicy@17:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:222
+    // @abimethod({ readonly: true })
+    intc_1 // 1
+    return
+
+validatePolicy_bool_false@27:
+    intc_0 // 0
+    b validatePolicy_bool_merge@28
+
+validatePolicy_bool_false@21:
+    intc_0 // 0
+    b validatePolicy_bool_merge@22
+
+validatePolicy_after_if_else@5:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:230
+    // body.length >= PayPolicyBytes && body.length <= PayPolicyBytes + MaxListUriBytes && op.getByte(body, 0) === PayPolicyFormatMerkle,
+    dup
+    pushint 65
+    >=
+    bz validatePolicy_bool_false@9
+    dup
+    pushint 321
+    <=
+    bz validatePolicy_bool_false@9
+    dig 2
+    intc_1 // 1
+    ==
+    bz validatePolicy_bool_false@9
+    intc_1 // 1
+
+validatePolicy_bool_merge@10:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:229-232
     // loggedAssert(
     //   body.length >= PayPolicyBytes && body.length <= PayPolicyBytes + MaxListUriBytes && op.getByte(body, 0) === PayPolicyFormatMerkle,
     //   errPayPolicyEncoding,
     // )
-    bnz validatePolicy_after_assert@8
-    pushbytes "ERR:errPpen"
+    bnz validatePolicy_after_assert@12
+    bytec_0 // "ERR:errPpen"
     log
     err // ERR:errPpen
 
-validatePolicy_after_assert@8:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:192
+validatePolicy_after_assert@12:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:233
     // loggedAssert(body.slice(1, 33) !== op.bzero(32), errPayPolicyRecipients)
     intc_1 // 1
     dig 1
@@ -555,22 +846,22 @@ validatePolicy_after_assert@8:
     uncover 2
     select
     dup
-    cover 4
-    dig 3
+    cover 3
+    dig 4
     cover 2
     substring3
-    pushint 32
+    intc_3 // 32
     bzero
     dup
     cover 2
     !=
-    bnz validatePolicy_after_assert@10
-    pushbytes "ERR:errPprc"
+    bnz validatePolicy_after_assert@14
+    bytec_3 // "ERR:errPprc"
     log
     err // ERR:errPprc
 
-validatePolicy_after_assert@10:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:193
+validatePolicy_after_assert@14:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:234
     // loggedAssert(body.slice(33, 65) !== op.bzero(32), errPayPolicyAssets)
     pushint 65
     uncover 2
@@ -580,43 +871,37 @@ validatePolicy_after_assert@10:
     pushint 65
     cover 2
     select
-    uncover 2
+    dig 3
     uncover 3
     uncover 2
     substring3
     !=
-    bnz validatePolicy_after_assert@12
-    pushbytes "ERR:errPpas"
+    bnz validatePolicy_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.validatePolicy@17
+    bytec 4 // "ERR:errPpas"
     log
     err // ERR:errPpas
 
-validatePolicy_after_assert@12:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:186
-    // @abimethod({ readonly: true })
-    intc_1 // 1
-    return
-
-validatePolicy_bool_false@5:
+validatePolicy_bool_false@9:
     intc_0 // 0
-    b validatePolicy_bool_merge@6
+    b validatePolicy_bool_merge@10
 
 
 // smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.included(value: bytes, proof: bytes, root: bytes) -> uint64, bytes:
 included:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:117
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:143
     // private included(value: bytes, proof: Proof, root: bytes<32>): boolean {
     proto 3 2
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:118
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:144
     // let hash = op.sha256(op.sha256(value))
     frame_dig -3
     sha256
     sha256
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:119
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:145
     // for (let i: uint64 = 0; i < proof.length; i += 1) {
     intc_0 // 0
 
 included_while_top@1:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:119
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:145
     // for (let i: uint64 = 0; i < proof.length; i += 1) {
     frame_dig -2
     intc_0 // 0
@@ -624,17 +909,17 @@ included_while_top@1:
     dig 1
     >
     bz included_after_while@3
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:120
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:146
     // hash = this.hashPair(proof[i], hash)
     frame_dig -2
     extract 2 0
     dig 1
-    pushint 32
+    intc_3 // 32
     *
-    pushint 32
+    intc_3 // 32
     extract3 // on error: index access is out of bounds
     dup
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:112
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:138
     // if (BigUint(a) > BigUint(b)) return op.sha256(b.concat(a))
     dig 3
     b>
@@ -646,26 +931,26 @@ included_while_top@1:
     swap
 
 included_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.hashPair@7:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:119
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:145
     // for (let i: uint64 = 0; i < proof.length; i += 1) {
     intc_1 // 1
     +
     b included_while_top@1
 
 included_after_if_else@6:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:113
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:139
     // return op.sha256(a.concat(b))
     uncover 2
     concat
     sha256
     swap
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:120
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:146
     // hash = this.hashPair(proof[i], hash)
     b included_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.hashPair@7
 
 included_after_while@3:
     pop
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:122
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:148
     // return hash === root
     frame_dig -1
     ==
@@ -675,31 +960,45 @@ included_after_while@3:
 
 // smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.send(wallet: uint64, rekeyBack: uint64, payments: bytes, proofs: bytes) -> bytes, bytes:
 send:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:138
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:164
     // private send(wallet: Application, rekeyBack: boolean, payments: PayParams[], proofs: PayProof[]): void {
     proto 4 2
     intc_0 // 0
-    dupn 3
-    pushbytes ""
-    dupn 2
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:82
+    dupn 6
+    bytec_2 // ""
+    dupn 7
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:89
+    // const none = { limited: false, merkle: false, body: Bytes('') }
+    pushbytes 0x0000030000
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:92
     // const [current, open] = op.AppGlobal.getExBytes(wallet, Bytes(AbstractAccountGlobalStateKeysCurrentPlugin))
     frame_dig -4
-    bytec 6 // "current_plugin"
+    bytec 10 // "current_plugin"
     app_global_get_ex
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:83
-    // if (!open) return { limited: false, policy: none }
-    bnz send_after_if_else@35
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:93
+    // if (!open) return none
+    bnz send_after_if_else@49
     pop
-    bytec_1 // 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 
-send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@89:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:139
-    // const { limited, policy } = this.limits(wallet)
+send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@103:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:165
+    // const { limited, merkle, body } = this.limits(wallet)
     dup
     intc_0 // 0
     getbit
-    frame_bury 4
+    frame_bury 11
+    dup
+    intc_1 // 1
+    getbit
+    frame_bury 12
+    dup
+    intc_1 // 1
+    extract_uint16
+    dig 1
+    len
+    substring3
+    extract 2 0
+    frame_bury 0
     // ../../node_modules/@akita-protocol/plugin/functions.ts:19-22
     // const [spendingAddressBytes] = op.AppGlobal.getExBytes(
     //   wallet,
@@ -708,7 +1007,7 @@ send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin
     frame_dig -4
     // ../../node_modules/@akita-protocol/plugin/functions.ts:21
     // Bytes(ARC58_SPENDING_ADDRESS_KEY)
-    bytec 7 // "spending_address"
+    bytec 11 // "spending_address"
     // ../../node_modules/@akita-protocol/plugin/functions.ts:19-22
     // const [spendingAddressBytes] = op.AppGlobal.getExBytes(
     //   wallet,
@@ -717,80 +1016,401 @@ send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin
     app_global_get_ex
     pop
     dup
-    cover 2
+    frame_bury 6
     // ../../node_modules/@akita-protocol/plugin/functions.ts:39
     // loggedAssert(sender.authAddress === Global.currentApplicationAddress, ARC58_ERR_PLUGIN_NOT_AUTH_ADDR)
     acct_params_get AcctAuthAddr
     assert // account funded
     global CurrentApplicationAddress
     ==
-    bnz send_after_assert@92
+    bnz send_after_assert@106
     pushbytes "ERR:errNath"
     log
     err // ERR:errNath
 
-send_after_assert@92:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:142
+send_after_assert@106:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:168
     // for (let i: uint64 = 0; i < payments.length; i++) {
     intc_0 // 0
-    swap
+    frame_bury 10
 
 send_while_top@1:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:142
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:168
     // for (let i: uint64 = 0; i < payments.length; i++) {
     frame_dig -2
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
     dup
-    cover 3
-    dig 2
+    frame_bury 7
+    frame_dig 10
     >
-    bz send_after_while@24
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:143
+    bz send_after_while@32
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:169
     // const { receiver, asset, amount } = payments[i];
     frame_dig -2
     extract 2 0
-    dig 2
+    frame_dig 10
     pushint 48
     *
     pushint 48
     extract3 // on error: index access is out of bounds
     dup
     extract 0 32
-    cover 4
+    frame_bury 5
     dup
-    pushint 32
+    intc_3 // 32
     extract_uint64
-    cover 4
+    frame_bury 9
     pushint 40
     extract_uint64
-    cover 4
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:145
-    // if (limited) {
-    frame_dig 4
-    bz send_after_if_else@12
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:146
+    frame_bury 8
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:171
+    // if (limited && !merkle) {
+    frame_dig 11
+    bz send_else_body@9
+    frame_dig 12
+    bnz send_else_body@9
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:174
+    // ensureBudget((body.length / 8) * ListEntryBudget)
+    frame_dig 0
+    dup
+    len
+    pushint 8
+    /
+    pushint 16
+    *
+    intc_0 // 0
+    callsub ensure_budget
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:119
+    // const count = op.extractUint16(body, 4)
+    pushint 4
+    extract_uint16
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:120
+    // for (let i: uint64 = 0; i < count; i += 1) {
+    intc_0 // 0
+
+send_while_top@41:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:120
+    // for (let i: uint64 = 0; i < count; i += 1) {
+    dup
+    dig 2
+    <
+    bz send_after_while@45
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:121
+    // if (op.extract(body, 6 + i * 32, 32) === receiver) return true
+    dup
+    intc_3 // 32
+    *
+    pushint 6
+    +
+    frame_dig 0
+    swap
+    intc_3 // 32
+    extract3
+    frame_dig 5
+    ==
+    bz send_after_if_else@44
+    popn 2
+    intc_1 // 1
+
+send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.listsReceiver@46:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:175
+    // loggedAssert(this.listsReceiver(body, receiver.bytes), errPayRecipient)
+    bnz send_after_assert@6
+    bytec 12 // "ERR:errPpnr"
+    log
+    err // ERR:errPpnr
+
+send_after_assert@6:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:128
+    // const assetsAt = op.extractUint16(body, 2)
+    frame_dig 0
+    dup
+    intc_2 // 2
+    extract_uint16
+    dup
+    cover 2
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:129
+    // const count = op.extractUint16(body, assetsAt)
+    extract_uint16
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:130
+    // for (let i: uint64 = 0; i < count; i += 1) {
+    intc_0 // 0
+
+send_while_top@34:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:130
+    // for (let i: uint64 = 0; i < count; i += 1) {
+    dup
+    dig 2
+    <
+    bz send_after_while@38
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:131
+    // if (op.extractUint64(body, assetsAt + 2 + i * 8) === asset) return true
+    dig 2
+    intc_2 // 2
+    +
+    dig 1
+    pushint 8
+    *
+    +
+    frame_dig 0
+    swap
+    extract_uint64
+    frame_dig 9
+    ==
+    bz send_after_if_else@37
+    popn 3
+    intc_1 // 1
+
+send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.listsAsset@39:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:176
+    // loggedAssert(this.listsAsset(body, asset), errPayAsset)
+    bnz send_after_if_else@20
+    bytec 13 // "ERR:errPpna"
+    log
+    err // ERR:errPpna
+
+send_after_if_else@20:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:191
+    // if (asset === 0) {
+    frame_dig 9
+    bnz send_else_body@26
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:192-199
+    // itxn
+    //   .payment({
+    //     sender,
+    //     receiver,
+    //     amount,
+    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    //   })
+    //   .submit()
+    itxn_begin
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:197
+    // rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    frame_dig 7
+    intc_1 // 1
+    -
+    frame_dig 10
+    >
+    bz send_ternary_false@23
+    global ZeroAddress
+
+send_ternary_merge@24:
+    itxn_field RekeyTo
+    frame_dig 8
+    itxn_field Amount
+    frame_dig 5
+    itxn_field Receiver
+    frame_dig 6
+    itxn_field Sender
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:192-198
+    // itxn
+    //   .payment({
+    //     sender,
+    //     receiver,
+    //     amount,
+    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    //   })
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:192-199
+    // itxn
+    //   .payment({
+    //     sender,
+    //     receiver,
+    //     amount,
+    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    //   })
+    //   .submit()
+    itxn_submit
+
+send_after_if_else@31:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:168
+    // for (let i: uint64 = 0; i < payments.length; i++) {
+    frame_dig 10
+    intc_1 // 1
+    +
+    frame_bury 10
+    b send_while_top@1
+
+send_ternary_false@23:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:197
+    // rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    frame_dig -3
+    frame_dig -4
+    callsub rekeyAddress
+    b send_ternary_merge@24
+
+send_else_body@26:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:201-209
+    // itxn
+    //   .assetTransfer({
+    //     sender,
+    //     assetReceiver: receiver,
+    //     assetAmount: amount,
+    //     xferAsset: asset,
+    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    //   })
+    //   .submit()
+    itxn_begin
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:207
+    // rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    frame_dig 7
+    intc_1 // 1
+    -
+    frame_dig 10
+    >
+    bz send_ternary_false@28
+    global ZeroAddress
+
+send_ternary_merge@29:
+    itxn_field RekeyTo
+    frame_dig 9
+    itxn_field XferAsset
+    frame_dig 8
+    itxn_field AssetAmount
+    frame_dig 5
+    itxn_field AssetReceiver
+    frame_dig 6
+    itxn_field Sender
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:201-208
+    // itxn
+    //   .assetTransfer({
+    //     sender,
+    //     assetReceiver: receiver,
+    //     assetAmount: amount,
+    //     xferAsset: asset,
+    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    //   })
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:201-209
+    // itxn
+    //   .assetTransfer({
+    //     sender,
+    //     assetReceiver: receiver,
+    //     assetAmount: amount,
+    //     xferAsset: asset,
+    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    //   })
+    //   .submit()
+    itxn_submit
+    b send_after_if_else@31
+
+send_ternary_false@28:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:207
+    // rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
+    frame_dig -3
+    frame_dig -4
+    callsub rekeyAddress
+    b send_ternary_merge@29
+
+send_after_if_else@37:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:130
+    // for (let i: uint64 = 0; i < count; i += 1) {
+    intc_1 // 1
+    +
+    b send_while_top@34
+
+send_after_while@38:
+    popn 3
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:133
+    // return false
+    intc_0 // 0
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:176
+    // loggedAssert(this.listsAsset(body, asset), errPayAsset)
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.listsAsset@39
+
+send_after_if_else@44:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:120
+    // for (let i: uint64 = 0; i < count; i += 1) {
+    intc_1 // 1
+    +
+    b send_while_top@41
+
+send_after_while@45:
+    popn 2
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:123
+    // return false
+    intc_0 // 0
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:175
+    // loggedAssert(this.listsReceiver(body, receiver.bytes), errPayRecipient)
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.listsReceiver@46
+
+send_else_body@9:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:177
+    // } else if (limited) {
+    frame_dig 11
+    bz send_after_if_else@20
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:178
+    // const policy: PayPolicy = { recipients: body.slice(1, 33).toFixed({ length: 32 }), assets: body.slice(33, 65).toFixed({ length: 32 }) }
+    frame_dig 0
+    dup
+    len
+    intc_1 // 1
+    dig 1
+    >=
+    intc_1 // 1
+    dig 2
+    uncover 2
+    select
+    pushint 33
+    dig 2
+    >=
+    pushint 33
+    dig 3
+    uncover 2
+    select
+    dig 3
+    uncover 2
+    dig 2
+    substring3
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // Length must be 32
+    pushint 65
+    dig 3
+    >=
+    pushint 65
+    uncover 4
+    uncover 2
+    select
+    uncover 3
+    uncover 3
+    uncover 2
+    substring3
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // Length must be 32
+    concat
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:179
     // let recipientProof: Proof = []
-    bytec 5 // 0x0000
-    cover 4
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:148
+    bytec 9 // 0x0000
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:181
     // if (proofs.length > 0) {
     frame_dig -1
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
     dup
-    bnz send_if_body@4
+    bnz send_if_body@11
     pop
-    dig 4
-    cover 4
+    dup
 
-send_after_if_else@7:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:153
+send_after_if_else@14:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:186
     // ensureBudget((recipientProof.length + assetProof.length + 4) * ProofStepBudget)
-    dig 5
+    dup
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
-    dig 5
+    dig 2
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
     +
@@ -798,222 +1418,53 @@ send_after_if_else@7:
     +
     pushint 50
     *
-    pushint 10
-    +
-    swap
-
-send_while_top@26:
-    dig 1
-    global OpcodeBudget
-    >
-    bz send_after_while@31
-    itxn_begin
-    pushint 6 // appl
-    itxn_field TypeEnum
-    pushint 5 // DeleteApplication
-    itxn_field OnCompletion
-    bytec 8 // 0x068101
-    itxn_field ApprovalProgram
-    bytec 8 // 0x068101
-    itxn_field ClearStateProgram
     intc_0 // 0
-    itxn_field Fee
-    itxn_submit
-    b send_while_top@26
-
-send_after_while@31:
-    bury 1
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:154
+    callsub ensure_budget
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:187
     // loggedAssert(this.included(receiver.bytes, recipientProof, policy.recipients), errPayRecipient)
-    dup
-    extract 1 64
-    dup
+    dig 2
     extract 0 32
-    dig 9
-    uncover 8
-    uncover 2
+    frame_dig 5
+    cover 2
     callsub included
     pop
-    bnz send_after_assert@9
-    pushbytes "ERR:errPpnr"
+    bnz send_after_assert@16
+    bytec 12 // "ERR:errPpnr"
     log
     err // ERR:errPpnr
 
-send_after_assert@9:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:155
+send_after_assert@16:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:188
     // loggedAssert(this.included(op.itob(asset), assetProof, policy.assets), errPayAsset)
-    dig 4
+    frame_dig 9
     itob
-    swap
+    uncover 2
     extract 32 32
     swap
-    uncover 6
-    uncover 2
+    cover 2
     callsub included
     pop
-    bnz send_after_if_else@12
-    pushbytes "ERR:errPpna"
+    bnz send_after_if_else@20
+    bytec 13 // "ERR:errPpna"
     log
     err // ERR:errPpna
 
-send_after_if_else@12:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:158
-    // if (asset === 0) {
-    dig 3
-    bnz send_else_body@18
-    uncover 3
-    pop
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:159-166
-    // itxn
-    //   .payment({
-    //     sender,
-    //     receiver,
-    //     amount,
-    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    //   })
-    //   .submit()
-    itxn_begin
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:164
-    // rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    uncover 2
-    intc_1 // 1
-    -
-    dig 2
-    >
-    bz send_ternary_false@15
-    global ZeroAddress
-
-send_ternary_merge@16:
-    itxn_field RekeyTo
-    uncover 2
-    itxn_field Amount
-    uncover 2
-    itxn_field Receiver
-    dig 2
-    itxn_field Sender
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:159-165
-    // itxn
-    //   .payment({
-    //     sender,
-    //     receiver,
-    //     amount,
-    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    //   })
-    intc_1 // 1
-    itxn_field TypeEnum
-    intc_0 // 0
-    itxn_field Fee
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:159-166
-    // itxn
-    //   .payment({
-    //     sender,
-    //     receiver,
-    //     amount,
-    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    //   })
-    //   .submit()
-    itxn_submit
-
-send_after_if_else@23:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:142
-    // for (let i: uint64 = 0; i < payments.length; i++) {
-    swap
-    intc_1 // 1
-    +
-    swap
-    b send_while_top@1
-
-send_ternary_false@15:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:164
-    // rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    frame_dig -3
-    frame_dig -4
-    callsub rekeyAddress
-    b send_ternary_merge@16
-
-send_else_body@18:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:168-176
-    // itxn
-    //   .assetTransfer({
-    //     sender,
-    //     assetReceiver: receiver,
-    //     assetAmount: amount,
-    //     xferAsset: asset,
-    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    //   })
-    //   .submit()
-    itxn_begin
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:174
-    // rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    uncover 2
-    intc_1 // 1
-    -
-    dig 2
-    >
-    bz send_ternary_false@20
-    global ZeroAddress
-
-send_ternary_merge@21:
-    itxn_field RekeyTo
-    uncover 2
-    itxn_field XferAsset
-    uncover 2
-    itxn_field AssetAmount
-    uncover 2
-    itxn_field AssetReceiver
-    dig 2
-    itxn_field Sender
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:168-175
-    // itxn
-    //   .assetTransfer({
-    //     sender,
-    //     assetReceiver: receiver,
-    //     assetAmount: amount,
-    //     xferAsset: asset,
-    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    //   })
-    pushint 4
-    itxn_field TypeEnum
-    intc_0 // 0
-    itxn_field Fee
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:168-176
-    // itxn
-    //   .assetTransfer({
-    //     sender,
-    //     assetReceiver: receiver,
-    //     assetAmount: amount,
-    //     xferAsset: asset,
-    //     rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    //   })
-    //   .submit()
-    itxn_submit
-    b send_after_if_else@23
-
-send_ternary_false@20:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:174
-    // rekeyTo: i < (payments.length - 1) ? Global.zeroAddress : rekeyAddress(rekeyBack, wallet),
-    frame_dig -3
-    frame_dig -4
-    callsub rekeyAddress
-    b send_ternary_merge@21
-
-send_if_body@4:
-    uncover 5
-    pop
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:149
+send_if_body@11:
+    bury 1
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:182
     // loggedAssert(proofs.length === payments.length, errPayProofCount)
-    dig 3
+    frame_dig 7
     ==
-    bnz send_after_assert@6
+    bnz send_after_assert@13
     pushbytes "ERR:errPppc"
     log
     err // ERR:errPppc
 
-send_after_assert@6:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:150
+send_after_assert@13:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:183
     // recipientProof = clone(proofs[i].recipient)
     frame_dig -1
-    dig 2
+    frame_dig 10
     dup
     cover 2
     callsub dynamic_array_read_dynamic_element
@@ -1024,8 +1475,8 @@ send_after_assert@6:
     intc_2 // 2
     extract_uint16
     substring3
-    cover 5
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:150-151
+    swap
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:183-184
     // recipientProof = clone(proofs[i].recipient)
     // assetProof = clone(proofs[i].asset)
     frame_dig -1
@@ -1037,45 +1488,44 @@ send_after_assert@6:
     dig 1
     len
     substring3
-    cover 4
-    b send_after_if_else@7
+    swap
+    b send_after_if_else@14
 
-send_after_while@24:
+send_after_while@32:
     frame_dig -2
     frame_dig -1
     frame_bury 1
     frame_bury 0
     retsub
 
-send_after_if_else@35:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:85
-    // if (key.plugin !== Global.currentApplicationId.id) return { limited: false, policy: none }
+send_after_if_else@49:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:95
+    // if (key.plugin !== Global.currentApplicationId.id) return none
     dup
     intc_0 // 0
     extract_uint64
     dup
-    frame_bury 5
+    frame_bury 13
     global CurrentApplicationID
     !=
-    bz send_after_if_else@37
+    bz send_after_if_else@51
     pop
-    bytec_1 // 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:139
-    // const { limited, policy } = this.limits(wallet)
-    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@89
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:165
+    // const { limited, merkle, body } = this.limits(wallet)
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@103
 
-send_after_if_else@37:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:68
+send_after_if_else@51:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:78
     // if (key.caller !== wallet.address || key.escrow !== '') return false
     dup
     extract 8 32
     dup
-    frame_bury 0
+    frame_bury 1
     frame_dig -4
     app_params_get AppAddress
     assert // application exists
     !=
-    bnz send_if_body@39
+    bnz send_if_body@53
     dupn 2
     pushint 40
     extract_uint16
@@ -1083,38 +1533,38 @@ send_after_if_else@37:
     len
     substring3
     extract 2 0
-    pushbytes ""
+    bytec_2 // ""
     !=
-    bz send_after_if_else@40
+    bz send_after_if_else@54
 
-send_if_body@39:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:68
+send_if_body@53:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:78
     // if (key.caller !== wallet.address || key.escrow !== '') return false
     intc_0 // 0
 
-send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.openedAsAdmin@49:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:86
-    // if (this.openedAsAdmin(wallet, key)) return { limited: false, policy: none }
-    bz send_after_if_else@51
+send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.openedAsAdmin@63:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:96
+    // if (this.openedAsAdmin(wallet, key)) return none
+    bz send_after_if_else@65
     pop
-    bytec_1 // 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:139
-    // const { limited, policy } = this.limits(wallet)
-    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@89
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:165
+    // const { limited, merkle, body } = this.limits(wallet)
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@103
 
-send_after_if_else@51:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:89
+send_after_if_else@65:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:99
     // const record = readMetaRecord(this.registry.value, policyOwner(wallet), policyRecordKey(key.plugin, key.caller, key.escrow))
     intc_0 // 0
     // smart_contracts/utils/base-contracts/grant-policy.ts:99
     // public registry = GlobalState<Application>({ key: 'registry' })
-    bytec 4 // "registry"
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:89
+    bytec 8 // "registry"
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:99
     // const record = readMetaRecord(this.registry.value, policyOwner(wallet), policyRecordKey(key.plugin, key.caller, key.escrow))
     app_global_get_ex
     swap
     dup
-    uncover 2
+    cover 2
+    cover 4
     assert // check GlobalState exists
     // smart_contracts/utils/base-contracts/grant-policy.ts:72
     // const [controlled] = op.AppGlobal.getExBytes(wallet, Bytes(AbstractAccountGlobalStateKeysControlledAddress))
@@ -1123,10 +1573,10 @@ send_after_if_else@51:
     app_global_get_ex
     pop
     dup
-    frame_bury 1
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:89
+    frame_bury 2
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:99
     // const record = readMetaRecord(this.registry.value, policyOwner(wallet), policyRecordKey(key.plugin, key.caller, key.escrow))
-    uncover 3
+    uncover 2
     dup
     pushint 40
     extract_uint16
@@ -1135,12 +1585,12 @@ send_after_if_else@51:
     substring3
     extract 2 0
     dup
-    frame_bury 2
+    frame_bury 3
     // smart_contracts/meta/functions.ts:21
     // const id = op.sha256(encodeArc4<[uint64, Account, string]>([plugin, caller, escrow]))
-    frame_dig 5
+    frame_dig 13
     itob
-    frame_dig 0
+    frame_dig 1
     concat
     dig 1
     len
@@ -1149,7 +1599,7 @@ send_after_if_else@51:
     uncover 2
     concat
     swap
-    bytec_3 // 0x002a
+    bytec 7 // 0x002a
     concat
     swap
     concat
@@ -1161,7 +1611,7 @@ send_after_if_else@51:
     swap
     concat
     dup
-    frame_bury 3
+    frame_bury 4
     // smart_contracts/meta/functions.ts:27
     // const id = metaRecordKey(account, key)
     callsub metaRecordKey
@@ -1171,76 +1621,77 @@ send_after_if_else@51:
     swap
     concat
     dup
-    cover 2
+    cover 3
     // smart_contracts/meta/functions.ts:29
     // const [length, exists] = op.AppBox.length(registry, name)
     app_box_len
     // smart_contracts/meta/functions.ts:30
     // if (!exists) return { exists: false, revision: 0, size: 0 }
-    bnz send_after_if_else@53
-    popn 2
+    bnz send_after_if_else@67
+    pop
+    bury 1
     pushbytes 0x0000000000000000000000000000000000
 
-send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecordInfo@54:
+send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecordInfo@68:
     // smart_contracts/meta/functions.ts:49
     // if (!info.exists) return { exists: false, revision: 0, data: Bytes('') }
     dup
     intc_0 // 0
     getbit
-    bnz send_after_if_else@56
-    popn 2
+    bnz send_after_if_else@70
+    pop
+    bury 1
     pushbytes 0x000000000000000000000b0000
+    swap
 
-send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecord@59:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:90
+send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecord@73:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:100
     // if (!record.exists) {
-    dup
+    dig 1
     intc_0 // 0
     getbit
-    bnz send_after_if_else@67
-    pop
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:93
+    bnz send_after_if_else@81
+    bury 1
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:103
     // key.caller !== Global.zeroAddress || grantInfo(wallet, key.plugin, key.caller, key.escrow).useExecutionKey,
-    frame_dig 0
+    frame_dig 1
     global ZeroAddress
     !=
-    bnz send_bool_true@62
+    bnz send_bool_true@76
     frame_dig -4
-    frame_dig 5
-    frame_dig 0
-    frame_dig 2
+    frame_dig 13
+    frame_dig 1
+    frame_dig 3
     callsub grantInfo
     pushint 218
     getbit
-    bz send_bool_false@63
+    bz send_bool_false@77
 
-send_bool_true@62:
+send_bool_true@76:
     intc_1 // 1
 
-send_bool_merge@64:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:92-95
+send_bool_merge@78:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:102-105
     // loggedAssert(
     //   key.caller !== Global.zeroAddress || grantInfo(wallet, key.plugin, key.caller, key.escrow).useExecutionKey,
     //   errPolicyMissing,
     // )
-    bnz send_after_assert@66
-    bytec 9 // "ERR:errGpms"
+    bnz send_after_assert@80
+    bytec 14 // "ERR:errGpms"
     log
     err // ERR:errGpms
 
-send_after_assert@66:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:96
-    // return { limited: false, policy: none }
-    bytec_1 // 0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:139
-    // const { limited, policy } = this.limits(wallet)
-    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@89
+send_after_assert@80:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:165
+    // const { limited, merkle, body } = this.limits(wallet)
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@103
 
-send_bool_false@63:
+send_bool_false@77:
     intc_0 // 0
-    b send_bool_merge@64
+    b send_bool_merge@78
 
-send_after_if_else@67:
+send_after_if_else@81:
+    pop
     // smart_contracts/utils/functions.ts:543-546
     // const [rekeyIndexBytes] = op.AppGlobal.getExUint64(
     //   wallet,
@@ -1249,7 +1700,7 @@ send_after_if_else@67:
     frame_dig -4
     // smart_contracts/utils/functions.ts:545
     // Bytes(AbstractAccountGlobalStateKeysRekeyIndex)
-    bytec 10 // "rekey_index"
+    bytec 15 // "rekey_index"
     // smart_contracts/utils/functions.ts:543-546
     // const [rekeyIndexBytes] = op.AppGlobal.getExUint64(
     //   wallet,
@@ -1258,20 +1709,20 @@ send_after_if_else@67:
     app_global_get_ex
     pop
     dup
-    frame_bury 6
+    frame_bury 14
     // smart_contracts/utils/base-contracts/grant-policy.ts:107
     // loggedAssert(index < Txn.groupIndex, errGrantContext)
     txn GroupIndex
     <
-    bnz send_after_assert@69
-    bytec_0 // "ERR:errGctx"
+    bnz send_after_assert@83
+    bytec_1 // "ERR:errGctx"
     log
     err // ERR:errGctx
 
-send_after_assert@69:
+send_after_assert@83:
     // smart_contracts/utils/base-contracts/grant-policy.ts:108
     // const rekey = gtxn.ApplicationCallTxn(index)
-    frame_dig 6
+    frame_dig 14
     dup
     gtxns TypeEnum
     pushint 6 // appl
@@ -1285,20 +1736,20 @@ send_after_assert@69:
     // smart_contracts/utils/base-contracts/grant-policy.ts:110-111
     // rekey.appId === wallet &&
     // rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
-    bz send_bool_false@73
+    bz send_bool_false@87
     // smart_contracts/utils/base-contracts/grant-policy.ts:111
     // rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
-    frame_dig 6
+    frame_dig 14
     gtxnsa ApplicationArgs 0
-    bytec 11 // method "arc58_rekeyToPlugin(uint64,uint64,string,uint64[],(uint64,uint64)[])void"
+    bytec 16 // method "arc58_rekeyToPlugin(uint64,uint64,string,uint64[],(uint64,uint64)[])void"
     ==
     // smart_contracts/utils/base-contracts/grant-policy.ts:110-111
     // rekey.appId === wallet &&
     // rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
-    bz send_bool_false@73
+    bz send_bool_false@87
     // smart_contracts/utils/base-contracts/grant-policy.ts:112
     // op.btoi(rekey.appArgs(1)) === Global.currentApplicationId.id,
-    frame_dig 6
+    frame_dig 14
     gtxnsa ApplicationArgs 1
     btoi
     global CurrentApplicationID
@@ -1307,10 +1758,10 @@ send_after_assert@69:
     // rekey.appId === wallet &&
     // rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
     // op.btoi(rekey.appArgs(1)) === Global.currentApplicationId.id,
-    bz send_bool_false@73
+    bz send_bool_false@87
     intc_1 // 1
 
-send_bool_merge@74:
+send_bool_merge@88:
     // smart_contracts/utils/base-contracts/grant-policy.ts:109-114
     // loggedAssert(
     //   rekey.appId === wallet &&
@@ -1318,40 +1769,40 @@ send_bool_merge@74:
     //   op.btoi(rekey.appArgs(1)) === Global.currentApplicationId.id,
     //   errGrantContext,
     // )
-    bnz send_after_assert@76
-    bytec_0 // "ERR:errGctx"
+    bnz send_after_assert@90
+    bytec_1 // "ERR:errGctx"
     log
     err // ERR:errGctx
 
-send_after_assert@76:
+send_after_assert@90:
     // smart_contracts/utils/base-contracts/grant-policy.ts:115
     // const [value, exists] = op.AppGlobal.getExBytes(wallet, Bytes(AbstractAccountGlobalStateKeysCurrentPlugin))
     frame_dig -4
-    bytec 6 // "current_plugin"
+    bytec 10 // "current_plugin"
     app_global_get_ex
     // smart_contracts/utils/base-contracts/grant-policy.ts:116
     // loggedAssert(exists, errGrantContext)
-    bnz send_after_assert@78
-    bytec_0 // "ERR:errGctx"
+    bnz send_after_assert@92
+    bytec_1 // "ERR:errGctx"
     log
     err // ERR:errGctx
 
-send_after_assert@78:
+send_after_assert@92:
     // smart_contracts/utils/base-contracts/grant-policy.ts:118
     // loggedAssert(key.plugin === Global.currentApplicationId.id, errGrantContext)
     dup
     intc_0 // 0
     extract_uint64
     dup
-    frame_bury 5
+    frame_bury 13
     global CurrentApplicationID
     ==
-    bnz send_after_assert@80
-    bytec_0 // "ERR:errGctx"
+    bnz send_after_assert@94
+    bytec_1 // "ERR:errGctx"
     log
     err // ERR:errGctx
 
-send_after_assert@80:
+send_after_assert@94:
     // ../../node_modules/@akita-protocol/plugin/functions.ts:19-22
     // const [spendingAddressBytes] = op.AppGlobal.getExBytes(
     //   wallet,
@@ -1360,7 +1811,7 @@ send_after_assert@80:
     frame_dig -4
     // ../../node_modules/@akita-protocol/plugin/functions.ts:21
     // Bytes(ARC58_SPENDING_ADDRESS_KEY)
-    bytec 7 // "spending_address"
+    bytec 11 // "spending_address"
     // ../../node_modules/@akita-protocol/plugin/functions.ts:19-22
     // const [spendingAddressBytes] = op.AppGlobal.getExBytes(
     //   wallet,
@@ -1374,12 +1825,12 @@ send_after_assert@80:
     assert // account funded
     global CurrentApplicationAddress
     ==
-    bnz send_after_assert@82
-    bytec_0 // "ERR:errGctx"
+    bnz send_after_assert@96
+    bytec_1 // "ERR:errGctx"
     log
     err // ERR:errGctx
 
-send_after_assert@82:
+send_after_assert@96:
     // smart_contracts/utils/base-contracts/grant-policy.ts:121
     // const start = grantStart(wallet, key.plugin, key.caller, key.escrow)
     dupn 2
@@ -1396,7 +1847,7 @@ send_after_assert@82:
     // smart_contracts/utils/base-contracts/grant-policy.ts:51
     // return grantInfo(wallet, plugin, caller, escrow).start
     frame_dig -4
-    frame_dig 5
+    frame_dig 13
     uncover 3
     uncover 3
     callsub grantInfo
@@ -1405,15 +1856,15 @@ send_after_assert@82:
     dup
     // smart_contracts/utils/base-contracts/grant-policy.ts:122
     // loggedAssert(start !== 0, errGrantContext)
-    bnz send_after_assert@84
-    bytec_0 // "ERR:errGctx"
+    bnz send_after_assert@98
+    bytec_1 // "ERR:errGctx"
     log
     err // ERR:errGctx
 
-send_after_assert@84:
+send_after_assert@98:
     // smart_contracts/utils/base-contracts/grant-policy.ts:123
     // return { key, start, type: op.btoi(rekey.appArgs(2)) }
-    frame_dig 6
+    frame_dig 14
     gtxnsa ApplicationArgs 2
     btoi
     swap
@@ -1426,7 +1877,7 @@ send_after_assert@84:
     concat
     swap
     concat
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:99
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:109
     // loggedAssert(record.data.length >= GrantPolicyHeaderBytes, errPolicyMissing)
     swap
     dup
@@ -1439,15 +1890,15 @@ send_after_assert@84:
     dup
     len
     dup
-    intc_3 // 8
+    pushint 8
     >=
-    bnz send_after_assert@86
-    bytec 9 // "ERR:errGpms"
+    bnz send_after_assert@100
+    bytec 14 // "ERR:errGpms"
     log
     err // ERR:errGpms
 
-send_after_assert@86:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:100
+send_after_assert@100:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:110
     // loggedAssert(op.extractUint64(record.data, 0) === grant.start, errPolicyStale)
     dig 1
     intc_0 // 0
@@ -1456,104 +1907,76 @@ send_after_assert@86:
     intc_2 // 2
     extract_uint64
     ==
-    bnz send_after_assert@88
+    bnz send_after_assert@102
     pushbytes "ERR:errGpst"
     log
     err // ERR:errGpst
 
-send_after_assert@88:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:103
+send_after_assert@102:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:113
     // const body = record.data.slice(GrantPolicyHeaderBytes)
-    intc_3 // 8
+    pushint 8
     dig 1
     >=
-    intc_3 // 8
+    pushint 8
     dig 2
     uncover 2
     select
     swap
     substring3
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:106
-    // policy: { recipients: body.slice(1, 33).toFixed({ length: 32 }), assets: body.slice(33, 65).toFixed({ length: 32 }) },
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:114
+    // return { limited: true, merkle: op.getByte(body, 0) === PayPolicyFormatMerkle, body }
     dup
-    len
-    intc_1 // 1
-    dig 1
-    >=
-    intc_1 // 1
-    dig 2
-    uncover 2
-    select
-    pushint 33
-    dig 2
-    >=
-    pushint 33
-    dig 3
-    uncover 2
-    select
-    dig 3
-    uncover 2
-    dig 2
-    substring3
-    dup
-    len
-    pushint 32
-    ==
-    assert // Length must be 32
-    pushint 65
-    dig 3
-    >=
-    pushint 65
-    uncover 4
-    uncover 2
-    select
-    uncover 3
-    uncover 3
-    uncover 2
-    substring3
-    dup
-    len
-    pushint 32
-    ==
-    assert // Length must be 32
-    concat
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:104-107
-    // return {
-    //   limited: true,
-    //   policy: { recipients: body.slice(1, 33).toFixed({ length: 32 }), assets: body.slice(33, 65).toFixed({ length: 32 }) },
-    // }
-    bytec_2 // 0x80
-    swap
-    concat
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:139
-    // const { limited, policy } = this.limits(wallet)
-    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@89
-
-send_bool_false@73:
     intc_0 // 0
-    b send_bool_merge@74
+    getbyte
+    intc_1 // 1
+    ==
+    bytec 5 // 0x80
+    intc_1 // 1
+    uncover 2
+    setbit
+    dig 1
+    len
+    itob
+    extract 6 2
+    uncover 2
+    concat
+    swap
+    pushbytes 0x0003
+    concat
+    swap
+    concat
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:165
+    // const { limited, merkle, body } = this.limits(wallet)
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.limits@103
 
-send_after_if_else@56:
+send_bool_false@87:
+    intc_0 // 0
+    b send_bool_merge@88
+
+send_after_if_else@70:
     // smart_contracts/meta/functions.ts:50
     // loggedAssert(info.size <= MaxInlineRecordBytes, errRecordRequiresSlice)
     pushint 9
     extract_uint64
     pushint 1024
     <=
-    bnz send_after_assert@58
+    bnz send_after_assert@72
     pushbytes "ERR:errMrsl"
     log
     err // ERR:errMrsl
 
-send_after_assert@58:
+send_after_assert@72:
     // smart_contracts/meta/functions.ts:51
     // const [value] = op.AppBox.get(registry, Bytes(RecordPrefix).concat(metaRecordKey(account, key)))
-    frame_dig 1
-    frame_dig 3
+    frame_dig 2
+    frame_dig 4
     callsub metaRecordKey
     pushbytes "m"
     swap
     concat
+    uncover 2
+    swap
     app_box_get
     pop
     // smart_contracts/meta/functions.ts:53
@@ -1561,7 +1984,7 @@ send_after_assert@58:
     dup
     extract 0 8
     dig 1
-    intc_3 // 8
+    pushint 8
     extract_uint16
     dig 2
     len
@@ -1569,7 +1992,7 @@ send_after_assert@58:
     cover 2
     substring3
     extract 2 0
-    bytec_2 // 0x80
+    bytec 5 // 0x80
     uncover 2
     concat
     dig 1
@@ -1583,17 +2006,18 @@ send_after_assert@58:
     concat
     swap
     concat
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:89
+    swap
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:99
     // const record = readMetaRecord(this.registry.value, policyOwner(wallet), policyRecordKey(key.plugin, key.caller, key.escrow))
-    b send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecord@59
+    b send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecord@73
 
-send_after_if_else@53:
+send_after_if_else@67:
     // smart_contracts/meta/functions.ts:31
     // return { exists: true, revision: decodeArc4<uint64>(op.AppBox.extract(registry, name, 0, 8)), size: length - RecordHeaderBytes }
-    dig 2
-    uncover 2
+    dig 3
+    uncover 3
     intc_0 // 0
-    intc_3 // 8
+    pushint 8
     app_box_extract
     btoi
     swap
@@ -1601,7 +2025,7 @@ send_after_if_else@53:
     -
     swap
     itob
-    bytec_2 // 0x80
+    bytec 5 // 0x80
     swap
     concat
     swap
@@ -1609,9 +2033,9 @@ send_after_if_else@53:
     concat
     // smart_contracts/meta/functions.ts:48
     // const info = readMetaRecordInfo(registry, account, key)
-    b send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecordInfo@54
+    b send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecordInfo@68
 
-send_after_if_else@40:
+send_after_if_else@54:
     // smart_contracts/utils/functions.ts:543-546
     // const [rekeyIndexBytes] = op.AppGlobal.getExUint64(
     //   wallet,
@@ -1620,7 +2044,7 @@ send_after_if_else@40:
     frame_dig -4
     // smart_contracts/utils/functions.ts:545
     // Bytes(AbstractAccountGlobalStateKeysRekeyIndex)
-    bytec 10 // "rekey_index"
+    bytec 15 // "rekey_index"
     // smart_contracts/utils/functions.ts:543-546
     // const [rekeyIndexBytes] = op.AppGlobal.getExUint64(
     //   wallet,
@@ -1629,77 +2053,77 @@ send_after_if_else@40:
     app_global_get_ex
     pop
     dup
-    frame_bury 6
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:70
+    frame_bury 14
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:80
     // if (index >= Txn.groupIndex) return false
     txn GroupIndex
     >=
-    bz send_after_if_else@42
+    bz send_after_if_else@56
     intc_0 // 0
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:86
-    // if (this.openedAsAdmin(wallet, key)) return { limited: false, policy: none }
-    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.openedAsAdmin@49
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:96
+    // if (this.openedAsAdmin(wallet, key)) return none
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.openedAsAdmin@63
 
-send_after_if_else@42:
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:71
+send_after_if_else@56:
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:81
     // const rekey = gtxn.ApplicationCallTxn(index)
-    frame_dig 6
+    frame_dig 14
     dup
     gtxns TypeEnum
     pushint 6 // appl
     ==
     assert // transaction type is appl
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:72
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:82
     // return rekey.appId === wallet &&
     gtxns ApplicationID
     frame_dig -4
     ==
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:72-73
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:82-83
     // return rekey.appId === wallet &&
     //   rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
-    bz send_bool_false@47
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:73
+    bz send_bool_false@61
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:83
     // rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
-    frame_dig 6
+    frame_dig 14
     gtxnsa ApplicationArgs 0
-    bytec 11 // method "arc58_rekeyToPlugin(uint64,uint64,string,uint64[],(uint64,uint64)[])void"
+    bytec 16 // method "arc58_rekeyToPlugin(uint64,uint64,string,uint64[],(uint64,uint64)[])void"
     ==
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:72-73
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:82-83
     // return rekey.appId === wallet &&
     //   rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
-    bz send_bool_false@47
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:74
+    bz send_bool_false@61
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:84
     // op.btoi(rekey.appArgs(1)) === Global.currentApplicationId.id &&
-    frame_dig 6
+    frame_dig 14
     gtxnsa ApplicationArgs 1
     btoi
     global CurrentApplicationID
     ==
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:72-74
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:82-84
     // return rekey.appId === wallet &&
     //   rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
     //   op.btoi(rekey.appArgs(1)) === Global.currentApplicationId.id &&
-    bz send_bool_false@47
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:75
+    bz send_bool_false@61
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:85
     // op.btoi(rekey.appArgs(2)) === CallerTypeAdmin
-    frame_dig 6
+    frame_dig 14
     gtxnsa ApplicationArgs 2
     btoi
     intc_2 // 2
     ==
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:72-75
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:82-85
     // return rekey.appId === wallet &&
     //   rekey.appArgs(0) === methodSelector<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>() &&
     //   op.btoi(rekey.appArgs(1)) === Global.currentApplicationId.id &&
     //   op.btoi(rekey.appArgs(2)) === CallerTypeAdmin
-    bz send_bool_false@47
+    bz send_bool_false@61
     intc_1 // 1
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:86
-    // if (this.openedAsAdmin(wallet, key)) return { limited: false, policy: none }
-    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.openedAsAdmin@49
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:96
+    // if (this.openedAsAdmin(wallet, key)) return none
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.openedAsAdmin@63
 
-send_bool_false@47:
+send_bool_false@61:
     intc_0 // 0
-    // smart_contracts/arc58/plugins/pay/contract.algo.ts:86
-    // if (this.openedAsAdmin(wallet, key)) return { limited: false, policy: none }
-    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.openedAsAdmin@49
+    // smart_contracts/arc58/plugins/pay/contract.algo.ts:96
+    // if (this.openedAsAdmin(wallet, key)) return none
+    b send_after_inlined_smart_contracts/arc58/plugins/pay/contract.algo.ts::PayPlugin.openedAsAdmin@63

@@ -6,7 +6,7 @@ var _chunk6LOR4H2Njs = require('./chunk-6LOR4H2N.js');
 
 
 
-var _chunkOCZFW2U2js = require('./chunk-OCZFW2U2.js');
+var _chunkOWRHZKJHjs = require('./chunk-OWRHZKJH.js');
 
 
 
@@ -1493,7 +1493,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
     if (!walletAppId) {
       throw new Error("Could not read wallet app ID from DAO global state. Has the DAO been set up?");
     }
-    this._wallet = new (0, _chunkOCZFW2U2js.WalletSDK)({
+    this._wallet = new (0, _chunkOWRHZKJHjs.WalletSDK)({
       ...this._constructorParams,
       factoryParams: {
         ...this._constructorParams.factoryParams,
@@ -1548,7 +1548,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
             name = "",
             client,
             caller,
-            callerType: pluginCallerType = _chunkOCZFW2U2js.CallerType.Other,
+            callerType: pluginCallerType = _chunkOWRHZKJHjs.CallerType.Other,
             methods = [],
             escrow = "",
             delegationType = 0n,
@@ -1577,9 +1577,9 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
             }
           }
           const plugin = client.appId;
-          if (pluginCallerType === _chunkOCZFW2U2js.CallerType.Global) {
+          if (pluginCallerType === _chunkOWRHZKJHjs.CallerType.Global) {
             caller = _algosdk.ALGORAND_ZERO_ADDRESS_STRING;
-          } else if (pluginCallerType === _chunkOCZFW2U2js.CallerType.Admin) {
+          } else if (pluginCallerType === _chunkOWRHZKJHjs.CallerType.Admin) {
             caller = _algosdk2.default.getApplicationAddress((await this.getWallet()).appId).toString();
           }
           let transformedMethods = [];
@@ -2002,7 +2002,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
     if (result.returns === void 0) {
       throw new Error("Failed to setup Akita DAO");
     }
-    this._wallet = new (0, _chunkOCZFW2U2js.WalletSDK)({
+    this._wallet = new (0, _chunkOWRHZKJHjs.WalletSDK)({
       algorand: this.algorand,
       factoryParams: {
         appId: result.returns[0],
@@ -2041,11 +2041,11 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
       },
       maxFee: _algokitutils.microAlgo.call(void 0, 257000n)
     });
-    const prepared = await _chunkOCZFW2U2js.prepareGroup.call(void 0, 
+    const prepared = await _chunkOWRHZKJHjs.prepareGroup.call(void 0, 
       await group.composer(),
       consolidateFees ? { consolidateFees: true } : {}
     );
-    const { groupId, txIds, confirmedRound, returns } = await _chunkOCZFW2U2js.sendPrepared.call(void 0, 
+    const { groupId, txIds, confirmedRound, returns } = await _chunkOWRHZKJHjs.sendPrepared.call(void 0, 
       prepared,
       this.client.algorand.client.algod
     );
@@ -2459,4 +2459,4 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
 
 
 exports.SplitDistributionType = SplitDistributionType; exports.SplitsToTuples = SplitsToTuples; exports.ProposalActionEnum = ProposalActionEnum; exports.EMPTY_CID = EMPTY_CID; exports.PROPOSAL_EXECUTION_WINDOW = PROPOSAL_EXECUTION_WINDOW; exports.DAOProposalVotesMBR = DAOProposalVotesMBR; exports.DAOLegacyProposalVotesMBR = DAOLegacyProposalVotesMBR; exports.DAOParticipationMBR = DAOParticipationMBR; exports.DAOVoteReceiptBoxPrefix = DAOVoteReceiptBoxPrefix; exports.DAOLegacyVoteReceiptBoxPrefix = DAOLegacyVoteReceiptBoxPrefix; exports.DAOParticipationBoxPrefix = DAOParticipationBoxPrefix; exports.ProposalStatusEnum = ProposalStatusEnum; exports.DAOProposalTallyMBR = DAOProposalTallyMBR; exports.MaxBootstrapKeyRounds = MaxBootstrapKeyRounds; exports.DAOBootstrapKeyBoxPrefix = DAOBootstrapKeyBoxPrefix; exports.voteReceiptBoxName = voteReceiptBoxName; exports.participationBoxName = participationBoxName; exports.decodeVoteReceipt = decodeVoteReceipt; exports.decodeGovernanceParticipation = decodeGovernanceParticipation; exports.voteCost = voteCost; exports.LEGACY_DAO_ACTION_STRUCTS = LEGACY_DAO_ACTION_STRUCTS; exports.decodeLegacyProposalNewEscrow = decodeLegacyProposalNewEscrow; exports.usesLegacyEscrowActionShape = usesLegacyEscrowActionShape; exports.DAO_ERROR_MESSAGES = DAO_ERROR_MESSAGES; exports.parseDaoErrorCode = parseDaoErrorCode; exports.translateDaoError = translateDaoError; exports.AkitaDaoSDK = AkitaDaoSDK;
-//# sourceMappingURL=chunk-Q4E6SWAC.js.map
+//# sourceMappingURL=chunk-ABCCRUOQ.js.map

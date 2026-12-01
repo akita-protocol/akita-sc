@@ -13,8 +13,13 @@ import { Proof } from "../../../utils/types/merkles";
 import { AbstractAccountGlobalStateKeysCurrentPlugin } from "../../account/constants";
 import { CallerTypeAdmin, PluginKey } from "../../account/types";
 
-/** The first byte of a policy body: two merkle roots follow. */
+/** The first byte of a merkle policy body: two merkle roots follow. */
 const PayPolicyFormatMerkle: uint64 = 1
+/**
+ * The most bytes a list policy body may hold: Meta's inline read limit (1024) less the policy's
+ * 8-byte install header, so the whole list is read without slicing. About 30 receivers.
+ */
+const MaxListPolicyBytes: uint64 = 1016
 /** Format byte + receivers root + assets root. */
 const PayPolicyBytes: uint64 = 65
 /**
@@ -22,17 +27,22 @@ const PayPolicyBytes: uint64 = 65
  * the roots were built from (an ipfs:// URI), so they can make proofs. Pay doesn't read it.
  */
 const MaxListUriBytes: uint64 = 256
+/** Opcode budget per list entry scanned: an extract, a compare and the loop around them. */
+const ListEntryBudget: uint64 = 16
 /** Opcode budget per proof step: a sha256 (35) plus the compare and concat around it. */
 const ProofStepBudget: uint64 = 50
 
 /**
  * Pays ALGO and ASAs from the wallet's spending account.
  *
- * A grant may have a grant policy in Meta (see GrantPolicyPlugin) that holds the merkle roots of the
- * only receivers it may pay and the only assets it may send, so the lists can be any size. Each
- * payment of a limited grant carries proofs that its receiver and asset are in those trees
- * (`payWithProofs`); `pay` passes empty proofs, which only one-entry trees accept. A grant with no
- * policy pays as it always has, except a
+ * A grant may have a grant policy in Meta (see GrantPolicyPlugin) naming the only receivers it may
+ * pay and the only assets it may send, in one of two forms:
+ * - a list, held in the policy itself, up to MaxListPolicyBytes (about 30 receivers). `pay` checks
+ *   each payment against it; nothing else is needed.
+ * - the merkle roots of a receivers tree and an assets tree, for lists of any size. Each payment
+ *   carries proofs that its receiver and asset are in those trees (`payWithProofs`); `pay` passes
+ *   empty proofs, which only one-entry trees accept.
+ * A grant with no policy pays as it always has, except a
  * global grant without an execution key (anyone could call it), which needs one. An admin execution
  * (caller = the wallet) is never limited. A policy written for an earlier install of the
  * grant is refused, so a reinstalled grant pays nothing until an admin configures it again or clears
@@ -42,8 +52,8 @@ const ProofStepBudget: uint64 = 50
 export class PayPlugin extends GrantPolicyPlugin {
 
   /**
-   * The policy body format this deployment reads: PayPolicyFormatMerkle. Deployments without the key
-   * read the earlier format, a list of up to 8 receivers and 8 assets.
+   * PayPolicyFormatMerkle: this deployment reads list policies up to MaxListPolicyBytes and merkle
+   * policies. Deployments without the key read only lists, of up to 8 receivers and 8 assets.
    */
   public policyFormat = GlobalState<uint64>({ key: 'policy_format' })
 
@@ -75,15 +85,15 @@ export class PayPlugin extends GrantPolicyPlugin {
       op.btoi(rekey.appArgs(2)) === CallerTypeAdmin
   }
 
-  private limits(wallet: Application): { limited: boolean; policy: PayPolicy } {
-    const none: PayPolicy = { recipients: op.bzero(32).toFixed({ length: 32 }), assets: op.bzero(32).toFixed({ length: 32 }) }
+  private limits(wallet: Application): { limited: boolean; merkle: boolean; body: bytes } {
+    const none = { limited: false, merkle: false, body: Bytes('') }
     // Called through another plugin's window (a proxy that rekeyed the account here), there is no
     // PayPlugin grant to limit: that plugin's own grant governs, as before policies existed.
     const [current, open] = op.AppGlobal.getExBytes(wallet, Bytes(AbstractAccountGlobalStateKeysCurrentPlugin))
-    if (!open) return { limited: false, policy: none }
+    if (!open) return none
     const key = decodeArc4<PluginKey>(current)
-    if (key.plugin !== Global.currentApplicationId.id) return { limited: false, policy: none }
-    if (this.openedAsAdmin(wallet, key)) return { limited: false, policy: none }
+    if (key.plugin !== Global.currentApplicationId.id) return none
+    if (this.openedAsAdmin(wallet, key)) return none
 
     // Without a policy no inner call is needed, so an unlimited grant costs what it did before.
     const record = readMetaRecord(this.registry.value, policyOwner(wallet), policyRecordKey(key.plugin, key.caller, key.escrow))
@@ -93,18 +103,34 @@ export class PayPlugin extends GrantPolicyPlugin {
         key.caller !== Global.zeroAddress || grantInfo(wallet, key.plugin, key.caller, key.escrow).useExecutionKey,
         errPolicyMissing,
       )
-      return { limited: false, policy: none }
+      return none
     }
     const grant: GrantContext = this.grant(wallet)
     loggedAssert(record.data.length >= GrantPolicyHeaderBytes, errPolicyMissing)
     loggedAssert(op.extractUint64(record.data, 0) === grant.start, errPolicyStale)
-    // Layout checked by validatePolicy when it was written: the format byte, the two roots, then a
-    // list URI that only callers read.
+    // Layout checked by validatePolicy when it was written. A list starts with its ARC-4 head
+    // (byte 0 is 0); a merkle policy with PayPolicyFormatMerkle.
     const body = record.data.slice(GrantPolicyHeaderBytes)
-    return {
-      limited: true,
-      policy: { recipients: body.slice(1, 33).toFixed({ length: 32 }), assets: body.slice(33, 65).toFixed({ length: 32 }) },
+    return { limited: true, merkle: op.getByte(body, 0) === PayPolicyFormatMerkle, body }
+  }
+
+  /** True when a list policy body names `receiver`, scanning its canonical (address[],uint64[]) layout. */
+  private listsReceiver(body: bytes, receiver: bytes): boolean {
+    const count = op.extractUint16(body, 4)
+    for (let i: uint64 = 0; i < count; i += 1) {
+      if (op.extract(body, 6 + i * 32, 32) === receiver) return true
     }
+    return false
+  }
+
+  /** True when a list policy body names `asset`. */
+  private listsAsset(body: bytes, asset: uint64): boolean {
+    const assetsAt = op.extractUint16(body, 2)
+    const count = op.extractUint16(body, assetsAt)
+    for (let i: uint64 = 0; i < count; i += 1) {
+      if (op.extractUint64(body, assetsAt + 2 + i * 8) === asset) return true
+    }
+    return false
   }
 
   /** Sorted-pair sha256, as Meta hashes its trees. */
@@ -136,13 +162,20 @@ export class PayPlugin extends GrantPolicyPlugin {
   }
 
   private send(wallet: Application, rekeyBack: boolean, payments: PayParams[], proofs: PayProof[]): void {
-    const { limited, policy } = this.limits(wallet)
+    const { limited, merkle, body } = this.limits(wallet)
     const sender = getControlledSpendingAccount(wallet)
 
     for (let i: uint64 = 0; i < payments.length; i++) {
       const { receiver, asset, amount } = payments[i];
 
-      if (limited) {
+      if (limited && !merkle) {
+        // A list policy needs no proofs; any passed are ignored. Each entry is at least 8 bytes, so
+        // this covers scanning every entry.
+        ensureBudget((body.length / 8) * ListEntryBudget)
+        loggedAssert(this.listsReceiver(body, receiver.bytes), errPayRecipient)
+        loggedAssert(this.listsAsset(body, asset), errPayAsset)
+      } else if (limited) {
+        const policy: PayPolicy = { recipients: body.slice(1, 33).toFixed({ length: 32 }), assets: body.slice(33, 65).toFixed({ length: 32 }) }
         let recipientProof: Proof = []
         let assetProof: Proof = []
         if (proofs.length > 0) {
@@ -179,17 +212,45 @@ export class PayPlugin extends GrantPolicyPlugin {
   }
 
   /**
-   * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
-   * optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
-   * Pay). Neither root may be zero.
+   * Policy body, one of:
+   * - a list: an ARC-4 `(address[],uint64[])` PayListPolicy, canonically encoded, both lists sorted
+   *   ascending without repeats and not empty, at most MaxListPolicyBytes in all.
+   * - merkle: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then optionally the
+   *   URI of the lists the roots were built from (up to MaxListUriBytes, not read by Pay). Neither
+   *   root may be zero.
    */
   @abimethod({ readonly: true })
   public validatePolicy(body: bytes): void {
+    loggedAssert(body.length > 0, errPayPolicyEncoding)
+    if (op.getByte(body, 0) !== PayPolicyFormatMerkle) {
+      this.validateListPolicy(body)
+      return
+    }
     loggedAssert(
       body.length >= PayPolicyBytes && body.length <= PayPolicyBytes + MaxListUriBytes && op.getByte(body, 0) === PayPolicyFormatMerkle,
       errPayPolicyEncoding,
     )
     loggedAssert(body.slice(1, 33) !== op.bzero(32), errPayPolicyRecipients)
     loggedAssert(body.slice(33, 65) !== op.bzero(32), errPayPolicyAssets)
+  }
+
+  private validateListPolicy(body: bytes): void {
+    // Canonical layout: two head offsets, then the recipients (length + 32 bytes each), then the assets
+    // (length + 8 bytes each), with nothing after them.
+    loggedAssert(body.length >= 8 && body.length <= MaxListPolicyBytes, errPayPolicyEncoding)
+    const recipientCount = op.extractUint16(body, 4)
+    const assetsAt: uint64 = 6 + recipientCount * 32
+    loggedAssert(op.extractUint16(body, 0) === 4 && op.extractUint16(body, 2) === assetsAt, errPayPolicyEncoding)
+    loggedAssert(body.length >= assetsAt + 2, errPayPolicyEncoding)
+    const assetCount = op.extractUint16(body, assetsAt)
+    loggedAssert(body.length === assetsAt + 2 + assetCount * 8, errPayPolicyEncoding)
+    loggedAssert(recipientCount > 0, errPayPolicyRecipients)
+    loggedAssert(assetCount > 0, errPayPolicyAssets)
+    for (let i: uint64 = 1; i < recipientCount; i += 1) {
+      loggedAssert(BigUint(op.extract(body, 6 + i * 32, 32)) > BigUint(op.extract(body, 6 + (i - 1) * 32, 32)), errPayPolicyRecipients)
+    }
+    for (let i: uint64 = 1; i < assetCount; i += 1) {
+      loggedAssert(op.extractUint64(body, assetsAt + 2 + i * 8) > op.extractUint64(body, assetsAt + 2 + (i - 1) * 8), errPayPolicyAssets)
+    }
   }
 }

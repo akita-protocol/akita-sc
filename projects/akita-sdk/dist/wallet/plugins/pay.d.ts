@@ -59,9 +59,10 @@ export declare class PayPluginSDK extends BaseSDK<PayPluginClient> {
     pay(args: PayArgs): PluginSDKReturn;
 }
 /**
- * Which policy body a PayPlugin deployment reads. `merkle`: the roots of a receivers tree and an
- * assets tree, any size, with a proof per payment. `list`: the earlier format, up to 8 receivers and
- * 8 assets listed in the policy itself. Read it with `readPayPolicyFormat`.
+ * Which policy bodies a PayPlugin deployment reads. `merkle`: a list held in the policy while it fits
+ * (PAY_LIST_POLICY_MAX_BYTES, about 30 receivers), or the roots of a receivers tree and an assets
+ * tree, any size, with a proof per payment. `list`: an earlier deployment, up to 8 receivers and 8
+ * assets listed in the policy itself. Read it with `readPayPolicyFormat`.
  */
 export type PayPolicyFormat = "merkle" | "list";
 /** First byte of a merkle policy body. */
@@ -182,11 +183,26 @@ export declare function fetchPayLimitsDocument(uri: string, options?: {
     assets: bigint[];
 }>;
 /**
- * Encode a PayPlugin policy body for `MetaPluginSDK.configurePolicy`, in the format the plugin
- * reads (see `readPayPolicyFormat`). `merkle` (the default) takes any number of receivers and assets;
- * `list` takes 1 to 8 of each.
+ * The most bytes a list policy may hold on a deployment that reads merkle policies too: Meta's inline
+ * read (1024) less the policy's 8-byte header. A list costs 8 bytes plus 32 per receiver and 8 per
+ * asset, so about 30 receivers.
  */
-export declare function encodePayPolicy(limits: PayLimits, format?: PayPolicyFormat): Uint8Array;
+export declare const PAY_LIST_POLICY_MAX_BYTES = 1016;
+/** The bytes the list policy for `limits` takes. */
+export declare function payListPolicyBytes(limits: PayLimits): number;
+/**
+ * Whether `limits` need merkle trees on a PayPlugin deployment of `format`: only when the lists are too
+ * long to hold in the policy itself. Trees mean publishing the lists (`payLimitsDocument`) and paying
+ * with proofs; a list needs neither.
+ */
+export declare function payPolicyNeedsTrees(limits: PayLimits, format?: PayPolicyFormat): boolean;
+/**
+ * Encode a PayPlugin policy body for `MetaPluginSDK.configurePolicy`, in a format the plugin reads
+ * (see `readPayPolicyFormat`): the lists themselves while they fit, otherwise (on a `merkle`
+ * deployment) the roots of their trees. A `list` deployment takes 1 to 8 of each. Pass the published
+ * lists' URI as `listUri` when trees are used (see `payPolicyNeedsTrees`).
+ */
+export declare function encodePayPolicy(limits: PayLimits, format?: PayPolicyFormat, listUri?: string): Uint8Array;
 /** A decoded policy body: merkle roots, or an earlier deployment's lists. */
 export type DecodedPayPolicy = {
     format: "merkle";
@@ -202,10 +218,10 @@ export declare function decodePayPolicy(body: Uint8Array): DecodedPayPolicy;
 /** True when `body` limits a grant to exactly `limits`, in either format. */
 export declare function payPolicyMatches(body: Uint8Array, limits: PayLimits): boolean;
 /**
- * The earlier list format, for PayPlugin deployments without `policy_format`: both lists sorted,
- * without repeats, 1 to 8 entries each.
+ * A list policy: both lists sorted, without repeats, at least one entry each. A `merkle` deployment
+ * takes up to PAY_LIST_POLICY_MAX_BYTES; an earlier `list` one (no `policy_format`), 8 of each.
  */
-export declare function encodeListPayPolicy(policy: PayLimits): Uint8Array;
+export declare function encodeListPayPolicy(policy: PayLimits, format?: PayPolicyFormat): Uint8Array;
 export declare function decodeListPayPolicy(body: Uint8Array): {
     recipients: string[];
     assets: bigint[];

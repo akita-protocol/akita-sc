@@ -20,7 +20,7 @@ import path from 'path'
 import algosdk, { ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import type { SDKClient } from 'akita-sdk'
 import { ProposalAction, ProposalActionEnum } from 'akita-sdk/dao'
-import { CallerType, decodePayPolicy, encodePayPolicy, MetaPluginSDK, PayLimitTrees, payPolicyMatches, readPayPolicyFormat, type DecodedPayPolicy, type PayPluginSDK } from 'akita-sdk/wallet'
+import { CallerType, decodePayPolicy, encodePayPolicy, MetaPluginSDK, payPolicyMatches, payPolicyNeedsTrees, readPayPolicyFormat, type DecodedPayPolicy, type PayPluginSDK } from 'akita-sdk/wallet'
 import type { ScriptContext } from '../script-base'
 import { proposeAndExecute } from '../utils'
 import { bootstrapWallet, clearUsedKey, fundWallet, fundWalletAdmin } from './dao-escrow-steps'
@@ -277,10 +277,12 @@ export async function installPayPolicyGrant(ctx: ScriptContext, options: { escro
   const format = await readPayPolicyFormat(ctx.algorand, plugin)
   if (format === 'list' && (assets.length < 1 || assets.length > 8)) throw new Error(`A pay policy lists 1 to 8 assets, and this one would list ${assets.length} (${assets.join(', ')}); choose them with --assets`)
   if (assets.length < 1) throw new Error('A pay policy needs at least one asset')
-  // A merkle policy can name where its lists are published: anyone triggering a payment needs them
-  // to prove the asset when the policy lists more than one.
-  const body = format === 'merkle' ? PayLimitTrees.of({ recipients: [recipient], assets }).policy(options.listUri) : encodePayPolicy({ recipients: [recipient], assets }, format)
-  if (format === 'merkle' && assets.length > 1 && !options.listUri) log(`  Note: no --list-uri; callers need the asset list (${assets.join(', ')}) to make proofs. Publish payLimitsDocument() of it and pass its ipfs:// URI`)
+  // The lists are held in the policy while they fit; only longer ones become merkle trees, which name
+  // where the lists are published so callers can make proofs.
+  const limits = { recipients: [recipient], assets }
+  const trees = payPolicyNeedsTrees(limits, format)
+  const body = encodePayPolicy(limits, format, options.listUri)
+  if (trees && assets.length > 1 && !options.listUri) log(`  Note: no --list-uri; callers need the asset list (${assets.join(', ')}) to make proofs. Publish payLimitsDocument() of it and pass its ipfs:// URI`)
 
   const client = createPluginClient('payPlugin', ctx, plugin, sender) as unknown as PayPluginSDK
   const paySelectors = client.pay()().selectors.map(hex)

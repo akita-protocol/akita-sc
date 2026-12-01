@@ -11,6 +11,9 @@ import {
   payLimitsDocumentUrls,
   encodeListPayPolicy,
   encodePayPolicy,
+  PAY_LIST_POLICY_MAX_BYTES,
+  payListPolicyBytes,
+  payPolicyNeedsTrees,
   PayLimitTree,
   PayLimitTrees,
   payAssetValue,
@@ -82,22 +85,32 @@ describe('Pay limit trees', () => {
 })
 
 describe('Pay policy bodies', () => {
-  test('encode merkle roots by default, and decode either format', () => {
-    const recipients = addresses(40)
-    const limits = { recipients, assets: [0n, 5n] }
-    const body = encodePayPolicy(limits)
-    expect(body.length).toBe(65)
-    const decoded = decodePayPolicy(body)
-    expect(decoded.format).toBe('merkle')
-    expect(payPolicyMatches(body, limits)).toBe(true)
-    expect(payPolicyMatches(body, { recipients: recipients.slice(1), assets: [0n, 5n] })).toBe(false)
+  test('hold the lists in the policy while they fit, and use trees past that', () => {
+    // 31 receivers and 2 assets fill the list policy exactly.
+    const recipients = addresses(31)
+    const fits = { recipients, assets: [0n, 5n] }
+    expect(payListPolicyBytes(fits)).toBe(PAY_LIST_POLICY_MAX_BYTES)
+    expect(payPolicyNeedsTrees(fits)).toBe(false)
+    const list = encodePayPolicy(fits)
+    expect(list).toEqual(encodeListPayPolicy(fits, 'merkle'))
+    expect(decodePayPolicy(list)).toMatchObject({ format: 'list', assets: [0n, 5n] })
+    expect(payPolicyMatches(list, { recipients: [...recipients].reverse(), assets: [5n, 0n, 5n] })).toBe(true)
 
-    const list = encodeListPayPolicy({ recipients: recipients.slice(0, 2), assets: [0n] })
-    expect(encodePayPolicy({ recipients: recipients.slice(0, 2), assets: [0n] }, 'list')).toEqual(list)
-    const legacy = decodePayPolicy(list)
-    expect(legacy.format).toBe('list')
-    expect(payPolicyMatches(list, { recipients: recipients.slice(0, 2).reverse(), assets: [0n] })).toBe(true)
-    expect(() => encodeListPayPolicy({ recipients: addresses(9), assets: [0n] })).toThrow(/1 to 8/)
+    const longer = { recipients: [...recipients, ...addresses(9)], assets: [0n, 5n] }
+    expect(payPolicyNeedsTrees(longer)).toBe(true)
+    const body = encodePayPolicy(longer, 'merkle', 'ipfs://bafy/pay-limits.json')
+    expect(decodePayPolicy(body)).toMatchObject({ format: 'merkle', listUri: 'ipfs://bafy/pay-limits.json' })
+    expect(payPolicyMatches(body, longer)).toBe(true)
+    expect(payPolicyMatches(body, fits)).toBe(false)
+    expect(() => encodeListPayPolicy(longer, 'merkle')).toThrow(/use merkle trees/)
+  })
+
+  test('cap a deployment that reads only lists at 8 of each', () => {
+    const recipients = addresses(9)
+    expect(payPolicyNeedsTrees({ recipients, assets: [0n] }, 'list')).toBe(false)
+    expect(encodePayPolicy({ recipients: recipients.slice(0, 2), assets: [0n] }, 'list')).toEqual(encodeListPayPolicy({ recipients: recipients.slice(0, 2), assets: [0n] }))
+    expect(() => encodePayPolicy({ recipients, assets: [0n] }, 'list')).toThrow(/1 to 8/)
+    expect(() => encodeListPayPolicy({ recipients: [], assets: [0n] }, 'merkle')).toThrow(/at least one recipient/)
   })
 })
 

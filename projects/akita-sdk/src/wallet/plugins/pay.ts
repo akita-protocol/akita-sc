@@ -147,9 +147,10 @@ export class PayPluginSDK extends BaseSDK<PayPluginClient> {
 // POLICIES -------------------------------------------------------------------------------------
 
 /**
- * Which policy body a PayPlugin deployment reads. `merkle`: the roots of a receivers tree and an
- * assets tree, any size, with a proof per payment. `list`: the earlier format, up to 8 receivers and
- * 8 assets listed in the policy itself. Read it with `readPayPolicyFormat`.
+ * Which policy bodies a PayPlugin deployment reads. `merkle`: a list held in the policy while it fits
+ * (PAY_LIST_POLICY_MAX_BYTES, about 30 receivers), or the roots of a receivers tree and an assets
+ * tree, any size, with a proof per payment. `list`: an earlier deployment, up to 8 receivers and 8
+ * assets listed in the policy itself. Read it with `readPayPolicyFormat`.
  */
 export type PayPolicyFormat = "merkle" | "list";
 
@@ -454,12 +455,36 @@ export async function fetchPayLimitsDocument(
 }
 
 /**
- * Encode a PayPlugin policy body for `MetaPluginSDK.configurePolicy`, in the format the plugin
- * reads (see `readPayPolicyFormat`). `merkle` (the default) takes any number of receivers and assets;
- * `list` takes 1 to 8 of each.
+ * The most bytes a list policy may hold on a deployment that reads merkle policies too: Meta's inline
+ * read (1024) less the policy's 8-byte header. A list costs 8 bytes plus 32 per receiver and 8 per
+ * asset, so about 30 receivers.
  */
-export function encodePayPolicy(limits: PayLimits, format: PayPolicyFormat = "merkle"): Uint8Array {
-  return format === "merkle" ? PayLimitTrees.of(limits).policy() : encodeListPayPolicy(limits);
+export const PAY_LIST_POLICY_MAX_BYTES = 1016;
+
+/** The bytes the list policy for `limits` takes. */
+export function payListPolicyBytes(limits: PayLimits): number {
+  const recipients = new Set(limits.recipients.map((r) => r.toString())).size;
+  const assets = new Set(limits.assets.map((a) => BigInt(a))).size;
+  return 8 + 32 * recipients + 8 * assets;
+}
+
+/**
+ * Whether `limits` need merkle trees on a PayPlugin deployment of `format`: only when the lists are too
+ * long to hold in the policy itself. Trees mean publishing the lists (`payLimitsDocument`) and paying
+ * with proofs; a list needs neither.
+ */
+export function payPolicyNeedsTrees(limits: PayLimits, format: PayPolicyFormat = "merkle"): boolean {
+  return format === "merkle" && payListPolicyBytes(limits) > PAY_LIST_POLICY_MAX_BYTES;
+}
+
+/**
+ * Encode a PayPlugin policy body for `MetaPluginSDK.configurePolicy`, in a format the plugin reads
+ * (see `readPayPolicyFormat`): the lists themselves while they fit, otherwise (on a `merkle`
+ * deployment) the roots of their trees. A `list` deployment takes 1 to 8 of each. Pass the published
+ * lists' URI as `listUri` when trees are used (see `payPolicyNeedsTrees`).
+ */
+export function encodePayPolicy(limits: PayLimits, format: PayPolicyFormat = "merkle", listUri?: string): Uint8Array {
+  return payPolicyNeedsTrees(limits, format) ? PayLimitTrees.of(limits).policy(listUri) : encodeListPayPolicy(limits, format);
 }
 
 /** A decoded policy body: merkle roots, or an earlier deployment's lists. */
@@ -491,18 +516,24 @@ export function payPolicyMatches(body: Uint8Array, limits: PayLimits): boolean {
 const payListPolicyType = ABIType.from("(address[],uint64[])");
 
 /**
- * The earlier list format, for PayPlugin deployments without `policy_format`: both lists sorted,
- * without repeats, 1 to 8 entries each.
+ * A list policy: both lists sorted, without repeats, at least one entry each. A `merkle` deployment
+ * takes up to PAY_LIST_POLICY_MAX_BYTES; an earlier `list` one (no `policy_format`), 8 of each.
  */
-export function encodeListPayPolicy(policy: PayLimits): Uint8Array {
+export function encodeListPayPolicy(policy: PayLimits, format: PayPolicyFormat = "list"): Uint8Array {
   const recipients = [...new Set(policy.recipients.map((r) => r.toString()))]
     .map((r) => Address.fromString(r))
     .sort((a, b) => compareBytes(a.publicKey, b.publicKey))
     .map((a) => a.toString());
   const assets = [...new Set(policy.assets.map((a) => BigInt(a)))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-  if (recipients.length < 1 || recipients.length > 8) throw new Error("A list pay policy lists 1 to 8 recipients");
-  if (assets.length < 1 || assets.length > 8) throw new Error("A list pay policy lists 1 to 8 assets");
-  return payListPolicyType.encode([recipients, assets]);
+  if (recipients.length < 1) throw new Error("A pay policy lists at least one recipient");
+  if (assets.length < 1) throw new Error("A pay policy lists at least one asset");
+  if (format === "list") {
+    if (recipients.length > 8) throw new Error("A list pay policy lists 1 to 8 recipients");
+    if (assets.length > 8) throw new Error("A list pay policy lists 1 to 8 assets");
+  }
+  const body = payListPolicyType.encode([recipients, assets]);
+  if (body.length > PAY_LIST_POLICY_MAX_BYTES) throw new Error(`A list pay policy holds at most ${PAY_LIST_POLICY_MAX_BYTES} bytes; use merkle trees`);
+  return body;
 }
 
 export function decodeListPayPolicy(body: Uint8Array): { recipients: string[]; assets: bigint[] } {

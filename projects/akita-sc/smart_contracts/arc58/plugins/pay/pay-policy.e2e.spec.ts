@@ -1,14 +1,14 @@
 /**
- * PayPlugin grant policies on LocalNet: a grant with a policy pays only the receivers and assets in
- * its merkle trees, proved per payment; a grant without one pays as before; admin executions are never
- * limited.
+ * PayPlugin grant policies on LocalNet: a grant with a policy pays only the receivers and assets it
+ * lists (short lists, held in the policy) or that are in its merkle trees (any size, proved per
+ * payment); a grant without one pays as before; admin executions are never limited.
  */
 import { Config, microAlgo } from '@algorandfoundation/algokit-utils'
 import { algorandFixture } from '@algorandfoundation/algokit-utils/testing'
 import { randomBytes } from 'node:crypto'
-import { Address, ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
+import { ABIType, Address, ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import { beforeAll, beforeEach, describe, expect, test } from 'vitest'
-import { CallerType, newWallet, PayPluginSDK, WalletFactorySDK, WalletSDK, encodeMerklePayPolicy, encodePayPolicy, decodePayPolicy, PayLimitTrees, payLimitsDocument, payPolicyMatches, readPayPolicyFormat } from 'akita-sdk/wallet'
+import { CallerType, newWallet, PayPluginSDK, WalletFactorySDK, WalletSDK, encodeMerklePayPolicy, encodePayPolicy, decodePayPolicy, PAY_LIST_POLICY_MAX_BYTES, payPolicyNeedsTrees, PayLimitTrees, payLimitsDocument, payPolicyMatches, readPayPolicyFormat } from 'akita-sdk/wallet'
 import { MetaFactory, MetaSDK, SchemaPart } from '../../../../../akita-sdk/src/meta'
 import { MetaPluginSDK, newMetaPlugin } from '../../../../../akita-sdk/src/wallet/plugins/meta'
 import { deployAbstractedAccountFactory } from '../../../../tests/fixtures/abstracted-account'
@@ -95,7 +95,7 @@ describe('PayPlugin grant policies (LocalNet)', () => {
     expect(await balance(receiver)).toBe(before + 1_000n)
   })
 
-  test('this deployment reads merkle policies', async () => {
+  test('this deployment reads list and merkle policies', async () => {
     expect(await readPayPolicyFormat(fixture.algorand, pay.appId)).toBe('merkle')
   })
 
@@ -198,12 +198,38 @@ describe('PayPlugin grant policies (LocalNet)', () => {
     })).rejects.toThrow(errPayProofCount)
   })
 
+  test('a list that fits is held in the policy itself, and plain pay checks it', async () => {
+    const billing = await account()
+    const revenue = (await account()).addr.toString()
+    const other = (await account()).addr.toString()
+    await wallet.addPlugin({ client: pay, callerType: CallerType.Other, caller: billing.addr.toString() })
+    // The largest list that fits: 31 receivers and 2 assets, exactly PAY_LIST_POLICY_MAX_BYTES.
+    const limits = { recipients: [...filler(30), revenue], assets: [0n, asset] }
+    expect(payPolicyNeedsTrees(limits)).toBe(false)
+    const body = encodePayPolicy(limits)
+    expect(body.length).toBe(PAY_LIST_POLICY_MAX_BYTES)
+    expect(decodePayPolicy(body).format).toBe('list')
+    await configure(billing.addr.toString(), body)
+    expect(payPolicyMatches((await writer.getPolicy({ wallet: wallet.appId, plugin: pay.appId, caller: billing.addr.toString() })).body, limits)).toBe(true)
+    // No list to fetch and no proofs to make: the SDK resolves no trees, and pay is checked against the list.
+    expect(await pay.resolveLimits({ wallet: wallet.appId, caller: billing.addr.toString() })).toBeUndefined()
+    const before = await balance(revenue)
+    await payAs(billing, revenue, 1_000n)
+    expect(await balance(revenue)).toBe(before + 1_000n)
+    await expect(payAs(billing, other, 1_000n)).rejects.toThrow(errPayRecipient)
+    const unlisted = (await fixture.algorand.send.assetCreate({ sender: owner, total: 10n, decimals: 0 })).assetId
+    await expect(payAs(billing, revenue, 1n, unlisted)).rejects.toThrow(errPayAsset)
+    // One more entry and the lists become trees.
+    expect(payPolicyNeedsTrees({ ...limits, assets: [...limits.assets, 7n] })).toBe(true)
+    expect(decodePayPolicy(encodePayPolicy({ ...limits, assets: [...limits.assets, 7n] })).format).toBe('merkle')
+  })
+
   test('one-entry trees need no proofs, so plain pay works', async () => {
     const billing = await account()
     const revenue = (await account()).addr.toString()
     const other = (await account()).addr.toString()
     await wallet.addPlugin({ client: pay, callerType: CallerType.Other, caller: billing.addr.toString() })
-    await configure(billing.addr.toString(), encodePayPolicy({ recipients: [revenue], assets: [0n] }))
+    await configure(billing.addr.toString(), PayLimitTrees.of({ recipients: [revenue], assets: [0n] }).policy())
     const before = await balance(revenue)
     await payAs(billing, revenue, 1_000n)
     expect(await balance(revenue)).toBe(before + 1_000n)
@@ -259,10 +285,21 @@ describe('PayPlugin grant policies (LocalNet)', () => {
     // A list URI may follow the roots, up to 256 bytes.
     await expect(configure(caller, new Uint8Array([...good, ...new Uint8Array(257).fill(97)]))).rejects.toThrow(errPayPolicyEncoding)
     await expect(configure(caller, new Uint8Array([2, ...good.slice(1)]))).rejects.toThrow(errPayPolicyEncoding)
-    // The earlier list format is not read by this deployment.
-    await expect(configure(caller, encodePayPolicy({ recipients: [caller], assets: [0n] }, 'list'))).rejects.toThrow(errPayPolicyEncoding)
+    // A list must be canonical, sorted, not empty, and fit in one Meta read.
+    const list = ABIType.from('(address[],uint64[])')
+    const [low, high] = [new Address(new Uint8Array(32).fill(1)).toString(), new Address(new Uint8Array(32).fill(2)).toString()]
+    await expect(configure(caller, list.encode([[high, low], [0n]]))).rejects.toThrow(errPayPolicyRecipients)
+    await expect(configure(caller, list.encode([[low], [5n, 0n]]))).rejects.toThrow(errPayPolicyAssets)
+    await expect(configure(caller, list.encode([[], [0n]]))).rejects.toThrow(errPayPolicyRecipients)
+    await expect(configure(caller, list.encode([[low], []]))).rejects.toThrow(errPayPolicyAssets)
+    await expect(configure(caller, new Uint8Array([...list.encode([[low], [0n]]), 0]))).rejects.toThrow(errPayPolicyEncoding)
+    const tooLong = list.encode([filler(31).sort((a, b) => Buffer.compare(Address.fromString(a).publicKey, Address.fromString(b).publicKey)), [0n, 1n, 2n]])
+    expect(tooLong.length).toBe(PAY_LIST_POLICY_MAX_BYTES + 8)
+    await expect(configure(caller, tooLong)).rejects.toThrow(errPayPolicyEncoding)
+    await configure(caller, list.encode([[low, high], [0n, 5n]]), 0n)
+    const { revision } = await writer.getPolicy({ wallet: wallet.appId, plugin: pay.appId, caller })
     await expect(configure(caller, encodeMerklePayPolicy({ recipients: zero, assets: root }))).rejects.toThrow(errPayPolicyRecipients)
     await expect(configure(caller, encodeMerklePayPolicy({ recipients: root, assets: zero }))).rejects.toThrow(errPayPolicyAssets)
-    await configure(caller, good)
+    await configure(caller, good, revision)
   })
 })
