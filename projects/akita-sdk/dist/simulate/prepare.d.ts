@@ -54,5 +54,21 @@ export interface SendGroupResult {
 }
 /** Prepare native algosdk transactions, retaining shared signer identities. */
 export declare function prepareGroup(composer: TransactionComposer, overrides?: ForceOptions): Promise<PreparedGroup>;
+/**
+ * Waits for a sent transaction to confirm, a block at a time.
+ *
+ * AlgoKit's `waitForConfirmation` counts every failed lookup as a round without waiting for one. A
+ * load-balanced algod (Nodely/Algonode) often answers "not found" for a transaction another of its
+ * nodes just accepted, so ten fast misses end the wait in under a second, and a transaction that
+ * confirms a round or two later is reported as never confirmed. Here only blocks count: a miss or a
+ * transient error waits for the next block like any other pending answer.
+ *
+ * Stops with an error once the pool reports the transaction rejected, once `waitRounds` blocks have
+ * passed, or once the chain is past `lastValid`, when the transaction can no longer confirm.
+ */
+export declare function waitForGroupConfirmation(algod: AlgodClient, txId: string, { waitRounds, lastValid }?: {
+    waitRounds?: number;
+    lastValid?: bigint;
+}): Promise<PendingTransactionResponse>;
 export declare function sendPrepared(prepared: PreparedGroup, algod: AlgodClient, waitRounds?: number): Promise<SendGroupResult>;
 export {};

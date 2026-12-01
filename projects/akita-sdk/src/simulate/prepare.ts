@@ -2,7 +2,6 @@ import algosdk, { type modelsv2 } from 'algosdk';
 import type { AlgoAmount } from '@algorandfoundation/algokit-utils/types/amount';
 import type { TransactionComposer } from '@algorandfoundation/algokit-utils/types/composer';
 import { AppManager } from '@algorandfoundation/algokit-utils/types/app-manager';
-import { waitForConfirmation } from '@algorandfoundation/algokit-utils';
 import { encodeLease } from '@algorandfoundation/algokit-utils';
 import type { ABIReturn } from '@algorandfoundation/algokit-utils/types/app';
 import { buildAccessListGroup } from './access-list';
@@ -89,6 +88,55 @@ export async function prepareGroup(composer: TransactionComposer, overrides: For
   return { transactions, signers: built.transactions.map(({ signer }) => signer), groupId: Buffer.from(transactions[0].group!).toString('base64'), methodCalls: built.methodCalls, simulateResponse: built.simulateResponse };
 }
 
+/**
+ * Waits for a sent transaction to confirm, a block at a time.
+ *
+ * AlgoKit's `waitForConfirmation` counts every failed lookup as a round without waiting for one. A
+ * load-balanced algod (Nodely/Algonode) often answers "not found" for a transaction another of its
+ * nodes just accepted, so ten fast misses end the wait in under a second, and a transaction that
+ * confirms a round or two later is reported as never confirmed. Here only blocks count: a miss or a
+ * transient error waits for the next block like any other pending answer.
+ *
+ * Stops with an error once the pool reports the transaction rejected, once `waitRounds` blocks have
+ * passed, or once the chain is past `lastValid`, when the transaction can no longer confirm.
+ */
+export async function waitForGroupConfirmation(
+  algod: AlgodClient,
+  txId: string,
+  { waitRounds = 10, lastValid }: { waitRounds?: number; lastValid?: bigint } = {},
+): Promise<PendingTransactionResponse> {
+  const start = BigInt((await algod.status().do()).lastRound);
+  let round = start;
+  for (;;) {
+    let pending: PendingTransactionResponse | undefined;
+    try {
+      pending = await algod.pendingTransactionInformation(txId).do();
+    } catch {
+      // Not (yet) known to the node that answered, or a transient error: wait for the next block.
+    }
+    if (pending?.confirmedRound && pending.confirmedRound > 0n) return pending;
+    if (pending?.poolError) throw new Error(`Transaction ${txId} was rejected; pool error: ${pending.poolError}`);
+    // One block past `lastValid` before giving up, in case the node that answered is a block behind.
+    if (lastValid !== undefined && round > lastValid + 1n) {
+      throw new Error(`Transaction ${txId} expired at round ${lastValid} without confirming`);
+    }
+    if (round - start >= BigInt(waitRounds)) {
+      throw new Error(
+        lastValid !== undefined
+          ? `Transaction ${txId} not confirmed after ${waitRounds} rounds; it can still confirm until round ${lastValid}`
+          : `Transaction ${txId} not confirmed after ${waitRounds} rounds`,
+      );
+    }
+    const status = await algod
+      .statusAfterBlock(Number(round))
+      .do()
+      // A dropped long poll is not a missed block: read where the chain is and look again.
+      .catch(() => algod.status().do());
+    const next = BigInt(status.lastRound);
+    round = next > round ? next : round + 1n;
+  }
+}
+
 export async function sendPrepared(
   prepared: PreparedGroup,
   algod: AlgodClient,
@@ -119,11 +167,10 @@ export async function sendPrepared(
   }
   await algod.sendRawTransaction(signedTxns).do();
 
-  const firstConfirmation = await waitForConfirmation(
-    txIds[0],
+  const firstConfirmation = await waitForGroupConfirmation(algod, txIds[0], {
     waitRounds,
-    algod
-  );
+    lastValid: prepared.transactions[0].lastValid,
+  });
   const confirmations: PendingTransactionResponse[] = [firstConfirmation];
   for (let i = 1; i < txIds.length; i++) {
     confirmations.push(await algod.pendingTransactionInformation(txIds[i]).do());
