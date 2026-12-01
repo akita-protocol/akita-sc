@@ -47,7 +47,7 @@ var _chunkEJIPNGIHjs = require('./chunk-EJIPNGIH.js');
 
 
 
-var _chunkVAC3L4E5js = require('./chunk-VAC3L4E5.js');
+var _chunkJT7VEKRJjs = require('./chunk-JT7VEKRJ.js');
 
 
 var _chunkQLDQLBXHjs = require('./chunk-QLDQLBXH.js');
@@ -3751,6 +3751,8 @@ var RegisterEscrowFeeAmount = 2000n;
 var RemoveAllowancesPerCall = 6;
 var ReclaimsPerCall = 4;
 var MaxGroupSize = 16;
+var OptInsPerCall = 4;
+var AssetOptInMinBalance = 100000n;
 function deleteEscrowExtraFee(mintedEscrow, hasExternalControlledAddress, registered = true) {
   if (!mintedEscrow) {
     return 1000n + controlledMbrFee(hasExternalControlledAddress);
@@ -4089,7 +4091,7 @@ var WalletGroupComposer = (_class4 = class {
             ...sendParams,
             args: {
               escrow,
-              allowances: _chunkVAC3L4E5js.AllowancesToTuple.call(void 0, dedupedAllowances)
+              allowances: _chunkJT7VEKRJjs.AllowancesToTuple.call(void 0, dedupedAllowances)
             },
             // its own MBR payment from an external controlled address
             extraFee: _algokitutils.microAlgo.call(void 0, controlledMbrFee(hasExternalControlledAddress))
@@ -4236,7 +4238,7 @@ var WalletGroupComposer = (_class4 = class {
     this.resolvers.push(async () => {
       this.group.arc58AddAllowances({
         ...this.getSendParams({ sender, signer }),
-        args: { escrow, allowances: _chunkVAC3L4E5js.AllowancesToTuple.call(void 0, allowances) },
+        args: { escrow, allowances: _chunkJT7VEKRJjs.AllowancesToTuple.call(void 0, allowances) },
         extraFee: await this.wallet.controlledMbrExtraFee()
       });
     });
@@ -4271,7 +4273,7 @@ var WalletGroupComposer = (_class4 = class {
     const MAX_SIM_FEE = _algokitutils.microAlgo.call(void 0, BigInt(suggestedParams.minFee) * 272n);
     const composer = await this.group.composer();
     const internalTxns = composer.txns;
-    _chunkVAC3L4E5js.applyDefaultAppCallMaxFees.call(void 0, internalTxns, MAX_SIM_FEE);
+    _chunkJT7VEKRJjs.applyDefaultAppCallMaxFees.call(void 0, internalTxns, MAX_SIM_FEE);
     const result = await composer.send({
       ...params,
       populateAppCallResources: _nullishCoalesce((params == null ? void 0 : params.populateAppCallResources), () => ( true)),
@@ -6152,7 +6154,7 @@ var OptInPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, assets } = args;
@@ -6566,7 +6568,7 @@ var SelfOptInPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, assets } = args;
@@ -6593,7 +6595,7 @@ var SelfOptInPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -7152,7 +7154,7 @@ var WelcomePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
     return () => ({
       appId: this.appId,
       selectors: [this.client.appClient.getABIMethod(method).getSelector()],
-      getTxns: _chunkVAC3L4E5js.getTxns
+      getTxns: _chunkJT7VEKRJjs.getTxns
     });
   }
   async feeLimit() {
@@ -8449,7 +8451,7 @@ var SocialClaimSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   // fee-pooled; give every app call without a ceiling the same one wallet.usePlugin would.
   async capPluginFees(composer) {
     const { minFee } = await this.algorand.getSuggestedParams();
-    _chunkVAC3L4E5js.applyDefaultAppCallMaxFees.call(void 0, 
+    _chunkJT7VEKRJjs.applyDefaultAppCallMaxFees.call(void 0, 
       composer.txns,
       _algokitutils.microAlgo.call(void 0, BigInt(minFee) * 16n)
     );
@@ -9615,7 +9617,7 @@ var MetaPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   }
   addRoot(args) {
     const selectors = [this.client.appClient.getABIMethod("addRoot").getSelector()];
-    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     const sendParams = this.getRequiredSendParams(args);
     return () => ({
       appId: this.appId,
@@ -9633,7 +9635,7 @@ var MetaPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   }
   updateRoot(args) {
     const selectors = [this.client.appClient.getABIMethod("updateRoot").getSelector()];
-    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     const sendParams = this.getRequiredSendParams(args);
     return () => ({
       appId: this.appId,
@@ -9651,7 +9653,7 @@ var MetaPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   }
   deleteRoot(args) {
     const selectors = [this.client.appClient.getABIMethod("deleteRoot").getSelector()];
-    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     const sendParams = this.getRequiredSendParams(args);
     return () => ({
       appId: this.appId,
@@ -9669,7 +9671,7 @@ var MetaPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   }
   addData(args) {
     const selectors = [this.client.appClient.getABIMethod("addData").getSelector()];
-    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     const sendParams = this.getRequiredSendParams(args);
     return () => ({
       appId: this.appId,
@@ -9687,7 +9689,7 @@ var MetaPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   }
   deleteData(args) {
     const selectors = [this.client.appClient.getABIMethod("deleteData").getSelector()];
-    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     const sendParams = this.getRequiredSendParams(args);
     return () => ({
       appId: this.appId,
@@ -9705,7 +9707,7 @@ var MetaPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   }
   addType(args) {
     const selectors = [this.client.appClient.getABIMethod("addType").getSelector()];
-    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     const sendParams = this.getRequiredSendParams(args);
     return () => ({
       appId: this.appId,
@@ -9743,7 +9745,7 @@ var MetaPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   }
   pluginCall(method, args) {
     const selectors = [this.client.appClient.getABIMethod(method).getSelector()];
-    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+    if (args === void 0) return () => ({ appId: this.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     _chunk3HNYNK4Yjs.validateMetadataRecordKey.call(void 0, _chunk3HNYNK4Yjs.metadataDataKey.call(void 0, args.namespace, args.key));
     if ("data" in args) _chunk3HNYNK4Yjs.validateMetadataValueSize.call(void 0, args.data.length, _chunk3HNYNK4Yjs.metadataPluginValueLimit.call(void 0, args.namespace, args.key));
     const sendParams = this.getRequiredSendParams(args);
@@ -10251,7 +10253,7 @@ var PayPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, payments } = args;
@@ -10765,7 +10767,7 @@ var AsaManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, assets } = args;
@@ -10809,7 +10811,7 @@ var AsaManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, assets } = args;
@@ -11828,7 +11830,7 @@ var UpdateAkitaDAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -11857,7 +11859,7 @@ var UpdateAkitaDAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: methodNames.map((methodName) => this.client.appClient.getABIMethod(methodName).getSelector()),
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, appId, version, data, clearProgram } = args;
@@ -11928,7 +11930,7 @@ var UpdateAkitaDAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, appId, newAkitaDaoAppId } = args;
@@ -11956,7 +11958,7 @@ var UpdateAkitaDAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, appId, newEscrow } = args;
@@ -11984,7 +11986,7 @@ var UpdateAkitaDAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, app, factoryAppId } = args;
@@ -12013,7 +12015,7 @@ var UpdateAkitaDAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: methodNames.map((methodName) => this.client.appClient.getABIMethod(methodName).getSelector()),
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, factoryAppId, version, data } = args;
@@ -13243,7 +13245,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, assets } = args;
@@ -13275,7 +13277,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, escrow, source, allocatable, optinAllowed, splits } = args;
@@ -13302,7 +13304,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, escrow, source, allocatable, optinAllowed, splitRef } = args;
@@ -13329,7 +13331,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, escrow, receiveEscrow, assets, splits, splitRef, useSplitRef } = args;
@@ -13353,7 +13355,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -13380,7 +13382,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, ids } = args;
@@ -13407,7 +13409,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, ids } = args;
@@ -13434,7 +13436,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, escrow, ids } = args;
@@ -13458,7 +13460,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, escrow, asset } = args;
@@ -13482,7 +13484,7 @@ var RevenueManagerPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, escrow, splits } = args;
@@ -14687,7 +14689,7 @@ var AuctionPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
     const appId = this.client.appId;
     const selectors = [this.client.appClient.getABIMethod(methodName).getSelector()];
     if (args === void 0) {
-      return (_spendingAddress) => ({ appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+      return (_spendingAddress) => ({ appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
     const sendParams = this.getRequiredSendParams({ sender, signer });
@@ -15565,7 +15567,7 @@ var DAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -15594,7 +15596,7 @@ var DAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -15621,7 +15623,7 @@ var DAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -15648,7 +15650,7 @@ var DAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -15675,7 +15677,7 @@ var DAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -15702,7 +15704,7 @@ var DAOPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: maybeRekeyBack, ...rest } = args;
@@ -16199,7 +16201,7 @@ var DualStakePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -16226,7 +16228,7 @@ var DualStakePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -16750,7 +16752,7 @@ var GatePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -18481,7 +18483,7 @@ var GuildPluginSDK = class _GuildPluginSDK extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack = true, ...methodArgs } = args;
@@ -19544,7 +19546,7 @@ var HaystackRouterPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -20390,7 +20392,7 @@ var HyperSwapPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -20417,7 +20419,7 @@ var HyperSwapPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -20446,7 +20448,7 @@ var HyperSwapPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -20473,7 +20475,7 @@ var HyperSwapPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -20500,7 +20502,7 @@ var HyperSwapPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -20527,7 +20529,7 @@ var HyperSwapPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -21301,7 +21303,7 @@ var MarketplacePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.listSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -21350,7 +21352,7 @@ var MarketplacePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -21376,7 +21378,7 @@ var MarketplacePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.purchaseSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -21413,7 +21415,7 @@ var MarketplacePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -21440,7 +21442,7 @@ var MarketplacePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23053,7 +23055,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const {
@@ -23094,7 +23096,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23121,7 +23123,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23154,7 +23156,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23213,7 +23215,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23240,7 +23242,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23267,7 +23269,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23294,7 +23296,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23321,7 +23323,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23348,7 +23350,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23375,7 +23377,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23402,7 +23404,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23429,7 +23431,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23456,7 +23458,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23483,7 +23485,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23510,7 +23512,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23537,7 +23539,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23564,7 +23566,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -23591,7 +23593,7 @@ var NFDPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (_spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -24220,7 +24222,7 @@ var PollPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -24247,7 +24249,7 @@ var PollPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -24274,7 +24276,7 @@ var PollPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -25524,7 +25526,7 @@ var RafflePluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
     const appId = this.client.appId;
     if (args === void 0) {
       const selectors2 = restrictTo.map((m) => this.client.appClient.getABIMethod(m).getSelector());
-      return (_spendingAddress) => ({ appId, selectors: selectors2, getTxns: _chunkVAC3L4E5js.getTxns });
+      return (_spendingAddress) => ({ appId, selectors: selectors2, getTxns: _chunkJT7VEKRJjs.getTxns });
     }
     const selectors = [this.client.appClient.getABIMethod(methodName).getSelector()];
     const paramsKey = _nullishCoalesce(PARAMS_KEY[methodName], () => ( methodName));
@@ -27044,7 +27046,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [selector(CREATE_DISBURSEMENT), selector(LEGACY_CREATE_DISBURSEMENT)],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, reclaimTo, ...rest } = args;
@@ -27076,7 +27078,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27106,7 +27108,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27135,7 +27137,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27164,7 +27166,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27194,7 +27196,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27224,7 +27226,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27266,7 +27268,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   walletCall(methodName, args) {
     const selectors = [this.client.appClient.getABIMethod(methodName).getSelector()];
     if (args === void 0) {
-      return () => ({ appId: this.client.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+      return () => ({ appId: this.client.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     }
     const sendParams = this.getRequiredSendParams({ sender: args.sender, signer: args.signer });
     return () => ({
@@ -27288,7 +27290,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27317,7 +27319,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27346,7 +27348,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -27381,7 +27383,7 @@ var RewardsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   inboxCall(methodName, args) {
     const selectors = [this.client.appClient.getABIMethod(methodName).getSelector()];
     if (args === void 0) {
-      return () => ({ appId: this.client.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+      return () => ({ appId: this.client.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     }
     const sendParams = this.getRequiredSendParams({ sender: args.sender, signer: args.signer });
     return () => ({
@@ -29496,7 +29498,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29523,7 +29525,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29550,7 +29552,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29577,7 +29579,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29604,7 +29606,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29631,7 +29633,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29658,7 +29660,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29685,7 +29687,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29712,7 +29714,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29739,7 +29741,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29766,7 +29768,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29793,7 +29795,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29820,7 +29822,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29847,7 +29849,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29874,7 +29876,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29901,7 +29903,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29928,7 +29930,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29955,7 +29957,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -29982,7 +29984,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30009,7 +30011,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30036,7 +30038,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30063,7 +30065,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30090,7 +30092,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30117,7 +30119,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30144,7 +30146,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30171,7 +30173,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30198,7 +30200,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30225,7 +30227,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30252,7 +30254,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -30280,7 +30282,7 @@ var SocialPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -31285,7 +31287,7 @@ var StakingPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -31312,7 +31314,7 @@ var StakingPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -31339,7 +31341,7 @@ var StakingPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, address, asset } = args;
@@ -31366,7 +31368,7 @@ var StakingPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, stakeKeys } = args;
@@ -31397,7 +31399,7 @@ var StakingPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, appStakeKeys } = args;
@@ -31429,7 +31431,7 @@ var StakingPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, asset, value } = args;
@@ -31478,7 +31480,7 @@ var StakingPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
   simpleHook(methodName, args, build) {
     const selectors = [this.client.appClient.getABIMethod(methodName).getSelector()];
     if (args === void 0) {
-      return (spendingAddress) => ({ appId: this.client.appId, selectors, getTxns: _chunkVAC3L4E5js.getTxns });
+      return (spendingAddress) => ({ appId: this.client.appId, selectors, getTxns: _chunkJT7VEKRJjs.getTxns });
     }
     return (spendingAddress) => ({
       appId: this.client.appId,
@@ -32225,7 +32227,7 @@ var StakingPoolPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -32252,7 +32254,7 @@ var StakingPoolPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -32279,7 +32281,7 @@ var StakingPoolPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -32306,7 +32308,7 @@ var StakingPoolPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -32333,7 +32335,7 @@ var StakingPoolPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -32360,7 +32362,7 @@ var StakingPoolPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -33993,7 +33995,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -34020,7 +34022,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -34046,7 +34048,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -34072,7 +34074,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -34123,7 +34125,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -34150,7 +34152,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -34178,7 +34180,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -34205,7 +34207,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -34232,7 +34234,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack: rekeyBackArg, ...rest } = args;
@@ -34299,7 +34301,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -34326,7 +34328,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -34353,7 +34355,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -34380,7 +34382,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -34407,7 +34409,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, asset = 0n, index = 0n, args: gateArgs = [], ...rest } = args;
@@ -34434,7 +34436,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, args: gateArgs = [], ...rest } = args;
@@ -34461,7 +34463,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, ...rest } = args;
@@ -34489,7 +34491,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack = true, ...rest } = args;
@@ -34513,7 +34515,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack = true, ...rest } = args;
@@ -34537,7 +34539,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return () => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, rekeyBack = true, ...rest } = args;
@@ -34561,7 +34563,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -34588,7 +34590,7 @@ var SubscriptionsPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer } = args;
@@ -35095,7 +35097,7 @@ var SunsetPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, appId, closeRemainderTo } = args;
@@ -35122,7 +35124,7 @@ var SunsetPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, appId, boxes } = args;
@@ -35149,7 +35151,7 @@ var SunsetPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, appId, closes } = args;
@@ -35179,7 +35181,7 @@ var SunsetPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
       return (spendingAddress) => ({
         appId: this.client.appId,
         selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
-        getTxns: _chunkVAC3L4E5js.getTxns
+        getTxns: _chunkJT7VEKRJjs.getTxns
       });
     }
     const { sender, signer, appId, assets } = args;
@@ -35207,10 +35209,10 @@ var SunsetPluginSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
 var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
   __init205() {this.pluginMapKeyGenerator = ({ plugin, caller = _algosdk.ALGORAND_ZERO_ADDRESS_STRING, escrow = "" }) => `${plugin}${caller}${escrow}`}
   __init206() {this.allowanceMapKeyGenerator = ({ asset, escrow }) => `${asset}${escrow}`}
-  __init207() {this.plugins = new (0, _chunkVAC3L4E5js.ValueMap)(this.pluginMapKeyGenerator)}
+  __init207() {this.plugins = new (0, _chunkJT7VEKRJjs.ValueMap)(this.pluginMapKeyGenerator)}
   __init208() {this.namedPlugins = /* @__PURE__ */ new Map()}
   __init209() {this.escrows = /* @__PURE__ */ new Map()}
-  __init210() {this.allowances = new (0, _chunkVAC3L4E5js.ValueMap)(this.allowanceMapKeyGenerator)}
+  __init210() {this.allowances = new (0, _chunkJT7VEKRJjs.ValueMap)(this.allowanceMapKeyGenerator)}
   __init211() {this.executions = /* @__PURE__ */ new Map()}
   
   constructor(params) {
@@ -35359,13 +35361,13 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
       let boxReferences = [];
       if (isFirstSegment) {
         if (lease !== "") {
-          boxReferences.push(_chunkVAC3L4E5js.executionBoxKey.call(void 0, lease));
+          boxReferences.push(_chunkJT7VEKRJjs.executionBoxKey.call(void 0, lease));
         }
         if (useExecutionKey) {
           if (!_chunkWXNDITZIjs.hasSenderSigner.call(void 0, sendParams)) {
             throw new Error("Sender and signer must be provided");
           }
-          boxReferences.push(_chunkVAC3L4E5js.domainBoxKey.call(void 0, sendParams.sender));
+          boxReferences.push(_chunkJT7VEKRJjs.domainBoxKey.call(void 0, sendParams.sender));
         }
       }
       if (name && segments.length === 1) {
@@ -35647,7 +35649,7 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
     if (consolidateFees || shouldInflate) {
       const composer = await group.composer();
       const internalTxns = composer.txns;
-      _chunkVAC3L4E5js.applyDefaultAppCallMaxFees.call(void 0, internalTxns, _algokitutils.microAlgo.call(void 0, MAX_SIM_FEE));
+      _chunkJT7VEKRJjs.applyDefaultAppCallMaxFees.call(void 0, internalTxns, _algokitutils.microAlgo.call(void 0, MAX_SIM_FEE));
       const prepared = await prepareGroup(composer);
       const totalFees = prepared.transactions.reduce(
         (acc, t) => acc + BigInt(_nullishCoalesce(t.fee, () => ( 0n))),
@@ -35798,7 +35800,7 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
         ...sendParams,
         args: {
           escrow,
-          allowances: _chunkVAC3L4E5js.AllowancesToTuple.call(void 0, allowances)
+          allowances: _chunkJT7VEKRJjs.AllowancesToTuple.call(void 0, allowances)
         },
         // its own MBR payment from an external controlled address
         extraFee: _algokitutils.microAlgo.call(void 0, controlledMbrFee(hasExternalControlledAddress))
@@ -35978,12 +35980,25 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
     if (frozen.length > 0) {
       blockers.push(`its holding of ${frozen.join(", ")} is frozen: closeFrozenToCreator gives a frozen holding back to the asset's creator`);
     }
+    let optIns = [];
+    let optInFunding = 0n;
     if (assets.length > 0 && controlledAddress !== void 0) {
       const receiver = await this.algorand.account.getInformation(controlledAddress);
       const receivable = new Set((_nullishCoalesce(receiver.assets, () => ( []))).map((holding) => holding.assetId));
-      const missing = assets.filter((asset) => !receivable.has(asset));
+      const missing = assets.filter((asset) => !receivable.has(asset) && !frozen.includes(asset));
       if (missing.length > 0) {
-        blockers.push(`the wallet's account is not opted in to ${missing.join(", ")}, which the escrow holds: opt it in first`);
+        const needed = AssetOptInMinBalance * BigInt(missing.length);
+        const spare = (info) => {
+          const amount = info.balance.microAlgo - info.minBalance.microAlgo;
+          return amount > 0n ? amount : 0n;
+        };
+        const shortfall = needed > spare(receiver) ? needed - spare(receiver) : 0n;
+        if (shortfall > spare(account)) {
+          blockers.push(`the wallet's account is not opted in to ${missing.join(", ")}, which the escrow holds, and needs ${shortfall - spare(account)} more microALGO to opt in: send it that much first`);
+        } else {
+          optIns = missing;
+          optInFunding = shortfall;
+        }
       }
     }
     let registered = false;
@@ -36007,8 +36022,10 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
       staleNames,
       allowances: Array.from(allowances.keys()).filter((key) => key.escrow === escrow).map((key) => key.asset),
       assets,
+      optIns,
+      optInFunding,
       blockers,
-      warnings: _chunkVAC3L4E5js.escrowDeleteWarnings.call(void 0, id, address)
+      warnings: _chunkJT7VEKRJjs.escrowDeleteWarnings.call(void 0, id, address)
     };
   }
   /**
@@ -36025,8 +36042,16 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
    * for its app and the wallet's own storage for it.
    *
    * A locked escrow is not touched unless `unlock` is set: the group then unlocks it first.
+   * When the escrow holds an asset the wallet's account is not opted in to (`optIns` in the plan),
+   * pass `optIn`: a plugin the wallet's account can use to opt itself in, such as the Self Opt In
+   * plugin. The same group then uses it before the close-outs, as an ordinary plugin use
+   * (`arc58_rekeyToPlugin`, the plugin's calls, `arc58_verifyAuthAddress`). When the wallet's account
+   * has too little ALGO to spare for the opt-ins, the escrow sends it the difference first
+   * (`optInFunding`). Without `optIn`, such an asset stands in the way.
+   *
    * It throws, sending nothing, when something stands in the way that the wallet cannot undo: the
-   * escrow is opted in to an app, or holds an asset the wallet's account cannot receive.
+   * escrow is opted in to an app, or holds an asset the wallet's account cannot opt in to here
+   * (no `optIn`, or neither the wallet's account nor the escrow has the ALGO for it).
    *
    * An escrow made before the wallet counted plugins and allowances is not checked by the wallet when
    * it is deleted. What this removes for such an escrow is what the chain listed when it was called.
@@ -36041,52 +36066,96 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
    *
    * @returns one entry for each group sent; the last holds the delete
    */
-  async deleteEscrow({ sender, signer, escrow, unlock = false }) {
+  async deleteEscrow({ sender, signer, escrow, unlock = false, optIn }) {
     const sendParams = this.getSendParams({ sender, signer });
     const hasExternalControlledAddress = await this.hasExternalControlledAddress();
     const mbrFee = _algokitutils.microAlgo.call(void 0, controlledMbrFee(hasExternalControlledAddress));
     const plan = await this.getEscrowTeardown(escrow);
-    _chunkVAC3L4E5js.assertEscrowCanBeDeleted.call(void 0, plan, unlock);
+    _chunkJT7VEKRJjs.assertEscrowCanBeDeleted.call(void 0, plan, unlock, optIn !== void 0);
     const calls = [];
+    const sizes = /* @__PURE__ */ new Map();
     if (plan.locked) {
-      calls.push((group) => group.arc58ToggleEscrowLock({ ...sendParams, args: { escrow } }));
+      calls.push([(group) => group.arc58ToggleEscrowLock({ ...sendParams, args: { escrow } })]);
     }
     for (const { plugin, caller, escrow: keyEscrow, names } of plan.plugins) {
       if (names.length === 0) {
-        calls.push((group) => group.arc58RemovePlugin({ ...sendParams, args: { plugin, caller, escrow: keyEscrow }, extraFee: mbrFee }));
+        calls.push([(group) => group.arc58RemovePlugin({ ...sendParams, args: { plugin, caller, escrow: keyEscrow }, extraFee: mbrFee })]);
       }
       for (const name of names) {
-        calls.push((group) => group.arc58RemoveNamedPlugin({ ...sendParams, args: { name }, extraFee: mbrFee }));
+        calls.push([(group) => group.arc58RemoveNamedPlugin({ ...sendParams, args: { name }, extraFee: mbrFee })]);
       }
     }
     for (const name of plan.staleNames) {
-      calls.push((group) => group.arc58RemoveNamedPlugin({ ...sendParams, args: { name }, extraFee: mbrFee }));
+      calls.push([(group) => group.arc58RemoveNamedPlugin({ ...sendParams, args: { name }, extraFee: mbrFee })]);
     }
     for (let i = 0; i < plan.allowances.length; i += RemoveAllowancesPerCall) {
       const assets = plan.allowances.slice(i, i + RemoveAllowancesPerCall);
-      calls.push((group) => group.arc58RemoveAllowances({ ...sendParams, args: { escrow, assets }, extraFee: mbrFee }));
+      calls.push([(group) => group.arc58RemoveAllowances({ ...sendParams, args: { escrow, assets }, extraFee: mbrFee })]);
+    }
+    if (plan.optIns.length > 0 && optIn !== void 0) {
+      const { unit, size } = await this.optInControlledCalls({ ...sendParams, escrow, optIn, assets: plan.optIns, funding: plan.optInFunding });
+      calls.push(unit);
+      sizes.set(unit, size);
     }
     for (let i = 0; i < plan.assets.length; i += ReclaimsPerCall) {
       const assets = plan.assets.slice(i, i + ReclaimsPerCall);
-      calls.push((group) => group.arc58Reclaim({
+      calls.push([(group) => group.arc58Reclaim({
         ...sendParams,
         // nothing is named as an amount: the close-out moves whatever the escrow holds when it runs
         args: { escrow, reclaims: assets.map((asset) => [asset, 0n, true]) },
         extraFee: _algokitutils.microAlgo.call(void 0, 1000n * BigInt(assets.length))
-      }));
+      })]);
     }
-    calls.push((group) => group.arc58DeleteEscrow({
+    calls.push([(group) => group.arc58DeleteEscrow({
       ...sendParams,
       args: { escrow },
       extraFee: _algokitutils.microAlgo.call(void 0, deleteEscrowExtraFee(plan.id !== 0n, hasExternalControlledAddress, plan.registered))
-    }));
+    })]);
+    const groups = [{ calls: [], size: 0 }];
+    for (const unit of calls) {
+      const size = _nullishCoalesce(sizes.get(unit), () => ( unit.length));
+      if (groups[groups.length - 1].size + size > MaxGroupSize) groups.push({ calls: [], size: 0 });
+      groups[groups.length - 1].calls.push(...unit);
+      groups[groups.length - 1].size += size;
+    }
     const sent = [];
-    for (let i = 0; i < calls.length; i += MaxGroupSize) {
+    for (const { calls: calls2 } of groups) {
       const group = this.client.newGroup();
-      for (const call of calls.slice(i, i + MaxGroupSize)) call(group);
+      for (const call of calls2) await call(group);
       sent.push(await group.send({ ...sendParams }));
     }
     return sent;
+  }
+  /**
+   * The calls that opt the wallet's account in to `assets` through `optIn`'s plugin, to go into one
+   * group whole: with `funding`, the escrow first sends the wallet's account that much ALGO
+   * (`arc58_reclaim`), then one use of the plugin with a call for every `OptInsPerCall` assets. Only
+   * the last call rekeys the wallet's account back to the wallet.
+   */
+  async optInControlledCalls({ sender, signer, escrow, optIn, assets, funding }) {
+    const sendParams = this.getSendParams({ sender, signer });
+    const { call, ...useParams } = optIn;
+    const batches = [];
+    for (let i = 0; i < assets.length; i += OptInsPerCall) batches.push(assets.slice(i, i + OptInsPerCall));
+    if ((funding > 0n ? 1 : 0) + 2 + batches.length > MaxGroupSize) {
+      throw new Error(`The wallet's account is not opted in to ${assets.length} assets the escrow holds, more than one group can opt it in to: opt it in to some first`);
+    }
+    const { group: use, length } = await this.prepareUsePlugin({
+      ...useParams,
+      calls: batches.map((batch, i) => call(batch, i === batches.length - 1))
+    });
+    const unit = [];
+    if (funding > 0n) {
+      unit.push((group) => {
+        group.arc58Reclaim({ ...sendParams, args: { escrow, reclaims: [[0n, funding, false]] }, extraFee: _algokitutils.microAlgo.call(void 0, 1000n) });
+      });
+    }
+    unit.push(async (group) => {
+      const target = await group.composer();
+      const source = await use.composer();
+      target.txns.push(...source.txns);
+    });
+    return { unit, size: (funding > 0n ? 1 : 0) + length };
   }
   async optInEscrow({ sender, signer, ...args }) {
     const sendParams = this.getSendParams({ sender, signer });
@@ -36098,7 +36167,7 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
       ...sendParams,
       args: {
         escrow,
-        allowances: _chunkVAC3L4E5js.AllowancesToTuple.call(void 0, allowances)
+        allowances: _chunkJT7VEKRJjs.AllowancesToTuple.call(void 0, allowances)
       },
       extraFee: await this.controlledMbrExtraFee()
     });
@@ -36166,10 +36235,10 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
         endTarget = start + roundsNeeded;
         numGroupsToBuild = Math.ceil(Number(roundsNeeded) / Number(validityPeriod));
       }
-      const headroom = _chunkLAWERD6Zjs.boxReadHeadroom.call(void 0, boxReadHeadroomRefs !== void 0 ? boxReadHeadroomRefs * _chunkLAWERD6Zjs.BYTES_PER_BOX_REFERENCE : _chunkVAC3L4E5js.executionKeyBoxBytes.call(void 0, numGroupsToBuild) + Number(pendingBoxBytes));
+      const headroom = _chunkLAWERD6Zjs.boxReadHeadroom.call(void 0, boxReadHeadroomRefs !== void 0 ? boxReadHeadroomRefs * _chunkLAWERD6Zjs.BYTES_PER_BOX_REFERENCE : _chunkJT7VEKRJjs.executionKeyBoxBytes.call(void 0, numGroupsToBuild) + Number(pendingBoxBytes));
       _chunkLAWERD6Zjs.seedAccessResources.call(void 0, composer, headroom);
       const internalTxns = composer.txns;
-      _chunkVAC3L4E5js.applyDefaultAppCallMaxFees.call(void 0, internalTxns, _algokitutils.microAlgo.call(void 0, MAX_SIM_FEE));
+      _chunkJT7VEKRJjs.applyDefaultAppCallMaxFees.call(void 0, internalTxns, _algokitutils.microAlgo.call(void 0, MAX_SIM_FEE));
       if (adminRekeyMaxFee !== void 0 && internalTxns[rekeyIndex]) internalTxns[rekeyIndex].maxFee = _algokitutils.microAlgo.call(void 0, adminRekeyMaxFee);
       const simulateSender = (_nullishCoalesce(args.callerType, () => ( CallerType.Other))) === CallerType.Other ? sendParams.sender : admin;
       const prepared = await prepareGroup(composer, {
@@ -36284,7 +36353,7 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
     return (await this.client.send.arc58GetAdmin()).return;
   }
   async getPlugins() {
-    this.plugins = new (0, _chunkVAC3L4E5js.ValueMap)(
+    this.plugins = new (0, _chunkJT7VEKRJjs.ValueMap)(
       this.pluginMapKeyGenerator,
       Array.from(
         await this.client.state.box.plugins.getMap(),
@@ -36339,14 +36408,14 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
     return EscrowInfoFromTuple((await this.client.send.arc58GetEscrows({ args: { escrows: [escrow] } })).return[0]);
   }
   async getAllowances() {
-    this.allowances = new (0, _chunkVAC3L4E5js.ValueMap)(
+    this.allowances = new (0, _chunkJT7VEKRJjs.ValueMap)(
       this.allowanceMapKeyGenerator,
       Array.from(
         await this.client.state.box.allowances.getMap(),
         ([key, info]) => {
           return [
             key,
-            _chunkVAC3L4E5js.AllowanceInfoTranslate.call(void 0, info)
+            _chunkJT7VEKRJjs.AllowanceInfoTranslate.call(void 0, info)
           ];
         }
       )
@@ -36355,7 +36424,7 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
   }
   async getAllowance(key) {
     const orderedKey = { escrow: key.escrow, asset: key.asset };
-    return _chunkVAC3L4E5js.AllowanceInfoTranslate.call(void 0, await this.client.state.box.allowances.value(orderedKey));
+    return _chunkJT7VEKRJjs.AllowanceInfoTranslate.call(void 0, await this.client.state.box.allowances.value(orderedKey));
   }
   async getExecutions() {
     this.executions = await this.client.state.box.executions.getMap();
@@ -36483,5 +36552,7 @@ var WalletSDK = (_class59 = class extends _chunkQLDQLBXHjs.BaseSDK {
 
 
 
-exports.CallerType = CallerType; exports.AddPluginDefaults = AddPluginDefaults; exports.isFlatAllowance = isFlatAllowance; exports.isWindowAllowance = isWindowAllowance; exports.isDripAllowance = isDripAllowance; exports.isValidPluginSDK = isValidPluginSDK; exports.getPluginAppId = getPluginAppId; exports.NewEscrowFeeAmount = NewEscrowFeeAmount; exports.ControlledMbrMoveFee = ControlledMbrMoveFee; exports.controlledMbrFee = controlledMbrFee; exports.addPluginExtraFee = addPluginExtraFee; exports.newEscrowExtraFee = newEscrowExtraFee; exports.escrowCountMbr = escrowCountMbr; exports.defaultEscrowGrantMbr = defaultEscrowGrantMbr; exports.pluginInstallCost = pluginInstallCost; exports.DeleteEscrowFeeAmount = DeleteEscrowFeeAmount; exports.RegisterEscrowFeeAmount = RegisterEscrowFeeAmount; exports.RemoveAllowancesPerCall = RemoveAllowancesPerCall; exports.ReclaimsPerCall = ReclaimsPerCall; exports.MaxGroupSize = MaxGroupSize; exports.deleteEscrowExtraFee = deleteEscrowExtraFee; exports.prepareGroup = prepareGroup; exports.sendPrepared = sendPrepared; exports.WalletGroupComposer = WalletGroupComposer; exports.WALLET_ERROR_MESSAGES = WALLET_ERROR_MESSAGES; exports.parseWalletErrorCode = parseWalletErrorCode; exports.translateWalletError = translateWalletError; exports.WalletFactorySDK = WalletFactorySDK; exports.newWallet = newWallet; exports.OptInPluginSDK = OptInPluginSDK; exports.SelfOptInPluginSDK = SelfOptInPluginSDK; exports.WelcomePluginSDK = WelcomePluginSDK; exports.SOCIAL_CLAIM_ATTESTATION_DOMAIN = SOCIAL_CLAIM_ATTESTATION_DOMAIN; exports.SOCIAL_CLAIM_MIN_TTL = SOCIAL_CLAIM_MIN_TTL; exports.SOCIAL_CLAIM_MAX_TTL = SOCIAL_CLAIM_MAX_TTL; exports.SOCIAL_CLAIM_SUBJECT_MBR = SOCIAL_CLAIM_SUBJECT_MBR; exports.SOCIAL_CLAIM_GIFT_MBR = SOCIAL_CLAIM_GIFT_MBR; exports.socialClaimSubject = socialClaimSubject; exports.socialClaimAttestationMessage = socialClaimAttestationMessage; exports.socialClaimGiftBoxName = socialClaimGiftBoxName; exports.SocialClaimSDK = SocialClaimSDK; exports.MetaPluginFactory = MetaPluginFactory; exports.MetaPluginClient = MetaPluginClient; exports.METADATA_MAX_SCOPE_BYTES = METADATA_MAX_SCOPE_BYTES; exports.metadataScopeArgs = metadataScopeArgs; exports.decodeMetadataScope = decodeMetadataScope; exports.decodeGrantPolicy = decodeGrantPolicy; exports.MetaPluginSDK = MetaPluginSDK; exports.grantPolicyKey = grantPolicyKey; exports.walletControlledAddress = walletControlledAddress; exports.newMetaPlugin = newMetaPlugin; exports.PayPluginSDK = PayPluginSDK; exports.encodePayPolicy = encodePayPolicy; exports.decodePayPolicy = decodePayPolicy; exports.AsaManagerPluginSDK = AsaManagerPluginSDK; exports.UPGRADE_BINDING_NOTE_PROPOSAL = UPGRADE_BINDING_NOTE_PROPOSAL; exports.pendingUpgradeBoxBytes = pendingUpgradeBoxBytes; exports.UpdateAkitaDAOPluginSDK = UpdateAkitaDAOPluginSDK; exports.RevenueManagerPluginSDK = RevenueManagerPluginSDK; exports.AuctionPluginSDK = AuctionPluginSDK; exports.DAOPluginSDK = DAOPluginSDK; exports.DualStakePluginSDK = DualStakePluginSDK; exports.GatePluginSDK = GatePluginSDK; exports.GuildPluginSDK = GuildPluginSDK; exports.defaultGuildProposalSettings = defaultGuildProposalSettings; exports.defaultGuildBaseConfig = defaultGuildBaseConfig; exports.initializeGuild = initializeGuild; exports.runDraftProposal = runDraftProposal; exports.proposeToGuild = proposeToGuild; exports.voteOnGuildProposal = voteOnGuildProposal; exports.finishGuildProposal = finishGuildProposal; exports.estimateRoundAfter = estimateRoundAfter; exports.GUILD_EXECUTION_WINDOWS = GUILD_EXECUTION_WINDOWS; exports.buildGuildExecution = buildGuildExecution; exports.guildExecutionRecord = guildExecutionRecord; exports.guildExecutionKey = guildExecutionKey; exports.sendGuildExecution = sendGuildExecution; exports.installFundedPlugin = installFundedPlugin; exports.guildPluginSelectors = guildPluginSelectors; exports.createGuild = createGuild; exports.createGuildInOneCall = createGuildInOneCall; exports.findGuildPlugin = findGuildPlugin; exports.HaystackRouterPluginSDK = HaystackRouterPluginSDK; exports.HyperSwapPluginSDK = HyperSwapPluginSDK; exports.MARKETPLACE_PLUGIN_LEGACY_PURCHASE = MARKETPLACE_PLUGIN_LEGACY_PURCHASE; exports.MARKETPLACE_PLUGIN_LEGACY_PURCHASE_APP_IDS = MARKETPLACE_PLUGIN_LEGACY_PURCHASE_APP_IDS; exports.MARKETPLACE_PLUGIN_LEGACY_LIST = MARKETPLACE_PLUGIN_LEGACY_LIST; exports.MarketplacePluginSDK = MarketplacePluginSDK; exports.NFDPluginSDK = NFDPluginSDK; exports.PollPluginSDK = PollPluginSDK; exports.RAFFLE_PLUGIN_NEW_RAFFLE = RAFFLE_PLUGIN_NEW_RAFFLE; exports.RAFFLE_PLUGIN_NEW_RAFFLE_MIN_ENTRIES = RAFFLE_PLUGIN_NEW_RAFFLE_MIN_ENTRIES; exports.RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE = RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE; exports.RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE_MIN_ENTRIES = RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE_MIN_ENTRIES; exports.RafflePluginSDK = RafflePluginSDK; exports.RewardsPluginSDK = RewardsPluginSDK; exports.SocialPluginSDK = SocialPluginSDK; exports.StakingPluginSDK = StakingPluginSDK; exports.StakingPoolPluginSDK = StakingPoolPluginSDK; exports.SubscriptionsPluginSDK = SubscriptionsPluginSDK; exports.SunsetPluginSDK = SunsetPluginSDK; exports.WalletSDK = WalletSDK;
-//# sourceMappingURL=chunk-E4BETVF5.js.map
+
+
+exports.CallerType = CallerType; exports.AddPluginDefaults = AddPluginDefaults; exports.isFlatAllowance = isFlatAllowance; exports.isWindowAllowance = isWindowAllowance; exports.isDripAllowance = isDripAllowance; exports.isValidPluginSDK = isValidPluginSDK; exports.getPluginAppId = getPluginAppId; exports.NewEscrowFeeAmount = NewEscrowFeeAmount; exports.ControlledMbrMoveFee = ControlledMbrMoveFee; exports.controlledMbrFee = controlledMbrFee; exports.addPluginExtraFee = addPluginExtraFee; exports.newEscrowExtraFee = newEscrowExtraFee; exports.escrowCountMbr = escrowCountMbr; exports.defaultEscrowGrantMbr = defaultEscrowGrantMbr; exports.pluginInstallCost = pluginInstallCost; exports.DeleteEscrowFeeAmount = DeleteEscrowFeeAmount; exports.RegisterEscrowFeeAmount = RegisterEscrowFeeAmount; exports.RemoveAllowancesPerCall = RemoveAllowancesPerCall; exports.ReclaimsPerCall = ReclaimsPerCall; exports.MaxGroupSize = MaxGroupSize; exports.OptInsPerCall = OptInsPerCall; exports.AssetOptInMinBalance = AssetOptInMinBalance; exports.deleteEscrowExtraFee = deleteEscrowExtraFee; exports.prepareGroup = prepareGroup; exports.sendPrepared = sendPrepared; exports.WalletGroupComposer = WalletGroupComposer; exports.WALLET_ERROR_MESSAGES = WALLET_ERROR_MESSAGES; exports.parseWalletErrorCode = parseWalletErrorCode; exports.translateWalletError = translateWalletError; exports.WalletFactorySDK = WalletFactorySDK; exports.newWallet = newWallet; exports.OptInPluginSDK = OptInPluginSDK; exports.SelfOptInPluginSDK = SelfOptInPluginSDK; exports.WelcomePluginSDK = WelcomePluginSDK; exports.SOCIAL_CLAIM_ATTESTATION_DOMAIN = SOCIAL_CLAIM_ATTESTATION_DOMAIN; exports.SOCIAL_CLAIM_MIN_TTL = SOCIAL_CLAIM_MIN_TTL; exports.SOCIAL_CLAIM_MAX_TTL = SOCIAL_CLAIM_MAX_TTL; exports.SOCIAL_CLAIM_SUBJECT_MBR = SOCIAL_CLAIM_SUBJECT_MBR; exports.SOCIAL_CLAIM_GIFT_MBR = SOCIAL_CLAIM_GIFT_MBR; exports.socialClaimSubject = socialClaimSubject; exports.socialClaimAttestationMessage = socialClaimAttestationMessage; exports.socialClaimGiftBoxName = socialClaimGiftBoxName; exports.SocialClaimSDK = SocialClaimSDK; exports.MetaPluginFactory = MetaPluginFactory; exports.MetaPluginClient = MetaPluginClient; exports.METADATA_MAX_SCOPE_BYTES = METADATA_MAX_SCOPE_BYTES; exports.metadataScopeArgs = metadataScopeArgs; exports.decodeMetadataScope = decodeMetadataScope; exports.decodeGrantPolicy = decodeGrantPolicy; exports.MetaPluginSDK = MetaPluginSDK; exports.grantPolicyKey = grantPolicyKey; exports.walletControlledAddress = walletControlledAddress; exports.newMetaPlugin = newMetaPlugin; exports.PayPluginSDK = PayPluginSDK; exports.encodePayPolicy = encodePayPolicy; exports.decodePayPolicy = decodePayPolicy; exports.AsaManagerPluginSDK = AsaManagerPluginSDK; exports.UPGRADE_BINDING_NOTE_PROPOSAL = UPGRADE_BINDING_NOTE_PROPOSAL; exports.pendingUpgradeBoxBytes = pendingUpgradeBoxBytes; exports.UpdateAkitaDAOPluginSDK = UpdateAkitaDAOPluginSDK; exports.RevenueManagerPluginSDK = RevenueManagerPluginSDK; exports.AuctionPluginSDK = AuctionPluginSDK; exports.DAOPluginSDK = DAOPluginSDK; exports.DualStakePluginSDK = DualStakePluginSDK; exports.GatePluginSDK = GatePluginSDK; exports.GuildPluginSDK = GuildPluginSDK; exports.defaultGuildProposalSettings = defaultGuildProposalSettings; exports.defaultGuildBaseConfig = defaultGuildBaseConfig; exports.initializeGuild = initializeGuild; exports.runDraftProposal = runDraftProposal; exports.proposeToGuild = proposeToGuild; exports.voteOnGuildProposal = voteOnGuildProposal; exports.finishGuildProposal = finishGuildProposal; exports.estimateRoundAfter = estimateRoundAfter; exports.GUILD_EXECUTION_WINDOWS = GUILD_EXECUTION_WINDOWS; exports.buildGuildExecution = buildGuildExecution; exports.guildExecutionRecord = guildExecutionRecord; exports.guildExecutionKey = guildExecutionKey; exports.sendGuildExecution = sendGuildExecution; exports.installFundedPlugin = installFundedPlugin; exports.guildPluginSelectors = guildPluginSelectors; exports.createGuild = createGuild; exports.createGuildInOneCall = createGuildInOneCall; exports.findGuildPlugin = findGuildPlugin; exports.HaystackRouterPluginSDK = HaystackRouterPluginSDK; exports.HyperSwapPluginSDK = HyperSwapPluginSDK; exports.MARKETPLACE_PLUGIN_LEGACY_PURCHASE = MARKETPLACE_PLUGIN_LEGACY_PURCHASE; exports.MARKETPLACE_PLUGIN_LEGACY_PURCHASE_APP_IDS = MARKETPLACE_PLUGIN_LEGACY_PURCHASE_APP_IDS; exports.MARKETPLACE_PLUGIN_LEGACY_LIST = MARKETPLACE_PLUGIN_LEGACY_LIST; exports.MarketplacePluginSDK = MarketplacePluginSDK; exports.NFDPluginSDK = NFDPluginSDK; exports.PollPluginSDK = PollPluginSDK; exports.RAFFLE_PLUGIN_NEW_RAFFLE = RAFFLE_PLUGIN_NEW_RAFFLE; exports.RAFFLE_PLUGIN_NEW_RAFFLE_MIN_ENTRIES = RAFFLE_PLUGIN_NEW_RAFFLE_MIN_ENTRIES; exports.RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE = RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE; exports.RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE_MIN_ENTRIES = RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE_MIN_ENTRIES; exports.RafflePluginSDK = RafflePluginSDK; exports.RewardsPluginSDK = RewardsPluginSDK; exports.SocialPluginSDK = SocialPluginSDK; exports.StakingPluginSDK = StakingPluginSDK; exports.StakingPoolPluginSDK = StakingPoolPluginSDK; exports.SubscriptionsPluginSDK = SubscriptionsPluginSDK; exports.SunsetPluginSDK = SunsetPluginSDK; exports.WalletSDK = WalletSDK;
+//# sourceMappingURL=chunk-HDVQX2YB.js.map

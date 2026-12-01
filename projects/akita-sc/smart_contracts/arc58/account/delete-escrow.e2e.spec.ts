@@ -16,7 +16,7 @@ import { Config, microAlgo, populateAppCallResources } from '@algorandfoundation
 import { registerDebugEventHandlers } from '@algorandfoundation/algokit-utils-debug';
 import { algorandFixture } from '@algorandfoundation/algokit-utils/testing';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
-import { CallerType, defaultEscrowGrantMbr, escrowCountMbr, newWallet, OptInPluginSDK, PayPluginSDK, WalletFactorySDK, WalletSDK } from 'akita-sdk/wallet';
+import { CallerType, defaultEscrowGrantMbr, EscrowDeleteOptIn, escrowCountMbr, newWallet, OptInPluginSDK, PayPluginSDK, SelfOptInPluginSDK, WalletFactorySDK, WalletSDK } from 'akita-sdk/wallet';
 import algosdk, { ALGORAND_ZERO_ADDRESS_STRING, getApplicationAddress } from 'algosdk';
 import { approvalBytes, clearBytes } from '../../../tests/compat/lib/snapshot';
 import { sha256Hex } from '../../../tests/compat/lib/teal-facts';
@@ -46,6 +46,7 @@ describe('ARC58 escrow deletion', () => {
   let wallet: WalletSDK;
   let payPluginSdk: PayPluginSDK;
   let optInPluginSdk: OptInPluginSDK;
+  let selfOptInPluginSdk: SelfOptInPluginSDK;
   let universe: AkitaUniverse;
   let sender: string;
 
@@ -89,6 +90,15 @@ describe('ARC58 escrow deletion', () => {
   const deleteEscrow = (escrow: string, from = sender) =>
     wallet.client.send.arc58DeleteEscrow({ sender: from, args: { escrow }, ...fees });
 
+  /** How deleteEscrow opts the wallet's account in: the Self Opt In plugin, on a grant anyone may use. */
+  const selfOptIn = async (target = wallet): Promise<EscrowDeleteOptIn> => {
+    await target.addPlugin({ client: selfOptInPluginSdk, callerType: CallerType.Global });
+    return {
+      callerType: CallerType.Global,
+      call: (assets, rekeyBack) => selfOptInPluginSdk.optIn({ assets, rekeyBack }),
+    };
+  };
+
   /** An asset the wallet's own account is opted in to, so the wallet can take it back from an escrow. */
   const assetTheWalletHolds = async () => {
     const { assetId } = await localnet.algorand.send.assetCreate({ sender, total: 1_000n, decimals: 0, assetName: 'Held' });
@@ -107,6 +117,7 @@ describe('ARC58 escrow deletion', () => {
     ({ walletFactory } = universe);
     payPluginSdk = await deployPayPlugin({ fixture: localnet, sender: testAccount.toString(), signer: testAccount.signer });
     optInPluginSdk = await deployOptInPlugin({ fixture: localnet, sender: testAccount.toString(), signer: testAccount.signer });
+    selfOptInPluginSdk = universe.selfOptInPlugin;
   });
 
   beforeEach(async () => {
@@ -658,16 +669,117 @@ describe('ARC58 escrow deletion', () => {
       expect(await appExists(id)).toBe(false);
     });
 
-    test('deleteEscrow sends nothing when the wallet could not take back an asset the escrow holds', async () => {
-      const escrow = 'sdk_blocked';
+    test('deleteEscrow opts the wallet in to an asset it could not take back through the Self Opt In plugin, in the same group as the close-out and the delete', async () => {
+      const escrow = 'sdk_opt_in';
       const { id, address } = await newEscrow(escrow);
       const created = await localnet.algorand.send.assetCreate({ sender, total: 10n, decimals: 0 });
       await wallet.client.send.arc58OptInEscrow({ sender, args: { escrow, assets: [created.assetId] }, ...fees });
       await localnet.algorand.send.assetTransfer({ sender, receiver: address, assetId: created.assetId, amount: 3n });
 
       const plan = await wallet.getEscrowTeardown(escrow);
-      expect(plan.blockers.length).toBe(1);
+      expect(plan.blockers).toEqual([]);
+      expect(plan.optIns).toEqual([created.assetId]);
+      // the wallet has ALGO to spare, so the escrow does not send any first
+      expect(plan.optInFunding).toBe(0n);
+
+      // without a plugin to opt in with, the asset stands in the way and nothing is sent
       await expect(wallet.deleteEscrow({ escrow })).rejects.toThrow(/not opted in/);
+      expect(await appExists(id)).toBe(true);
+
+      const optIn = await selfOptIn();
+      const appAddress = wallet.client.appAddress.toString();
+      const sent = await wallet.deleteEscrow({ escrow, optIn });
+
+      // one group: the rekey to the plugin, its opt-in, the check that it rekeyed back, the close-out, the delete
+      expect(sent.length).toBe(1);
+      expect(sent[0].txIds.length).toBe(5);
+      expect(await appExists(id)).toBe(false);
+      expect(await hasRecord(escrow)).toBe(false);
+
+      const after = await account(appAddress);
+      expect(after.assets?.find((holding) => holding.assetId === created.assetId)?.amount).toBe(3n);
+      // the wallet is its own again
+      expect(after.authAddr).toBeUndefined();
+    });
+
+    test('deleteEscrow has the escrow pay for the opt-ins when the wallet has nothing to spare', async () => {
+      const escrow = 'sdk_opt_in_funded';
+      const { id, address } = await newEscrow(escrow);
+      const assets: bigint[] = [];
+      for (let i = 0; i < 2; i += 1) {
+        const { assetId } = await localnet.algorand.send.assetCreate({ sender, total: 10n, decimals: 0 });
+        assets.push(assetId);
+      }
+      await wallet.client.send.arc58OptInEscrow({ sender, args: { escrow, assets }, ...fees });
+      for (const assetId of assets) {
+        await localnet.algorand.send.assetTransfer({ sender, receiver: address, assetId, amount: 2n });
+      }
+      await localnet.algorand.send.payment({ sender, receiver: address, amount: microAlgo(500_000n) });
+      const optIn = await selfOptIn();
+
+      // leave the wallet's account 50,000 microALGO to spare, half of one opt-in
+      const appAddress = wallet.client.appAddress.toString();
+      const spare = async () => {
+        const info = await account(appAddress);
+        return info.balance.microAlgos - info.minBalance.microAlgos;
+      };
+      const drain = (await spare()) - 50_000n;
+      await wallet.client.newGroup()
+        .arc58RekeyTo({ sender, args: { address: sender, flash: true }, extraFee: microAlgo(2_000n) })
+        .addTransaction(await localnet.algorand.createTransaction.payment({
+          sender: appAddress, receiver: sender, amount: microAlgo(drain), staticFee: microAlgo(0n), rekeyTo: appAddress,
+        }), localnet.context.testAccount.signer)
+        .send({ ...fees });
+      expect(await spare()).toBe(50_000n);
+
+      const plan = await wallet.getEscrowTeardown(escrow);
+      expect(plan.blockers).toEqual([]);
+      expect(plan.optIns.sort()).toEqual([...assets].sort());
+      expect(plan.optInFunding).toBe(150_000n);
+
+      const escrowHeld = (await account(address)).balance.microAlgos;
+      const { balance: { microAlgos: before }, minBalance: { microAlgos: minBefore } } = await account(appAddress);
+      const sent = await wallet.deleteEscrow({ escrow, optIn });
+
+      // one group: the escrow's payment, the rekey to the plugin, its opt-in of both, the check, the close-out, the delete
+      expect(sent.length).toBe(1);
+      expect(sent[0].txIds.length).toBe(6);
+      expect(await appExists(id)).toBe(false);
+
+      const after = await account(appAddress);
+      for (const assetId of assets) {
+        expect(after.assets?.find((holding) => holding.assetId === assetId)?.amount).toBe(2n);
+      }
+      expect(after.authAddr).toBeUndefined();
+      // every microALGO the escrow held came back, and the wallet's account now holds back 100,000 for
+      // each asset, less the storage of its record and count of the escrow, which it no longer keeps
+      expect(after.balance.microAlgos - before).toBe(escrowHeld + FACTORY_REFUND - FACTORY_RECORD);
+      expect(after.minBalance.microAlgos - minBefore).toBe(200_000n - escrowRecordMbr(escrow) - countMbr(escrow));
+    });
+
+    test('deleteEscrow sends nothing when neither the wallet nor the escrow has the ALGO to opt in', async () => {
+      const escrow = 'sdk_blocked';
+      const { id, address } = await newEscrow(escrow);
+      const created = await localnet.algorand.send.assetCreate({ sender, total: 10n, decimals: 0 });
+      await wallet.client.send.arc58OptInEscrow({ sender, args: { escrow, assets: [created.assetId] }, ...fees });
+      await localnet.algorand.send.assetTransfer({ sender, receiver: address, assetId: created.assetId, amount: 3n });
+
+      const optIn = await selfOptIn();
+      // take all the wallet's account has to spare
+      const appAddress = wallet.client.appAddress.toString();
+      const info = await account(appAddress);
+      await wallet.client.newGroup()
+        .arc58RekeyTo({ sender, args: { address: sender, flash: true }, extraFee: microAlgo(2_000n) })
+        .addTransaction(await localnet.algorand.createTransaction.payment({
+          sender: appAddress, receiver: sender, amount: microAlgo(info.balance.microAlgos - info.minBalance.microAlgos),
+          staticFee: microAlgo(0n), rekeyTo: appAddress,
+        }), localnet.context.testAccount.signer)
+        .send({ ...fees });
+
+      const plan = await wallet.getEscrowTeardown(escrow);
+      expect(plan.optIns).toEqual([]);
+      expect(plan.blockers.length).toBe(1);
+      await expect(wallet.deleteEscrow({ escrow, optIn })).rejects.toThrow(/not opted in.*more microALGO/);
       expect(await appExists(id)).toBe(true);
       expect(await hasRecord(escrow)).toBe(true);
     });
@@ -795,6 +907,25 @@ describe('ARC58 escrow deletion', () => {
     expect((await account(controlled)).balance.microAlgos).toBe(controlledStart + 400_000n);
     // the wallet app's own account ends where it began
     expect(await spare(appAddress)).toBe(appSpareStart);
+
+    // an asset the outside address is not opted in to: the same group opts it in through the Self Opt In plugin
+    const externalOptIn = await selfOptIn(external);
+    const escrow2 = 'outside_opt_in';
+    await external.newEscrow({ escrow: escrow2, address: ALGORAND_ZERO_ADDRESS_STRING });
+    const second = await external.getEscrow(escrow2);
+    const secondAddress = getApplicationAddress(second.id).toString();
+    const { assetId } = await algorand.send.assetCreate({ sender, total: 10n, decimals: 0 });
+    await external.client.send.arc58OptInEscrow({ sender, args: { escrow: escrow2, assets: [assetId] }, ...fees });
+    await algorand.send.assetTransfer({ sender, receiver: secondAddress, assetId, amount: 4n });
+    expect((await external.getEscrowTeardown(escrow2)).optIns).toEqual([assetId]);
+
+    const sentAgain = await external.deleteEscrow({ escrow: escrow2, optIn: externalOptIn });
+    expect(sentAgain.length).toBe(1);
+    expect(sentAgain[0].txIds.length).toBe(5);
+    const controlledAfter = await account(controlled);
+    expect(controlledAfter.assets?.find((holding) => holding.assetId === assetId)?.amount).toBe(4n);
+    // the outside address answers to the wallet app again
+    expect(controlledAfter.authAddr?.toString()).toBe(appAddress);
   });
 });
 
