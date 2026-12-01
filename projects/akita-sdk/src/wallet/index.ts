@@ -1,14 +1,14 @@
 import { AbstractedAccountArgs, AbstractedAccountFactory, AllowanceKey, EscrowInfo, PluginKey, type AbstractedAccountClient, ExecutionInfo, AbstractedAccountComposer, PluginInfoFromTuple, EscrowInfoFromTuple } from '../generated/AbstractedAccountClient'
 import { AbstractAccountBoxMbrData, AbstractedAccountMbrClient } from '../generated/AbstractedAccountMBRClient'
-import { AddAllowanceArgs, AddPluginArgs, AllowanceInfo, BuildWalletUsePluginParams, CallerType, CanCallParams, EscrowPluginRef, EscrowTeardown, ExecutionBuildGroup, FundsRequest, MbrParams, MethodOffset, PluginInfo, RekeyArgs, WalletAddPluginParams, WalletGlobalState, WalletUsePluginParams } from './types';
-import { isPluginSDKReturn, MaybeSigner, NewContractSDKParams, SDKClient, GroupReturn, TxnReturn, hasSenderSigner, ExpandedSendParamsWithSigner, PluginTxn } from '../types';
+import { AddAllowanceArgs, AddPluginArgs, AllowanceInfo, BuildWalletUsePluginParams, CallerType, CanCallParams, EscrowDeleteOptIn, EscrowPluginRef, EscrowTeardown, ExecutionBuildGroup, FundsRequest, MbrParams, MethodOffset, PluginInfo, RekeyArgs, WalletAddPluginParams, WalletGlobalState, WalletUsePluginParams } from './types';
+import { isPluginSDKReturn, MaybeSigner, NewContractSDKParams, SDKClient, GroupReturn, TxnReturn, hasSenderSigner, ExpandedSendParamsWithSigner, PluginTxn, PluginSDKReturn } from '../types';
 import { BaseSDK } from '../base';
 import { EscrowFactorySDK } from '../escrow';
 import { ENV_VAR_NAMES, resolveAppIdWithClient, shouldWriteRegistry } from '../config';
 import algosdk, { Address, ALGORAND_ZERO_ADDRESS_STRING, makeEmptyTransactionSigner } from 'algosdk';
 import { MAX_UINT64 } from '../constants';
 import { AllowanceInfoTranslate, AllowancesToTuple, applyDefaultAppCallMaxFees, assertEscrowCanBeDeleted, domainBoxKey, escrowDeleteWarnings, executionBoxKey, executionKeyBoxBytes, ValueMap } from './utils';
-import { addPluginExtraFee, AssetOptInMinBalance, controlledMbrFee, deleteEscrowExtraFee, MaxGroupSize, newEscrowExtraFee, ReclaimsPerCall, RemoveAllowancesPerCall } from './constants';
+import { addPluginExtraFee, AssetOptInMinBalance, controlledMbrFee, deleteEscrowExtraFee, MaxGroupSize, newEscrowExtraFee, OptInsPerCall, ReclaimsPerCall, RemoveAllowancesPerCall } from './constants';
 import { encodeLease, microAlgo } from '@algorandfoundation/algokit-utils';
 import { AlgoAmount } from '@algorandfoundation/algokit-utils/types/amount';
 import { BoxIdentifier, BoxReference } from '@algorandfoundation/algokit-utils/types/app-manager';
@@ -1098,14 +1098,15 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
    *
    * A locked escrow is not touched unless `unlock` is set: the group then unlocks it first.
    * When the escrow holds an asset the wallet's account is not opted in to (`optIns` in the plan),
-   * the same group opts the wallet's account in first: the admin rekeys the wallet's account to
-   * itself for the group (`arc58_rekeyTo` with `flash`), the admin's signer signs the opt-ins as the
-   * wallet's account, and the last opt-in rekeys it back to the wallet. When the wallet's account has
-   * too little ALGO to spare for them, the escrow sends it the difference first (`optInFunding`).
+   * pass `optIn`: a plugin the wallet's account can use to opt itself in, such as the Self Opt In
+   * plugin. The same group then uses it before the close-outs, as an ordinary plugin use
+   * (`arc58_rekeyToPlugin`, the plugin's calls, `arc58_verifyAuthAddress`). When the wallet's account
+   * has too little ALGO to spare for the opt-ins, the escrow sends it the difference first
+   * (`optInFunding`). Without `optIn`, such an asset stands in the way.
    *
    * It throws, sending nothing, when something stands in the way that the wallet cannot undo: the
-   * escrow is opted in to an app, or holds an asset that neither the wallet's account nor the escrow
-   * has the ALGO to opt in to.
+   * escrow is opted in to an app, or holds an asset the wallet's account cannot opt in to here
+   * (no `optIn`, or neither the wallet's account nor the escrow has the ALGO for it).
    *
    * An escrow made before the wallet counted plugins and allowances is not checked by the wallet when
    * it is deleted. What this removes for such an escrow is what the chain listed when it was called.
@@ -1120,19 +1121,21 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
    *
    * @returns one entry for each group sent; the last holds the delete
    */
-  async deleteEscrow({ sender, signer, escrow, unlock = false }: ContractArgs['arc58_deleteEscrow(string)void'] & MaybeSigner & { unlock?: boolean }): Promise<GroupReturn[]> {
+  async deleteEscrow({ sender, signer, escrow, unlock = false, optIn }: ContractArgs['arc58_deleteEscrow(string)void'] & MaybeSigner & { unlock?: boolean, optIn?: EscrowDeleteOptIn }): Promise<GroupReturn[]> {
 
     const sendParams = this.getSendParams({ sender, signer });
     const hasExternalControlledAddress = await this.hasExternalControlledAddress();
     const mbrFee = microAlgo(controlledMbrFee(hasExternalControlledAddress));
 
     const plan = await this.getEscrowTeardown(escrow);
-    assertEscrowCanBeDeleted(plan, unlock, true);
+    assertEscrowCanBeDeleted(plan, unlock, optIn !== undefined);
 
     type Group = ReturnType<typeof this.client.newGroup>;
-    type Call = (group: Group) => void;
-    // Each entry goes into one group whole: a flash rekey and the opt-ins that return it cannot be split.
+    type Call = (group: Group) => unknown;
+    // Each entry goes into one group whole: a plugin use cannot be split from its rekey and its check.
     const calls: Call[][] = [];
+    // how many transactions an entry adds, where that is not one for each call
+    const sizes = new Map<Call[], number>();
 
     if (plan.locked) {
       calls.push([(group) => group.arc58ToggleEscrowLock({ ...sendParams, args: { escrow } })]);
@@ -1156,8 +1159,10 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
       calls.push([(group) => group.arc58RemoveAllowances({ ...sendParams, args: { escrow, assets }, extraFee: mbrFee })]);
     }
 
-    if (plan.optIns.length > 0) {
-      calls.push(...await this.optInControlledCalls<Group>({ ...sendParams, escrow, assets: plan.optIns, funding: plan.optInFunding }));
+    if (plan.optIns.length > 0 && optIn !== undefined) {
+      const { unit, size } = await this.optInControlledCalls<Group>({ ...sendParams, escrow, optIn, assets: plan.optIns, funding: plan.optInFunding });
+      calls.push(unit);
+      sizes.set(unit, size);
     }
 
     for (let i = 0; i < plan.assets.length; i += ReclaimsPerCall) {
@@ -1176,71 +1181,56 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
       extraFee: microAlgo(deleteEscrowExtraFee(plan.id !== 0n, hasExternalControlledAddress, plan.registered)),
     })]);
 
-    const groups: Call[][] = [[]];
+    const groups: { calls: Call[], size: number }[] = [{ calls: [], size: 0 }];
     for (const unit of calls) {
-      if (groups[groups.length - 1].length + unit.length > MaxGroupSize) groups.push([]);
-      groups[groups.length - 1].push(...unit);
+      const size = sizes.get(unit) ?? unit.length;
+      if (groups[groups.length - 1].size + size > MaxGroupSize) groups.push({ calls: [], size: 0 });
+      groups[groups.length - 1].calls.push(...unit);
+      groups[groups.length - 1].size += size;
     }
 
     const sent: GroupReturn[] = [];
-    for (const calls of groups) {
+    for (const { calls } of groups) {
       const group = this.client.newGroup();
-      for (const call of calls) call(group);
+      for (const call of calls) await call(group);
       sent.push(await group.send({ ...sendParams }));
     }
     return sent;
   }
 
   /**
-   * The calls that opt the wallet's account in to `assets` for an admin who cannot otherwise sign for
-   * it. Each entry goes into one group whole: the admin rekeys the wallet's account to itself for the
-   * group (`arc58_rekeyTo` with `flash`), signs the opt-ins as the wallet's account, and the last one
-   * rekeys it back to the wallet. The rekey call pays every fee, so the wallet's account only holds
-   * back what the network keeps for each asset. With `funding`, the escrow first sends the wallet's
-   * account that much (`arc58_reclaim`), in the first entry.
+   * The calls that opt the wallet's account in to `assets` through `optIn`'s plugin, to go into one
+   * group whole: with `funding`, the escrow first sends the wallet's account that much ALGO
+   * (`arc58_reclaim`), then one use of the plugin with a call for every `OptInsPerCall` assets. Only
+   * the last call rekeys the wallet's account back to the wallet.
    */
-  private async optInControlledCalls<Group extends AbstractedAccountComposer<any>>({ sender, signer, escrow, assets, funding }: MaybeSigner & { escrow: string, assets: bigint[], funding: bigint }): Promise<((group: Group) => void)[][]> {
-    const sendParams = this.getRequiredSendParams({ sender, signer });
-    const admin = sendParams.sender.toString();
-    const controlled = await this.client.state.global.controlledAddress();
-    if (controlled === undefined) throw new Error('This wallet names no controlled address');
-    const appAddress = this.client.appAddress.toString();
+  private async optInControlledCalls<Group extends AbstractedAccountComposer<any>>({ sender, signer, escrow, optIn, assets, funding }: MaybeSigner & { escrow: string, optIn: EscrowDeleteOptIn, assets: bigint[], funding: bigint }): Promise<{ unit: ((group: Group) => unknown)[], size: number }> {
+    const sendParams = this.getSendParams({ sender, signer });
+    const { call, ...useParams } = optIn;
 
-    const units: ((group: Group) => void)[][] = [];
-    let remaining = [...assets];
-    let fundingLeft = funding;
-    while (remaining.length > 0) {
-      // the rekey call, and the reclaim that funds the opt-ins in the first unit
-      const overhead = 1 + (fundingLeft > 0n ? 1 : 0);
-      const batch = remaining.slice(0, MaxGroupSize - overhead);
-      remaining = remaining.slice(batch.length);
-
-      const optIns = await Promise.all(batch.map((assetId, i) => this.algorand.createTransaction.assetOptIn({
-        sender: controlled,
-        assetId,
-        // the rekey call pays for these
-        staticFee: microAlgo(0n),
-        ...(i === batch.length - 1 && { rekeyTo: appAddress }),
-      })));
-
-      const unit: ((group: Group) => void)[] = [];
-      if (fundingLeft > 0n) {
-        const amount = fundingLeft;
-        unit.push((group) => group.arc58Reclaim({ ...sendParams, args: { escrow, reclaims: [[0n, amount, false]] }, extraFee: microAlgo(1_000n) }));
-        fundingLeft = 0n;
-      }
-      unit.push((group) => group.arc58RekeyTo({
-        ...sendParams,
-        args: { address: admin, flash: true },
-        // its own payment, and each opt-in
-        extraFee: microAlgo(1_000n * BigInt(1 + batch.length)),
-      }));
-      for (const txn of optIns) {
-        unit.push((group) => group.addTransaction(txn, sendParams.signer));
-      }
-      units.push(unit);
+    const batches: bigint[][] = [];
+    for (let i = 0; i < assets.length; i += OptInsPerCall) batches.push(assets.slice(i, i + OptInsPerCall));
+    // the reclaim, the rekey to the plugin, its calls and the check that it rekeyed back
+    if ((funding > 0n ? 1 : 0) + 2 + batches.length > MaxGroupSize) {
+      throw new Error(`The wallet's account is not opted in to ${assets.length} assets the escrow holds, more than one group can opt it in to: opt it in to some first`);
     }
-    return units;
+
+    const { group: use, length } = await this.prepareUsePlugin({
+      ...useParams,
+      calls: batches.map((batch, i) => call(batch, i === batches.length - 1)),
+    });
+
+    const unit: ((group: Group) => unknown)[] = [];
+    if (funding > 0n) {
+      unit.push((group) => { group.arc58Reclaim({ ...sendParams, args: { escrow, reclaims: [[0n, funding, false]] }, extraFee: microAlgo(1_000n) }); });
+    }
+    unit.push(async (group) => {
+      // the plugin use's transactions, with their ABI method metadata, after what the group holds so far
+      const target = await group.composer() as unknown as { txns: unknown[] };
+      const source = await use.composer() as unknown as { txns: unknown[] };
+      target.txns.push(...source.txns);
+    });
+    return { unit, size: (funding > 0n ? 1 : 0) + length };
   }
 
   async optInEscrow({ sender, signer, ...args }: ContractArgs['arc58_optInEscrow(string,uint64[])void'] & MaybeSigner): Promise<TxnReturn<void>> {

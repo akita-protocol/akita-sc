@@ -25,6 +25,7 @@ import {
   NFDPluginSDK,
   NewEscrowFeeAmount,
   OptInPluginSDK,
+  OptInsPerCall,
   PayPluginSDK,
   PollPluginSDK,
   RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE,
@@ -100,7 +101,7 @@ import {
   translateWalletError,
   voteOnGuildProposal,
   walletControlledAddress
-} from "../chunk-5PEJIHBB.mjs";
+} from "../chunk-FIVIRSDV.mjs";
 import "../chunk-LHUPJJI4.mjs";
 import "../chunk-TWVKGIBP.mjs";
 import "../chunk-C5XM3R7G.mjs";
@@ -144,6 +145,7 @@ export {
   NFDPluginSDK,
   NewEscrowFeeAmount,
   OptInPluginSDK,
+  OptInsPerCall,
   PayPluginSDK,
   PollPluginSDK,
   RAFFLE_PLUGIN_NEW_PRIZE_BOX_RAFFLE,
