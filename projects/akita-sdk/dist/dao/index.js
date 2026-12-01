@@ -26,9 +26,9 @@
 
 
 
-var _chunkJF474K3Ejs = require('../chunk-JF474K3E.js');
+var _chunkKNIFDJZEjs = require('../chunk-KNIFDJZE.js');
 require('../chunk-6LOR4H2N.js');
-require('../chunk-6OCZO44R.js');
+require('../chunk-JN7OPODZ.js');
 require('../chunk-6PXDU6U7.js');
 require('../chunk-F244CUWJ.js');
 require('../chunk-YKKIQIRO.js');
@@ -39,7 +39,7 @@ require('../chunk-VVIBLY57.js');
 require('../chunk-AP6ZTMST.js');
 require('../chunk-ZGCVKZRL.js');
 require('../chunk-EJIPNGIH.js');
-require('../chunk-VAC3L4E5.js');
+require('../chunk-JT7VEKRJ.js');
 require('../chunk-QLDQLBXH.js');
 require('../chunk-LAWERD6Z.js');
 require('../chunk-WXNDITZI.js');
@@ -72,5 +72,5 @@ require('../chunk-PZ5AY32C.js');
 
 
 
-exports.AkitaDaoSDK = _chunkJF474K3Ejs.AkitaDaoSDK; exports.DAOBootstrapKeyBoxPrefix = _chunkJF474K3Ejs.DAOBootstrapKeyBoxPrefix; exports.DAOLegacyProposalVotesMBR = _chunkJF474K3Ejs.DAOLegacyProposalVotesMBR; exports.DAOLegacyVoteReceiptBoxPrefix = _chunkJF474K3Ejs.DAOLegacyVoteReceiptBoxPrefix; exports.DAOParticipationBoxPrefix = _chunkJF474K3Ejs.DAOParticipationBoxPrefix; exports.DAOParticipationMBR = _chunkJF474K3Ejs.DAOParticipationMBR; exports.DAOProposalTallyMBR = _chunkJF474K3Ejs.DAOProposalTallyMBR; exports.DAOProposalVotesMBR = _chunkJF474K3Ejs.DAOProposalVotesMBR; exports.DAOVoteReceiptBoxPrefix = _chunkJF474K3Ejs.DAOVoteReceiptBoxPrefix; exports.DAO_ERROR_MESSAGES = _chunkJF474K3Ejs.DAO_ERROR_MESSAGES; exports.EMPTY_CID = _chunkJF474K3Ejs.EMPTY_CID; exports.LEGACY_DAO_ACTION_STRUCTS = _chunkJF474K3Ejs.LEGACY_DAO_ACTION_STRUCTS; exports.MaxBootstrapKeyRounds = _chunkJF474K3Ejs.MaxBootstrapKeyRounds; exports.PROPOSAL_EXECUTION_WINDOW = _chunkJF474K3Ejs.PROPOSAL_EXECUTION_WINDOW; exports.ProposalActionEnum = _chunkJF474K3Ejs.ProposalActionEnum; exports.ProposalStatusEnum = _chunkJF474K3Ejs.ProposalStatusEnum; exports.SplitDistributionType = _chunkJF474K3Ejs.SplitDistributionType; exports.SplitsToTuples = _chunkJF474K3Ejs.SplitsToTuples; exports.decodeGovernanceParticipation = _chunkJF474K3Ejs.decodeGovernanceParticipation; exports.decodeLegacyProposalNewEscrow = _chunkJF474K3Ejs.decodeLegacyProposalNewEscrow; exports.decodeVoteReceipt = _chunkJF474K3Ejs.decodeVoteReceipt; exports.parseDaoErrorCode = _chunkJF474K3Ejs.parseDaoErrorCode; exports.participationBoxName = _chunkJF474K3Ejs.participationBoxName; exports.translateDaoError = _chunkJF474K3Ejs.translateDaoError; exports.usesLegacyEscrowActionShape = _chunkJF474K3Ejs.usesLegacyEscrowActionShape; exports.voteCost = _chunkJF474K3Ejs.voteCost; exports.voteReceiptBoxName = _chunkJF474K3Ejs.voteReceiptBoxName;
+exports.AkitaDaoSDK = _chunkKNIFDJZEjs.AkitaDaoSDK; exports.DAOBootstrapKeyBoxPrefix = _chunkKNIFDJZEjs.DAOBootstrapKeyBoxPrefix; exports.DAOLegacyProposalVotesMBR = _chunkKNIFDJZEjs.DAOLegacyProposalVotesMBR; exports.DAOLegacyVoteReceiptBoxPrefix = _chunkKNIFDJZEjs.DAOLegacyVoteReceiptBoxPrefix; exports.DAOParticipationBoxPrefix = _chunkKNIFDJZEjs.DAOParticipationBoxPrefix; exports.DAOParticipationMBR = _chunkKNIFDJZEjs.DAOParticipationMBR; exports.DAOProposalTallyMBR = _chunkKNIFDJZEjs.DAOProposalTallyMBR; exports.DAOProposalVotesMBR = _chunkKNIFDJZEjs.DAOProposalVotesMBR; exports.DAOVoteReceiptBoxPrefix = _chunkKNIFDJZEjs.DAOVoteReceiptBoxPrefix; exports.DAO_ERROR_MESSAGES = _chunkKNIFDJZEjs.DAO_ERROR_MESSAGES; exports.EMPTY_CID = _chunkKNIFDJZEjs.EMPTY_CID; exports.LEGACY_DAO_ACTION_STRUCTS = _chunkKNIFDJZEjs.LEGACY_DAO_ACTION_STRUCTS; exports.MaxBootstrapKeyRounds = _chunkKNIFDJZEjs.MaxBootstrapKeyRounds; exports.PROPOSAL_EXECUTION_WINDOW = _chunkKNIFDJZEjs.PROPOSAL_EXECUTION_WINDOW; exports.ProposalActionEnum = _chunkKNIFDJZEjs.ProposalActionEnum; exports.ProposalStatusEnum = _chunkKNIFDJZEjs.ProposalStatusEnum; exports.SplitDistributionType = _chunkKNIFDJZEjs.SplitDistributionType; exports.SplitsToTuples = _chunkKNIFDJZEjs.SplitsToTuples; exports.decodeGovernanceParticipation = _chunkKNIFDJZEjs.decodeGovernanceParticipation; exports.decodeLegacyProposalNewEscrow = _chunkKNIFDJZEjs.decodeLegacyProposalNewEscrow; exports.decodeVoteReceipt = _chunkKNIFDJZEjs.decodeVoteReceipt; exports.parseDaoErrorCode = _chunkKNIFDJZEjs.parseDaoErrorCode; exports.participationBoxName = _chunkKNIFDJZEjs.participationBoxName; exports.translateDaoError = _chunkKNIFDJZEjs.translateDaoError; exports.usesLegacyEscrowActionShape = _chunkKNIFDJZEjs.usesLegacyEscrowActionShape; exports.voteCost = _chunkKNIFDJZEjs.voteCost; exports.voteReceiptBoxName = _chunkKNIFDJZEjs.voteReceiptBoxName;
 //# sourceMappingURL=index.js.map

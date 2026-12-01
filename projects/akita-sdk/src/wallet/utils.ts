@@ -33,9 +33,18 @@ export function escrowDeleteWarnings(id: bigint, address: string): EscrowDeleteW
 }
 
 /** Throw, naming the reason, when an escrow cannot be deleted as the chain shows it. */
-export function assertEscrowCanBeDeleted(plan: EscrowTeardown, unlock: boolean): void {
-  if (plan.blockers.length > 0) {
-    throw new Error(`Escrow '${plan.escrow}' cannot be deleted: ${plan.blockers.join('; ')}`);
+/**
+ * Throws when the plan cannot be carried out. Only the wallet's own `deleteEscrow` can opt the
+ * wallet's account in to the plan's `optIns` (a flash rekey to the admin), so anything else that
+ * carries out a plan, such as a DAO or Guild proposal, leaves `canOptIn` unset and is refused while
+ * the plan lists any.
+ */
+export function assertEscrowCanBeDeleted(plan: EscrowTeardown, unlock: boolean, canOptIn: boolean = false): void {
+  const blockers = canOptIn || plan.optIns.length === 0
+    ? plan.blockers
+    : [...plan.blockers, `the wallet's account is not opted in to ${plan.optIns.join(', ')}, which the escrow holds: opt it in first`];
+  if (blockers.length > 0) {
+    throw new Error(`Escrow '${plan.escrow}' cannot be deleted: ${blockers.join('; ')}`);
   }
   if (plan.locked && !unlock) {
     throw new Error(`Escrow '${plan.escrow}' is locked: unlock it first, or pass unlock`);

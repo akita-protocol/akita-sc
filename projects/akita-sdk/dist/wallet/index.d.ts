@@ -1,6 +1,6 @@
 import { AbstractedAccountArgs, AllowanceKey, EscrowInfo, PluginKey, type AbstractedAccountClient, ExecutionInfo, AbstractedAccountComposer } from '../generated/AbstractedAccountClient';
 import { AbstractAccountBoxMbrData, AbstractedAccountMbrClient } from '../generated/AbstractedAccountMBRClient';
-import { AddAllowanceArgs, AllowanceInfo, BuildWalletUsePluginParams, CanCallParams, EscrowTeardown, ExecutionBuildGroup, MbrParams, PluginInfo, WalletAddPluginParams, WalletGlobalState, WalletUsePluginParams } from './types';
+import { AddAllowanceArgs, AllowanceInfo, BuildWalletUsePluginParams, CanCallParams, EscrowDeleteOptIn, EscrowTeardown, ExecutionBuildGroup, MbrParams, PluginInfo, WalletAddPluginParams, WalletGlobalState, WalletUsePluginParams } from './types';
 import { MaybeSigner, NewContractSDKParams, SDKClient, GroupReturn, TxnReturn, ExpandedSendParamsWithSigner } from '../types';
 import { BaseSDK } from '../base';
 import { Address } from 'algosdk';
@@ -187,8 +187,16 @@ export declare class WalletSDK extends BaseSDK<AbstractedAccountClient> {
      * for its app and the wallet's own storage for it.
      *
      * A locked escrow is not touched unless `unlock` is set: the group then unlocks it first.
+     * When the escrow holds an asset the wallet's account is not opted in to (`optIns` in the plan),
+     * pass `optIn`: a plugin the wallet's account can use to opt itself in, such as the Self Opt In
+     * plugin. The same group then uses it before the close-outs, as an ordinary plugin use
+     * (`arc58_rekeyToPlugin`, the plugin's calls, `arc58_verifyAuthAddress`). When the wallet's account
+     * has too little ALGO to spare for the opt-ins, the escrow sends it the difference first
+     * (`optInFunding`). Without `optIn`, such an asset stands in the way.
+     *
      * It throws, sending nothing, when something stands in the way that the wallet cannot undo: the
-     * escrow is opted in to an app, or holds an asset the wallet's account cannot receive.
+     * escrow is opted in to an app, or holds an asset the wallet's account cannot opt in to here
+     * (no `optIn`, or neither the wallet's account nor the escrow has the ALGO for it).
      *
      * An escrow made before the wallet counted plugins and allowances is not checked by the wallet when
      * it is deleted. What this removes for such an escrow is what the chain listed when it was called.
@@ -203,9 +211,17 @@ export declare class WalletSDK extends BaseSDK<AbstractedAccountClient> {
      *
      * @returns one entry for each group sent; the last holds the delete
      */
-    deleteEscrow({ sender, signer, escrow, unlock }: ContractArgs['arc58_deleteEscrow(string)void'] & MaybeSigner & {
+    deleteEscrow({ sender, signer, escrow, unlock, optIn }: ContractArgs['arc58_deleteEscrow(string)void'] & MaybeSigner & {
         unlock?: boolean;
+        optIn?: EscrowDeleteOptIn;
     }): Promise<GroupReturn[]>;
+    /**
+     * The calls that opt the wallet's account in to `assets` through `optIn`'s plugin, to go into one
+     * group whole: with `funding`, the escrow first sends the wallet's account that much ALGO
+     * (`arc58_reclaim`), then one use of the plugin with a call for every `OptInsPerCall` assets. Only
+     * the last call rekeys the wallet's account back to the wallet.
+     */
+    private optInControlledCalls;
     optInEscrow({ sender, signer, ...args }: ContractArgs['arc58_optInEscrow(string,uint64[])void'] & MaybeSigner): Promise<TxnReturn<void>>;
     addAllowances({ sender, signer, escrow, allowances }: {
         escrow: string;

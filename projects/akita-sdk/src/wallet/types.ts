@@ -85,6 +85,19 @@ export type EscrowTeardown = {
   allowances: bigint[]
   /** Assets the escrow holds or is opted in to. */
   assets: bigint[]
+  /**
+   * Assets the escrow holds that the wallet's account is not opted in to, so it cannot take them
+   * back yet. Given a plugin to do it with (`optIn`), `deleteEscrow` opts the wallet's account in to
+   * them in the same group, before it closes them out. Without one, and in a DAO or Guild proposal,
+   * they stand in the way.
+   */
+  optIns: bigint[]
+  /**
+   * microALGO the escrow sends the wallet's account first, so it can hold the `optIns`. 0 when the
+   * wallet's account already has enough to spare. It comes out of the escrow's own spare ALGO, and
+   * the delete returns the rest of what the escrow held.
+   */
+  optInFunding: bigint
   /** What stands in the way that no call of the wallet can undo. Empty when the escrow can be deleted. */
   blockers: string[]
   /**
@@ -92,6 +105,19 @@ export type EscrowTeardown = {
    * becomes of the escrow's address. An app must show all of it prominently (see `EscrowDeleteWarning`).
    */
   warnings: EscrowDeleteWarning[]
+}
+
+/**
+ * How `WalletSDK.deleteEscrow` opts the wallet's account in to what the escrow holds: a plugin use on
+ * the wallet's account (no `escrow`), like `usePlugin`'s, whose calls it builds with `call`.
+ */
+export type EscrowDeleteOptIn = Omit<WalletUsePluginParams, 'calls' | 'escrow' | 'fundsRequest'> & {
+  /**
+   * One plugin call that opts the wallet's account in to `assets`, rekeying it back to the wallet
+   * when `rekeyBack` is set (the last call only). For the Self Opt In plugin:
+   * `(assets, rekeyBack) => selfOptIn.optIn({ sender, signer, assets, rekeyBack })`.
+   */
+  call: (assets: bigint[], rekeyBack: boolean) => PluginSDKReturn
 }
 
 export type MbrParams = {
