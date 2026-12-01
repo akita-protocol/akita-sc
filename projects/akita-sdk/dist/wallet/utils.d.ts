@@ -13,7 +13,13 @@ type ComposerTransactionWithMaxFee<TFee> = {
  */
 export declare function escrowDeleteWarnings(id: bigint, address: string): EscrowDeleteWarning[];
 /** Throw, naming the reason, when an escrow cannot be deleted as the chain shows it. */
-export declare function assertEscrowCanBeDeleted(plan: EscrowTeardown, unlock: boolean): void;
+/**
+ * Throws when the plan cannot be carried out. Only the wallet's own `deleteEscrow` can opt the
+ * wallet's account in to the plan's `optIns` (a flash rekey to the admin), so anything else that
+ * carries out a plan, such as a DAO or Guild proposal, leaves `canOptIn` unset and is refused while
+ * the plan lists any.
+ */
+export declare function assertEscrowCanBeDeleted(plan: EscrowTeardown, unlock: boolean, canOptIn?: boolean): void;
 /**
  * Applies a default max fee to composer inputs that resolve to app calls.
  *

@@ -6,7 +6,7 @@ var _chunk6LOR4H2Njs = require('./chunk-6LOR4H2N.js');
 
 
 
-var _chunkE4BETVF5js = require('./chunk-E4BETVF5.js');
+var _chunkMSF2YBLLjs = require('./chunk-MSF2YBLL.js');
 
 
 
@@ -19,7 +19,7 @@ var _chunkZGCVKZRLjs = require('./chunk-ZGCVKZRL.js');
 
 
 
-var _chunkVAC3L4E5js = require('./chunk-VAC3L4E5.js');
+var _chunkJT7VEKRJjs = require('./chunk-JT7VEKRJ.js');
 
 
 var _chunkQLDQLBXHjs = require('./chunk-QLDQLBXH.js');
@@ -1493,7 +1493,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
     if (!walletAppId) {
       throw new Error("Could not read wallet app ID from DAO global state. Has the DAO been set up?");
     }
-    this._wallet = new (0, _chunkE4BETVF5js.WalletSDK)({
+    this._wallet = new (0, _chunkMSF2YBLLjs.WalletSDK)({
       ...this._constructorParams,
       factoryParams: {
         ...this._constructorParams.factoryParams,
@@ -1548,7 +1548,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
             name = "",
             client,
             caller,
-            callerType: pluginCallerType = _chunkE4BETVF5js.CallerType.Other,
+            callerType: pluginCallerType = _chunkMSF2YBLLjs.CallerType.Other,
             methods = [],
             escrow = "",
             delegationType = 0n,
@@ -1577,9 +1577,9 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
             }
           }
           const plugin = client.appId;
-          if (pluginCallerType === _chunkE4BETVF5js.CallerType.Global) {
+          if (pluginCallerType === _chunkMSF2YBLLjs.CallerType.Global) {
             caller = _algosdk.ALGORAND_ZERO_ADDRESS_STRING;
-          } else if (pluginCallerType === _chunkE4BETVF5js.CallerType.Admin) {
+          } else if (pluginCallerType === _chunkMSF2YBLLjs.CallerType.Admin) {
             caller = _algosdk2.default.getApplicationAddress((await this.getWallet()).appId).toString();
           }
           let transformedMethods = [];
@@ -1615,7 +1615,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
             participation,
             approval,
             sourceLink,
-            allowances: _chunkVAC3L4E5js.AllowancesToTuple.call(void 0, allowances)
+            allowances: _chunkJT7VEKRJjs.AllowancesToTuple.call(void 0, allowances)
           };
           if (name) {
             abiAction = { name, ...args };
@@ -1676,7 +1676,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
         }
         case 50 /* AddAllowances */: {
           const { escrow, allowances } = typedAction;
-          abiAction = { escrow, allowances: _chunkVAC3L4E5js.AllowancesToTuple.call(void 0, allowances) };
+          abiAction = { escrow, allowances: _chunkJT7VEKRJjs.AllowancesToTuple.call(void 0, allowances) };
           structType = "ProposalAddAllowances";
           break;
         }
@@ -2002,7 +2002,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
     if (result.returns === void 0) {
       throw new Error("Failed to setup Akita DAO");
     }
-    this._wallet = new (0, _chunkE4BETVF5js.WalletSDK)({
+    this._wallet = new (0, _chunkMSF2YBLLjs.WalletSDK)({
       algorand: this.algorand,
       factoryParams: {
         appId: result.returns[0],
@@ -2041,11 +2041,11 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
       },
       maxFee: _algokitutils.microAlgo.call(void 0, 257000n)
     });
-    const prepared = await _chunkE4BETVF5js.prepareGroup.call(void 0, 
+    const prepared = await _chunkMSF2YBLLjs.prepareGroup.call(void 0, 
       await group.composer(),
       consolidateFees ? { consolidateFees: true } : {}
     );
-    const { groupId, txIds, confirmedRound, returns } = await _chunkE4BETVF5js.sendPrepared.call(void 0, 
+    const { groupId, txIds, confirmedRound, returns } = await _chunkMSF2YBLLjs.sendPrepared.call(void 0, 
       prepared,
       this.client.algorand.client.algod
     );
@@ -2158,7 +2158,7 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
    */
   async deleteEscrowActions({ escrow, unlock = false }) {
     const plan = await (await this.getWallet()).getEscrowTeardown(escrow);
-    _chunkVAC3L4E5js.assertEscrowCanBeDeleted.call(void 0, plan, unlock);
+    _chunkJT7VEKRJjs.assertEscrowCanBeDeleted.call(void 0, plan, unlock);
     const actions = [];
     if (plan.locked) actions.push({ type: 71 /* ToggleEscrowLock */, escrow });
     for (const { plugin, caller, escrow: keyEscrow, names } of plan.plugins) {
@@ -2459,4 +2459,4 @@ var AkitaDaoSDK = (_class2 = class extends _chunkQLDQLBXHjs.BaseSDK {
 
 
 exports.SplitDistributionType = SplitDistributionType; exports.SplitsToTuples = SplitsToTuples; exports.ProposalActionEnum = ProposalActionEnum; exports.EMPTY_CID = EMPTY_CID; exports.PROPOSAL_EXECUTION_WINDOW = PROPOSAL_EXECUTION_WINDOW; exports.DAOProposalVotesMBR = DAOProposalVotesMBR; exports.DAOLegacyProposalVotesMBR = DAOLegacyProposalVotesMBR; exports.DAOParticipationMBR = DAOParticipationMBR; exports.DAOVoteReceiptBoxPrefix = DAOVoteReceiptBoxPrefix; exports.DAOLegacyVoteReceiptBoxPrefix = DAOLegacyVoteReceiptBoxPrefix; exports.DAOParticipationBoxPrefix = DAOParticipationBoxPrefix; exports.ProposalStatusEnum = ProposalStatusEnum; exports.DAOProposalTallyMBR = DAOProposalTallyMBR; exports.MaxBootstrapKeyRounds = MaxBootstrapKeyRounds; exports.DAOBootstrapKeyBoxPrefix = DAOBootstrapKeyBoxPrefix; exports.voteReceiptBoxName = voteReceiptBoxName; exports.participationBoxName = participationBoxName; exports.decodeVoteReceipt = decodeVoteReceipt; exports.decodeGovernanceParticipation = decodeGovernanceParticipation; exports.voteCost = voteCost; exports.LEGACY_DAO_ACTION_STRUCTS = LEGACY_DAO_ACTION_STRUCTS; exports.decodeLegacyProposalNewEscrow = decodeLegacyProposalNewEscrow; exports.usesLegacyEscrowActionShape = usesLegacyEscrowActionShape; exports.DAO_ERROR_MESSAGES = DAO_ERROR_MESSAGES; exports.parseDaoErrorCode = parseDaoErrorCode; exports.translateDaoError = translateDaoError; exports.AkitaDaoSDK = AkitaDaoSDK;
-//# sourceMappingURL=chunk-X3V2RK55.js.map
+//# sourceMappingURL=chunk-XVUMJHAY.js.map

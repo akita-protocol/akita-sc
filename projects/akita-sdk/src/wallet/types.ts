@@ -85,6 +85,18 @@ export type EscrowTeardown = {
   allowances: bigint[]
   /** Assets the escrow holds or is opted in to. */
   assets: bigint[]
+  /**
+   * Assets the escrow holds that the wallet's account is not opted in to, so it cannot take them
+   * back yet. `deleteEscrow` opts the wallet's account in to them in the same group, before it
+   * closes them out. A DAO proposal cannot, so `deleteEscrowActions` refuses while any are listed.
+   */
+  optIns: bigint[]
+  /**
+   * microALGO the escrow sends the wallet's account first, so it can hold the `optIns`. 0 when the
+   * wallet's account already has enough to spare. It comes out of the escrow's own spare ALGO, and
+   * the delete returns the rest of what the escrow held.
+   */
+  optInFunding: bigint
   /** What stands in the way that no call of the wallet can undo. Empty when the escrow can be deleted. */
   blockers: string[]
   /**

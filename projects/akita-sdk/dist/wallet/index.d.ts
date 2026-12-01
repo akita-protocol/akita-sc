@@ -187,8 +187,15 @@ export declare class WalletSDK extends BaseSDK<AbstractedAccountClient> {
      * for its app and the wallet's own storage for it.
      *
      * A locked escrow is not touched unless `unlock` is set: the group then unlocks it first.
+     * When the escrow holds an asset the wallet's account is not opted in to (`optIns` in the plan),
+     * the same group opts the wallet's account in first: the admin rekeys the wallet's account to
+     * itself for the group (`arc58_rekeyTo` with `flash`), the admin's signer signs the opt-ins as the
+     * wallet's account, and the last opt-in rekeys it back to the wallet. When the wallet's account has
+     * too little ALGO to spare for them, the escrow sends it the difference first (`optInFunding`).
+     *
      * It throws, sending nothing, when something stands in the way that the wallet cannot undo: the
-     * escrow is opted in to an app, or holds an asset the wallet's account cannot receive.
+     * escrow is opted in to an app, or holds an asset that neither the wallet's account nor the escrow
+     * has the ALGO to opt in to.
      *
      * An escrow made before the wallet counted plugins and allowances is not checked by the wallet when
      * it is deleted. What this removes for such an escrow is what the chain listed when it was called.
@@ -206,6 +213,15 @@ export declare class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     deleteEscrow({ sender, signer, escrow, unlock }: ContractArgs['arc58_deleteEscrow(string)void'] & MaybeSigner & {
         unlock?: boolean;
     }): Promise<GroupReturn[]>;
+    /**
+     * The calls that opt the wallet's account in to `assets` for an admin who cannot otherwise sign for
+     * it. Each entry goes into one group whole: the admin rekeys the wallet's account to itself for the
+     * group (`arc58_rekeyTo` with `flash`), signs the opt-ins as the wallet's account, and the last one
+     * rekeys it back to the wallet. The rekey call pays every fee, so the wallet's account only holds
+     * back what the network keeps for each asset. With `funding`, the escrow first sends the wallet's
+     * account that much (`arc58_reclaim`), in the first entry.
+     */
+    private optInControlledCalls;
     optInEscrow({ sender, signer, ...args }: ContractArgs['arc58_optInEscrow(string,uint64[])void'] & MaybeSigner): Promise<TxnReturn<void>>;
     addAllowances({ sender, signer, escrow, allowances }: {
         escrow: string;

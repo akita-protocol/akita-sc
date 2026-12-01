@@ -475,7 +475,9 @@ export const removeAllowancesAction = (escrow: string, assets: bigint[]): GuildP
  * than the Guild's action limit allows, split them over proposals in this order and execute those in
  * order: the wallet refuses the delete while a plugin or an allowance still names the escrow.
  *
- * An alias whose grant is already gone does not stand in the way and is left alone.
+ * An alias whose grant is already gone does not stand in the way and is left alone. It throws while
+ * the escrow holds an asset the wallet's account is not opted in to (the plan's `optIns`): a proposal
+ * cannot opt the wallet's account in the way the wallet's own `deleteEscrow` does.
  *
  * What becomes of the escrow's address afterwards cannot be undone, and differs with the kind of
  * escrow. Before an app lets a person create this proposal, it shows the plan's `warnings`
