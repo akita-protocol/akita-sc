@@ -274,7 +274,7 @@ new ID automatically and update this table; older entries are never replaced.
 |--------|---------|---------|
 | `optInPlugin` | [`777358640`](https://lora.algokit.io/testnet/application/777358640) | [`3783368803`](https://lora.algokit.io/mainnet/application/3783368803) |
 | `selfOptInPlugin` | [`777358644`](https://lora.algokit.io/testnet/application/777358644) | [`3783368862`](https://lora.algokit.io/mainnet/application/3783368862) |
-| `payPlugin` | [`777361642`](https://lora.algokit.io/testnet/application/777361642) | [`3783377516`](https://lora.algokit.io/mainnet/application/3783377516) |
+| `payPlugin` | [`778738628`](https://lora.algokit.io/testnet/application/778738628) | [`3794114130`](https://lora.algokit.io/mainnet/application/3794114130) |
 | `asaManagerPlugin` | [`777358657`](https://lora.algokit.io/testnet/application/777358657) | [`3783368908`](https://lora.algokit.io/mainnet/application/3783368908) |
 | `auctionPlugin` | [`777358513`](https://lora.algokit.io/testnet/application/777358513) | [`3783367996`](https://lora.algokit.io/mainnet/application/3783367996) |
 | `daoPlugin` | [`777356844`](https://lora.algokit.io/testnet/application/777356844) | [`3783316919`](https://lora.algokit.io/mainnet/application/3783316919) |

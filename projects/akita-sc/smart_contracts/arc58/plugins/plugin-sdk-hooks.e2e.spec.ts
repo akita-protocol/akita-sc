@@ -71,6 +71,9 @@ const HOOK_ALIASES: Record<string, Record<string, HookAlias>> = {
       why: 'the v1 ABI name, kept on chain for method lists made against it; it only forwards',
     },
   },
+  payPlugin: {
+    payWithProofs: { sentBy: 'pay', why: 'what pay sends when given the trees of a merkle Pay policy (`limits`)' },
+  },
   updatePlugin: {
     initBoxedContract: { sentBy: 'updateApp', why: 'a step of updateApp and of updateFactoryChildContract' },
     loadBoxedContract: { sentBy: 'updateApp', why: 'a step of updateApp and of updateFactoryChildContract' },

@@ -20,7 +20,7 @@ import path from 'path'
 import algosdk, { ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import type { SDKClient } from 'akita-sdk'
 import { ProposalAction, ProposalActionEnum } from 'akita-sdk/dao'
-import { CallerType, decodePayPolicy, encodePayPolicy, MetaPluginSDK, type PayPluginSDK } from 'akita-sdk/wallet'
+import { CallerType, decodePayPolicy, encodePayPolicy, MetaPluginSDK, payPolicyMatches, payPolicyNeedsTrees, readPayPolicyFormat, type DecodedPayPolicy, type PayPluginSDK } from 'akita-sdk/wallet'
 import type { ScriptContext } from '../script-base'
 import { proposeAndExecute } from '../utils'
 import { bootstrapWallet, clearUsedKey, fundWallet, fundWalletAdmin } from './dao-escrow-steps'
@@ -200,25 +200,45 @@ export async function payPluginProblem(ctx: Pick<ScriptContext, 'algorand' | 'ap
 
 /** The selector of PayPlugin's `pay`, in hex, from the tree artifact. */
 export function payMethodSelector(): string {
+  return payMethodSelectors()[0]
+}
+
+/**
+ * The selectors of PayPlugin's paying methods, in hex, from the tree artifact: `pay`, then
+ * `payWithProofs`, which a merkle policy of more than one entry needs.
+ */
+export function payMethodSelectors(): string[] {
   const spec = JSON.parse(fs.readFileSync(path.join(artifactsRoot, PAY_PLUGIN_ARTIFACT), 'utf8')) as { methods: { name: string; args: { type: string; name: string }[]; returns: { type: string } }[] }
-  const method = spec.methods.find((m) => m.name === 'pay')
-  if (!method) throw new Error(`${PAY_PLUGIN_ARTIFACT} has no pay method`)
-  return hex(new algosdk.ABIMethod({ name: method.name, args: method.args.map(({ type, name }) => ({ type, name })), returns: { type: method.returns.type } }).getSelector())
+  return ['pay', 'payWithProofs'].map((name) => {
+    const method = spec.methods.find((m) => m.name === name)
+    if (!method) throw new Error(`${PAY_PLUGIN_ARTIFACT} has no ${name} method`)
+    return hex(new algosdk.ABIMethod({ name: method.name, args: method.args.map(({ type, name }) => ({ type, name })), returns: { type: method.returns.type } }).getSelector())
+  })
 }
 
 /**
  * What keeps a global PayPlugin grant from being the open, pay-only grant of H6; undefined when it is
  * that grant. Anyone may call it, so the policy is its only limit: it must not also reclaim, repay
- * fees out of the escrow, or reach another method.
+ * fees out of the escrow, or reach another method. `paySelectors` are the paying methods it may list,
+ * `pay` first: it must list `pay`, and nothing but those, once each (grants from before
+ * `payWithProofs` list only `pay`).
  */
-export function payOnlyGrantProblem(info: Pick<GrantInfo, 'useExecutionKey' | 'admin' | 'canReclaim' | 'coverFees' | 'methods'> | undefined, paySelector = payMethodSelector()): string | undefined {
+export function payOnlyGrantProblem(info: Pick<GrantInfo, 'useExecutionKey' | 'admin' | 'canReclaim' | 'coverFees' | 'methods'> | undefined, paySelectors: string | string[] = payMethodSelectors()): string | undefined {
+  const allowed = typeof paySelectors === 'string' ? [paySelectors] : paySelectors
   if (!info) return 'is not installed'
   if (info.admin) return 'is an admin grant'
   if (info.canReclaim) return 'can reclaim'
   if (info.coverFees) return 'covers fees'
   if (info.useExecutionKey) return 'needs an execution key'
-  if (info.methods.length !== 1 || hex(info.methods[0][0]) !== paySelector) return 'does not list pay as its only method'
+  const listed = info.methods.map(([selector]) => hex(selector))
+  if (!listed.includes(allowed[0]) || new Set(listed).size !== listed.length || listed.some((selector) => !allowed.includes(selector))) return 'does not list pay as its only method'
   return undefined
+}
+
+/** A stored Pay policy in words. A merkle policy only holds roots, so it names them. */
+export function describePayPolicy(policy: DecodedPayPolicy): string {
+  if (policy.format === 'list') return `pays ${policy.recipients.length === 1 ? 'only ' : ''}${policy.recipients.join(', ')} in assets ${policy.assets.join(', ')} (0 is ALGO)`
+  return `pays the receivers in merkle root ${hex(policy.recipientsRoot)}, in the assets in merkle root ${hex(policy.assetsRoot)}`
 }
 
 export type PayPolicyGrantResult = { plugin: bigint; escrow: string; recipient: string; assets: bigint[]; installed: boolean; written: boolean; proposalIds: bigint[] }
@@ -232,7 +252,7 @@ export type PayPolicyGrantResult = { plugin: bigint; escrow: string; recipient: 
  * AKTA and USDC, and whatever the escrow holds today. A pay silo sent any asset; here an asset that is
  * not listed stays in the escrow until a proposal changes the policy.
  */
-export async function installPayPolicyGrant(ctx: ScriptContext, options: { escrow: string; recipient: string; assets?: bigint[]; plan?: boolean; sender?: string; sourceLink?: string; log?: Log }): Promise<PayPolicyGrantResult> {
+export async function installPayPolicyGrant(ctx: ScriptContext, options: { escrow: string; recipient: string; assets?: bigint[]; listUri?: string; plan?: boolean; sender?: string; sourceLink?: string; log?: Log }): Promise<PayPolicyGrantResult> {
   const log = options.log ?? console.log
   const { escrow, recipient } = options
   if (!algosdk.isValidAddress(recipient)) throw new Error(`--recipient ${recipient} is not an Algorand address`)
@@ -253,18 +273,26 @@ export async function installPayPolicyGrant(ctx: ScriptContext, options: { escro
   const held = await holdings(algosdk.getApplicationAddress(BigInt(escrowInfo.id)).toString())
   const wanted = options.assets ?? [0n, ...[ctx.appIds.akta, ctx.appIds.usdc].filter((id) => !!id && id > 0n), ...held]
   const assets = [...new Set(wanted.map((id) => BigInt(id)))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
-  if (assets.length < 1 || assets.length > 8) throw new Error(`A pay policy lists 1 to 8 assets, and this one would list ${assets.length} (${assets.join(', ')}); choose them with --assets`)
-  const body = encodePayPolicy({ recipients: [recipient], assets })
+  // Deployments from before merkle policies read a list of up to 8 assets.
+  const format = await readPayPolicyFormat(ctx.algorand, plugin)
+  if (format === 'list' && (assets.length < 1 || assets.length > 8)) throw new Error(`A pay policy lists 1 to 8 assets, and this one would list ${assets.length} (${assets.join(', ')}); choose them with --assets`)
+  if (assets.length < 1) throw new Error('A pay policy needs at least one asset')
+  // The lists are held in the policy while they fit; only longer ones become merkle trees, which name
+  // where the lists are published so callers can make proofs.
+  const limits = { recipients: [recipient], assets }
+  const trees = payPolicyNeedsTrees(limits, format)
+  const body = encodePayPolicy(limits, format, options.listUri)
+  if (trees && assets.length > 1 && !options.listUri) log(`  Note: no --list-uri; callers need the asset list (${assets.join(', ')}) to make proofs. Publish payLimitsDocument() of it and pass its ipfs:// URI`)
 
   const client = createPluginClient('payPlugin', ctx, plugin, sender) as unknown as PayPluginSDK
-  const paySelector = hex(client.pay()().selectors[0])
+  const paySelectors = client.pay()().selectors.map(hex)
   const existing = await findGrant(wallet, plugin, ALGORAND_ZERO_ADDRESS_STRING, escrow)
-  const grantProblem = payOnlyGrantProblem(existing, paySelector)
+  const grantProblem = payOnlyGrantProblem(existing, paySelectors)
   if (existing && grantProblem) throw new Error(`The DAO wallet already holds a global PayPlugin ${plugin} grant on "${escrow}" that ${grantProblem}; refusing to reuse it`)
   const before = existing ? await readDaoGrantPolicy(ctx, { plugin, caller: ALGORAND_ZERO_ADDRESS_STRING, escrow, sender }) : undefined
   const same = !!before?.current && hex(before.body) === hex(body)
-  const paysNow = before?.current ? decodePayPolicy(before.body) : undefined
-  log(`  PayPlugin ${plugin} on "${escrow}": pay-only grant ${existing ? 'present' : 'absent'}; policy ${same ? 'already the wanted one' : paysNow ? `pays ${paysNow.recipients.join(', ')} in assets ${paysNow.assets.join(', ')}, to be replaced` : before?.exists ? 'written for an earlier install of the grant' : 'absent'}`)
+  const paysNow = before?.current ? describePayPolicy(decodePayPolicy(before.body)) : undefined
+  log(`  PayPlugin ${plugin} on "${escrow}": pay-only grant ${existing ? 'present' : 'absent'}; policy ${same ? 'already the wanted one' : paysNow ? `${paysNow}, to be replaced` : before?.exists ? 'written for an earlier install of the grant' : 'absent'}`)
   log(`  Wanted: "${escrow}" pays only ${recipient}, in assets ${assets.join(', ')} (0 is ALGO)`)
   for (const id of held.filter((id) => !assets.includes(id))) log(`  Note: "${escrow}" holds asset ${id}, which the policy does not list; it stays in the escrow until a proposal changes the policy`)
   const receiverHolds = await holdings(recipient).catch(() => [] as bigint[])
@@ -280,7 +308,7 @@ export async function installPayPolicyGrant(ctx: ScriptContext, options: { escro
       type: ProposalActionEnum.AddPlugin, client, callerType: CallerType.Global, escrow,
       sourceLink: options.sourceLink ?? DEFAULT_SOURCE_LINK, useExecutionKey: false, methods: [{ name: client.pay(), cooldown: 0n }],
     } as ProposalAction<SDKClient>])
-    const afterProblem = payOnlyGrantProblem(await findGrant(wallet, plugin, ALGORAND_ZERO_ADDRESS_STRING, escrow), paySelector)
+    const afterProblem = payOnlyGrantProblem(await findGrant(wallet, plugin, ALGORAND_ZERO_ADDRESS_STRING, escrow), paySelectors)
     if (afterProblem) throw new Error(`The global PayPlugin ${plugin} grant on "${escrow}" ${afterProblem} after proposal ${proposalId}`)
     log(`  AddPlugin proposal ${proposalId} executed; verified the pay-only grant on "${escrow}". It pays nothing until its policy is written`)
     proposalIds.push(proposalId)
@@ -289,8 +317,7 @@ export async function installPayPolicyGrant(ctx: ScriptContext, options: { escro
   if (policy.proposalId !== undefined) proposalIds.push(policy.proposalId)
 
   const stored = await readDaoGrantPolicy(ctx, { plugin, caller: ALGORAND_ZERO_ADDRESS_STRING, escrow, sender })
-  const pays = stored.current ? decodePayPolicy(stored.body) : undefined
-  if (!pays || pays.recipients.length !== 1 || pays.recipients[0] !== recipient) throw new Error(`"${escrow}" does not pay only ${recipient} after proposal(s) ${proposalIds.join(', ')}`)
-  log(`  Verified: "${escrow}" pays only ${recipient}, in assets ${pays.assets.join(', ')}`)
+  if (!stored.current || !payPolicyMatches(stored.body, { recipients: [recipient], assets })) throw new Error(`"${escrow}" does not pay only ${recipient} after proposal(s) ${proposalIds.join(', ')}`)
+  log(`  Verified: "${escrow}" pays only ${recipient}, in assets ${assets.join(', ')}`)
   return { ...result, installed: !existing, written: policy.written, proposalIds }
 }

@@ -451,14 +451,14 @@
     "arc58/plugins/pay/PayPlugin": {
       "name": "PayPlugin",
       "approval": {
-        "bytes": 1854,
-        "sha256": "39f9348081f5befc76666bc8e21e0fac6ccb83f33c8569671ec9852a081bae7d"
+        "bytes": 2478,
+        "sha256": "b81ff5f5cb499aab79abb256b10dbd426600ee74dbd064a12312fe8f38495928"
       },
       "clear": {
         "bytes": 4,
         "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
       },
-      "extraPages": 0
+      "extraPages": 1
     },
     "arc58/plugins/poll/PollPluginContract": {
       "name": "PollPluginContract",
