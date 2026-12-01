@@ -21,7 +21,7 @@ import {
   validateMetadataName,
   validateMetadataRecordKey,
   validateMetadataValueSize
-} from "./chunk-F7TXID6D.mjs";
+} from "./chunk-AALWIDVI.mjs";
 import {
   EscrowFactorySDK
 } from "./chunk-PIP2UFSF.mjs";
@@ -36555,4 +36555,4 @@ export {
   SunsetPluginSDK,
   WalletSDK
 };
-//# sourceMappingURL=chunk-FIVIRSDV.mjs.map
+//# sourceMappingURL=chunk-AGT6WB27.mjs.map

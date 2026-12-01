@@ -101,12 +101,12 @@ import {
   translateWalletError,
   voteOnGuildProposal,
   walletControlledAddress
-} from "../chunk-FIVIRSDV.mjs";
+} from "../chunk-AGT6WB27.mjs";
 import "../chunk-LHUPJJI4.mjs";
 import "../chunk-TWVKGIBP.mjs";
 import "../chunk-C5XM3R7G.mjs";
 import "../chunk-VXHF5AKC.mjs";
-import "../chunk-F7TXID6D.mjs";
+import "../chunk-AALWIDVI.mjs";
 import "../chunk-RUHR54B7.mjs";
 import "../chunk-PIP2UFSF.mjs";
 import "../chunk-XN5GRW52.mjs";

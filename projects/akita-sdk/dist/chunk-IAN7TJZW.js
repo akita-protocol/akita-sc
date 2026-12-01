@@ -2337,13 +2337,15 @@ var RECEIVE_QR_STYLE_RECORD = preferenceRecord("qr");
 var RECEIVE_QR_ACCOUNTS_RECORD = preferenceRecord("qr-accounts");
 var ACCOUNT_ICONS_RECORD = preferenceRecord("icons");
 var AGENT_ACCOUNTS_RECORD = preferenceRecord("agents");
+var APP_ICON_RECORD = preferenceRecord("app-icon");
 var AKITA_PREFERENCE_RECORDS = [
   APP_THEME_RECORD,
   ACCOUNT_GROUPS_RECORD,
   RECEIVE_QR_STYLE_RECORD,
   RECEIVE_QR_ACCOUNTS_RECORD,
   ACCOUNT_ICONS_RECORD,
-  AGENT_ACCOUNTS_RECORD
+  AGENT_ACCOUNTS_RECORD,
+  APP_ICON_RECORD
 ];
 var AKITA_PREFERENCES_SCOPE = {
   type: "keys",
@@ -2359,6 +2361,9 @@ function hasOnly2(value, keys) {
 }
 function isAppThemeV1(value) {
   return object2(value) && hasOnly2(value, ["version", "scheme", "accent"]) && value.version === 1 && (value.scheme === "light" || value.scheme === "dark" || value.scheme === "system") && typeof value.accent === "string" && accentId.test(value.accent);
+}
+function isAppIconV1(value) {
+  return object2(value) && hasOnly2(value, ["version", "icon"]) && value.version === 1 && typeof value.icon === "string" && accentId.test(value.icon);
 }
 var ACCOUNT_GROUPS_MAX_GROUPS = 32;
 var ACCOUNT_GROUPS_MAX_ENTRIES = 256;
@@ -2429,11 +2434,13 @@ function encode(value, valid, name) {
   return encodeMetadataJson(value);
 }
 var parseAppTheme = (data) => parse2(data, isAppThemeV1);
+var parseAppIcon = (data) => parse2(data, isAppIconV1);
 var parseAccountGroups = (data) => parse2(data, isAccountGroupsV1);
 var parseReceiveQrAccountStyles = (data) => parse2(data, isReceiveQrAccountStylesV1);
 var parseAccountIcons = (data) => parse2(data, isAccountIconsV1);
 var parseAgentAccounts = (data) => parse2(data, isAgentAccountsV1);
 var encodeAppTheme = (value) => encode(value, isAppThemeV1, "app theme v1");
+var encodeAppIcon = (value) => encode(value, isAppIconV1, "app icon v1");
 var encodeAccountGroups = (value) => encode(value, isAccountGroupsV1, "account groups v1");
 var encodeReceiveQrAccountStyles = (value) => encode(value, isReceiveQrAccountStylesV1, "receive QR account styles v1");
 var encodeAccountIcons = (value) => encode(value, isAccountIconsV1, "account icons v1");
@@ -3001,5 +3008,9 @@ var MetaSDK = class extends _chunkQLDQLBXHjs.BaseSDK {
 
 
 
-exports.METADATA_MAX_NAME_BYTES = METADATA_MAX_NAME_BYTES; exports.METADATA_MAX_KEY_BYTES = METADATA_MAX_KEY_BYTES; exports.METADATA_RECORD_HEADER_BYTES = METADATA_RECORD_HEADER_BYTES; exports.METADATA_MAX_APP_ARGS_BYTES = METADATA_MAX_APP_ARGS_BYTES; exports.METADATA_MAX_VALUE_BYTES = METADATA_MAX_VALUE_BYTES; exports.METADATA_FINAL_PART_BYTES = METADATA_FINAL_PART_BYTES; exports.METADATA_PART_BYTES = METADATA_PART_BYTES; exports.METADATA_INLINE_BYTES = METADATA_INLINE_BYTES; exports.METADATA_CHUNK_BYTES = METADATA_CHUNK_BYTES; exports.validateMetadataName = validateMetadataName; exports.metadataKeyBytes = metadataKeyBytes; exports.validateMetadataRecordKey = validateMetadataRecordKey; exports.metadataDataKey = metadataDataKey; exports.metadataOwnerKey = metadataOwnerKey; exports.metadataBoxName = metadataBoxName; exports.decodeMetadataBoxName = decodeMetadataBoxName; exports.decodeMetadataRecord = decodeMetadataRecord; exports.metadataValueLimit = metadataValueLimit; exports.metadataPluginValueLimit = metadataPluginValueLimit; exports.validateMetadataValueSize = validateMetadataValueSize; exports.metadataDataParts = metadataDataParts; exports.metadataStorageCost = metadataStorageCost; exports.RECEIVE_QR_RECORD = RECEIVE_QR_RECORD; exports.ACCOUNT_IMAGE_RECORD = ACCOUNT_IMAGE_RECORD; exports.encodeMetadataJson = encodeMetadataJson; exports.MetaFactory = MetaFactory; exports.MetaClient = MetaClient; exports.META_MERKLES_ERROR_MESSAGES = META_MERKLES_ERROR_MESSAGES; exports.translateMetaError = translateMetaError; exports.isReceiveQrStyleV1 = isReceiveQrStyleV1; exports.isAccountImageReferenceV1 = isAccountImageReferenceV1; exports.parseReceiveQrStyle = parseReceiveQrStyle; exports.parseAccountImageReference = parseAccountImageReference; exports.encodeReceiveQrStyle = encodeReceiveQrStyle; exports.encodeAccountImageReference = encodeAccountImageReference; exports.AKITA_PREFERENCES_NAMESPACE = AKITA_PREFERENCES_NAMESPACE; exports.APP_THEME_RECORD = APP_THEME_RECORD; exports.ACCOUNT_GROUPS_RECORD = ACCOUNT_GROUPS_RECORD; exports.RECEIVE_QR_STYLE_RECORD = RECEIVE_QR_STYLE_RECORD; exports.RECEIVE_QR_ACCOUNTS_RECORD = RECEIVE_QR_ACCOUNTS_RECORD; exports.ACCOUNT_ICONS_RECORD = ACCOUNT_ICONS_RECORD; exports.AGENT_ACCOUNTS_RECORD = AGENT_ACCOUNTS_RECORD; exports.AKITA_PREFERENCE_RECORDS = AKITA_PREFERENCE_RECORDS; exports.AKITA_PREFERENCES_SCOPE = AKITA_PREFERENCES_SCOPE; exports.isAppThemeV1 = isAppThemeV1; exports.ACCOUNT_GROUPS_MAX_GROUPS = ACCOUNT_GROUPS_MAX_GROUPS; exports.ACCOUNT_GROUPS_MAX_ENTRIES = ACCOUNT_GROUPS_MAX_ENTRIES; exports.isAccountGroupsV1 = isAccountGroupsV1; exports.RECEIVE_QR_ACCOUNTS_MAX = RECEIVE_QR_ACCOUNTS_MAX; exports.isReceiveQrAccountStylesV1 = isReceiveQrAccountStylesV1; exports.resolveReceiveQrStyle = resolveReceiveQrStyle; exports.ACCOUNT_ICONS_MAX = ACCOUNT_ICONS_MAX; exports.isAccountIconsV1 = isAccountIconsV1; exports.AGENT_ACCOUNTS_MAX = AGENT_ACCOUNTS_MAX; exports.isAgentAccountsV1 = isAgentAccountsV1; exports.parseAppTheme = parseAppTheme; exports.parseAccountGroups = parseAccountGroups; exports.parseReceiveQrAccountStyles = parseReceiveQrAccountStyles; exports.parseAccountIcons = parseAccountIcons; exports.parseAgentAccounts = parseAgentAccounts; exports.encodeAppTheme = encodeAppTheme; exports.encodeAccountGroups = encodeAccountGroups; exports.encodeReceiveQrAccountStyles = encodeReceiveQrAccountStyles; exports.encodeAccountIcons = encodeAccountIcons; exports.encodeAgentAccounts = encodeAgentAccounts; exports.readMetaPreference = readMetaPreference; exports.MetaSDK = MetaSDK;
-//# sourceMappingURL=chunk-3HNYNK4Y.js.map
+
+
+
+
+exports.METADATA_MAX_NAME_BYTES = METADATA_MAX_NAME_BYTES; exports.METADATA_MAX_KEY_BYTES = METADATA_MAX_KEY_BYTES; exports.METADATA_RECORD_HEADER_BYTES = METADATA_RECORD_HEADER_BYTES; exports.METADATA_MAX_APP_ARGS_BYTES = METADATA_MAX_APP_ARGS_BYTES; exports.METADATA_MAX_VALUE_BYTES = METADATA_MAX_VALUE_BYTES; exports.METADATA_FINAL_PART_BYTES = METADATA_FINAL_PART_BYTES; exports.METADATA_PART_BYTES = METADATA_PART_BYTES; exports.METADATA_INLINE_BYTES = METADATA_INLINE_BYTES; exports.METADATA_CHUNK_BYTES = METADATA_CHUNK_BYTES; exports.validateMetadataName = validateMetadataName; exports.metadataKeyBytes = metadataKeyBytes; exports.validateMetadataRecordKey = validateMetadataRecordKey; exports.metadataDataKey = metadataDataKey; exports.metadataOwnerKey = metadataOwnerKey; exports.metadataBoxName = metadataBoxName; exports.decodeMetadataBoxName = decodeMetadataBoxName; exports.decodeMetadataRecord = decodeMetadataRecord; exports.metadataValueLimit = metadataValueLimit; exports.metadataPluginValueLimit = metadataPluginValueLimit; exports.validateMetadataValueSize = validateMetadataValueSize; exports.metadataDataParts = metadataDataParts; exports.metadataStorageCost = metadataStorageCost; exports.RECEIVE_QR_RECORD = RECEIVE_QR_RECORD; exports.ACCOUNT_IMAGE_RECORD = ACCOUNT_IMAGE_RECORD; exports.encodeMetadataJson = encodeMetadataJson; exports.MetaFactory = MetaFactory; exports.MetaClient = MetaClient; exports.META_MERKLES_ERROR_MESSAGES = META_MERKLES_ERROR_MESSAGES; exports.translateMetaError = translateMetaError; exports.isReceiveQrStyleV1 = isReceiveQrStyleV1; exports.isAccountImageReferenceV1 = isAccountImageReferenceV1; exports.parseReceiveQrStyle = parseReceiveQrStyle; exports.parseAccountImageReference = parseAccountImageReference; exports.encodeReceiveQrStyle = encodeReceiveQrStyle; exports.encodeAccountImageReference = encodeAccountImageReference; exports.AKITA_PREFERENCES_NAMESPACE = AKITA_PREFERENCES_NAMESPACE; exports.APP_THEME_RECORD = APP_THEME_RECORD; exports.ACCOUNT_GROUPS_RECORD = ACCOUNT_GROUPS_RECORD; exports.RECEIVE_QR_STYLE_RECORD = RECEIVE_QR_STYLE_RECORD; exports.RECEIVE_QR_ACCOUNTS_RECORD = RECEIVE_QR_ACCOUNTS_RECORD; exports.ACCOUNT_ICONS_RECORD = ACCOUNT_ICONS_RECORD; exports.AGENT_ACCOUNTS_RECORD = AGENT_ACCOUNTS_RECORD; exports.APP_ICON_RECORD = APP_ICON_RECORD; exports.AKITA_PREFERENCE_RECORDS = AKITA_PREFERENCE_RECORDS; exports.AKITA_PREFERENCES_SCOPE = AKITA_PREFERENCES_SCOPE; exports.isAppThemeV1 = isAppThemeV1; exports.isAppIconV1 = isAppIconV1; exports.ACCOUNT_GROUPS_MAX_GROUPS = ACCOUNT_GROUPS_MAX_GROUPS; exports.ACCOUNT_GROUPS_MAX_ENTRIES = ACCOUNT_GROUPS_MAX_ENTRIES; exports.isAccountGroupsV1 = isAccountGroupsV1; exports.RECEIVE_QR_ACCOUNTS_MAX = RECEIVE_QR_ACCOUNTS_MAX; exports.isReceiveQrAccountStylesV1 = isReceiveQrAccountStylesV1; exports.resolveReceiveQrStyle = resolveReceiveQrStyle; exports.ACCOUNT_ICONS_MAX = ACCOUNT_ICONS_MAX; exports.isAccountIconsV1 = isAccountIconsV1; exports.AGENT_ACCOUNTS_MAX = AGENT_ACCOUNTS_MAX; exports.isAgentAccountsV1 = isAgentAccountsV1; exports.parseAppTheme = parseAppTheme; exports.parseAppIcon = parseAppIcon; exports.parseAccountGroups = parseAccountGroups; exports.parseReceiveQrAccountStyles = parseReceiveQrAccountStyles; exports.parseAccountIcons = parseAccountIcons; exports.parseAgentAccounts = parseAgentAccounts; exports.encodeAppTheme = encodeAppTheme; exports.encodeAppIcon = encodeAppIcon; exports.encodeAccountGroups = encodeAccountGroups; exports.encodeReceiveQrAccountStyles = encodeReceiveQrAccountStyles; exports.encodeAccountIcons = encodeAccountIcons; exports.encodeAgentAccounts = encodeAgentAccounts; exports.readMetaPreference = readMetaPreference; exports.MetaSDK = MetaSDK;
+//# sourceMappingURL=chunk-IAN7TJZW.js.map
