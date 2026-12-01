@@ -516,7 +516,7 @@ describe('ARC58 Plugin Permissions', () => {
 
       let mbr = await wallet.getMbr({
         escrow: '',
-        methodCount: 1n,
+        methodCount: 2n, // payPluginSdk.pay() allows `pay` and `payWithProofs`
         plugin: '',
         groups: 0n
       })
@@ -567,7 +567,7 @@ describe('ARC58 Plugin Permissions', () => {
 
       let mbr = await wallet.getMbr({
         escrow: '',
-        methodCount: 1n,
+        methodCount: 2n, // payPluginSdk.pay() allows `pay` and `payWithProofs`
         plugin: '',
         groups: 0n
       })
@@ -643,7 +643,7 @@ describe('ARC58 Plugin Permissions', () => {
 
       let mbr = await wallet.getMbr({
         escrow: '',
-        methodCount: 1n,
+        methodCount: 2n, // payPluginSdk.pay() allows `pay` and `payWithProofs`
         plugin: '',
         groups: 0n
       })
@@ -699,7 +699,7 @@ describe('ARC58 Plugin Permissions', () => {
       const { algorand, context: { testAccount } } = localnet
       const sender = testAccount.toString()
 
-      let mbr = await wallet.getMbr({ escrow: '', methodCount: 1n, plugin: '', groups: 0n })
+      let mbr = await wallet.getMbr({ escrow: '', methodCount: 2n, plugin: '', groups: 0n }) // `pay` and `payWithProofs`
 
       const paymentAmount = 1_000_000n
       const fundAmount = mbr.plugins + paymentAmount
