@@ -8,7 +8,7 @@ import { algorandFixture } from '@algorandfoundation/algokit-utils/testing'
 import { randomBytes } from 'node:crypto'
 import { Address, ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import { beforeAll, beforeEach, describe, expect, test } from 'vitest'
-import { CallerType, newWallet, PayPluginSDK, WalletFactorySDK, WalletSDK, encodeMerklePayPolicy, encodePayPolicy, decodePayPolicy, PayLimitTrees, payPolicyMatches, readPayPolicyFormat } from 'akita-sdk/wallet'
+import { CallerType, newWallet, PayPluginSDK, WalletFactorySDK, WalletSDK, encodeMerklePayPolicy, encodePayPolicy, decodePayPolicy, PayLimitTrees, payLimitsDocument, payPolicyMatches, readPayPolicyFormat } from 'akita-sdk/wallet'
 import { MetaFactory, MetaSDK, SchemaPart } from '../../../../../akita-sdk/src/meta'
 import { MetaPluginSDK, newMetaPlugin } from '../../../../../akita-sdk/src/wallet/plugins/meta'
 import { deployAbstractedAccountFactory } from '../../../../tests/fixtures/abstracted-account'
@@ -136,6 +136,31 @@ describe('PayPlugin grant policies (LocalNet)', () => {
     await expect(payAs(billing, revenue.addr.toString(), 1n, otherAsset, CallerType.Other, assetForged)).rejects.toThrow(errPayAsset)
   })
 
+  test('a caller finds the lists from the policy, rebuilds the trees and pays with proofs', async () => {
+    const agent = await account()
+    const vendor = (await account()).addr.toString()
+    await wallet.addPlugin({ client: pay, callerType: CallerType.Other, caller: agent.addr.toString() })
+    const limits = { recipients: [vendor, ...filler(2_000)], assets: [0n, asset] }
+    const uri = 'ipfs://bafkreipaylimits/pay-limits.json'
+    await configure(agent.addr.toString(), PayLimitTrees.of(limits).policy(uri))
+    expect(decodePayPolicy((await pay.readPolicy({ wallet: wallet.appId, caller: agent.addr.toString() })).body)).toMatchObject({ listUri: uri })
+
+    const published = JSON.parse(JSON.stringify(payLimitsDocument(limits)))
+    const urls: string[] = []
+    const fetch = (async (url: string) => { urls.push(url); return Response.json(published) }) as typeof globalThis.fetch
+    const resolved = await pay.resolveLimits({ wallet: wallet.appId, caller: agent.addr.toString(), gateways: ['https://gateway.example'], fetch })
+    expect(urls).toEqual(['https://gateway.example/ipfs/bafkreipaylimits/pay-limits.json'])
+    const before = await balance(vendor)
+    await payAs(agent, vendor, 1_000n, 0n, CallerType.Other, resolved)
+    expect(await balance(vendor)).toBe(before + 1_000n)
+
+    // A document that doesn't rebuild the policy's roots is refused before anything is sent.
+    const tampered = (async () => Response.json({ ...published, recipients: published.recipients.slice(1) })) as typeof globalThis.fetch
+    await expect(pay.resolveLimits({ wallet: wallet.appId, caller: agent.addr.toString(), fetch: tampered })).rejects.toThrow(/don't match/)
+    // No policy: nothing to prove.
+    expect(await pay.resolveLimits({ wallet: wallet.appId, caller: vendor, fetch })).toBeUndefined()
+  })
+
   test('one proof per payment, in order', async () => {
     const billing = await account()
     const [a, b] = [(await account()).addr.toString(), (await account()).addr.toString()]
@@ -231,7 +256,8 @@ describe('PayPlugin grant policies (LocalNet)', () => {
     const zero = new Uint8Array(32)
     const good = encodeMerklePayPolicy({ recipients: root, assets: root })
     await expect(configure(caller, good.slice(0, 64))).rejects.toThrow(errPayPolicyEncoding)
-    await expect(configure(caller, new Uint8Array([...good, 0]))).rejects.toThrow(errPayPolicyEncoding)
+    // A list URI may follow the roots, up to 256 bytes.
+    await expect(configure(caller, new Uint8Array([...good, ...new Uint8Array(257).fill(97)]))).rejects.toThrow(errPayPolicyEncoding)
     await expect(configure(caller, new Uint8Array([2, ...good.slice(1)]))).rejects.toThrow(errPayPolicyEncoding)
     // The earlier list format is not read by this deployment.
     await expect(configure(caller, encodePayPolicy({ recipients: [caller], assets: [0n] }, 'list'))).rejects.toThrow(errPayPolicyEncoding)

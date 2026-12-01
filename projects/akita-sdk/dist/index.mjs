@@ -70,14 +70,14 @@ import {
 } from "./chunk-BGTKWMIA.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-WL2YZ4BA.mjs";
+} from "./chunk-5NX4BORK.mjs";
 import "./chunk-JGTO3CDP.mjs";
 import {
   WalletFactorySDK,
   WalletSDK,
   prepareGroup,
   sendPrepared
-} from "./chunk-G7SR4KAZ.mjs";
+} from "./chunk-OEDVOPSP.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes

@@ -3,10 +3,12 @@ import { BaseSDK } from "../../base";
 import { PayPluginArgs, PayPluginClient, PayPluginFactory } from "../../generated/PayPluginClient";
 import { NewContractSDKParams, MaybeSigner } from "../../types";
 import { PluginHookParams, PluginSDKReturn } from "../../types";
-import { ABIType, Address } from "algosdk";
+import { ABIType, Address, isValidAddress } from "algosdk";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { microAlgo } from "@algorandfoundation/algokit-utils";
 import { getTxns } from "../utils";
+import { MetaSDK } from "../../meta";
+import { decodeGrantPolicy, grantPolicyKey, walletControlledAddress } from "./meta";
 
 type CreatePaymentParams = {
   receiver: Address | string,
@@ -37,13 +39,47 @@ export class PayPluginSDK extends BaseSDK<PayPluginClient> {
     super({ factory: PayPluginFactory, ...params });
   }
 
-  /** Without arguments: the selector of `payWithProofs`, for a grant's method restrictions. */
-  payWithProofs(): PluginSDKReturn {
-    return () => ({
-      appId: this.client.appId,
-      selectors: [this.client.appClient.getABIMethod('payWithProofs').getSelector()],
-      getTxns
-    });
+  /**
+   * The policy Meta holds for this plugin's grant `(caller, escrow)` on `wallet`: its revision, the
+   * install epoch it was written for, and its body. Read from the Meta this deployment was created
+   * with (its `registry`).
+   */
+  async readPolicy(args: { wallet: bigint; caller: string; escrow?: string }) {
+    const registry = await this.client.state.global.registry();
+    if (!registry) throw new Error("This PayPlugin has no policy registry.");
+    const owner = await walletControlledAddress(this.algorand, args.wallet);
+    const meta = new MetaSDK({ algorand: this.algorand, readerAccount: this.getReaderSendParams({}).sender?.toString(), factoryParams: { appId: registry } });
+    const record = await meta.readRecord(owner, grantPolicyKey(this.appId, args.caller, args.escrow ?? ""));
+    if (!record.exists) return { exists: false as const, revision: 0n, start: 0n, body: new Uint8Array() };
+    const { start, body } = decodeGrantPolicy(record.data);
+    return { exists: true as const, revision: record.revision, start, body };
+  }
+
+  /**
+   * The trees a payment through grant `(caller, escrow)` needs proofs from, or undefined when it
+   * needs none: no policy, or the earlier list format. A merkle policy names the document its
+   * lists were published to; it is fetched (an ipfs:// URI through `gateways`) and must rebuild the
+   * policy's roots. Cache the result per policy revision: callers on a hot path shouldn't refetch.
+   */
+  async resolveLimits(args: {
+    wallet: bigint;
+    caller: string;
+    escrow?: string;
+    /** Gateways tried in order for an ipfs:// list URI. */
+    gateways?: readonly string[];
+    fetch?: typeof globalThis.fetch;
+  }): Promise<PayLimitTrees | undefined> {
+    const policy = await this.readPolicy(args);
+    if (!policy.exists) return undefined;
+    const decoded = decodePayPolicy(policy.body);
+    if (decoded.format === "list") return undefined;
+    if (!decoded.listUri) throw new Error("This grant's Pay policy doesn't say where its lists are published, so no proofs can be made for it.");
+    const document = await fetchPayLimitsDocument(decoded.listUri, { gateways: args.gateways, fetch: args.fetch });
+    const trees = await PayLimitTrees.build(document);
+    if (!sameBytes(trees.recipients.root, decoded.recipientsRoot) || !sameBytes(trees.assets.root, decoded.assetsRoot)) {
+      throw new Error(`The lists at ${decoded.listUri} don't match this grant's Pay policy.`);
+    }
+    return trees;
   }
 
   pay(): PluginSDKReturn;
@@ -51,10 +87,14 @@ export class PayPluginSDK extends BaseSDK<PayPluginClient> {
   pay(args?: PayArgs): PluginSDKReturn {
     const methodName = args?.limits ? 'payWithProofs' : 'pay';
     if (args === undefined) {
-      // Called without arguments - return selector for method restrictions
+      // Called without arguments - the selectors for method restrictions: `pay`, and
+      // `payWithProofs`, which a grant with a merkle policy of more than one entry pays through.
       return (spendingAddress?: ReadableAddress) => ({
         appId: this.client.appId,
-        selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
+        selectors: [
+          this.client.appClient.getABIMethod('pay').getSelector(),
+          this.client.appClient.getABIMethod('payWithProofs').getSelector(),
+        ],
         getTxns
       });
     }
@@ -302,9 +342,12 @@ export class PayLimitTrees {
     return new PayLimitTrees(recipients, assets);
   }
 
-  /** The policy body for `MetaPluginSDK.configurePolicy`. */
-  policy(): Uint8Array {
-    return encodeMerklePayPolicy({ recipients: this.recipients.root, assets: this.assets.root });
+  /**
+   * The policy body for `MetaPluginSDK.configurePolicy`. `listUri` says where the lists are
+   * published (see `payLimitsDocument`), so any caller can make proofs.
+   */
+  policy(listUri?: string): Uint8Array {
+    return encodeMerklePayPolicy({ recipients: this.recipients.root, assets: this.assets.root }, listUri);
   }
 
   allows(receiver: string | Address, asset: bigint | number): boolean {
@@ -321,14 +364,93 @@ export class PayLimitTrees {
   }
 }
 
-/** The 65-byte merkle policy body: the format byte, the receivers root, the assets root. */
-export function encodeMerklePayPolicy(roots: { recipients: Uint8Array; assets: Uint8Array }): Uint8Array {
+/** The most bytes of list URI a merkle policy may end with. */
+export const PAY_POLICY_MAX_LIST_URI_BYTES = 256;
+
+/**
+ * A merkle policy body: the format byte, the receivers root, the assets root, then optionally the
+ * URI of the published lists (up to 256 bytes; PayPlugin doesn't read it).
+ */
+export function encodeMerklePayPolicy(roots: { recipients: Uint8Array; assets: Uint8Array }, listUri?: string): Uint8Array {
   if (roots.recipients.length !== 32 || roots.assets.length !== 32) throw new Error("Pay policy roots are 32 bytes");
-  const body = new Uint8Array(65);
+  const uri = new TextEncoder().encode(listUri ?? "");
+  if (uri.length > PAY_POLICY_MAX_LIST_URI_BYTES) throw new Error(`A Pay policy's list URI is at most ${PAY_POLICY_MAX_LIST_URI_BYTES} bytes`);
+  const body = new Uint8Array(65 + uri.length);
   body[0] = PAY_POLICY_FORMAT_MERKLE;
   body.set(roots.recipients, 1);
   body.set(roots.assets, 33);
+  body.set(uri, 65);
   return body;
+}
+
+/** The document a merkle policy's list URI points at: the lists its roots were built from. */
+export type PayLimitsDocument = {
+  type: "akita.pay-limits";
+  version: 1;
+  recipients: string[];
+  /** Asset IDs as decimal strings (0 is ALGO). */
+  assets: string[];
+};
+
+/** The document to publish for `limits`, sorted and without repeats. */
+export function payLimitsDocument(limits: PayLimits): PayLimitsDocument {
+  const recipients = [...new Set(limits.recipients.map((r) => r.toString()))]
+    .map((r) => Address.fromString(r))
+    .sort((a, b) => compareBytes(a.publicKey, b.publicKey))
+    .map((a) => a.toString());
+  const assets = [...new Set(limits.assets.map((a) => BigInt(a)))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return { type: "akita.pay-limits", version: 1, recipients, assets: assets.map(String) };
+}
+
+/** The limits in a published document; throws when it isn't one. */
+export function parsePayLimitsDocument(value: unknown): { recipients: string[]; assets: bigint[] } {
+  const doc = value as Partial<PayLimitsDocument> | null;
+  if (!doc || doc.type !== "akita.pay-limits" || doc.version !== 1 || !Array.isArray(doc.recipients) || !Array.isArray(doc.assets)) {
+    throw new Error("This isn't a Pay limits document.");
+  }
+  const recipients = doc.recipients.map((r) => {
+    if (typeof r !== "string" || !isValidAddress(r)) throw new Error(`${String(r)} isn't an Algorand address.`);
+    return r;
+  });
+  const assets = doc.assets.map((a) => {
+    if (typeof a !== "string" || !/^(0|[1-9][0-9]{0,19})$/.test(a) || BigInt(a) >= 1n << 64n) throw new Error(`${String(a)} isn't an asset ID.`);
+    return BigInt(a);
+  });
+  return { recipients, assets };
+}
+
+/** IPFS gateways tried in order for an ipfs:// list URI. */
+export const PAY_LIMITS_IPFS_GATEWAYS = ["https://ipfs.akita.community", "https://gateway.pinata.cloud"] as const;
+
+/** The HTTPS URLs to fetch `uri` from: an ipfs:// URI through each gateway, an https:// URI as is. */
+export function payLimitsDocumentUrls(uri: string, gateways: readonly string[] = PAY_LIMITS_IPFS_GATEWAYS): string[] {
+  if (uri.startsWith("https://")) return [uri];
+  if (!uri.startsWith("ipfs://")) throw new Error(`Unsupported list URI: ${uri}`);
+  const path = uri.slice("ipfs://".length);
+  const segments = path.split("/");
+  if (!/^[A-Za-z0-9]+$/.test(segments[0]) || segments.slice(1).some((s) => !/^[A-Za-z0-9._-]+$/.test(s) || s === "." || s === "..")) {
+    throw new Error(`Unsupported list URI: ${uri}`);
+  }
+  return gateways.map((gateway) => `${gateway.replace(/\/+$/, "")}/ipfs/${path}`);
+}
+
+/** Fetches and parses the document at a policy's list URI, trying each gateway in turn. */
+export async function fetchPayLimitsDocument(
+  uri: string,
+  options: { gateways?: readonly string[]; fetch?: typeof globalThis.fetch } = {},
+): Promise<{ recipients: string[]; assets: bigint[] }> {
+  const fetcher = options.fetch ?? globalThis.fetch;
+  let lastError: unknown;
+  for (const url of payLimitsDocumentUrls(uri, options.gateways)) {
+    try {
+      const response = await fetcher(url);
+      if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+      return parsePayLimitsDocument(await response.json());
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(`Couldn't fetch ${uri}`);
 }
 
 /**
@@ -342,12 +464,13 @@ export function encodePayPolicy(limits: PayLimits, format: PayPolicyFormat = "me
 
 /** A decoded policy body: merkle roots, or an earlier deployment's lists. */
 export type DecodedPayPolicy =
-  | { format: "merkle"; recipientsRoot: Uint8Array; assetsRoot: Uint8Array }
+  | { format: "merkle"; recipientsRoot: Uint8Array; assetsRoot: Uint8Array; listUri?: string }
   | { format: "list"; recipients: string[]; assets: bigint[] };
 
 export function decodePayPolicy(body: Uint8Array): DecodedPayPolicy {
-  if (body.length === 65 && body[0] === PAY_POLICY_FORMAT_MERKLE) {
-    return { format: "merkle", recipientsRoot: body.slice(1, 33), assetsRoot: body.slice(33, 65) };
+  if (body.length >= 65 && body[0] === PAY_POLICY_FORMAT_MERKLE) {
+    const listUri = body.length > 65 ? new TextDecoder().decode(body.slice(65)) : undefined;
+    return { format: "merkle", recipientsRoot: body.slice(1, 33), assetsRoot: body.slice(33, 65), ...(listUri ? { listUri } : {}) };
   }
   return { format: "list", ...decodeListPayPolicy(body) };
 }

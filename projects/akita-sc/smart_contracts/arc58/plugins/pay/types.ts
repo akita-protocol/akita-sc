@@ -15,6 +15,9 @@ export type PayParams = {
  * address bytes or the asset ID as 8 big-endian bytes, and a parent is the sha256 of its two
  * children, smaller first. A tree with one leaf has that leaf as its root and takes an empty proof.
  * There is no limit on how many entries a tree holds.
+ *
+ * The body may end with up to 256 bytes of URI (ipfs://…) of a document listing the receivers and
+ * assets, for callers to build proofs from. Pay ignores it.
  */
 export type PayPolicy = {
   recipients: bytes<32>

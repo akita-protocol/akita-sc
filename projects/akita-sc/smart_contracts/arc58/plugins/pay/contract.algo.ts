@@ -17,6 +17,11 @@ import { CallerTypeAdmin, PluginKey } from "../../account/types";
 const PayPolicyFormatMerkle: uint64 = 1
 /** Format byte + receivers root + assets root. */
 const PayPolicyBytes: uint64 = 65
+/**
+ * The most bytes of list URI a policy may end with: where callers fetch the receivers and assets
+ * the roots were built from (an ipfs:// URI), so they can make proofs. Pay doesn't read it.
+ */
+const MaxListUriBytes: uint64 = 256
 /** Opcode budget per proof step: a sha256 (35) plus the compare and concat around it. */
 const ProofStepBudget: uint64 = 50
 
@@ -93,7 +98,8 @@ export class PayPlugin extends GrantPolicyPlugin {
     const grant: GrantContext = this.grant(wallet)
     loggedAssert(record.data.length >= GrantPolicyHeaderBytes, errPolicyMissing)
     loggedAssert(op.extractUint64(record.data, 0) === grant.start, errPolicyStale)
-    // Layout checked by validatePolicy when it was written: the format byte, then the two roots.
+    // Layout checked by validatePolicy when it was written: the format byte, the two roots, then a
+    // list URI that only callers read.
     const body = record.data.slice(GrantPolicyHeaderBytes)
     return {
       limited: true,
@@ -173,12 +179,16 @@ export class PayPlugin extends GrantPolicyPlugin {
   }
 
   /**
-   * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
-   * Neither root may be zero.
+   * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
+   * optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
+   * Pay). Neither root may be zero.
    */
   @abimethod({ readonly: true })
   public validatePolicy(body: bytes): void {
-    loggedAssert(body.length === PayPolicyBytes && op.getByte(body, 0) === PayPolicyFormatMerkle, errPayPolicyEncoding)
+    loggedAssert(
+      body.length >= PayPolicyBytes && body.length <= PayPolicyBytes + MaxListUriBytes && op.getByte(body, 0) === PayPolicyFormatMerkle,
+      errPayPolicyEncoding,
+    )
     loggedAssert(body.slice(1, 33) !== op.bzero(32), errPayPolicyRecipients)
     loggedAssert(body.slice(33, 65) !== op.bzero(32), errPayPolicyAssets)
   }

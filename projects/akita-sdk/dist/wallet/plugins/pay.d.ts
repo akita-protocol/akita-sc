@@ -21,8 +21,40 @@ type PayArgs = (Omit<ContractArgs['pay(uint64,bool,(address,uint64,uint64)[])voi
 });
 export declare class PayPluginSDK extends BaseSDK<PayPluginClient> {
     constructor(params: NewContractSDKParams);
-    /** Without arguments: the selector of `payWithProofs`, for a grant's method restrictions. */
-    payWithProofs(): PluginSDKReturn;
+    /**
+     * The policy Meta holds for this plugin's grant `(caller, escrow)` on `wallet`: its revision, the
+     * install epoch it was written for, and its body. Read from the Meta this deployment was created
+     * with (its `registry`).
+     */
+    readPolicy(args: {
+        wallet: bigint;
+        caller: string;
+        escrow?: string;
+    }): Promise<{
+        exists: false;
+        revision: bigint;
+        start: bigint;
+        body: Uint8Array<ArrayBuffer>;
+    } | {
+        exists: true;
+        revision: bigint;
+        start: bigint;
+        body: Uint8Array<ArrayBufferLike>;
+    }>;
+    /**
+     * The trees a payment through grant `(caller, escrow)` needs proofs from, or undefined when it
+     * needs none: no policy, or the earlier list format. A merkle policy names the document its
+     * lists were published to; it is fetched (an ipfs:// URI through `gateways`) and must rebuild the
+     * policy's roots. Cache the result per policy revision: callers on a hot path shouldn't refetch.
+     */
+    resolveLimits(args: {
+        wallet: bigint;
+        caller: string;
+        escrow?: string;
+        /** Gateways tried in order for an ipfs:// list URI. */
+        gateways?: readonly string[];
+        fetch?: typeof globalThis.fetch;
+    }): Promise<PayLimitTrees | undefined>;
     pay(): PluginSDKReturn;
     pay(args: PayArgs): PluginSDKReturn;
 }
@@ -103,17 +135,52 @@ export declare class PayLimitTrees {
     static of(limits: PayLimits): PayLimitTrees;
     /** Builds both trees a chunk at a time, for lists long enough to notice. */
     static build(limits: PayLimits, options?: PayTreeBuildOptions): Promise<PayLimitTrees>;
-    /** The policy body for `MetaPluginSDK.configurePolicy`. */
-    policy(): Uint8Array;
+    /**
+     * The policy body for `MetaPluginSDK.configurePolicy`. `listUri` says where the lists are
+     * published (see `payLimitsDocument`), so any caller can make proofs.
+     */
+    policy(listUri?: string): Uint8Array;
     allows(receiver: string | Address, asset: bigint | number): boolean;
     /** The proofs for one payment; throws when the policy doesn't allow it. */
     proof(receiver: string | Address, asset: bigint | number): PayProof;
 }
-/** The 65-byte merkle policy body: the format byte, the receivers root, the assets root. */
+/** The most bytes of list URI a merkle policy may end with. */
+export declare const PAY_POLICY_MAX_LIST_URI_BYTES = 256;
+/**
+ * A merkle policy body: the format byte, the receivers root, the assets root, then optionally the
+ * URI of the published lists (up to 256 bytes; PayPlugin doesn't read it).
+ */
 export declare function encodeMerklePayPolicy(roots: {
     recipients: Uint8Array;
     assets: Uint8Array;
-}): Uint8Array;
+}, listUri?: string): Uint8Array;
+/** The document a merkle policy's list URI points at: the lists its roots were built from. */
+export type PayLimitsDocument = {
+    type: "akita.pay-limits";
+    version: 1;
+    recipients: string[];
+    /** Asset IDs as decimal strings (0 is ALGO). */
+    assets: string[];
+};
+/** The document to publish for `limits`, sorted and without repeats. */
+export declare function payLimitsDocument(limits: PayLimits): PayLimitsDocument;
+/** The limits in a published document; throws when it isn't one. */
+export declare function parsePayLimitsDocument(value: unknown): {
+    recipients: string[];
+    assets: bigint[];
+};
+/** IPFS gateways tried in order for an ipfs:// list URI. */
+export declare const PAY_LIMITS_IPFS_GATEWAYS: readonly ["https://ipfs.akita.community", "https://gateway.pinata.cloud"];
+/** The HTTPS URLs to fetch `uri` from: an ipfs:// URI through each gateway, an https:// URI as is. */
+export declare function payLimitsDocumentUrls(uri: string, gateways?: readonly string[]): string[];
+/** Fetches and parses the document at a policy's list URI, trying each gateway in turn. */
+export declare function fetchPayLimitsDocument(uri: string, options?: {
+    gateways?: readonly string[];
+    fetch?: typeof globalThis.fetch;
+}): Promise<{
+    recipients: string[];
+    assets: bigint[];
+}>;
 /**
  * Encode a PayPlugin policy body for `MetaPluginSDK.configurePolicy`, in the format the plugin
  * reads (see `readPayPolicyFormat`). `merkle` (the default) takes any number of receivers and assets;
@@ -125,6 +192,7 @@ export type DecodedPayPolicy = {
     format: "merkle";
     recipientsRoot: Uint8Array;
     assetsRoot: Uint8Array;
+    listUri?: string;
 } | {
     format: "list";
     recipients: string[];

@@ -5,6 +5,10 @@ import { MerkleTree } from '../../meta/tree'
 import { SchemaPart } from '../../meta/types'
 import {
   decodePayPolicy,
+  fetchPayLimitsDocument,
+  parsePayLimitsDocument,
+  payLimitsDocument,
+  payLimitsDocumentUrls,
   encodeListPayPolicy,
   encodePayPolicy,
   PayLimitTree,
@@ -94,5 +98,50 @@ describe('Pay policy bodies', () => {
     expect(legacy.format).toBe('list')
     expect(payPolicyMatches(list, { recipients: recipients.slice(0, 2).reverse(), assets: [0n] })).toBe(true)
     expect(() => encodeListPayPolicy({ recipients: addresses(9), assets: [0n] })).toThrow(/1 to 8/)
+  })
+})
+
+describe('Published Pay lists', () => {
+  test('a policy can end with where its lists are published', () => {
+    const limits = { recipients: addresses(3), assets: [0n] }
+    const body = PayLimitTrees.of(limits).policy('ipfs://bafyexample/pay-limits.json')
+    const decoded = decodePayPolicy(body)
+    expect(decoded).toMatchObject({ format: 'merkle', listUri: 'ipfs://bafyexample/pay-limits.json' })
+    expect(payPolicyMatches(body, limits)).toBe(true)
+    expect(() => PayLimitTrees.of(limits).policy(`ipfs://${'a'.repeat(250)}`)).toThrow(/256 bytes/)
+  })
+
+  test('the document lists both, sorted, and parses back', () => {
+    const recipients = addresses(4)
+    const doc = payLimitsDocument({ recipients: [...recipients, recipients[0]], assets: [7n, 0n] })
+    expect(doc.assets).toEqual(['0', '7'])
+    expect(doc.recipients).toHaveLength(4)
+    expect(parsePayLimitsDocument(JSON.parse(JSON.stringify(doc)))).toEqual({ recipients: doc.recipients, assets: [0n, 7n] })
+    expect(() => parsePayLimitsDocument({ ...doc, assets: ['-1'] })).toThrow(/asset ID/)
+    expect(() => parsePayLimitsDocument({ ...doc, recipients: ['nope'] })).toThrow(/Algorand address/)
+    expect(() => parsePayLimitsDocument({ recipients: [] })).toThrow(/Pay limits document/)
+  })
+
+  test('an ipfs URI is fetched through each gateway in turn', async () => {
+    expect(payLimitsDocumentUrls('ipfs://bafy/pay.json', ['https://a.example/', 'https://b.example'])).toEqual([
+      'https://a.example/ipfs/bafy/pay.json', 'https://b.example/ipfs/bafy/pay.json',
+    ])
+    expect(() => payLimitsDocumentUrls('ipfs://bafy/../x')).toThrow(/Unsupported/)
+    expect(() => payLimitsDocumentUrls('http://plain.example/x')).toThrow(/Unsupported/)
+    const doc = payLimitsDocument({ recipients: addresses(2), assets: [0n] })
+    const seen: string[] = []
+    const fetch = (async (url: string) => {
+      seen.push(url)
+      return url.startsWith('https://a.example') ? new Response('nope', { status: 502 }) : Response.json(doc)
+    }) as typeof globalThis.fetch
+    const limits = await fetchPayLimitsDocument('ipfs://bafy/pay.json', { gateways: ['https://a.example', 'https://b.example'], fetch })
+    expect(limits.recipients).toEqual(doc.recipients)
+    expect(seen).toHaveLength(2)
+  })
+
+  test('match the SDK-independent vector the apps check against', () => {
+    const recipients = Array.from({ length: 5 }, (_, i) => new algosdk.Address(new Uint8Array(32).fill(i + 1)).toString())
+    const body = PayLimitTrees.of({ recipients, assets: [0n, 31566704n, 7n] }).policy()
+    expect(Buffer.from(body).toString('hex')).toBe('0141e2d6bdb54b194234fdf9d80e1104b9e6a2ab1e2df4b4c2f27a6d9aed44539a869fe93161dc0c94c5b3fae12a6714ca7664f5ea6c38d643fa753a9a58345435')
   })
 })

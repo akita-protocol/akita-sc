@@ -1,4 +1,4 @@
-/** A PayPlugin policy body is not a format byte followed by two 32-byte roots. */
+/** A PayPlugin policy body is not a format byte, two 32-byte roots and at most 256 bytes of list URI. */
 export const errPayPolicyEncoding = 'errPpen'
 /** A PayPlugin policy's receivers root is empty. */
 export const errPayPolicyRecipients = 'errPprc'

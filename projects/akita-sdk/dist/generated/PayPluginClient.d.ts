@@ -235,8 +235,9 @@ export declare abstract class PayPluginParamsFactory {
     /**
      * Constructs a no op call for the validatePolicy(byte[])void ABI method
      *
-    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
-    Neither root may be zero.
+    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
+    optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
+    Pay). Neither root may be zero.
   
      *
      * @param params Parameters for the call
@@ -632,8 +633,9 @@ export declare class PayPluginClient {
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
-        Neither root may be zero.
+        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
+        optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
+        Pay). Neither root may be zero.
     
          *
          * @param params The params for the smart contract call
@@ -691,8 +693,9 @@ export declare class PayPluginClient {
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
-        Neither root may be zero.
+        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
+        optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
+        Pay). Neither root may be zero.
     
          *
          * @param params The params for the smart contract call
@@ -764,8 +767,9 @@ export declare class PayPluginClient {
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
-        Neither root may be zero.
+        * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
+        optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
+        Pay). Neither root may be zero.
     
          *
          * @param params The params for the smart contract call
@@ -796,8 +800,9 @@ export declare class PayPluginClient {
      *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
-    Neither root may be zero.
+    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
+    optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
+    Pay). Neither root may be zero.
   
      *
      * @param params The params for the smart contract call
@@ -854,8 +859,9 @@ export type PayPluginComposer<TReturns extends [...any[]] = []> = {
     /**
      * Calls the validatePolicy(byte[])void ABI method.
      *
-    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, then the assets root.
-    Neither root may be zero.
+    * Policy body format: one byte PayPolicyFormatMerkle, the receivers root, the assets root, then
+    optionally the URI of the lists the roots were built from (up to MaxListUriBytes, not read by
+    Pay). Neither root may be zero.
   
      *
      * @param args The arguments for the contract call
