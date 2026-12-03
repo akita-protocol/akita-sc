@@ -5,6 +5,7 @@ import { Config, microAlgo } from '@algorandfoundation/algokit-utils';
 import type { SendParams } from '@algorandfoundation/algokit-utils/types/transaction';
 import type { AlgoAmount } from '@algorandfoundation/algokit-utils/types/amount';
 import { simulateWithUsage, usageFeeSurcharge } from './usage';
+import { hasPostQuantumSigner, postQuantumFeeShortfall, postQuantumSurcharge, simulationEnvelopes } from './post-quantum';
 type Transaction = Omit<algosdk.Transaction, 'applicationCall'> & {
   applicationCall?: { -readonly [K in keyof algosdk.ApplicationTransactionFields]: algosdk.ApplicationTransactionFields[K] };
 };
@@ -1104,7 +1105,19 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
   const coversFees = options.coverAppCallInnerTransactionFees ?? false;
   const populates = options.populateAppCallResources ?? false;
   const hasApps = original.some(({ txn }) => txn.type === TransactionType.appl);
+  const postQuantum = hasPostQuantumSigner(original);
   if (!hasApps || (!coversFees && !populates)) {
+    if (postQuantum && !hasApps) {
+      // No app calls, so no inner transactions: the group owes exactly its
+      // signers' protocol usage. Put any shortfall on the first PQ-signed txn.
+      const minFee = BigInt((await context.getSuggestedParams()).minFee);
+      const { shortfall, index } = await postQuantumFeeShortfall(original, minFee);
+      if (shortfall > 0n) original[index].txn.fee += shortfall;
+    } else if (postQuantum) {
+      const minFee = BigInt((await context.getSuggestedParams()).minFee);
+      const { extra, index } = await postQuantumSurcharge(original, minFee);
+      if (extra > 0n) original[index].txn.fee += extra;
+    }
     const atc = compose(original, methods);
     return { atc, transactions: atc.buildGroup(), methodCalls: methods, simulateResponse: undefined as algosdk.modelsv2.SimulateResponse | undefined };
   }
@@ -1119,11 +1132,20 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
       if (!maxFees.has(i)) maxFees.set(i, microAlgo(txn.fee));
       if (coversFees) txn.fee = maxFees.get(i)!.microAlgo;
     }
+    if (postQuantum && !coversFees) {
+      // Discovery must not fail the fee check the PQ signatures add.
+      const { extra, index } = await postQuantumSurcharge(discoveryTxns, minFee);
+      if (extra > 0n) discoveryTxns[index].txn.fee += extra;
+    }
     const simulate = async (txns: algosdk.TransactionWithSigner[], strict: boolean, extraBudget = !strict) => {
       const grouped = compose(txns, methods).buildGroup();
+      // PQ signers simulate with their own envelope, so the simulator charges
+      // (and reports in group usage) the protocol fee their signatures cost.
+      const envelopes = postQuantum ? await simulationEnvelopes(grouped)
+        : grouped.map(({ txn }) => new algosdk.SignedTransaction({ txn }));
       return simulateWithUsage(context.algod, new algosdk.modelsv2.SimulateRequest({
         txnGroups: [new algosdk.modelsv2.SimulateRequestTransactionGroup({
-          txns: grouped.map(({ txn }) => new algosdk.SignedTransaction({ txn })),
+          txns: envelopes,
         })],
         allowEmptySignatures: true, fixSigners: true, allowMoreLogging: true,
         allowUnnamedResources: !strict,
@@ -1168,6 +1190,16 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
           if (txn.fee + extra > maxFees.get(index)!.microAlgo) throw new Error('Protocol usage exceeds app-call maxFee');
           txn.fee += extra;
           atc = compose(atc.buildGroup(), methods);
+        }
+      }
+      if (postQuantum && !coversFees) {
+        // The caller set these fees itself (no coverage), so only add what its
+        // PQ signatures cost on top, on the first PQ-signed transaction.
+        const built = atc.buildGroup();
+        const { extra, index } = await postQuantumSurcharge(built, minFee);
+        if (extra > 0n) {
+          built[index].txn.fee += extra;
+          atc = compose(built, methods);
         }
       }
       const transactions = atc.buildGroup();
