@@ -1,13 +1,12 @@
 name: Validate akita-sc
 
-# Two questions on every push and pull request:
+# Two questions, asked when this is started by hand from the Actions tab (or
+# called from another workflow). It no longer runs on pushes or pull requests,
+# so Actions minutes are kept for npm publishing; run the build and tests locally:
 #   1. Does a clean install and a whole-tree build reproduce the committed build output?
 #      (deploy and update scripts send whatever is under smart_contracts/artifacts)
 #   2. Does the whole suite pass against that output on a fresh LocalNet?
 on:
-  push:
-    branches: [main, 'feat/**', 'release/**']
-  pull_request:
   workflow_dispatch:
   workflow_call:
 
