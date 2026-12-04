@@ -1330,11 +1330,13 @@ No script supports a voting DAO end to end, so whenever I1 is run, everything ab
 - `dao:rescale-power` rewrites each `*_ps` global whose power is still in whole tokens (x 1e6; see B2), keeps every other setting, and reads each back. It refuses a value neither unit explains (above 1,000 and below 1,000,000). The plugin settings were rescaled by the grant swaps; the tracker's `power` step names any that were not. The Update plugin's own settings are never read (the DAO drives it through UpgradeApp only) and are left as they are.
 - The commands name `plugin:dualStakePlugin` in `--allow-pending` because G2 leaves that plugin out. Drop it if the plugin is fixed and deployed first. They name `social-claim` because H7 is not in this release (owner, 2026-11-19).
 - `dao:initialize` reads the same steps as `rollout:status` and refuses while one is not done. A step left for a vote on purpose is named with `--allow-pending <id,id>`, as `social-claim` is while H7 is left out. Five steps cannot be named: `phase2a`, `dao`, `validator`, `dao-wallet` and `power`. It plans unless `--confirm-initialize` is given.
+- **Superseded for the launch by `docs/dao-launch/PLAYBOOK.md` (2026-12-01).** Nobody holds locked AKTA and BONES yet, so an initialized DAO could never pass a vote. The playbook puts a genesis BONES drop to AKTA lockers first, replaces the rescale with launch thresholds (`dao:set-thresholds`, which also completes the `power` step), and gates `initialize()` on `dao:governance-check`. `dao:initialize` now runs that check itself and refuses when stakers could not propose in some class or reach some quorum.
 
 ```bash
 npm run rollout:status -- --network mainnet
-npm run dao:rescale-power -- -n mainnet --dry-run
-npm run dao:rescale-power -- -n mainnet --confirm-rescale
+npm run dao:set-thresholds -- -n mainnet --dry-run --sender "$CREATOR"
+npm run dao:set-thresholds -- -n mainnet --confirm-thresholds
+npm run dao:governance-check -- -n mainnet --top 20
 npx ts-node --transpile-only scripts/revoke-dao-bootstrap-grants.ts --network mainnet --dry-run --sender "$CREATOR"
 npx ts-node --transpile-only scripts/revoke-dao-bootstrap-grants.ts --network mainnet --confirm-revoke
 npm run dao:initialize -- -n mainnet --allow-pending plugin:dualStakePlugin,social-claim --dry-run
