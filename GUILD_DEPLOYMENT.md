@@ -6,8 +6,8 @@ From the repository root:
 
 ```sh
 npm run build -w smart_contracts
-npm run build -w @akta/sdk
-npm test -w @akta/sdk
+npm run build -w @akita-protocol/sdk
+npm test -w @akita-protocol/sdk
 npm test -w smart_contracts
 npm run check-types -w smart_contracts
 ```
