@@ -25,6 +25,6 @@ export { StakingPoolSDK, StakingPoolFactorySDK } from './staking-pool';
 export { SubscriptionsSDK, bytesToHexColor, hexColorToBytes, ServicesKey, type Service, type NewServiceArgs, type SubscribeArgs, type SubscriptionInfoWithDetails, ServiceStatus, HighlightMessage } from './subscriptions';
 export { WalletSDK, WalletFactorySDK } from './wallet';
 export * from './connect';
-export { sendPrepared, prepareGroup, type PreparedGroup, type SendGroupResult, type ForceOptions } from './simulate/prepare';
+export { sendPrepared, prepareGroup, assertPreparedGroupAccepted, PreparedGroupRejectedError, type PreparedGroup, type SendGroupResult, type ForceOptions } from './simulate/prepare';
 export { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, installAccessListResourcePopulator, registerAccessListResourceCarrier, seedAccessResources, seededAccessResources } from './simulate/access-list';
 export * as principal from './principal';

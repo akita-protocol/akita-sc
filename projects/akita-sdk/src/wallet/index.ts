@@ -12,7 +12,7 @@ import { addPluginExtraFee, AssetOptInMinBalance, controlledMbrFee, deleteEscrow
 import { encodeLease, microAlgo } from '@algorandfoundation/algokit-utils';
 import { AlgoAmount } from '@algorandfoundation/algokit-utils/types/amount';
 import { BoxIdentifier, BoxReference } from '@algorandfoundation/algokit-utils/types/app-manager';
-import { prepareGroup, PreparedGroup, sendPrepared } from '../simulate/prepare';
+import { assertPreparedGroupAccepted, prepareGroup, PreparedGroup, sendPrepared } from '../simulate/prepare';
 import { computeExpectedCost, ExpectedCost } from '../simulate/cost';
 import { WalletGroupComposer } from './group';
 import { algodPrincipalReader, predictWindowPrincipal, windowPrincipalResources, type Principal, type PrincipalResourceReference } from '../principal';
@@ -600,7 +600,8 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
       // The shared planner discovers and strictly validates resources via
       // `prepareGroup`, while distributing inner-txn fees; we then consolidate onto
       // txn[0] and, when coverFees is on, deflate the fundsRequest from the
-      // simulate-only inflated value to the real fee. No extra simulate.
+      // simulate-only inflated value to the real fee, then simulate the final
+      // group once more before it is signed.
       const composer = await group.composer();
       const internalTxns = (composer as unknown as {
         txns: Array<{ type: string; maxFee?: AlgoAmount }>
@@ -644,6 +645,13 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
       }
       algosdk.assignGroupID(prepared.transactions);
       prepared.groupId = Buffer.from(prepared.transactions[0].group!).toString('base64');
+
+      // The simulate above ran with the fees spread across the group and, with
+      // coverFees, an ALGO funds request raised by MAX_SIM_FEE. The group we
+      // sign differs on both, so check it as it is before signing: a funds
+      // request too small for the call fails here, with the simulator's reason,
+      // instead of being signed and refused at submission ("overspend").
+      await assertPreparedGroupAccepted(prepared, this.client.algorand.client.algod);
 
       result = await sendPrepared(
         prepared,

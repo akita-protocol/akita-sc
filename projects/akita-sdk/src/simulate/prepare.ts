@@ -6,6 +6,8 @@ import { waitForConfirmation } from '@algorandfoundation/algokit-utils';
 import { encodeLease } from '@algorandfoundation/algokit-utils';
 import type { ABIReturn } from '@algorandfoundation/algokit-utils/types/app';
 import { buildAccessListGroup } from './access-list';
+import { hasPostQuantumSigner, simulationEnvelopes } from './post-quantum';
+import { simulateWithUsage } from './usage';
 type AlgodClient = algosdk.Algodv2;
 type PendingTransactionResponse = modelsv2.PendingTransactionResponse;
 type SimulateResponse = modelsv2.SimulateResponse;
@@ -87,6 +89,56 @@ export async function prepareGroup(composer: TransactionComposer, overrides: For
   }
   algosdk.assignGroupID(transactions);
   return { transactions, signers: built.transactions.map(({ signer }) => signer), groupId: Buffer.from(transactions[0].group!).toString('base64'), methodCalls: built.methodCalls, simulateResponse: built.simulateResponse };
+}
+
+/**
+ * A prepared group the network would refuse, found by simulating it before
+ * anything was signed. Nothing was signed or sent.
+ */
+export class PreparedGroupRejectedError extends Error {
+  readonly failureMessage: string;
+  readonly failedAt?: number[];
+
+  constructor(failureMessage: string, failedAt?: number[]) {
+    super(`The network would reject this group, so it was not signed or sent: ${failureMessage}`);
+    this.name = 'PreparedGroupRejectedError';
+    this.failureMessage = failureMessage;
+    this.failedAt = failedAt;
+  }
+}
+
+/**
+ * Simulates `prepared` exactly as it will be signed: its final fees, group ID
+ * and arguments, with no extra opcode budget and no unnamed resources. Throws
+ * `PreparedGroupRejectedError` when the simulator fails the group.
+ *
+ * Use it when a group was changed after `prepareGroup` simulated it (for
+ * example fees moved onto one transaction, or a funds request lowered from a
+ * simulate-only amount): the earlier simulate no longer speaks for it, and
+ * without this check a short group is signed and then refused at submission.
+ */
+export async function assertPreparedGroupAccepted(
+  prepared: PreparedGroup,
+  algod: AlgodClient
+): Promise<SimulateResponse> {
+  const grouped = prepared.transactions.map((txn, index) => ({ txn, signer: prepared.signers[index] }));
+  // PQ signers simulate with their own envelope, so the simulator charges the
+  // protocol fee their signatures cost, as the network will.
+  const envelopes = hasPostQuantumSigner(grouped)
+    ? await simulationEnvelopes(grouped)
+    : grouped.map(({ txn }) => new algosdk.SignedTransaction({ txn }));
+  const response = await simulateWithUsage(algod, new algosdk.modelsv2.SimulateRequest({
+    txnGroups: [new algosdk.modelsv2.SimulateRequestTransactionGroup({ txns: envelopes })],
+    allowEmptySignatures: true,
+    fixSigners: true,
+    allowUnnamedResources: false,
+  }));
+  const group = response.txnGroups[0];
+  if (!group) throw new PreparedGroupRejectedError('the simulator returned no result for the group');
+  if (group.failureMessage) {
+    throw new PreparedGroupRejectedError(group.failureMessage, group.failedAt?.map((index) => Number(index)));
+  }
+  return response;
 }
 
 export async function sendPrepared(

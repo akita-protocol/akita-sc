@@ -5,7 +5,7 @@ import type { Algodv2 as AlgodClient } from 'algosdk';
 import { TransactionComposer } from '@algorandfoundation/algokit-utils/types/composer';
 import { Transaction, TransactionType, type TransactionSigner } from 'algosdk';
 
-import { prepareGroup, sendPrepared } from "./prepare";
+import { assertPreparedGroupAccepted, prepareGroup, PreparedGroupRejectedError, sendPrepared } from "./prepare";
 
 const address = (fill: number) => new Address(new Uint8Array(32).fill(fill));
 
@@ -98,6 +98,61 @@ describe("prepared signer batching", () => {
       overrideSigner,
       overrideSigner,
     ]);
+  });
+});
+
+describe("final group check before signing", () => {
+  function preparedWith(signer: TransactionSigner) {
+    const txns = [payment(), payment()];
+    return {
+      transactions: txns,
+      signers: txns.map(() => signer),
+      groupId: "",
+      methodCalls: new Map(),
+    };
+  }
+
+  function simulatingAlgod(failureMessage?: string) {
+    const requests: algosdk.modelsv2.SimulateRequest[] = [];
+    const algod = {
+      simulateTransactions: (request: algosdk.modelsv2.SimulateRequest) => ({
+        do: async () => {
+          requests.push(request);
+          return { txnGroups: [{ txnResults: [], ...(failureMessage ? { failureMessage, failedAt: [1] } : {}) }] };
+        },
+      }),
+    } as unknown as AlgodClient;
+    return { algod, requests };
+  }
+
+  test("refuses a group the simulator fails, without calling the signer", async () => {
+    let signed = false;
+    const prepared = preparedWith(async (_group, indexes) => {
+      signed = true;
+      return indexes.map(() => new Uint8Array([1]));
+    });
+    const { algod, requests } = simulatingAlgod("transaction X: overspend (account Y, data {_struct:{} Algos:1}, tried to spend {1380000})");
+
+    const error = await assertPreparedGroupAccepted(prepared, algod).catch((caught) => caught);
+    expect(error).toBeInstanceOf(PreparedGroupRejectedError);
+    expect(error.message).toContain("overspend");
+    expect(error.failedAt).toEqual([1]);
+    expect(signed).toBe(false);
+
+    // The group is simulated as it will be sent: strict resources, no extra budget.
+    expect(requests).toHaveLength(1);
+    expect(requests[0].allowEmptySignatures).toBe(true);
+    expect(requests[0].allowUnnamedResources).toBe(false);
+    expect(requests[0].extraOpcodeBudget ?? 0).toBe(0);
+    expect(requests[0].txnGroups[0].txns.map((stxn) => stxn.txn.txID())).toEqual(
+      prepared.transactions.map((txn) => txn.txID()),
+    );
+  });
+
+  test("passes a group the simulator accepts", async () => {
+    const prepared = preparedWith(async (_group, indexes) => indexes.map(() => new Uint8Array([1])));
+    const { algod } = simulatingAlgod();
+    await expect(assertPreparedGroupAccepted(prepared, algod)).resolves.toBeDefined();
   });
 });
 

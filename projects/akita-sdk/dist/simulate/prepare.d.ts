@@ -54,5 +54,25 @@ export interface SendGroupResult {
 }
 /** Prepare native algosdk transactions, retaining shared signer identities. */
 export declare function prepareGroup(composer: TransactionComposer, overrides?: ForceOptions): Promise<PreparedGroup>;
+/**
+ * A prepared group the network would refuse, found by simulating it before
+ * anything was signed. Nothing was signed or sent.
+ */
+export declare class PreparedGroupRejectedError extends Error {
+    readonly failureMessage: string;
+    readonly failedAt?: number[];
+    constructor(failureMessage: string, failedAt?: number[]);
+}
+/**
+ * Simulates `prepared` exactly as it will be signed: its final fees, group ID
+ * and arguments, with no extra opcode budget and no unnamed resources. Throws
+ * `PreparedGroupRejectedError` when the simulator fails the group.
+ *
+ * Use it when a group was changed after `prepareGroup` simulated it (for
+ * example fees moved onto one transaction, or a funds request lowered from a
+ * simulate-only amount): the earlier simulate no longer speaks for it, and
+ * without this check a short group is signed and then refused at submission.
+ */
+export declare function assertPreparedGroupAccepted(prepared: PreparedGroup, algod: AlgodClient): Promise<SimulateResponse>;
 export declare function sendPrepared(prepared: PreparedGroup, algod: AlgodClient, waitRounds?: number): Promise<SendGroupResult>;
 export {};

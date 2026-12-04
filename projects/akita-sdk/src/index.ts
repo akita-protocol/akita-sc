@@ -101,7 +101,7 @@ export * from './connect';
 // Helpers for the arc58 execution-handoff path, where `wallet.build.usePlugin`
 // returns `{ windows }` — pre-populated, pre-grouped `PreparedGroup`s that
 // can be submitted later by a different actor via `sendPrepared(window, algod)`.
-export { sendPrepared, prepareGroup, type PreparedGroup, type SendGroupResult, type ForceOptions } from './simulate/prepare';
+export { sendPrepared, prepareGroup, assertPreparedGroupAccepted, PreparedGroupRejectedError, type PreparedGroup, type SendGroupResult, type ForceOptions } from './simulate/prepare';
 export { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, installAccessListResourcePopulator, registerAccessListResourceCarrier, seedAccessResources, seededAccessResources } from './simulate/access-list';
 
 // Off-chain mirror of the principal-resolution standard (also importable as `@akta/sdk/principal`).
