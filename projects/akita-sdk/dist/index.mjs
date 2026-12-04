@@ -1,49 +1,49 @@
 import {
   SocialSDK
-} from "./chunk-CDYAVQMY.mjs";
+} from "./chunk-RSP62IDX.mjs";
 import {
   StakingSDK
-} from "./chunk-XQJ45ZWH.mjs";
+} from "./chunk-DOTIWGDF.mjs";
 import {
   StakingPoolFactorySDK,
   StakingPoolSDK
-} from "./chunk-XZZ7TRJ5.mjs";
+} from "./chunk-EBLGYBWX.mjs";
 import {
   HighlightMessage,
   ServiceStatus,
   SubscriptionsSDK
-} from "./chunk-54PMFOBX.mjs";
+} from "./chunk-45EYEG3H.mjs";
 import {
   HyperSwapSDK,
   hyperSwapRootBoxName,
   hyperSwapRootName
-} from "./chunk-ENEQP6RU.mjs";
+} from "./chunk-XQVA6AMP.mjs";
 import {
   ListingSDK,
   MarketplaceSDK
-} from "./chunk-I2FPELY2.mjs";
+} from "./chunk-E6G3SYMV.mjs";
 import {
   MetaMerklesSDK
-} from "./chunk-O5IEI7QA.mjs";
+} from "./chunk-6YUVRNH5.mjs";
 import {
   PollFactorySDK,
   PollSDK
-} from "./chunk-ITEGLEYF.mjs";
+} from "./chunk-LCDUF53A.mjs";
 import {
   RaffleFactorySDK,
   RaffleSDK
-} from "./chunk-PXCD2OST.mjs";
+} from "./chunk-ESJYLD3Z.mjs";
 import {
   RewardsSDK
-} from "./chunk-VDMW4KO6.mjs";
+} from "./chunk-ZONZQDCV.mjs";
 import {
   AuctionFactorySDK,
   AuctionSDK
-} from "./chunk-ETMRASM7.mjs";
+} from "./chunk-YJCY5DQZ.mjs";
 import {
   PrizeBoxFactorySDK,
   PrizeBoxSDK
-} from "./chunk-2ZPORCQS.mjs";
+} from "./chunk-TUO45K2Z.mjs";
 import {
   authenticateConnectMessage,
   compileP256PasskeyLogicSig,
@@ -70,16 +70,15 @@ import {
 } from "./chunk-BGTKWMIA.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-FBILT5IT.mjs";
+} from "./chunk-MRH5IJIB.mjs";
 import "./chunk-JGTO3CDP.mjs";
 import {
-  PreparedGroupRejectedError,
+  SignerChangedTransactionError,
   WalletFactorySDK,
   WalletSDK,
-  assertPreparedGroupAccepted,
   prepareGroup,
   sendPrepared
-} from "./chunk-CZ5Z3E3O.mjs";
+} from "./chunk-SIGTOQ4Q.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes
@@ -165,15 +164,15 @@ import {
   validateMetadataName,
   validateMetadataRecordKey,
   validateMetadataValueSize
-} from "./chunk-H4N2OQ3J.mjs";
+} from "./chunk-273TFIZH.mjs";
 import "./chunk-RUHR54B7.mjs";
 import {
   EscrowFactorySDK,
   EscrowSDK
-} from "./chunk-32PL4WA5.mjs";
+} from "./chunk-YB22IMW6.mjs";
 import {
   GateSDK
-} from "./chunk-Y6P4JORP.mjs";
+} from "./chunk-TOCLLYWF.mjs";
 import "./chunk-XN5GRW52.mjs";
 import {
   ARC65_ALT_PREFIX,
@@ -198,10 +197,10 @@ import {
   removeFixedSignerMemberAction,
   setFixedSignerMemberWeightAction,
   subscriptionVotingOpensAt
-} from "./chunk-V5XKA34V.mjs";
+} from "./chunk-IRXJUZSC.mjs";
 import "./chunk-DUGISEMV.mjs";
 import "./chunk-W5DOKNO6.mjs";
-import "./chunk-EAMCYTEX.mjs";
+import "./chunk-X56GQW7N.mjs";
 import {
   BYTES_PER_BOX_REFERENCE,
   DAO_ESCROW_ACTION_V2_ROUNDS,
@@ -245,7 +244,7 @@ import {
   setCurrentNetwork,
   shouldWriteRegistry,
   socialHintedTargets
-} from "./chunk-XCKSD33X.mjs";
+} from "./chunk-XTSJLYWM.mjs";
 import {
   hasSenderSigner,
   isPluginSDKReturn,
@@ -312,7 +311,6 @@ export {
   PLUGIN_DEFINITIONS,
   PollFactorySDK,
   PollSDK,
-  PreparedGroupRejectedError,
   PrizeBoxFactorySDK,
   PrizeBoxSDK,
   RECEIVE_QR_ACCOUNTS_MAX,
@@ -325,6 +323,7 @@ export {
   RewardsSDK,
   SOCIAL_HINTED_TARGETS,
   ServiceStatus,
+  SignerChangedTransactionError,
   SocialSDK,
   StakingPoolFactorySDK,
   StakingPoolSDK,
@@ -336,7 +335,6 @@ export {
   WalletFactorySDK,
   WalletSDK,
   addFixedSignerMembersAction,
-  assertPreparedGroupAccepted,
   authenticateConnectMessage,
   boxReadHeadroom,
   buildAppIdsFromEnv,

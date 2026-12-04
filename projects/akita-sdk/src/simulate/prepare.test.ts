@@ -3,9 +3,9 @@ import type algosdk from "algosdk";
 import { Address } from 'algosdk';
 import type { Algodv2 as AlgodClient } from 'algosdk';
 import { TransactionComposer } from '@algorandfoundation/algokit-utils/types/composer';
-import { Transaction, TransactionType, type TransactionSigner } from 'algosdk';
+import { assignGroupID, encodeMsgpack, SignedTransaction, Transaction, TransactionType, type TransactionSigner } from 'algosdk';
 
-import { assertPreparedGroupAccepted, prepareGroup, PreparedGroupRejectedError, sendPrepared } from "./prepare";
+import { prepareGroup, SignerChangedTransactionError, sendPrepared } from "./prepare";
 
 const address = (fill: number) => new Address(new Uint8Array(32).fill(fill));
 
@@ -101,58 +101,82 @@ describe("prepared signer batching", () => {
   });
 });
 
-describe("final group check before signing", () => {
-  function preparedWith(signer: TransactionSigner) {
-    const txns = [payment(), payment()];
-    return {
-      transactions: txns,
-      signers: txns.map(() => signer),
-      groupId: "",
-      methodCalls: new Map(),
-    };
+describe("signed transactions are checked against the prepared group", () => {
+  function grouped(): Transaction[] {
+    const txns = [
+      payment(),
+      new Transaction({
+        type: TransactionType.appl,
+        sender: address(1),
+        appCallParams: { appIndex: 7n, onComplete: 0, access: [{ appIndex: 9n }, {}, {}] },
+        suggestedParams: { flatFee: true, minFee: 1000n, fee: 1_000n, firstValid: 1n, lastValid: 1_001n, genesisHash: new Uint8Array(32) },
+      }),
+    ];
+    return assignGroupID(txns);
   }
 
-  function simulatingAlgod(failureMessage?: string) {
-    const requests: algosdk.modelsv2.SimulateRequest[] = [];
+  function prepared(transactions: Transaction[], signer: TransactionSigner) {
+    return { transactions, signers: transactions.map(() => signer), groupId: "", methodCalls: new Map() };
+  }
+
+  function recordingAlgod() {
+    const sent: Uint8Array[][] = [];
+    const stop = new Error("stop after submission");
     const algod = {
-      simulateTransactions: (request: algosdk.modelsv2.SimulateRequest) => ({
+      sendRawTransaction: (blobs: Uint8Array[]) => ({
         do: async () => {
-          requests.push(request);
-          return { txnGroups: [{ txnResults: [], ...(failureMessage ? { failureMessage, failedAt: [1] } : {}) }] };
+          sent.push(blobs);
+          throw stop;
         },
       }),
     } as unknown as AlgodClient;
-    return { algod, requests };
+    return { algod, sent, stop };
   }
 
-  test("refuses a group the simulator fails, without calling the signer", async () => {
-    let signed = false;
-    const prepared = preparedWith(async (_group, indexes) => {
-      signed = true;
-      return indexes.map(() => new Uint8Array([1]));
-    });
-    const { algod, requests } = simulatingAlgod("transaction X: overspend (account Y, data {_struct:{} Algos:1}, tried to spend {1380000})");
+  const envelope = (txn: Transaction) => encodeMsgpack(new SignedTransaction({ txn, sig: new Uint8Array(64) }));
 
-    const error = await assertPreparedGroupAccepted(prepared, algod).catch((caught) => caught);
-    expect(error).toBeInstanceOf(PreparedGroupRejectedError);
-    expect(error.message).toContain("overspend");
-    expect(error.failedAt).toEqual([1]);
-    expect(signed).toBe(false);
+  test("sends a group whose signer returned the transactions it was given", async () => {
+    const transactions = grouped();
+    const { algod, sent, stop } = recordingAlgod();
+    const signer: TransactionSigner = async (group, indexes) => indexes.map((index) => envelope(group[index]));
 
-    // The group is simulated as it will be sent: strict resources, no extra budget.
-    expect(requests).toHaveLength(1);
-    expect(requests[0].allowEmptySignatures).toBe(true);
-    expect(requests[0].allowUnnamedResources).toBe(false);
-    expect(requests[0].extraOpcodeBudget ?? 0).toBe(0);
-    expect(requests[0].txnGroups[0].txns.map((stxn) => stxn.txn.txID())).toEqual(
-      prepared.transactions.map((txn) => txn.txID()),
-    );
+    await expect(sendPrepared(prepared(transactions, signer), algod)).rejects.toBe(stop);
+    expect(sent).toHaveLength(1);
   });
 
-  test("passes a group the simulator accepts", async () => {
-    const prepared = preparedWith(async (_group, indexes) => indexes.map(() => new Uint8Array([1])));
-    const { algod } = simulatingAlgod();
-    await expect(assertPreparedGroupAccepted(prepared, algod)).resolves.toBeDefined();
+  test("refuses to send when a signer dropped a field from a transaction", async () => {
+    const transactions = grouped();
+    const { algod, sent } = recordingAlgod();
+    // Re-encodes the app call without its empty access references, as a
+    // converting signer does. The group ID no longer matches the transaction.
+    const signer: TransactionSigner = async (group, indexes) => indexes.map((index) => {
+      const txn = group[index];
+      if (txn.type !== TransactionType.appl) return envelope(txn);
+      const changed = new Transaction({
+        type: TransactionType.appl,
+        sender: txn.sender,
+        appCallParams: { appIndex: 7n, onComplete: 0, access: [{ appIndex: 9n }] },
+        suggestedParams: { flatFee: true, minFee: 1000n, fee: txn.fee, firstValid: txn.firstValid, lastValid: txn.lastValid, genesisHash: txn.genesisHash! },
+      });
+      changed.group = txn.group;
+      return envelope(changed);
+    });
+
+    const error = await sendPrepared(prepared(transactions, signer), algod).catch((caught) => caught);
+    expect(error).toBeInstanceOf(SignerChangedTransactionError);
+    expect(error.index).toBe(1);
+    expect(error.expectedTxId).toBe(transactions[1].txID());
+    expect(error.message).toContain("signer changed transaction 1");
+    expect(sent).toHaveLength(0);
+  });
+
+  test("leaves a blob it cannot decode for algod to judge", async () => {
+    const transactions = grouped();
+    const { algod, sent, stop } = recordingAlgod();
+    const signer: TransactionSigner = async (_group, indexes) => indexes.map(() => new Uint8Array([1]));
+
+    await expect(sendPrepared(prepared(transactions, signer), algod)).rejects.toBe(stop);
+    expect(sent).toHaveLength(1);
   });
 });
 

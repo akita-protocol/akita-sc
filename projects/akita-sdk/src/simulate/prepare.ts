@@ -6,8 +6,6 @@ import { waitForConfirmation } from '@algorandfoundation/algokit-utils';
 import { encodeLease } from '@algorandfoundation/algokit-utils';
 import type { ABIReturn } from '@algorandfoundation/algokit-utils/types/app';
 import { buildAccessListGroup } from './access-list';
-import { hasPostQuantumSigner, simulationEnvelopes } from './post-quantum';
-import { simulateWithUsage } from './usage';
 type AlgodClient = algosdk.Algodv2;
 type PendingTransactionResponse = modelsv2.PendingTransactionResponse;
 type SimulateResponse = modelsv2.SimulateResponse;
@@ -92,53 +90,40 @@ export async function prepareGroup(composer: TransactionComposer, overrides: For
 }
 
 /**
- * A prepared group the network would refuse, found by simulating it before
- * anything was signed. Nothing was signed or sent.
+ * A signer handed back a different transaction than the one it was asked to
+ * sign. Nothing was sent.
  */
-export class PreparedGroupRejectedError extends Error {
-  readonly failureMessage: string;
-  readonly failedAt?: number[];
+export class SignerChangedTransactionError extends Error {
+  readonly index: number;
+  readonly expectedTxId: string;
+  readonly signedTxId: string;
 
-  constructor(failureMessage: string, failedAt?: number[]) {
-    super(`The network would reject this group, so it was not signed or sent: ${failureMessage}`);
-    this.name = 'PreparedGroupRejectedError';
-    this.failureMessage = failureMessage;
-    this.failedAt = failedAt;
+  constructor(index: number, expectedTxId: string, signedTxId: string) {
+    super(`The signer changed transaction ${index} (expected ${expectedTxId}, signed ${signedTxId}), so the group was not sent.`);
+    this.name = 'SignerChangedTransactionError';
+    this.index = index;
+    this.expectedTxId = expectedTxId;
+    this.signedTxId = signedTxId;
   }
 }
 
 /**
- * Simulates `prepared` exactly as it will be signed: its final fees, group ID
- * and arguments, with no extra opcode budget and no unnamed resources. Throws
- * `PreparedGroupRejectedError` when the simulator fails the group.
- *
- * Use it when a group was changed after `prepareGroup` simulated it (for
- * example fees moved onto one transaction, or a funds request lowered from a
- * simulate-only amount): the earlier simulate no longer speaks for it, and
- * without this check a short group is signed and then refused at submission.
+ * Checks, with no network call, that every signed blob still carries the
+ * transaction that was prepared. A signer that re-encodes a transaction (and
+ * drops a field on the way) changes its ID, and algod then refuses the whole
+ * group as "incomplete group" without saying which transaction or why.
+ * A blob this algosdk cannot decode is left for algod to judge.
  */
-export async function assertPreparedGroupAccepted(
-  prepared: PreparedGroup,
-  algod: AlgodClient
-): Promise<SimulateResponse> {
-  const grouped = prepared.transactions.map((txn, index) => ({ txn, signer: prepared.signers[index] }));
-  // PQ signers simulate with their own envelope, so the simulator charges the
-  // protocol fee their signatures cost, as the network will.
-  const envelopes = hasPostQuantumSigner(grouped)
-    ? await simulationEnvelopes(grouped)
-    : grouped.map(({ txn }) => new algosdk.SignedTransaction({ txn }));
-  const response = await simulateWithUsage(algod, new algosdk.modelsv2.SimulateRequest({
-    txnGroups: [new algosdk.modelsv2.SimulateRequestTransactionGroup({ txns: envelopes })],
-    allowEmptySignatures: true,
-    fixSigners: true,
-    allowUnnamedResources: false,
-  }));
-  const group = response.txnGroups[0];
-  if (!group) throw new PreparedGroupRejectedError('the simulator returned no result for the group');
-  if (group.failureMessage) {
-    throw new PreparedGroupRejectedError(group.failureMessage, group.failedAt?.map((index) => Number(index)));
-  }
-  return response;
+function assertSignedAsPrepared(signedTxns: Uint8Array[], txIds: string[]): void {
+  signedTxns.forEach((blob, index) => {
+    let signedTxId: string;
+    try {
+      signedTxId = algosdk.decodeSignedTransaction(blob).txn.txID();
+    } catch {
+      return;
+    }
+    if (signedTxId !== txIds[index]) throw new SignerChangedTransactionError(index, txIds[index], signedTxId);
+  });
 }
 
 export async function sendPrepared(
@@ -169,6 +154,7 @@ export async function sendPrepared(
       signedTxns[indexes[j]] = parts[j];
     }
   }
+  assertSignedAsPrepared(signedTxns, txIds);
   await algod.sendRawTransaction(signedTxns).do();
 
   const firstConfirmation = await waitForConfirmation(
