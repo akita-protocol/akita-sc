@@ -1,83 +1,100 @@
 import {
   SocialSDK
-} from "./chunk-RSP62IDX.mjs";
+} from "./chunk-4IDGOEOC.mjs";
 import {
   StakingSDK
-} from "./chunk-DOTIWGDF.mjs";
+} from "./chunk-X6AA2GC4.mjs";
 import {
   StakingPoolFactorySDK,
   StakingPoolSDK
-} from "./chunk-EBLGYBWX.mjs";
+} from "./chunk-DS4WKRZP.mjs";
 import {
   HighlightMessage,
   ServiceStatus,
   SubscriptionsSDK
-} from "./chunk-45EYEG3H.mjs";
+} from "./chunk-ML5KD6NL.mjs";
 import {
   HyperSwapSDK,
   hyperSwapRootBoxName,
   hyperSwapRootName
-} from "./chunk-XQVA6AMP.mjs";
+} from "./chunk-TPHHBHW5.mjs";
 import {
   ListingSDK,
   MarketplaceSDK
-} from "./chunk-E6G3SYMV.mjs";
+} from "./chunk-SU7HHXY4.mjs";
 import {
   MetaMerklesSDK
-} from "./chunk-6YUVRNH5.mjs";
+} from "./chunk-R256CZMS.mjs";
 import {
   PollFactorySDK,
   PollSDK
-} from "./chunk-LCDUF53A.mjs";
+} from "./chunk-E4VZ2EAY.mjs";
 import {
   RaffleFactorySDK,
   RaffleSDK
-} from "./chunk-ESJYLD3Z.mjs";
+} from "./chunk-EPOTF5XF.mjs";
 import {
   RewardsSDK
-} from "./chunk-ZONZQDCV.mjs";
+} from "./chunk-HUSHKQEV.mjs";
 import {
   AuctionFactorySDK,
   AuctionSDK
-} from "./chunk-YJCY5DQZ.mjs";
+} from "./chunk-ZBKTSYFO.mjs";
 import {
   PrizeBoxFactorySDK,
   PrizeBoxSDK
-} from "./chunk-TUO45K2Z.mjs";
+} from "./chunk-PQBURLBV.mjs";
 import {
+  FALCON_1024_PUBLIC_KEY_LENGTH,
+  FALCON_PRF_LENGTH,
+  FALCON_SEED_LENGTH,
+  SITE_FALCON_PRF_SALT,
+  SITE_FALCON_PRF_SALT_LABEL,
+  SITE_FALCON_SCHEME,
+  SITE_FALCON_SEED_INFO,
   authenticateConnectMessage,
   compileP256PasskeyLogicSig,
   createConnectNonce,
   createConnectSecret,
   createNonceTracker,
   createP256PasskeyLogicSigArgs,
+  createSiteFalconSigner,
   decodeConnectUri,
+  deriveSiteFalconAccount,
+  deriveSiteFalconSeed,
   encodeConnectUri,
   extractP256PublicKeyCoordinates,
+  falconAddress,
+  falconPublicKeyFromBase64Url,
   getP256PasskeyCaller,
   getP256PasskeyTeal,
   getPasskeyTransactionChallenge,
   getSessionKeyMultisig,
+  isFalconCredential,
   parseP256DerSignature,
   signTransactionsWithP256Passkey,
+  signTransactionsWithSiteFalcon,
+  siteFalconAccountFromPublicKey,
+  siteFalconEmptySigner,
   validateConnectPayload,
+  validateFalconCredential,
   validateSessionKeyConnectRequest,
   validateSessionKeySession,
   validateWalletConnectFinalizeRequest,
   validateWalletConnectRequest,
   validateWalletConnectSession,
   verifyConnectMessage
-} from "./chunk-BGTKWMIA.mjs";
+} from "./chunk-ZH6H3TNH.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-Y3DICD3G.mjs";
+} from "./chunk-YUWWGNAO.mjs";
 import "./chunk-JGTO3CDP.mjs";
 import {
   WalletFactorySDK,
   WalletSDK,
   prepareGroup,
   sendPrepared
-} from "./chunk-FIZ6GPE4.mjs";
+} from "./chunk-Z7LP5HAO.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes
@@ -163,15 +180,15 @@ import {
   validateMetadataName,
   validateMetadataRecordKey,
   validateMetadataValueSize
-} from "./chunk-273TFIZH.mjs";
+} from "./chunk-CTHH62CE.mjs";
 import "./chunk-RUHR54B7.mjs";
 import {
   EscrowFactorySDK,
   EscrowSDK
-} from "./chunk-YB22IMW6.mjs";
+} from "./chunk-AL3SOV46.mjs";
 import {
   GateSDK
-} from "./chunk-TOCLLYWF.mjs";
+} from "./chunk-V5DFGWKL.mjs";
 import "./chunk-XN5GRW52.mjs";
 import {
   ARC65_ALT_PREFIX,
@@ -196,10 +213,10 @@ import {
   removeFixedSignerMemberAction,
   setFixedSignerMemberWeightAction,
   subscriptionVotingOpensAt
-} from "./chunk-IRXJUZSC.mjs";
+} from "./chunk-Y4ET35W6.mjs";
 import "./chunk-DUGISEMV.mjs";
 import "./chunk-W5DOKNO6.mjs";
-import "./chunk-X56GQW7N.mjs";
+import "./chunk-MNSKNK7O.mjs";
 import {
   BYTES_PER_BOX_REFERENCE,
   DAO_ESCROW_ACTION_V2_ROUNDS,
@@ -243,12 +260,13 @@ import {
   setCurrentNetwork,
   shouldWriteRegistry,
   socialHintedTargets
-} from "./chunk-XTSJLYWM.mjs";
+} from "./chunk-JNOOM722.mjs";
 import {
   hasSenderSigner,
   isPluginSDKReturn,
   normalizeSigner
 } from "./chunk-JZMSW77U.mjs";
+import "./chunk-7S25I4Y4.mjs";
 import "./chunk-J5LGTIGS.mjs";
 export {
   ACCOUNT_GROUPS_MAX_ENTRIES,
@@ -276,6 +294,9 @@ export {
   ENV_VAR_NAMES,
   EscrowFactorySDK,
   EscrowSDK,
+  FALCON_1024_PUBLIC_KEY_LENGTH,
+  FALCON_PRF_LENGTH,
+  FALCON_SEED_LENGTH,
   FIXED_SIGNER_MEMBER_MBR,
   FixedSignerGuildConsensusSDK,
   FixedSignerWeightMode,
@@ -320,6 +341,10 @@ export {
   RaffleFactorySDK,
   RaffleSDK,
   RewardsSDK,
+  SITE_FALCON_PRF_SALT,
+  SITE_FALCON_PRF_SALT_LABEL,
+  SITE_FALCON_SCHEME,
+  SITE_FALCON_SEED_INFO,
   SOCIAL_HINTED_TARGETS,
   ServiceStatus,
   SocialSDK,
@@ -344,9 +369,12 @@ export {
   createEmptyAppIds,
   createNonceTracker,
   createP256PasskeyLogicSigArgs,
+  createSiteFalconSigner,
   decodeConnectUri,
   decodeMetadataBoxName,
   decodeMetadataRecord,
+  deriveSiteFalconAccount,
+  deriveSiteFalconSeed,
   detectNetworkFromClient,
   encodeAccountGroups,
   encodeAccountIcons,
@@ -359,6 +387,8 @@ export {
   encodeReceiveQrAccountStyles,
   encodeReceiveQrStyle,
   extractP256PublicKeyCoordinates,
+  falconAddress,
+  falconPublicKeyFromBase64Url,
   getAppIdForSDK,
   getAppIdFromEnv,
   getConfigFromEnv,
@@ -388,6 +418,7 @@ export {
   isAgentAccountsV1,
   isAppIconV1,
   isAppThemeV1,
+  isFalconCredential,
   isPluginSDKReturn,
   isReceiveQrAccountStylesV1,
   isReceiveQrStyleV1,
@@ -430,10 +461,14 @@ export {
   setFixedSignerMemberWeightAction,
   shouldWriteRegistry,
   signTransactionsWithP256Passkey,
+  signTransactionsWithSiteFalcon,
+  siteFalconAccountFromPublicKey,
+  siteFalconEmptySigner,
   socialHintedTargets,
   subscriptionVotingOpensAt,
   translateCommonError,
   validateConnectPayload,
+  validateFalconCredential,
   validateMetadataName,
   validateMetadataRecordKey,
   validateMetadataValueSize,

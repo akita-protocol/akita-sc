@@ -133,17 +133,40 @@ export interface WalletConnectFinalizeRequest {
     v: 3;
     sessionId: string;
     account: string;
-    credential: {
-        id: string;
-        rpId: string;
-        publicKeyX: string;
-        publicKeyY: string;
-        /** Address of the canonical Akita P-256 LogicSig for this public key. */
-        caller: string;
-        provider: 'akita-hyperspace';
-    };
+    credential: WalletConnectFalconCredential;
     transactionPreview: TransactionPreviewPolicy;
 }
+/**
+ * A site passkey whose PRF output unlocks a Falcon-1024 key (see `./falcon`).
+ * The caller is that key's native Algorand address.
+ */
+export interface WalletConnectFalconCredential {
+    scheme: 'falcon-1024';
+    /** base64url WebAuthn credential ID. */
+    id: string;
+    rpId: string;
+    /** Unpadded base64url Falcon-1024 public key (1793 bytes). */
+    falconPublicKey: string;
+    /** Native Falcon-1024 address of {@link falconPublicKey}. */
+    caller: string;
+    provider: 'akita-hyperspace';
+}
+/**
+ * A site passkey whose own P-256 key signs through the canonical Akita LogicSig.
+ * New connections use {@link WalletConnectFalconCredential}; this shape remains
+ * so wallets can read, show and revoke sessions created before.
+ */
+export interface WalletConnectP256Credential {
+    scheme?: 'secp256r1-lsig';
+    id: string;
+    rpId: string;
+    publicKeyX: string;
+    publicKeyY: string;
+    /** Address of the canonical Akita P-256 LogicSig for this public key. */
+    caller: string;
+    provider: 'akita-hyperspace';
+}
+export type WalletConnectCredential = WalletConnectFalconCredential | WalletConnectP256Credential;
 export interface WalletConnectRevokeRequest {
     type: 'wallet-connect-revoke';
     v: 3;
@@ -216,7 +239,7 @@ export interface WalletConnectSession {
     network: AkitaConnectNetwork;
     dapp: DappIdentity;
     account: WalletConnectAccount;
-    credential: WalletConnectFinalizeRequest['credential'];
+    credential: WalletConnectCredential;
     plugins: WalletConnectPluginRequest[];
     transactionPreview: TransactionPreviewPolicy;
     /** Bearer-scoped handoff used by the Akita AutoFill extension. */
