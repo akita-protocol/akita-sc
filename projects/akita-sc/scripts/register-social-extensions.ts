@@ -271,9 +271,15 @@ if (require.main === module) {
       factoryParams: { defaultSender: sender, defaultSigner: signer },
     })
 
+    // SocialPluginSDK names no app id environment variable, so it can't find the network's id by
+    // itself: pass the latest deployment.
     const socialPluginSdk = new SocialPluginSDK({
       algorand,
-      factoryParams: { defaultSender: sender, defaultSigner: signer },
+      factoryParams: {
+        appId: getNetworkAppIds(options.network).socialPlugin,
+        defaultSender: sender,
+        defaultSigner: signer,
+      },
     })
 
     const universe = {
