@@ -77,7 +77,7 @@ keypair = Falcon-1024 deterministic keygen(seed)
 caller  = addressFromPQKey("f1", publicKey)
 ```
 
-The passkey only unlocks the key. `createSiteFalconSigner` asks `unlock` for a fresh PRF output for every group it signs, then zeroes the PRF output, seed and private key. It carries its empty signer, so SDK groups simulate and pay the post-quantum fee (3 minimum fees per Falcon signature). The Falcon implementation is passed in (`Falcon1024Binding`), for example `@algorandfoundation/falcon-wasm`.
+The passkey only unlocks the key. `createSiteFalconSigner` asks `unlock` for a fresh PRF output for every group it signs, then zeroes the PRF output, seed and private key. It carries its empty signer, so SDK groups simulate and pay the post-quantum fee (3 minimum fees per Falcon signature). `withSiteFalconFees` marks any other signer the same way, such as a wallet adapter's. The Falcon implementation is passed in (`Falcon1024Binding`), for example `@algorandfoundation/falcon-wasm`.
 
 The wallet checks the caller by deriving the same PRF output from its own copy of the site passkey. `validateWalletConnectFinalizeRequest` refuses any other credential; `validateWalletConnectSession` still reads P-256 sessions so a wallet can show and revoke them.
 
@@ -112,7 +112,7 @@ Success: `{ type: 'agent-install', walletAppId, escrowAddress, network }`.
 
 **Auth:** `createConnectSecret`, `createConnectNonce`, `createNonceTracker`, `authenticateConnectMessage`, `verifyConnectMessage`, `validateConnectPayload`, `validateWalletConnectRequest`, `validateWalletConnectFinalizeRequest`, `validateWalletConnectSession`
 
-**Falcon:** `SITE_FALCON_PRF_SALT`, `deriveSiteFalconSeed`, `deriveSiteFalconAccount`, `siteFalconAccountFromPublicKey`, `falconAddress`, `falconPublicKeyFromBase64Url`, `signTransactionsWithSiteFalcon`, `siteFalconEmptySigner`, `createSiteFalconSigner`, `isFalconCredential`, `validateFalconCredential`
+**Falcon:** `SITE_FALCON_PRF_SALT`, `deriveSiteFalconSeed`, `deriveSiteFalconAccount`, `siteFalconAccountFromPublicKey`, `falconAddress`, `falconPublicKeyFromBase64Url`, `signTransactionsWithSiteFalcon`, `siteFalconEmptySigner`, `createSiteFalconSigner`, `withSiteFalconFees`, `isFalconCredential`, `validateFalconCredential`
 
 **Passkey:** `extractP256PublicKeyCoordinates`, `getP256PasskeyTeal`, `compileP256PasskeyLogicSig`, `getP256PasskeyCaller`, `parseP256DerSignature`, `createP256PasskeyLogicSigArgs`, `getPasskeyTransactionChallenge`, `signTransactionsWithP256Passkey`
 

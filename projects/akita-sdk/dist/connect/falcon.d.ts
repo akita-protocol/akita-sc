@@ -68,3 +68,9 @@ export declare function createSiteFalconSigner(params: {
     publicKey: Uint8Array;
     unlock: (txnGroup: algosdk.Transaction[], indexesToSign: number[]) => Promise<Uint8Array>;
 }): algosdk.TransactionSigner;
+/**
+ * Marks any signer (a wallet adapter's, say) as signing for the Falcon key
+ * `publicKey`, so SDK groups simulate with its envelope and pay the
+ * post-quantum fee.
+ */
+export declare function withSiteFalconFees(signer: algosdk.TransactionSigner, publicKey: Uint8Array): algosdk.TransactionSigner;

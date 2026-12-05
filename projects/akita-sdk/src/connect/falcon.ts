@@ -194,3 +194,12 @@ export function createSiteFalconSigner(params: {
   }
   return withPostQuantumSimulation(signer, siteFalconEmptySigner(publicKey))
 }
+
+/**
+ * Marks any signer (a wallet adapter's, say) as signing for the Falcon key
+ * `publicKey`, so SDK groups simulate with its envelope and pay the
+ * post-quantum fee.
+ */
+export function withSiteFalconFees(signer: algosdk.TransactionSigner, publicKey: Uint8Array): algosdk.TransactionSigner {
+  return withPostQuantumSimulation(signer, siteFalconEmptySigner(publicKey))
+}

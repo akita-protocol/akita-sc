@@ -37,8 +37,9 @@ import {
   validateWalletConnectFinalizeRequest,
   validateWalletConnectRequest,
   validateWalletConnectSession,
-  verifyConnectMessage
-} from "../chunk-ZH6H3TNH.mjs";
+  verifyConnectMessage,
+  withSiteFalconFees
+} from "../chunk-JT62K36Y.mjs";
 import "../chunk-7S25I4Y4.mjs";
 import "../chunk-J5LGTIGS.mjs";
 export {
@@ -80,6 +81,7 @@ export {
   validateWalletConnectFinalizeRequest,
   validateWalletConnectRequest,
   validateWalletConnectSession,
-  verifyConnectMessage
+  verifyConnectMessage,
+  withSiteFalconFees
 };
 //# sourceMappingURL=index.mjs.map

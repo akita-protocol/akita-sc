@@ -11,6 +11,7 @@ import {
   deriveSiteFalconSeed,
   falconPublicKeyFromBase64Url,
   signTransactionsWithSiteFalcon,
+  withSiteFalconFees,
   type Falcon1024Binding,
 } from './falcon'
 import { validateWalletConnectFinalizeRequest, validateWalletConnectSession } from './protocol'
@@ -117,6 +118,13 @@ describe('site Falcon caller', () => {
     await signer([payment(account.address, 'c')], [0])
     expect(outputs).toHaveLength(2)
     expect(outputs.every((output) => output.every((byte) => byte === 0))).toBe(true)
+  })
+
+  it('marks another signer as a Falcon signer for fee simulation', () => {
+    const account = deriveSiteFalconAccount(falcon, sitePrf())
+    const plain: algosdk.TransactionSigner = async () => []
+    expect(postQuantumEmptySigner(plain)).toBeUndefined()
+    expect(postQuantumEmptySigner(withSiteFalconFees(plain, account.publicKey))).toBeDefined()
   })
 })
 

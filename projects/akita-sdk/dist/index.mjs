@@ -83,8 +83,9 @@ import {
   validateWalletConnectFinalizeRequest,
   validateWalletConnectRequest,
   validateWalletConnectSession,
-  verifyConnectMessage
-} from "./chunk-ZH6H3TNH.mjs";
+  verifyConnectMessage,
+  withSiteFalconFees
+} from "./chunk-JT62K36Y.mjs";
 import {
   AkitaDaoSDK
 } from "./chunk-YUWWGNAO.mjs";
@@ -479,6 +480,7 @@ export {
   validateWalletConnectRequest,
   validateWalletConnectSession,
   verifyConnectMessage,
-  withErrorCodeAliases
+  withErrorCodeAliases,
+  withSiteFalconFees
 };
 //# sourceMappingURL=index.mjs.map
