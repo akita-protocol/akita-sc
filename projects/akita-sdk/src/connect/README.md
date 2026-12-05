@@ -5,7 +5,7 @@ Wire format for pairing two peers over a `liquid://` URI, then an authenticated 
 Two families:
 
 - **v1/v2 agent-install** — owner grants an agent address plugins + escrow allowances
-- **v3 wallet-connect** — dApp pairs to Hyperspace, signs as a P-256 passkey LogicSig
+- **v3 wallet-connect** — dApp pairs to Hyperspace, signs as a Falcon-1024 key unlocked by a site passkey's PRF
 
 
 ## Sequence
@@ -22,7 +22,7 @@ sequenceDiagram
   Hyperspace->>Signaling: scan, answer, ICE
   DApp->>Hyperspace: HMAC wallet-connect
   Hyperspace->>DApp: wallet-connect-approved
-  DApp->>DApp: WebAuthn create + compile LogicSig
+  DApp->>DApp: WebAuthn create, PRF, derive Falcon key
   DApp->>Hyperspace: HMAC wallet-connect-finalize
   Hyperspace->>Chain: grant caller approved plugins
   Hyperspace->>DApp: wallet-connect-ready
@@ -57,7 +57,7 @@ v3 requires `secret`. Legacy agent-install may omit `v` and `secret`.
 | --- | --- |
 | `wallet-connect` | dApp → wallet |
 | `wallet-connect-approved` | wallet → dApp |
-| `wallet-connect-finalize` | dApp → wallet (passkey id, P-256 coords, LogicSig caller) |
+| `wallet-connect-finalize` | dApp → wallet (passkey id, Falcon public key, Falcon caller) |
 | `wallet-connect-ready` | wallet → dApp (`WalletConnectSession`) |
 | `wallet-connect-revoke` / `-revoked` | teardown |
 | `error` | either |
@@ -66,7 +66,22 @@ v3 requires `secret`. Legacy agent-install may omit `v` and `secret`.
 
 `transactionPreview`: `never` | `optional` | `required`. `required` means the dApp must publish the unsigned group before the passkey prompt.
 
-## Passkey LogicSig
+## Site Falcon caller
+
+New connections use a `WalletConnectFalconCredential` (`scheme: 'falcon-1024'`):
+
+```
+sitePrf = PRF(site passkey, SITE_FALCON_PRF_SALT)   // sha256("akita/falcon-1024-site-prf-salt/v1")
+seed    = HKDF-SHA256(sitePrf, info "akita/falcon-1024-site-seed/v1", 32)
+keypair = Falcon-1024 deterministic keygen(seed)
+caller  = addressFromPQKey("f1", publicKey)
+```
+
+The passkey only unlocks the key. `createSiteFalconSigner` asks `unlock` for a fresh PRF output for every group it signs, then zeroes the PRF output, seed and private key. It carries its empty signer, so SDK groups simulate and pay the post-quantum fee (3 minimum fees per Falcon signature). `withSiteFalconFees` marks any other signer the same way, such as a wallet adapter's. The Falcon implementation is passed in (`Falcon1024Binding`), for example `@algorandfoundation/falcon-wasm`.
+
+The wallet checks the caller by deriving the same PRF output from its own copy of the site passkey. `validateWalletConnectFinalizeRequest` refuses any other credential; `validateWalletConnectSession` still reads P-256 sessions so a wallet can show and revoke them.
+
+## Passkey LogicSig (P-256, earlier sessions)
 
 - `extractP256PublicKeyCoordinates`
 - `compileP256PasskeyLogicSig`
@@ -96,6 +111,8 @@ Success: `{ type: 'agent-install', walletAppId, escrowAddress, network }`.
 **URI:** `encodeConnectUri`, `decodeConnectUri`
 
 **Auth:** `createConnectSecret`, `createConnectNonce`, `createNonceTracker`, `authenticateConnectMessage`, `verifyConnectMessage`, `validateConnectPayload`, `validateWalletConnectRequest`, `validateWalletConnectFinalizeRequest`, `validateWalletConnectSession`
+
+**Falcon:** `SITE_FALCON_PRF_SALT`, `deriveSiteFalconSeed`, `deriveSiteFalconAccount`, `siteFalconAccountFromPublicKey`, `falconAddress`, `falconPublicKeyFromBase64Url`, `signTransactionsWithSiteFalcon`, `siteFalconEmptySigner`, `createSiteFalconSigner`, `withSiteFalconFees`, `isFalconCredential`, `validateFalconCredential`
 
 **Passkey:** `extractP256PublicKeyCoordinates`, `getP256PasskeyTeal`, `compileP256PasskeyLogicSig`, `getP256PasskeyCaller`, `parseP256DerSignature`, `createP256PasskeyLogicSigArgs`, `getPasskeyTransactionChallenge`, `signTransactionsWithP256Passkey`
 
