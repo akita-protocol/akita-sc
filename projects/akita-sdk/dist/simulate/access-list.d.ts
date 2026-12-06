@@ -1,6 +1,7 @@
 import algosdk, { Address } from 'algosdk';
 import { TransactionComposer } from '@algorandfoundation/algokit-utils/types/composer';
 import type { SendParams } from '@algorandfoundation/algokit-utils/types/transaction';
+import type { AlgoAmount } from '@algorandfoundation/algokit-utils/types/amount';
 type Transaction = Omit<algosdk.Transaction, 'applicationCall'> & {
     applicationCall?: {
         -readonly [K in keyof algosdk.ApplicationTransactionFields]: algosdk.ApplicationTransactionFields[K];
@@ -146,6 +147,17 @@ export declare function requiredOpcodeCarriers(group: {
     appBudgetConsumed?: number;
     appBudgetAdded?: number;
 }, appCount: number, extraBudget: boolean): number;
+/**
+ * Fees for the discovery simulation of a group whose inner fees are still unknown.
+ *
+ * The simulator debits each fee from its sender, so the old way (every app call at its maxFee)
+ * needed each signer to hold 272 × minFee for every app call it sent: up to 16 × 0.272 ALGO.
+ * Fees pool across the whole group, so one transaction can carry the group's worst case for all of
+ * them: its own transactions' fees plus 256 inner transactions. This puts that worst case, and never
+ * more than the app calls' maxFees add up to, on one app call: the one whose sender can best afford
+ * it. The real fees are worked out from the simulation afterwards, so they do not change.
+ */
+export declare function setDiscoveryFees(txns: algosdk.TransactionWithSigner[], maxFees: Map<number, AlgoAmount>, suggestedParams: algosdk.SuggestedParams, spareBalance: (address: string) => Promise<bigint | undefined>): Promise<void>;
 /** Discover, pack Access references, cover fees, and strictly validate before signing. */
 export declare function buildAccessListGroup(composer: TransactionComposer, options?: SendParams, transform?: (transactions: algosdk.TransactionWithSigner[]) => void): Promise<{
     atc: algosdk.AtomicTransactionComposer;

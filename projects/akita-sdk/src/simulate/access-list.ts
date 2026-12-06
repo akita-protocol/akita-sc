@@ -1094,6 +1094,57 @@ export function requiredOpcodeCarriers(
   return Math.max(0, Math.ceil(((group.appBudgetConsumed ?? 0) - available) / 700));
 }
 
+/** Most inner transactions one group can issue (AVM pooled limit). */
+const MAX_GROUP_INNER_TRANSACTIONS = 256n;
+
+/**
+ * Fees for the discovery simulation of a group whose inner fees are still unknown.
+ *
+ * The simulator debits each fee from its sender, so the old way (every app call at its maxFee)
+ * needed each signer to hold 272 × minFee for every app call it sent: up to 16 × 0.272 ALGO.
+ * Fees pool across the whole group, so one transaction can carry the group's worst case for all of
+ * them: its own transactions' fees plus 256 inner transactions. This puts that worst case, and never
+ * more than the app calls' maxFees add up to, on one app call: the one whose sender can best afford
+ * it. The real fees are worked out from the simulation afterwards, so they do not change.
+ */
+export async function setDiscoveryFees(
+  txns: algosdk.TransactionWithSigner[],
+  maxFees: Map<number, AlgoAmount>,
+  suggestedParams: algosdk.SuggestedParams,
+  spareBalance: (address: string) => Promise<bigint | undefined>,
+): Promise<void> {
+  const minFee = BigInt(suggestedParams.minFee);
+  const appIndexes = txns.flatMap(({ txn }, i) => txn.type === TransactionType.appl ? [i] : []);
+  if (appIndexes.length === 0) return;
+
+  const byteFee = (txn: algosdk.Transaction) => {
+    const required = BigInt(txn.toByte().length + 75) * BigInt(suggestedParams.fee);
+    return required > minFee ? required : minFee;
+  };
+  const paid = txns.reduce((sum, { txn }) => sum + txn.fee, 0n);
+  const worstCase = txns.reduce((sum, { txn }) => sum + (txn.fee > byteFee(txn) ? txn.fee : byteFee(txn)), 0n)
+    + MAX_GROUP_INNER_TRANSACTIONS * minFee
+    + (await postQuantumSurcharge(txns, minFee)).extra;
+  const allowed = txns.reduce((sum, { txn }, i) =>
+    sum + (txn.type === TransactionType.appl ? (maxFees.get(i)?.microAlgo ?? txn.fee) : txn.fee), 0n);
+  const target = worstCase < allowed ? worstCase : allowed;
+  if (target <= paid) return;
+
+  let carrier = appIndexes[0];
+  let best: bigint | undefined;
+  const spares = new Map<string, bigint | undefined>();
+  for (const i of appIndexes) {
+    const sender = txns[i].txn.sender.toString();
+    if (!spares.has(sender)) spares.set(sender, await spareBalance(sender).catch(() => undefined));
+    const spare = spares.get(sender);
+    if (spare !== undefined && (best === undefined || spare > best)) {
+      best = spare;
+      carrier = i;
+    }
+  }
+  txns[carrier].txn.fee += target - paid;
+}
+
 /** Discover, pack Access references, cover fees, and strictly validate before signing. */
 export async function buildAccessListGroup(composer: TransactionComposer, options: SendParams = {},
   transform?: (transactions: algosdk.TransactionWithSigner[]) => void) {
@@ -1125,13 +1176,17 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
   const maxFees = new Map(context.txnMaxFees);
   const minFee = BigInt(suggestedParams.minFee);
   const repairs = {};
+  const spareBalance = async (address: string) => {
+    const account = await context.algod.accountInformation(address).exclude('all').do();
+    return BigInt(account.amount) - BigInt(account.minBalance);
+  };
   for (let pass = 0; pass < 32; pass++) {
     const discoveryTxns = compose(original, methods).buildGroup();
     for (const [i, { txn }] of discoveryTxns.entries()) {
       if (txn.type !== TransactionType.appl) continue;
       if (!maxFees.has(i)) maxFees.set(i, microAlgo(txn.fee));
-      if (coversFees) txn.fee = maxFees.get(i)!.microAlgo;
     }
+    if (coversFees) await setDiscoveryFees(discoveryTxns, maxFees, suggestedParams, spareBalance);
     if (postQuantum && !coversFees) {
       // Discovery must not fail the fee check the PQ signatures add.
       const { extra, index } = await postQuantumSurcharge(discoveryTxns, minFee);
