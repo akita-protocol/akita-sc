@@ -1,6 +1,6 @@
 {
   "name": "@akita-protocol/sdk",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -221,6 +221,7 @@
     "algosdk": "^3.7.0"
   },
   "devDependencies": {
+    "@algorandfoundation/falcon-wasm": "^1.0.1",
     "@types/node": "^24.1.0",
     "tsup": "^8.5.1",
     "vitest": "^2.1.8"

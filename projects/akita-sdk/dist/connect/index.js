@@ -21,7 +21,26 @@
 
 
 
-var _chunkEE7CGCALjs = require('../chunk-EE7CGCAL.js');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var _chunkVT4ZGM4Zjs = require('../chunk-VT4ZGM4Z.js');
+require('../chunk-ZBQUQOUN.js');
 require('../chunk-PZ5AY32C.js');
 
 
@@ -46,5 +65,23 @@ require('../chunk-PZ5AY32C.js');
 
 
 
-exports.authenticateConnectMessage = _chunkEE7CGCALjs.authenticateConnectMessage; exports.compileP256PasskeyLogicSig = _chunkEE7CGCALjs.compileP256PasskeyLogicSig; exports.createConnectNonce = _chunkEE7CGCALjs.createConnectNonce; exports.createConnectSecret = _chunkEE7CGCALjs.createConnectSecret; exports.createNonceTracker = _chunkEE7CGCALjs.createNonceTracker; exports.createP256PasskeyLogicSigArgs = _chunkEE7CGCALjs.createP256PasskeyLogicSigArgs; exports.decodeConnectUri = _chunkEE7CGCALjs.decodeConnectUri; exports.encodeConnectUri = _chunkEE7CGCALjs.encodeConnectUri; exports.extractP256PublicKeyCoordinates = _chunkEE7CGCALjs.extractP256PublicKeyCoordinates; exports.getP256PasskeyCaller = _chunkEE7CGCALjs.getP256PasskeyCaller; exports.getP256PasskeyTeal = _chunkEE7CGCALjs.getP256PasskeyTeal; exports.getPasskeyTransactionChallenge = _chunkEE7CGCALjs.getPasskeyTransactionChallenge; exports.getSessionKeyMultisig = _chunkEE7CGCALjs.getSessionKeyMultisig; exports.parseP256DerSignature = _chunkEE7CGCALjs.parseP256DerSignature; exports.signTransactionsWithP256Passkey = _chunkEE7CGCALjs.signTransactionsWithP256Passkey; exports.validateConnectPayload = _chunkEE7CGCALjs.validateConnectPayload; exports.validateSessionKeyConnectRequest = _chunkEE7CGCALjs.validateSessionKeyConnectRequest; exports.validateSessionKeySession = _chunkEE7CGCALjs.validateSessionKeySession; exports.validateWalletConnectFinalizeRequest = _chunkEE7CGCALjs.validateWalletConnectFinalizeRequest; exports.validateWalletConnectRequest = _chunkEE7CGCALjs.validateWalletConnectRequest; exports.validateWalletConnectSession = _chunkEE7CGCALjs.validateWalletConnectSession; exports.verifyConnectMessage = _chunkEE7CGCALjs.verifyConnectMessage;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.FALCON_1024_PUBLIC_KEY_LENGTH = _chunkVT4ZGM4Zjs.FALCON_1024_PUBLIC_KEY_LENGTH; exports.FALCON_PRF_LENGTH = _chunkVT4ZGM4Zjs.FALCON_PRF_LENGTH; exports.FALCON_SEED_LENGTH = _chunkVT4ZGM4Zjs.FALCON_SEED_LENGTH; exports.SITE_FALCON_PRF_SALT = _chunkVT4ZGM4Zjs.SITE_FALCON_PRF_SALT; exports.SITE_FALCON_PRF_SALT_LABEL = _chunkVT4ZGM4Zjs.SITE_FALCON_PRF_SALT_LABEL; exports.SITE_FALCON_SCHEME = _chunkVT4ZGM4Zjs.SITE_FALCON_SCHEME; exports.SITE_FALCON_SEED_INFO = _chunkVT4ZGM4Zjs.SITE_FALCON_SEED_INFO; exports.authenticateConnectMessage = _chunkVT4ZGM4Zjs.authenticateConnectMessage; exports.compileP256PasskeyLogicSig = _chunkVT4ZGM4Zjs.compileP256PasskeyLogicSig; exports.createConnectNonce = _chunkVT4ZGM4Zjs.createConnectNonce; exports.createConnectSecret = _chunkVT4ZGM4Zjs.createConnectSecret; exports.createNonceTracker = _chunkVT4ZGM4Zjs.createNonceTracker; exports.createP256PasskeyLogicSigArgs = _chunkVT4ZGM4Zjs.createP256PasskeyLogicSigArgs; exports.createSiteFalconSigner = _chunkVT4ZGM4Zjs.createSiteFalconSigner; exports.decodeConnectUri = _chunkVT4ZGM4Zjs.decodeConnectUri; exports.deriveSiteFalconAccount = _chunkVT4ZGM4Zjs.deriveSiteFalconAccount; exports.deriveSiteFalconSeed = _chunkVT4ZGM4Zjs.deriveSiteFalconSeed; exports.encodeConnectUri = _chunkVT4ZGM4Zjs.encodeConnectUri; exports.extractP256PublicKeyCoordinates = _chunkVT4ZGM4Zjs.extractP256PublicKeyCoordinates; exports.falconAddress = _chunkVT4ZGM4Zjs.falconAddress; exports.falconPublicKeyFromBase64Url = _chunkVT4ZGM4Zjs.falconPublicKeyFromBase64Url; exports.getP256PasskeyCaller = _chunkVT4ZGM4Zjs.getP256PasskeyCaller; exports.getP256PasskeyTeal = _chunkVT4ZGM4Zjs.getP256PasskeyTeal; exports.getPasskeyTransactionChallenge = _chunkVT4ZGM4Zjs.getPasskeyTransactionChallenge; exports.getSessionKeyMultisig = _chunkVT4ZGM4Zjs.getSessionKeyMultisig; exports.isFalconCredential = _chunkVT4ZGM4Zjs.isFalconCredential; exports.parseP256DerSignature = _chunkVT4ZGM4Zjs.parseP256DerSignature; exports.signTransactionsWithP256Passkey = _chunkVT4ZGM4Zjs.signTransactionsWithP256Passkey; exports.signTransactionsWithSiteFalcon = _chunkVT4ZGM4Zjs.signTransactionsWithSiteFalcon; exports.siteFalconAccountFromPublicKey = _chunkVT4ZGM4Zjs.siteFalconAccountFromPublicKey; exports.siteFalconEmptySigner = _chunkVT4ZGM4Zjs.siteFalconEmptySigner; exports.validateConnectPayload = _chunkVT4ZGM4Zjs.validateConnectPayload; exports.validateFalconCredential = _chunkVT4ZGM4Zjs.validateFalconCredential; exports.validateSessionKeyConnectRequest = _chunkVT4ZGM4Zjs.validateSessionKeyConnectRequest; exports.validateSessionKeySession = _chunkVT4ZGM4Zjs.validateSessionKeySession; exports.validateWalletConnectFinalizeRequest = _chunkVT4ZGM4Zjs.validateWalletConnectFinalizeRequest; exports.validateWalletConnectRequest = _chunkVT4ZGM4Zjs.validateWalletConnectRequest; exports.validateWalletConnectSession = _chunkVT4ZGM4Zjs.validateWalletConnectSession; exports.verifyConnectMessage = _chunkVT4ZGM4Zjs.verifyConnectMessage; exports.withSiteFalconFees = _chunkVT4ZGM4Zjs.withSiteFalconFees;
 //# sourceMappingURL=index.js.map
