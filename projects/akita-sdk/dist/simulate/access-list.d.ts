@@ -152,12 +152,14 @@ export declare function requiredOpcodeCarriers(group: {
  *
  * The simulator debits each fee from its sender, so the old way (every app call at its maxFee)
  * needed each signer to hold 272 × minFee for every app call it sent: up to 16 × 0.272 ALGO.
- * Fees pool across the whole group, so one transaction can carry the group's worst case for all of
- * them: its own transactions' fees plus 256 inner transactions. This puts that worst case, and never
- * more than the app calls' maxFees add up to, on one app call: the one whose sender can best afford
- * it. The real fees are worked out from the simulation afterwards, so they do not change.
+ * Fees pool across the whole group, so the group only needs its worst case once: its own
+ * transactions' fees plus 256 inner transactions. This raises the app calls' fees in group order,
+ * each to at most its own maxFee, until that worst case is covered. Which transaction pays is
+ * fixed by the group's order, never by who holds ALGO, and no sender is asked for more than its
+ * app calls' maxFees, as before. Usually the first app call covers it all. The fees sent are
+ * worked out from the simulation afterwards, so they do not change.
  */
-export declare function setDiscoveryFees(txns: algosdk.TransactionWithSigner[], maxFees: Map<number, AlgoAmount>, suggestedParams: algosdk.SuggestedParams, spareBalance: (address: string) => Promise<bigint | undefined>): Promise<void>;
+export declare function setDiscoveryFees(txns: algosdk.TransactionWithSigner[], maxFees: Map<number, AlgoAmount>, suggestedParams: algosdk.SuggestedParams): Promise<void>;
 /** Discover, pack Access references, cover fees, and strictly validate before signing. */
 export declare function buildAccessListGroup(composer: TransactionComposer, options?: SendParams, transform?: (transactions: algosdk.TransactionWithSigner[]) => void): Promise<{
     atc: algosdk.AtomicTransactionComposer;
