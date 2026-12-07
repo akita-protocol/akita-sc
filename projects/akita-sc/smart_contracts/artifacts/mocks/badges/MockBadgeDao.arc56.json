@@ -1,0 +1,136 @@
+{
+    "name": "MockBadgeDao",
+    "structs": {},
+    "methods": [
+        {
+            "name": "create",
+            "args": [],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [
+                    "NoOp"
+                ],
+                "call": []
+            },
+            "readonly": false,
+            "events": [],
+            "recommendations": {}
+        },
+        {
+            "name": "list",
+            "args": [
+                {
+                    "type": "uint64",
+                    "name": "registry"
+                },
+                {
+                    "type": "address",
+                    "name": "issuer"
+                },
+                {
+                    "type": "bool",
+                    "name": "listed"
+                }
+            ],
+            "returns": {
+                "type": "void"
+            },
+            "actions": {
+                "create": [],
+                "call": [
+                    "NoOp"
+                ]
+            },
+            "readonly": false,
+            "events": [],
+            "recommendations": {}
+        }
+    ],
+    "arcs": [
+        22,
+        28
+    ],
+    "desc": "TEST-ONLY. Stands in for the Akita DAO: its `wallet` global names itself, so its own address is\n\"the DAO wallet\" to `getAkitaDAOWallet`, and `list` forwards a DAO-only call. Never deploy.",
+    "networks": {},
+    "state": {
+        "schema": {
+            "global": {
+                "ints": 1,
+                "bytes": 0
+            },
+            "local": {
+                "ints": 0,
+                "bytes": 0
+            }
+        },
+        "keys": {
+            "global": {
+                "wallet": {
+                    "keyType": "AVMString",
+                    "valueType": "AVMUint64",
+                    "key": "d2FsbGV0"
+                }
+            },
+            "local": {},
+            "box": {}
+        },
+        "maps": {
+            "global": {},
+            "local": {},
+            "box": {}
+        }
+    },
+    "bareActions": {
+        "create": [],
+        "call": []
+    },
+    "sourceInfo": {
+        "approval": {
+            "sourceInfo": [
+                {
+                    "pc": [
+                        79
+                    ],
+                    "errorMessage": "invalid number of bytes for arc4.bool"
+                },
+                {
+                    "pc": [
+                        70
+                    ],
+                    "errorMessage": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>"
+                },
+                {
+                    "pc": [
+                        60
+                    ],
+                    "errorMessage": "invalid number of bytes for arc4.uint64"
+                }
+            ],
+            "pcOffsetMethod": "none"
+        },
+        "clear": {
+            "sourceInfo": [],
+            "pcOffsetMethod": "none"
+        }
+    },
+    "source": {
+        "approval": "I3ByYWdtYSB2ZXJzaW9uIDExCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBAYWxnb3JhbmRmb3VuZGF0aW9uL2FsZ29yYW5kLXR5cGVzY3JpcHQvYXJjNC9pbmRleC5kLnRzOjpDb250cmFjdC5hcHByb3ZhbFByb2dyYW0oKSAtPiB1aW50NjQ6Cm1haW46CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvYmFkZ2VzL2NvbnRyYWN0LmFsZ28udHM6NDkKICAgIC8vIGV4cG9ydCBjbGFzcyBNb2NrQmFkZ2VEYW8gZXh0ZW5kcyBDb250cmFjdCB7CiAgICB0eG4gT25Db21wbGV0aW9uCiAgICAhCiAgICBhc3NlcnQKICAgIHR4biBBcHBsaWNhdGlvbklECiAgICBieiBtYWluX2NyZWF0ZV9Ob09wQDUKICAgIHB1c2hieXRlcyAweGVlN2EyMGQwIC8vIG1ldGhvZCAibGlzdCh1aW50NjQsYWRkcmVzcyxib29sKXZvaWQiCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAwCiAgICBtYXRjaCBsaXN0CiAgICBlcnIKCm1haW5fY3JlYXRlX05vT3BANToKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9iYWRnZXMvY29udHJhY3QuYWxnby50czo0OQogICAgLy8gZXhwb3J0IGNsYXNzIE1vY2tCYWRnZURhbyBleHRlbmRzIENvbnRyYWN0IHsKICAgIHB1c2hieXRlcyAweDRjNWM2MWJhIC8vIG1ldGhvZCAiY3JlYXRlKCl2b2lkIgogICAgdHhuYSBBcHBsaWNhdGlvbkFyZ3MgMAogICAgbWF0Y2ggY3JlYXRlCiAgICBlcnIKCgovLyBzbWFydF9jb250cmFjdHMvbW9ja3MvYmFkZ2VzL2NvbnRyYWN0LmFsZ28udHM6Ok1vY2tCYWRnZURhby5jcmVhdGVbcm91dGluZ10oKSAtPiB2b2lkOgpjcmVhdGU6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvYmFkZ2VzL2NvbnRyYWN0LmFsZ28udHM6NTAKICAgIC8vIHdhbGxldCA9IEdsb2JhbFN0YXRlPHVpbnQ2ND4oeyBrZXk6IEFraXRhREFPR2xvYmFsU3RhdGVLZXlzV2FsbGV0IH0pCiAgICBwdXNoYnl0ZXMgIndhbGxldCIKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9iYWRnZXMvY29udHJhY3QuYWxnby50czo1NAogICAgLy8gdGhpcy53YWxsZXQudmFsdWUgPSBHbG9iYWwuY3VycmVudEFwcGxpY2F0aW9uSWQuaWQKICAgIGdsb2JhbCBDdXJyZW50QXBwbGljYXRpb25JRAogICAgYXBwX2dsb2JhbF9wdXQKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9iYWRnZXMvY29udHJhY3QuYWxnby50czo1MgogICAgLy8gQGFiaW1ldGhvZCh7IG9uQ3JlYXRlOiAncmVxdWlyZScgfSkKICAgIHB1c2hpbnQgMQogICAgcmV0dXJuCgoKLy8gc21hcnRfY29udHJhY3RzL21vY2tzL2JhZGdlcy9jb250cmFjdC5hbGdvLnRzOjpNb2NrQmFkZ2VEYW8ubGlzdFtyb3V0aW5nXSgpIC0+IHZvaWQ6Cmxpc3Q6CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvYmFkZ2VzL2NvbnRyYWN0LmFsZ28udHM6NTcKICAgIC8vIGxpc3QocmVnaXN0cnk6IHVpbnQ2NCwgaXNzdWVyOiBBY2NvdW50LCBsaXN0ZWQ6IGJvb2xlYW4pOiB2b2lkIHsKICAgIHR4bmEgQXBwbGljYXRpb25BcmdzIDEKICAgIGR1cAogICAgbGVuCiAgICBwdXNoaW50IDgKICAgID09CiAgICBhc3NlcnQgLy8gaW52YWxpZCBudW1iZXIgb2YgYnl0ZXMgZm9yIGFyYzQudWludDY0CiAgICBidG9pCiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAyCiAgICBkdXAKICAgIGxlbgogICAgcHVzaGludCAzMgogICAgPT0KICAgIGFzc2VydCAvLyBpbnZhbGlkIG51bWJlciBvZiBieXRlcyBmb3IgYXJjNC5zdGF0aWNfYXJyYXk8YXJjNC51aW50OCwgMzI+CiAgICB0eG5hIEFwcGxpY2F0aW9uQXJncyAzCiAgICBkdXAKICAgIGxlbgogICAgcHVzaGludCAxCiAgICA9PQogICAgYXNzZXJ0IC8vIGludmFsaWQgbnVtYmVyIG9mIGJ5dGVzIGZvciBhcmM0LmJvb2wKICAgIC8vIHNtYXJ0X2NvbnRyYWN0cy9tb2Nrcy9iYWRnZXMvY29udHJhY3QuYWxnby50czo1OAogICAgLy8gYWJpQ2FsbDx0eXBlb2YgQmFkZ2VSZWdpc3RyeS5wcm90b3R5cGUuc2V0TGlzdGVkPih7IGFwcElkOiByZWdpc3RyeSwgYXJnczogW2lzc3VlciwgbGlzdGVkXSB9KQogICAgaXR4bl9iZWdpbgogICAgdW5jb3ZlciAyCiAgICBpdHhuX2ZpZWxkIEFwcGxpY2F0aW9uSUQKICAgIHB1c2hieXRlcyAweGI4MDFjNTA0IC8vIG1ldGhvZCAic2V0TGlzdGVkKGFkZHJlc3MsYm9vbCl2b2lkIgogICAgaXR4bl9maWVsZCBBcHBsaWNhdGlvbkFyZ3MKICAgIHN3YXAKICAgIGl0eG5fZmllbGQgQXBwbGljYXRpb25BcmdzCiAgICBpdHhuX2ZpZWxkIEFwcGxpY2F0aW9uQXJncwogICAgcHVzaGludCA2IC8vIGFwcGwKICAgIGl0eG5fZmllbGQgVHlwZUVudW0KICAgIHB1c2hpbnQgMAogICAgaXR4bl9maWVsZCBGZWUKICAgIGl0eG5fc3VibWl0CiAgICAvLyBzbWFydF9jb250cmFjdHMvbW9ja3MvYmFkZ2VzL2NvbnRyYWN0LmFsZ28udHM6NTcKICAgIC8vIGxpc3QocmVnaXN0cnk6IHVpbnQ2NCwgaXNzdWVyOiBBY2NvdW50LCBsaXN0ZWQ6IGJvb2xlYW4pOiB2b2lkIHsKICAgIHB1c2hpbnQgMQogICAgcmV0dXJuCg==",
+        "clear": "I3ByYWdtYSB2ZXJzaW9uIDExCiNwcmFnbWEgdHlwZXRyYWNrIGZhbHNlCgovLyBAYWxnb3JhbmRmb3VuZGF0aW9uL2FsZ29yYW5kLXR5cGVzY3JpcHQvYmFzZS1jb250cmFjdC5kLnRzOjpCYXNlQ29udHJhY3QuY2xlYXJTdGF0ZVByb2dyYW0oKSAtPiB1aW50NjQ6Cm1haW46CiAgICBwdXNoaW50IDEKICAgIHJldHVybgo="
+    },
+    "byteCode": {
+        "approval": "CzEZFEQxGEEADoAE7nog0DYaAI4BAB0AgARMXGG6NhoAjgEAAQCABndhbGxldDIIZ4EBQzYaAUkVgQgSRBc2GgJJFYEgEkQ2GgNJFYEBEkSxTwKyGIAEuAHFBLIaTLIashqBBrIQgQCyAbOBAUM=",
+        "clear": "C4EBQw=="
+    },
+    "compilerInfo": {
+        "compiler": "puya",
+        "compilerVersion": {
+            "major": 5,
+            "minor": 10,
+            "patch": 1
+        }
+    },
+    "events": [],
+    "templateVariables": {}
+}

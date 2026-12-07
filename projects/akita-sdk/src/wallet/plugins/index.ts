@@ -24,3 +24,4 @@ export * from './staking';
 export * from './staking-pool';
 export * from './subscriptions';
 export * from './sunset';
+export * from './badges';

@@ -302,6 +302,18 @@
       },
       "extraPages": 1
     },
+    "arc58/plugins/badges/BadgesPluginContract": {
+      "name": "BadgesPluginContract",
+      "approval": {
+        "bytes": 1505,
+        "sha256": "26fab88dcb41c34c1fd740e9ecc66639cf2a4e79244a1e0767a16e73e7b77521"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
     "arc58/plugins/dao/AkitaDAOPlugin": {
       "name": "AkitaDAOPlugin",
       "approval": {
@@ -679,6 +691,30 @@
       },
       "extraPages": 0
     },
+    "badges/BadgeRegistry": {
+      "name": "BadgeRegistry",
+      "approval": {
+        "bytes": 1082,
+        "sha256": "05f9aeac13cd0ac6b841f2421713a5c456a5884ac499a89c4b010fc84a281929"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+      },
+      "extraPages": 0
+    },
+    "badges/BadgeVault": {
+      "name": "BadgeVault",
+      "approval": {
+        "bytes": 1405,
+        "sha256": "b46292982c347b8fcf14347acf504809e402f208c997cd9c7e8645630c4223d4"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+      },
+      "extraPages": 0
+    },
     "collectible-variations/CollectibleVariations": {
       "name": "CollectibleVariations",
       "approval": {
@@ -1023,6 +1059,32 @@
       "approval": {
         "bytes": 53,
         "sha256": "8adbc34398cd3567624978ccc660559899e5d337bce739c4e78b3626d405273c"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
+    "mocks/badges/MockBadgeDao": {
+      "name": "MockBadgeDao",
+      "testOnly": true,
+      "approval": {
+        "bytes": 110,
+        "sha256": "58c257a78a190ed9bd89d984ed6e75282cf46cf6f965cc7d6dcdfbf37d261f44"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
+    "mocks/badges/MockBadgeIssuer": {
+      "name": "MockBadgeIssuer",
+      "testOnly": true,
+      "approval": {
+        "bytes": 477,
+        "sha256": "4140ea1d498e012f3f74e6cbd9805f097684b5aab7a5cd992d5a12ea314fc318"
       },
       "clear": {
         "bytes": 4,
