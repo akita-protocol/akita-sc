@@ -210,6 +210,9 @@ export function validateWalletConnectRequest(request: WalletConnectRequest): voi
   if (!isBase64Url(request.passkey.userHandle, 16) || !isBase64Url(request.passkey.challenge, 16)) {
     throw new Error('Passkey user handle and challenge must be strong base64url values')
   }
+  if (request.passkey.createdBy !== undefined && request.passkey.createdBy !== 'wallet') {
+    throw new Error('Unknown passkey creator')
+  }
   if (request.expiresAt <= Math.floor(Date.now() / 1000)) {
     throw new Error('Requested session has already expired')
   }

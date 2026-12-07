@@ -39,7 +39,7 @@ import {
   validateWalletConnectSession,
   verifyConnectMessage,
   withSiteFalconFees
-} from "../chunk-JT62K36Y.mjs";
+} from "../chunk-LQXT3VAN.mjs";
 import "../chunk-7S25I4Y4.mjs";
 import "../chunk-J5LGTIGS.mjs";
 export {

@@ -64,6 +64,19 @@ v3 requires `secret`. Legacy agent-install may omit `v` and `secret`.
 
 `WalletConnectSession`: `account`, `credential` (incl. caller), `plugins`, preview policy, optional `nativePreview` `{ endpoint, token }`, expiry.
 
+### Wallet-created passkeys (`passkey.createdBy: 'wallet'`)
+
+With `createdBy: 'wallet'` the dApp never registers a passkey. After the owner picks an account and approves, the wallet saves the site passkey in Akita Hyperspace from that account's root, derives the Falcon caller, grants it, and answers the `wallet-connect` request with `wallet-connect-ready` directly (no `-approved`, no `-finalize`). The session's credential carries the passkey id, so the dApp asks for that passkey (`get` with `allowCredentials`) whenever it signs, and the platform offers the Akita one without asking where to save a new passkey. A wallet that predates the field answers `wallet-connect-approved`; a dApp that sends it should then fall back to creating the passkey itself.
+
+```mermaid
+sequenceDiagram
+  DApp->>Hyperspace: HMAC wallet-connect (passkey.createdBy = wallet)
+  Hyperspace->>Hyperspace: owner picks account, approves
+  Hyperspace->>Hyperspace: save site passkey from that account's root, derive Falcon caller
+  Hyperspace->>Chain: grant caller approved plugins
+  Hyperspace->>DApp: wallet-connect-ready
+```
+
 `transactionPreview`: `never` | `optional` | `required`. `required` means the dApp must publish the unsigned group before the passkey prompt.
 
 ## Site Falcon caller
