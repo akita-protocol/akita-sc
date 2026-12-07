@@ -98,4 +98,14 @@ describe('wallet connect validation', () => {
     duplicate.plugins.push({ ...duplicate.plugins[0] })
     expect(() => validateWalletConnectRequest(duplicate)).toThrow(/Duplicate plugin/)
   })
+
+  test('accepts a wallet-created passkey and rejects other creators', () => {
+    const walletCreated = request()
+    walletCreated.passkey.createdBy = 'wallet'
+    expect(() => validateWalletConnectRequest(walletCreated)).not.toThrow()
+
+    const unknown = request()
+    ;(unknown.passkey as { createdBy?: string }).createdBy = 'site'
+    expect(() => validateWalletConnectRequest(unknown)).toThrow(/Unknown passkey creator/)
+  })
 })

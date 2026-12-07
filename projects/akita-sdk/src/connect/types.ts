@@ -148,6 +148,19 @@ export interface WalletConnectPasskeyRequest {
   challenge: string
   /** The dApp's supported/default preview behavior; the wallet owner chooses the final policy. */
   transactionPreview: TransactionPreviewPolicy
+  /**
+   * Who registers the site passkey. Absent: the dApp creates it after the
+   * wallet's `wallet-connect-approved` and sends `wallet-connect-finalize`.
+   * `'wallet'`: the wallet saves the passkey itself for the account the owner
+   * picks (so it always derives from that account's root and is held by Akita
+   * Hyperspace), grants its caller, and answers the request with
+   * `wallet-connect-ready` directly. The dApp then only asks for the passkey
+   * (WebAuthn `get` with its credential id) when it signs. `userHandle` becomes
+   * the passkey's user.id and `challenge` is unused. A wallet that predates this
+   * field answers `wallet-connect-approved` as before, so a dApp sending it
+   * should handle both.
+   */
+  createdBy?: 'wallet'
 }
 
 export interface WalletConnectRequest {
