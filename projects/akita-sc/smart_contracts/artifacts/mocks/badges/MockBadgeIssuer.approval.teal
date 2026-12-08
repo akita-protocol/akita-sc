@@ -3,23 +3,23 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 8 0 1 6
+    intcblock 0 8 1 6
     bytecblock 0x151f7c75 0x0000
     // smart_contracts/mocks/badges/contract.algo.ts:11
     // export class MockBadgeIssuer extends Contract {
     txn NumAppArgs
-    bz main___algots__.defaultCreate@10
+    bz main___algots__.defaultCreate@11
     txn OnCompletion
     !
     assert
     txn ApplicationID
     assert
-    pushbytess 0x999e3e8a 0xe99fab59 0xb917884b // method "register(uint64,string)void", method "issue(uint64,address,uint64,bool)uint64", method "revoke(uint64,address,uint64)uint64"
+    pushbytess 0x999e3e8a 0xfdcf5354 0x7f6efc6e 0xb917884b // method "register(uint64,string)void", method "proposeDesign(uint64,byte[32],string)void", method "issue(uint64,address,uint64,bool,byte[32])uint64", method "revoke(uint64,address,uint64)uint64"
     txna ApplicationArgs 0
-    match register issue revoke
+    match register proposeDesign issue revoke
     err
 
-main___algots__.defaultCreate@10:
+main___algots__.defaultCreate@11:
     // smart_contracts/mocks/badges/contract.algo.ts:11
     // export class MockBadgeIssuer extends Contract {
     txn OnCompletion
@@ -37,13 +37,13 @@ register:
     txna ApplicationArgs 1
     dup
     len
-    intc_0 // 8
+    intc_1 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     txna ApplicationArgs 2
     dup
-    intc_1 // 0
+    intc_0 // 0
     extract_uint16 // on error: invalid array length header
     pushint 2
     +
@@ -85,7 +85,7 @@ register:
     // }).returnValue
     intc_3 // appl
     itxn_field TypeEnum
-    intc_1 // 0
+    intc_0 // 0
     itxn_field Fee
     itxn_submit
     itxn LastLog
@@ -98,7 +98,7 @@ register:
     assert // Bytes has valid prefix
     dup
     len
-    intc_0 // 8
+    intc_1 // 8
     ==
     assert // invalid number of bytes for uint64
     btoi
@@ -117,7 +117,7 @@ register:
     itxn_field Amount
     intc_2 // 1
     itxn_field TypeEnum
-    intc_1 // 0
+    intc_0 // 0
     itxn_field Fee
     // smart_contracts/mocks/badges/contract.algo.ts:17-20
     // abiCall<typeof BadgeRegistry.prototype.setIssuer>({
@@ -143,7 +143,7 @@ register:
     // })
     intc_3 // appl
     itxn_field TypeEnum
-    intc_1 // 0
+    intc_0 // 0
     itxn_field Fee
     itxn_submit
     // smart_contracts/mocks/badges/contract.algo.ts:12
@@ -152,14 +152,110 @@ register:
     return
 
 
-// smart_contracts/mocks/badges/contract.algo.ts::MockBadgeIssuer.issue[routing]() -> void:
-issue:
+// smart_contracts/mocks/badges/contract.algo.ts::MockBadgeIssuer.proposeDesign[routing]() -> void:
+proposeDesign:
     // smart_contracts/mocks/badges/contract.algo.ts:23
-    // issue(vault: uint64, holder: Account, classId: uint64, permanent: boolean): uint64 {
+    // proposeDesign(registry: uint64, hash: bytes<32>, uri: string): void {
     txna ApplicationArgs 1
     dup
     len
-    intc_0 // 8
+    intc_1 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    // smart_contracts/mocks/badges/contract.algo.ts:24
+    // const cost = abiCall<typeof BadgeRegistry.prototype.designCost>({ appId: registry, args: [uri] }).returnValue
+    itxn_begin
+    dig 2
+    itxn_field ApplicationID
+    pushbytes 0xcb2c9a45 // method "designCost(string)uint64"
+    itxn_field ApplicationArgs
+    dup
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 4 0
+    swap
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    dup
+    len
+    intc_1 // 8
+    ==
+    assert // invalid number of bytes for uint64
+    btoi
+    // smart_contracts/mocks/badges/contract.algo.ts:25-28
+    // abiCall<typeof BadgeRegistry.prototype.proposeDesign>({
+    //   appId: registry,
+    //   args: [itxn.payment({ receiver: Application(registry).address, amount: cost }), hash, uri],
+    // })
+    itxn_begin
+    // smart_contracts/mocks/badges/contract.algo.ts:27
+    // args: [itxn.payment({ receiver: Application(registry).address, amount: cost }), hash, uri],
+    dig 3
+    app_params_get AppAddress
+    assert // application exists
+    itxn_field Receiver
+    itxn_field Amount
+    intc_2 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/mocks/badges/contract.algo.ts:25-28
+    // abiCall<typeof BadgeRegistry.prototype.proposeDesign>({
+    //   appId: registry,
+    //   args: [itxn.payment({ receiver: Application(registry).address, amount: cost }), hash, uri],
+    // })
+    itxn_next
+    uncover 2
+    itxn_field ApplicationID
+    pushbytes 0x06a365ee // method "proposeDesign(pay,byte[32],string)void"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/mocks/badges/contract.algo.ts:23
+    // proposeDesign(registry: uint64, hash: bytes<32>, uri: string): void {
+    intc_2 // 1
+    return
+
+
+// smart_contracts/mocks/badges/contract.algo.ts::MockBadgeIssuer.issue[routing]() -> void:
+issue:
+    // smart_contracts/mocks/badges/contract.algo.ts:32
+    // issue(vault: uint64, holder: Account, classId: uint64, permanent: boolean, hash: bytes<32>): uint64 {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_1 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -172,7 +268,7 @@ issue:
     txna ApplicationArgs 3
     dup
     len
-    intc_0 // 8
+    intc_1 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     txna ApplicationArgs 4
@@ -181,16 +277,94 @@ issue:
     intc_2 // 1
     ==
     assert // invalid number of bytes for arc4.bool
-    // smart_contracts/mocks/badges/contract.algo.ts:24
+    txna ApplicationArgs 5
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/mocks/badges/contract.algo.ts:33-44
+    // const asset = itxn
+    //   .assetConfig({
+    //     total: 1,
+    //     decimals: 0,
+    //     assetName: 'Mock badge',
+    //     unitName: 'MOCK',
+    //     url: 'https://example.com/badge.json#arc3',
+    //     metadataHash: hash,
+    //     manager: Global.currentApplicationAddress,
+    //     fee: 0,
+    //   })
+    //   .submit().createdAsset
+    itxn_begin
+    // smart_contracts/mocks/badges/contract.algo.ts:41
+    // manager: Global.currentApplicationAddress,
+    global CurrentApplicationAddress
+    itxn_field ConfigAssetManager
+    itxn_field ConfigAssetMetadataHash
+    // smart_contracts/mocks/badges/contract.algo.ts:39
+    // url: 'https://example.com/badge.json#arc3',
+    pushbytes "https://example.com/badge.json#arc3"
+    itxn_field ConfigAssetURL
+    // smart_contracts/mocks/badges/contract.algo.ts:38
+    // unitName: 'MOCK',
+    pushbytes "MOCK"
+    itxn_field ConfigAssetUnitName
+    // smart_contracts/mocks/badges/contract.algo.ts:37
+    // assetName: 'Mock badge',
+    pushbytes "Mock badge"
+    itxn_field ConfigAssetName
+    // smart_contracts/mocks/badges/contract.algo.ts:36
+    // decimals: 0,
+    intc_0 // 0
+    itxn_field ConfigAssetDecimals
+    // smart_contracts/mocks/badges/contract.algo.ts:35
+    // total: 1,
+    intc_2 // 1
+    itxn_field ConfigAssetTotal
+    // smart_contracts/mocks/badges/contract.algo.ts:33-43
+    // const asset = itxn
+    //   .assetConfig({
+    //     total: 1,
+    //     decimals: 0,
+    //     assetName: 'Mock badge',
+    //     unitName: 'MOCK',
+    //     url: 'https://example.com/badge.json#arc3',
+    //     metadataHash: hash,
+    //     manager: Global.currentApplicationAddress,
+    //     fee: 0,
+    //   })
+    pushint 3
+    itxn_field TypeEnum
+    // smart_contracts/mocks/badges/contract.algo.ts:42
+    // fee: 0,
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/mocks/badges/contract.algo.ts:33-44
+    // const asset = itxn
+    //   .assetConfig({
+    //     total: 1,
+    //     decimals: 0,
+    //     assetName: 'Mock badge',
+    //     unitName: 'MOCK',
+    //     url: 'https://example.com/badge.json#arc3',
+    //     metadataHash: hash,
+    //     manager: Global.currentApplicationAddress,
+    //     fee: 0,
+    //   })
+    //   .submit().createdAsset
+    itxn_submit
+    itxn CreatedAssetID
+    // smart_contracts/mocks/badges/contract.algo.ts:45
     // const cost = abiCall<typeof BadgeVault.prototype.grantCost>({ appId: vault }).returnValue
     itxn_begin
-    dig 3
+    dig 4
     itxn_field ApplicationID
     pushbytes 0x83dc473b // method "grantCost()uint64"
     itxn_field ApplicationArgs
     intc_3 // appl
     itxn_field TypeEnum
-    intc_1 // 0
+    intc_0 // 0
     itxn_field Fee
     itxn_submit
     itxn LastLog
@@ -203,126 +377,78 @@ issue:
     assert // Bytes has valid prefix
     dup
     len
-    intc_0 // 8
+    intc_1 // 8
     ==
     assert // invalid number of bytes for uint64
     btoi
-    // smart_contracts/mocks/badges/contract.algo.ts:25-37
-    // return abiCall<typeof BadgeVault.prototype.grant>({
+    // smart_contracts/mocks/badges/contract.algo.ts:46-49
+    // itxnCompose.begin<typeof BadgeVault.prototype.grant>({
     //   appId: vault,
-    //   args: [
-    //     itxn.payment({ receiver: Application(vault).address, amount: cost }),
-    //     holder,
-    //     classId,
-    //     permanent,
-    //     Bytes('Mock badge'),
-    //     Bytes('MOCK'),
-    //     Bytes('https://example.com/badge.json#arc3'),
-    //     op.bzero(32).toFixed({ length: 32 }),
-    //   ],
-    // }).returnValue
+    //   args: [itxn.payment({ receiver: Application(vault).address, amount: cost }), asset, holder, classId, permanent],
+    // })
     itxn_begin
-    // smart_contracts/mocks/badges/contract.algo.ts:28
-    // itxn.payment({ receiver: Application(vault).address, amount: cost }),
-    dig 4
+    // smart_contracts/mocks/badges/contract.algo.ts:48
+    // args: [itxn.payment({ receiver: Application(vault).address, amount: cost }), asset, holder, classId, permanent],
+    dig 5
     app_params_get AppAddress
     assert // application exists
     itxn_field Receiver
     itxn_field Amount
     intc_2 // 1
     itxn_field TypeEnum
-    intc_1 // 0
+    intc_0 // 0
     itxn_field Fee
-    // smart_contracts/mocks/badges/contract.algo.ts:25-37
-    // return abiCall<typeof BadgeVault.prototype.grant>({
+    // smart_contracts/mocks/badges/contract.algo.ts:46-49
+    // itxnCompose.begin<typeof BadgeVault.prototype.grant>({
     //   appId: vault,
-    //   args: [
-    //     itxn.payment({ receiver: Application(vault).address, amount: cost }),
-    //     holder,
-    //     classId,
-    //     permanent,
-    //     Bytes('Mock badge'),
-    //     Bytes('MOCK'),
-    //     Bytes('https://example.com/badge.json#arc3'),
-    //     op.bzero(32).toFixed({ length: 32 }),
-    //   ],
-    // }).returnValue
+    //   args: [itxn.payment({ receiver: Application(vault).address, amount: cost }), asset, holder, classId, permanent],
+    // })
     itxn_next
-    // smart_contracts/mocks/badges/contract.algo.ts:35
-    // op.bzero(32).toFixed({ length: 32 }),
-    pushint 32
-    bzero
-    uncover 4
+    // smart_contracts/mocks/badges/contract.algo.ts:48
+    // args: [itxn.payment({ receiver: Application(vault).address, amount: cost }), asset, holder, classId, permanent],
+    dup
+    itob
+    dig 5
     itxn_field ApplicationID
-    // smart_contracts/mocks/badges/contract.algo.ts:25-37
-    // return abiCall<typeof BadgeVault.prototype.grant>({
+    // smart_contracts/mocks/badges/contract.algo.ts:46-49
+    // itxnCompose.begin<typeof BadgeVault.prototype.grant>({
     //   appId: vault,
-    //   args: [
-    //     itxn.payment({ receiver: Application(vault).address, amount: cost }),
-    //     holder,
-    //     classId,
-    //     permanent,
-    //     Bytes('Mock badge'),
-    //     Bytes('MOCK'),
-    //     Bytes('https://example.com/badge.json#arc3'),
-    //     op.bzero(32).toFixed({ length: 32 }),
-    //   ],
-    // }).returnValue
-    pushbytes 0x4bceb598 // method "grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"
+    //   args: [itxn.payment({ receiver: Application(vault).address, amount: cost }), asset, holder, classId, permanent],
+    // })
+    pushbytes 0xf1321516 // method "grant(pay,uint64,address,uint64,bool)void"
+    itxn_field ApplicationArgs
+    dup
+    itxn_field ApplicationArgs
+    uncover 4
     itxn_field ApplicationArgs
     uncover 3
     itxn_field ApplicationArgs
     uncover 2
     itxn_field ApplicationArgs
-    swap
-    itxn_field ApplicationArgs
-    // smart_contracts/mocks/badges/contract.algo.ts:32
-    // Bytes('Mock badge'),
-    pushbytes 0x000a4d6f636b206261646765
-    itxn_field ApplicationArgs
-    // smart_contracts/mocks/badges/contract.algo.ts:33
-    // Bytes('MOCK'),
-    pushbytes 0x00044d4f434b
-    itxn_field ApplicationArgs
-    // smart_contracts/mocks/badges/contract.algo.ts:34
-    // Bytes('https://example.com/badge.json#arc3'),
-    pushbytes 0x002368747470733a2f2f6578616d706c652e636f6d2f62616467652e6a736f6e2361726333
-    itxn_field ApplicationArgs
-    itxn_field ApplicationArgs
-    // smart_contracts/mocks/badges/contract.algo.ts:25-37
-    // return abiCall<typeof BadgeVault.prototype.grant>({
-    //   appId: vault,
-    //   args: [
-    //     itxn.payment({ receiver: Application(vault).address, amount: cost }),
-    //     holder,
-    //     classId,
-    //     permanent,
-    //     Bytes('Mock badge'),
-    //     Bytes('MOCK'),
-    //     Bytes('https://example.com/badge.json#arc3'),
-    //     op.bzero(32).toFixed({ length: 32 }),
-    //   ],
-    // }).returnValue
     intc_3 // appl
     itxn_field TypeEnum
-    intc_1 // 0
+    intc_0 // 0
     itxn_field Fee
-    itxn_submit
-    itxn LastLog
-    dup
-    extract 4 0
+    // smart_contracts/mocks/badges/contract.algo.ts:50
+    // itxnCompose.next(itxn.assetTransfer({ xferAsset: asset, assetReceiver: Application(vault).address, assetAmount: 1 }))
+    itxn_next
+    uncover 2
+    app_params_get AppAddress
+    assert // application exists
+    intc_2 // 1
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
     swap
-    extract 0 4
-    bytec_0 // 0x151f7c75
-    ==
-    assert // Bytes has valid prefix
-    dup
-    len
-    intc_0 // 8
-    ==
-    assert // invalid number of bytes for uint64
-    // smart_contracts/mocks/badges/contract.algo.ts:23
-    // issue(vault: uint64, holder: Account, classId: uint64, permanent: boolean): uint64 {
+    itxn_field XferAsset
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/mocks/badges/contract.algo.ts:51
+    // itxnCompose.submit()
+    itxn_submit
+    // smart_contracts/mocks/badges/contract.algo.ts:32
+    // issue(vault: uint64, holder: Account, classId: uint64, permanent: boolean, hash: bytes<32>): uint64 {
     bytec_0 // 0x151f7c75
     swap
     concat
@@ -333,12 +459,12 @@ issue:
 
 // smart_contracts/mocks/badges/contract.algo.ts::MockBadgeIssuer.revoke[routing]() -> void:
 revoke:
-    // smart_contracts/mocks/badges/contract.algo.ts:40
+    // smart_contracts/mocks/badges/contract.algo.ts:55
     // revoke(vault: uint64, holder: Account, asset: uint64): uint64 {
     txna ApplicationArgs 1
     dup
     len
-    intc_0 // 8
+    intc_1 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -351,10 +477,10 @@ revoke:
     txna ApplicationArgs 3
     dup
     len
-    intc_0 // 8
+    intc_1 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
-    // smart_contracts/mocks/badges/contract.algo.ts:41
+    // smart_contracts/mocks/badges/contract.algo.ts:56
     // return abiCall<typeof BadgeVault.prototype.revoke>({ appId: vault, args: [holder, asset] }).returnValue
     itxn_begin
     uncover 2
@@ -366,7 +492,7 @@ revoke:
     itxn_field ApplicationArgs
     intc_3 // appl
     itxn_field TypeEnum
-    intc_1 // 0
+    intc_0 // 0
     itxn_field Fee
     itxn_submit
     itxn LastLog
@@ -379,10 +505,10 @@ revoke:
     assert // Bytes has valid prefix
     dup
     len
-    intc_0 // 8
+    intc_1 // 8
     ==
     assert // invalid number of bytes for uint64
-    // smart_contracts/mocks/badges/contract.algo.ts:40
+    // smart_contracts/mocks/badges/contract.algo.ts:55
     // revoke(vault: uint64, holder: Account, asset: uint64): uint64 {
     bytec_0 // 0x151f7c75
     swap

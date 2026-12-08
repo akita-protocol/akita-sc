@@ -11,6 +11,13 @@ export declare const badgePrefix: (holder: string) => Uint8Array<ArrayBuffer>;
 export declare const badgeBoxName: (holder: string, asset: bigint) => Uint8Array<ArrayBuffer>;
 /** `'i' || issuer` */
 export declare const issuerBoxName: (issuer: string) => Uint8Array<ArrayBuffer>;
+/** `'d' || metadata hash` */
+export declare const designBoxName: (hash: Uint8Array) => Uint8Array<ArrayBuffer>;
+/**
+ * The ARC-3 metadata hash of a badge design: the SHA-256 of its metadata JSON, exactly as served.
+ * Every NFT of the design carries it, and the registry approves designs by it.
+ */
+export declare const designHash: (metadataJson: string | Uint8Array) => Uint8Array<ArrayBufferLike> & Uint8Array<ArrayBuffer>;
 export type Badge = {
     asset: bigint;
     holder: string;

@@ -1,4 +1,4 @@
-import { Account, uint64 } from '@algorandfoundation/algorand-typescript'
+import { Account, bytes, uint64 } from '@algorandfoundation/algorand-typescript'
 import { Uint8 } from '@algorandfoundation/algorand-typescript/arc4'
 
 // VAULT ------------------------------------------------------------------------------------------
@@ -46,6 +46,19 @@ export type IssuerInfo = {
   criteria: string
 }
 
+/**
+ * A badge design (a 3D pin), keyed by the metadata hash its NFTs carry. The vault only takes NFTs
+ * whose metadata hash is an approved design of the issuer granting them.
+ */
+export type DesignInfo = {
+  /** The account that proposed it; only it can grant NFTs of this design. */
+  issuer: Account
+  /** Set by the Akita DAO once it has seen the pin render. */
+  approved: boolean
+  /** Where the design's files are, for review. */
+  uri: string
+}
+
 // ARC-28 EVENTS ----------------------------------------------------------------------------------
 
 export type BadgeGranted = {
@@ -73,5 +86,13 @@ export type IssuerChanged = {
   app: uint64
   listed: boolean
   /** false when the profile was removed. */
+  exists: boolean
+}
+
+export type DesignChanged = {
+  hash: bytes<32>
+  issuer: Account
+  approved: boolean
+  /** false when the design was removed. */
   exists: boolean
 }

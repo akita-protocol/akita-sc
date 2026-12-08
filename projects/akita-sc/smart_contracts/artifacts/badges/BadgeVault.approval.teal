@@ -4,9 +4,9 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 1 0 32 8
-    bytecblock "b" 0x151f7c75 "ERR:errBgNi" "ERR:errBgPm"
-    // smart_contracts/badges/vault.algo.ts:57-58
+    intcblock 1 0 8 32
+    bytecblock "b" 0x151f7c75 "registry" "ERR:errBgNt" "ERR:errBgNi" "ERR:errBgPm"
+    // smart_contracts/badges/vault.algo.ts:74-75
     // @contract({ avmVersion: 13 })
     // export class BadgeVault extends Contract {
     txn OnCompletion
@@ -14,22 +14,40 @@ main:
     assert
     txn ApplicationID
     bz main_create_NoOp@9
-    pushbytess 0x4bceb598 0x21bdceaf 0xea963954 0x83dc473b 0x884ba619 // method "grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64", method "revoke(address,uint64)uint64", method "makePermanent(address,uint64)void", method "grantCost()uint64", method "getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)"
+    pushbytess 0xf1321516 0x21bdceaf 0xea963954 0x83dc473b 0x884ba619 // method "grant(pay,uint64,address,uint64,bool)void", method "revoke(address,uint64)uint64", method "makePermanent(address,uint64)void", method "grantCost()uint64", method "getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)"
     txna ApplicationArgs 0
     match grant revoke makePermanent grantCost getBadge
     err
 
 main_create_NoOp@9:
-    // smart_contracts/badges/vault.algo.ts:57-58
+    // smart_contracts/badges/vault.algo.ts:74-75
     // @contract({ avmVersion: 13 })
     // export class BadgeVault extends Contract {
-    pushbytes 0x4c5c61ba // method "create()void"
+    pushbytes 0x240d2f67 // method "create(uint64)void"
     txna ApplicationArgs 0
-    match main_create_route@10
+    match create
     err
 
-main_create_route@10:
-    // smart_contracts/badges/vault.algo.ts:63
+
+// smart_contracts/badges/vault.algo.ts::BadgeVault.create[routing]() -> void:
+create:
+    // smart_contracts/badges/vault.algo.ts:82
+    // @abimethod({ onCreate: 'require' })
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/badges/vault.algo.ts:78
+    // registry = GlobalState<Application>({ key: BadgeVaultGlobalStateKeyRegistry })
+    bytec_2 // "registry"
+    // smart_contracts/badges/vault.algo.ts:84
+    // this.registry.value = Application(registry)
+    swap
+    app_global_put
+    // smart_contracts/badges/vault.algo.ts:82
     // @abimethod({ onCreate: 'require' })
     intc_0 // 1
     return
@@ -38,7 +56,8 @@ main_create_route@10:
 // smart_contracts/badges/vault.algo.ts::BadgeVault.grant[routing]() -> void:
 grant:
     pushbytes ""
-    // smart_contracts/badges/vault.algo.ts:73
+    dup
+    // smart_contracts/badges/vault.algo.ts:98
     // @abimethod()
     txn GroupIndex
     intc_0 // 1
@@ -49,20 +68,29 @@ grant:
     ==
     assert // transaction type is pay
     txna ApplicationArgs 1
-    dupn 2
-    len
-    intc_2 // 32
-    ==
-    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    txna ApplicationArgs 2
     dup
     len
-    intc_3 // 8
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     cover 2
-    txna ApplicationArgs 3
+    txna ApplicationArgs 4
     dup
     len
     intc_0 // 1
@@ -70,51 +98,8 @@ grant:
     assert // invalid number of bytes for arc4.bool
     intc_1 // 0
     getbit
-    cover 2
-    txna ApplicationArgs 4
-    dup
-    intc_1 // 0
-    extract_uint16 // on error: invalid array length header
-    pushint 2
-    +
-    dig 1
-    len
-    ==
-    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    extract 2 0
-    cover 2
-    txna ApplicationArgs 5
-    dup
-    intc_1 // 0
-    extract_uint16 // on error: invalid array length header
-    pushint 2
-    +
-    dig 1
-    len
-    ==
-    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    extract 2 0
-    cover 2
-    txna ApplicationArgs 6
-    dup
-    intc_1 // 0
-    extract_uint16 // on error: invalid array length header
-    pushint 2
-    +
-    dig 1
-    len
-    ==
-    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    extract 2 0
     swap
-    txna ApplicationArgs 7
-    dup
-    cover 2
-    len
-    intc_2 // 32
-    ==
-    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // smart_contracts/badges/vault.algo.ts:84
+    // smart_contracts/badges/vault.algo.ts:100
     // loggedAssert(holder !== Global.zeroAddress, errBadArgument)
     global ZeroAddress
     !=
@@ -124,114 +109,294 @@ grant:
     err // ERR:errBgBa
 
 grant_after_assert@3:
-    // smart_contracts/badges/vault.algo.ts:180
-    // return Global.currentApplicationAddress.minBalance
-    global CurrentApplicationAddress
-    acct_params_get AcctMinBalance
-    assert // account funded
-    // smart_contracts/badges/vault.algo.ts:87-100
-    // const asset = itxn
-    //   .assetConfig({
-    //     total: 1,
-    //     decimals: 0,
-    //     defaultFrozen: false,
-    //     assetName,
-    //     unitName,
-    //     url,
-    //     metadataHash,
-    //     manager: Global.currentApplicationAddress,
-    //     reserve: holder,
-    //     fee: 0,
-    //   })
-    //   .submit().createdAsset
-    itxn_begin
-    // smart_contracts/badges/vault.algo.ts:96
-    // manager: Global.currentApplicationAddress,
-    global CurrentApplicationAddress
-    dig 4
-    dup
-    cover 2
-    itxn_field ConfigAssetReserve
-    itxn_field ConfigAssetManager
-    uncover 2
-    itxn_field ConfigAssetMetadataHash
-    uncover 2
-    itxn_field ConfigAssetURL
-    uncover 3
-    itxn_field ConfigAssetUnitName
-    uncover 3
-    itxn_field ConfigAssetName
-    // smart_contracts/badges/vault.algo.ts:91
-    // defaultFrozen: false,
-    intc_1 // 0
-    itxn_field ConfigAssetDefaultFrozen
-    // smart_contracts/badges/vault.algo.ts:90
-    // decimals: 0,
-    intc_1 // 0
-    itxn_field ConfigAssetDecimals
-    // smart_contracts/badges/vault.algo.ts:89
-    // total: 1,
+    // smart_contracts/badges/vault.algo.ts:102
+    // asset.creator === Txn.sender &&
+    dig 1
+    asset_params_get AssetCreator
+    assert // asset exists
+    txn Sender
+    ==
+    // smart_contracts/badges/vault.algo.ts:102-103
+    // asset.creator === Txn.sender &&
+    //   asset.total === 1 &&
+    bz grant_bool_false@10
+    // smart_contracts/badges/vault.algo.ts:103
+    // asset.total === 1 &&
+    dig 1
+    asset_params_get AssetTotal
+    assert // asset exists
     intc_0 // 1
-    itxn_field ConfigAssetTotal
-    // smart_contracts/badges/vault.algo.ts:87-99
-    // const asset = itxn
-    //   .assetConfig({
-    //     total: 1,
-    //     decimals: 0,
-    //     defaultFrozen: false,
-    //     assetName,
-    //     unitName,
-    //     url,
-    //     metadataHash,
-    //     manager: Global.currentApplicationAddress,
-    //     reserve: holder,
-    //     fee: 0,
-    //   })
-    pushint 3
+    ==
+    // smart_contracts/badges/vault.algo.ts:102-103
+    // asset.creator === Txn.sender &&
+    //   asset.total === 1 &&
+    bz grant_bool_false@10
+    // smart_contracts/badges/vault.algo.ts:104
+    // asset.decimals === 0 &&
+    dig 1
+    asset_params_get AssetDecimals
+    assert // asset exists
+    // smart_contracts/badges/vault.algo.ts:102-104
+    // asset.creator === Txn.sender &&
+    //   asset.total === 1 &&
+    //   asset.decimals === 0 &&
+    bnz grant_bool_false@10
+    // smart_contracts/badges/vault.algo.ts:105
+    // asset.freeze === Global.zeroAddress &&
+    dig 1
+    asset_params_get AssetFreeze
+    assert // asset exists
+    global ZeroAddress
+    ==
+    // smart_contracts/badges/vault.algo.ts:102-105
+    // asset.creator === Txn.sender &&
+    //   asset.total === 1 &&
+    //   asset.decimals === 0 &&
+    //   asset.freeze === Global.zeroAddress &&
+    bz grant_bool_false@10
+    // smart_contracts/badges/vault.algo.ts:106
+    // asset.clawback === Global.zeroAddress &&
+    dig 1
+    asset_params_get AssetClawback
+    assert // asset exists
+    global ZeroAddress
+    ==
+    // smart_contracts/badges/vault.algo.ts:102-106
+    // asset.creator === Txn.sender &&
+    //   asset.total === 1 &&
+    //   asset.decimals === 0 &&
+    //   asset.freeze === Global.zeroAddress &&
+    //   asset.clawback === Global.zeroAddress &&
+    bz grant_bool_false@10
+    // smart_contracts/badges/vault.algo.ts:107
+    // !Global.currentApplicationAddress.isOptedIn(asset),
+    global CurrentApplicationAddress
+    dig 2
+    asset_holding_get AssetBalance
+    bury 1
+    bnz grant_bool_false@10
+    intc_0 // 1
+
+grant_bool_merge@11:
+    // smart_contracts/badges/vault.algo.ts:101-109
+    // loggedAssert(
+    //   asset.creator === Txn.sender &&
+    //     asset.total === 1 &&
+    //     asset.decimals === 0 &&
+    //     asset.freeze === Global.zeroAddress &&
+    //     asset.clawback === Global.zeroAddress &&
+    //     !Global.currentApplicationAddress.isOptedIn(asset),
+    //   errBadAsset,
+    // )
+    bnz grant_after_assert@13
+    pushbytes "ERR:errBgBs"
+    log
+    err // ERR:errBgBs
+
+grant_after_assert@13:
+    // smart_contracts/badges/vault.algo.ts:110-114
+    // const approved = abiCall<typeof BadgeRegistry.prototype.isApprovedDesign>({
+    //   appId: this.registry.value,
+    //   args: [Txn.sender, asset.metadataHash.toFixed({ length: 32 })],
+    //   fee: 0,
+    // }).returnValue
+    itxn_begin
+    // smart_contracts/badges/vault.algo.ts:112
+    // args: [Txn.sender, asset.metadataHash.toFixed({ length: 32 })],
+    txn Sender
+    dig 2
+    asset_params_get AssetMetadataHash
+    assert // asset exists
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // Length must be 32
+    // smart_contracts/badges/vault.algo.ts:111
+    // appId: this.registry.value,
+    intc_1 // 0
+    // smart_contracts/badges/vault.algo.ts:78
+    // registry = GlobalState<Application>({ key: BadgeVaultGlobalStateKeyRegistry })
+    bytec_2 // "registry"
+    // smart_contracts/badges/vault.algo.ts:111
+    // appId: this.registry.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    itxn_field ApplicationID
+    // smart_contracts/badges/vault.algo.ts:110-114
+    // const approved = abiCall<typeof BadgeRegistry.prototype.isApprovedDesign>({
+    //   appId: this.registry.value,
+    //   args: [Txn.sender, asset.metadataHash.toFixed({ length: 32 })],
+    //   fee: 0,
+    // }).returnValue
+    pushbytes 0xcbd88b10 // method "isApprovedDesign(address,byte[32])bool"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
     itxn_field TypeEnum
-    // smart_contracts/badges/vault.algo.ts:98
+    // smart_contracts/badges/vault.algo.ts:113
     // fee: 0,
     intc_1 // 0
     itxn_field Fee
-    // smart_contracts/badges/vault.algo.ts:87-100
-    // const asset = itxn
-    //   .assetConfig({
-    //     total: 1,
-    //     decimals: 0,
-    //     defaultFrozen: false,
-    //     assetName,
-    //     unitName,
-    //     url,
-    //     metadataHash,
-    //     manager: Global.currentApplicationAddress,
-    //     reserve: holder,
-    //     fee: 0,
-    //   })
-    //   .submit().createdAsset
+    // smart_contracts/badges/vault.algo.ts:110-114
+    // const approved = abiCall<typeof BadgeRegistry.prototype.isApprovedDesign>({
+    //   appId: this.registry.value,
+    //   args: [Txn.sender, asset.metadataHash.toFixed({ length: 32 })],
+    //   fee: 0,
+    // }).returnValue
     itxn_submit
-    itxn CreatedAssetID
-    // smart_contracts/badges/vault.algo.ts:104
+    itxn LastLog
+    dup
+    extract 4 0
+    swap
+    extract 0 4
+    bytec_1 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    dup
+    len
+    intc_0 // 1
+    ==
+    assert // invalid number of bytes for bool
+    intc_1 // 0
+    getbit
+    // smart_contracts/badges/vault.algo.ts:115
+    // loggedAssert(approved, errNotApproved)
+    bnz grant_after_assert@16
+    pushbytes "ERR:errBgNa"
+    log
+    err // ERR:errBgNa
+
+grant_after_assert@16:
+    // smart_contracts/badges/vault.algo.ts:216
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 5
+    assert // account funded
+    // smart_contracts/badges/vault.algo.ts:118
+    // itxn.assetTransfer({ xferAsset: asset, assetReceiver: Global.currentApplicationAddress, assetAmount: 0, fee: 0 }).submit()
+    itxn_begin
+    global CurrentApplicationAddress
+    intc_1 // 0
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    dig 1
+    itxn_field XferAsset
+    pushint 4
+    itxn_field TypeEnum
+    intc_1 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/badges/vault.algo.ts:120
+    // const next: uint64 = Txn.groupIndex + 1
+    txn GroupIndex
+    intc_0 // 1
+    +
+    dup
+    bury 8
+    // smart_contracts/badges/vault.algo.ts:121
+    // loggedAssert(next < Global.groupSize, errNoTransfer)
+    global GroupSize
+    <
+    bnz grant_after_assert@19
+    bytec_3 // "ERR:errBgNt"
+    log
+    err // ERR:errBgNt
+
+grant_after_assert@19:
+    // smart_contracts/badges/vault.algo.ts:122
+    // const transfer = gtxn.AssetTransferTxn(next)
+    dig 6
+    dup
+    gtxns TypeEnum
+    pushint 4 // axfer
+    ==
+    assert // transaction type is axfer
+    // smart_contracts/badges/vault.algo.ts:124
+    // transfer.xferAsset === asset &&
+    gtxns XferAsset
+    dig 2
+    ==
+    // smart_contracts/badges/vault.algo.ts:124-125
+    // transfer.xferAsset === asset &&
+    //   transfer.assetAmount === 1 &&
+    bz grant_bool_false@24
+    // smart_contracts/badges/vault.algo.ts:125
+    // transfer.assetAmount === 1 &&
+    dig 6
+    gtxns AssetAmount
+    intc_0 // 1
+    ==
+    // smart_contracts/badges/vault.algo.ts:124-125
+    // transfer.xferAsset === asset &&
+    //   transfer.assetAmount === 1 &&
+    bz grant_bool_false@24
+    // smart_contracts/badges/vault.algo.ts:126
+    // transfer.assetReceiver === Global.currentApplicationAddress &&
+    dig 6
+    gtxns AssetReceiver
+    global CurrentApplicationAddress
+    ==
+    // smart_contracts/badges/vault.algo.ts:124-126
+    // transfer.xferAsset === asset &&
+    //   transfer.assetAmount === 1 &&
+    //   transfer.assetReceiver === Global.currentApplicationAddress &&
+    bz grant_bool_false@24
+    // smart_contracts/badges/vault.algo.ts:127
+    // transfer.assetCloseTo === Global.zeroAddress,
+    dig 6
+    gtxns AssetCloseTo
+    global ZeroAddress
+    ==
+    // smart_contracts/badges/vault.algo.ts:124-127
+    // transfer.xferAsset === asset &&
+    //   transfer.assetAmount === 1 &&
+    //   transfer.assetReceiver === Global.currentApplicationAddress &&
+    //   transfer.assetCloseTo === Global.zeroAddress,
+    bz grant_bool_false@24
+    intc_0 // 1
+
+grant_bool_merge@25:
+    // smart_contracts/badges/vault.algo.ts:123-129
+    // loggedAssert(
+    //   transfer.xferAsset === asset &&
+    //     transfer.assetAmount === 1 &&
+    //     transfer.assetReceiver === Global.currentApplicationAddress &&
+    //     transfer.assetCloseTo === Global.zeroAddress,
+    //   errNoTransfer,
+    // )
+    bnz grant_after_assert@27
+    bytec_3 // "ERR:errBgNt"
+    log
+    err // ERR:errBgNt
+
+grant_after_assert@27:
+    // smart_contracts/badges/vault.algo.ts:133
     // issuer: Txn.sender,
     txn Sender
-    // smart_contracts/badges/vault.algo.ts:106
+    // smart_contracts/badges/vault.algo.ts:135
     // flags: new Uint8(flags),
-    uncover 5
+    swap
     itob
     dup
     bitlen
-    intc_3 // 8
+    intc_2 // 8
     <=
     assert // overflow
     extract 7 1
     dup
-    cover 6
-    // smart_contracts/badges/vault.algo.ts:107
+    cover 5
+    // smart_contracts/badges/vault.algo.ts:136
     // round: Global.round,
     global Round
-    // smart_contracts/badges/vault.algo.ts:108
+    // smart_contracts/badges/vault.algo.ts:137
     // timestamp: Global.latestTimestamp,
     global LatestTimestamp
-    // smart_contracts/badges/vault.algo.ts:103-109
+    // smart_contracts/badges/vault.algo.ts:132-138
     // this.badges({ holder, asset: asset.id }).value = {
     //   issuer: Txn.sender,
     //   classId,
@@ -239,10 +404,10 @@ grant_after_assert@3:
     //   round: Global.round,
     //   timestamp: Global.latestTimestamp,
     // }
-    uncover 9
+    uncover 5
     itob
     dup
-    cover 8
+    cover 5
     uncover 4
     swap
     concat
@@ -254,21 +419,21 @@ grant_after_assert@3:
     swap
     itob
     concat
-    // smart_contracts/badges/vault.algo.ts:103
+    // smart_contracts/badges/vault.algo.ts:132
     // this.badges({ holder, asset: asset.id }).value = {
-    swap
+    uncover 2
     itob
     dup
-    cover 4
-    uncover 2
+    cover 2
+    dig 4
     swap
     concat
-    // smart_contracts/badges/vault.algo.ts:59
+    // smart_contracts/badges/vault.algo.ts:76
     // badges = BoxMap<BadgeKey, BadgeInfo>({ keyPrefix: BadgeVaultBoxPrefixBadges })
     bytec_0 // "b"
     swap
     concat
-    // smart_contracts/badges/vault.algo.ts:103-109
+    // smart_contracts/badges/vault.algo.ts:132-138
     // this.badges({ holder, asset: asset.id }).value = {
     //   issuer: Txn.sender,
     //   classId,
@@ -278,108 +443,112 @@ grant_after_assert@3:
     // }
     swap
     box_put
-    // smart_contracts/badges/vault.algo.ts:180
+    // smart_contracts/badges/vault.algo.ts:216
     // return Global.currentApplicationAddress.minBalance
     global CurrentApplicationAddress
     acct_params_get AcctMinBalance
     assert // account funded
-    // smart_contracts/badges/vault.algo.ts:110
+    // smart_contracts/badges/vault.algo.ts:139
     // this.checkPayment(payment, this.appMinBalance() - before)
-    swap
+    uncover 5
     -
-    bury 6
-    // smart_contracts/badges/vault.algo.ts:184
+    bury 7
+    // smart_contracts/badges/vault.algo.ts:220
     // loggedAssert(payment.receiver === Global.currentApplicationAddress && payment.amount === amount, errBadPayment)
     dig 4
     gtxns Receiver
     global CurrentApplicationAddress
     ==
-    bz grant_bool_false@7
+    bz grant_bool_false@31
     dig 4
     gtxns Amount
-    dig 6
+    dig 7
     ==
-    bz grant_bool_false@7
+    bz grant_bool_false@31
     intc_0 // 1
 
-grant_bool_merge@8:
-    // smart_contracts/badges/vault.algo.ts:184
+grant_bool_merge@32:
+    // smart_contracts/badges/vault.algo.ts:220
     // loggedAssert(payment.receiver === Global.currentApplicationAddress && payment.amount === amount, errBadPayment)
-    bnz grant_after_assert@10
+    bnz grant_after_assert@34
     pushbytes "ERR:errBgBp"
     log
     err // ERR:errBgBp
 
-grant_after_assert@10:
-    // smart_contracts/badges/vault.algo.ts:112
+grant_after_assert@34:
+    // smart_contracts/badges/vault.algo.ts:141
     // emit<BadgeGranted>({ asset: asset.id, holder, issuer: Txn.sender, classId, flags: new Uint8(flags) })
     txn Sender
-    dig 1
-    uncover 4
+    swap
+    uncover 3
     concat
     swap
     concat
-    uncover 2
+    swap
     concat
-    uncover 2
+    swap
     concat
     pushbytes 0x261331c4 // method "BadgeGranted(uint64,address,address,uint64,uint8)"
     swap
     concat
     log
-    // smart_contracts/badges/vault.algo.ts:73
+    // smart_contracts/badges/vault.algo.ts:98
     // @abimethod()
-    bytec_1 // 0x151f7c75
-    swap
-    concat
-    log
     intc_0 // 1
     return
 
-grant_bool_false@7:
+grant_bool_false@31:
     intc_1 // 0
-    b grant_bool_merge@8
+    b grant_bool_merge@32
+
+grant_bool_false@24:
+    intc_1 // 0
+    b grant_bool_merge@25
+
+grant_bool_false@10:
+    intc_1 // 0
+    b grant_bool_merge@11
 
 
 // smart_contracts/badges/vault.algo.ts::BadgeVault.revoke[routing]() -> void:
 revoke:
-    // smart_contracts/badges/vault.algo.ts:117
+    // smart_contracts/badges/vault.algo.ts:145
     // @abimethod()
     txna ApplicationArgs 1
     dup
     len
-    intc_2 // 32
+    intc_3 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
     txna ApplicationArgs 2
     dup
     len
-    intc_3 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/badges/vault.algo.ts:119
+    // smart_contracts/badges/vault.algo.ts:147
     // const key: BadgeKey = { holder, asset }
     itob
     concat
-    // smart_contracts/badges/vault.algo.ts:120
+    // smart_contracts/badges/vault.algo.ts:148
     // const info = this.badge(key)
     callsub badge
     swap
     dup
-    // smart_contracts/badges/vault.algo.ts:121
+    // smart_contracts/badges/vault.algo.ts:149
     // loggedAssert(info.issuer === Txn.sender, errNotIssuer)
     extract 0 32
     dup
     txn Sender
     ==
     bnz revoke_after_assert@3
-    bytec_2 // "ERR:errBgNi"
+    bytec 4 // "ERR:errBgNi"
     log
     err // ERR:errBgNi
 
 revoke_after_assert@3:
-    // smart_contracts/badges/vault.algo.ts:122
+    // smart_contracts/badges/vault.algo.ts:150
     // loggedAssert((info.flags.asUint64() & BadgePermanent) === 0, errPermanent)
     swap
     pushint 40
@@ -387,65 +556,104 @@ revoke_after_assert@3:
     intc_0 // 1
     &
     bz revoke_after_assert@5
-    bytec_3 // "ERR:errBgPm"
+    bytec 5 // "ERR:errBgPm"
     log
     err // ERR:errBgPm
 
 revoke_after_assert@5:
-    // smart_contracts/badges/vault.algo.ts:180
+    // smart_contracts/badges/vault.algo.ts:216
     // return Global.currentApplicationAddress.minBalance
     global CurrentApplicationAddress
     acct_params_get AcctMinBalance
     assert // account funded
-    // smart_contracts/badges/vault.algo.ts:171
-    // itxn.assetConfig({ configAsset: Asset(key.asset), fee: 0 }).submit()
+    // smart_contracts/badges/vault.algo.ts:199-207
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: Asset(key.asset),
+    //     assetReceiver: info.issuer,
+    //     assetAmount: 1,
+    //     assetCloseTo: info.issuer,
+    //     fee: 0,
+    //   })
+    //   .submit()
     itxn_begin
+    // smart_contracts/badges/vault.algo.ts:201
+    // xferAsset: Asset(key.asset),
     dig 2
     dup
-    intc_2 // 32
+    intc_3 // 32
     extract_uint64
     dup
     cover 5
-    itxn_field ConfigAsset
-    pushint 3
+    dig 3
+    dup
+    itxn_field AssetCloseTo
+    // smart_contracts/badges/vault.algo.ts:203
+    // assetAmount: 1,
+    intc_0 // 1
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    itxn_field XferAsset
+    // smart_contracts/badges/vault.algo.ts:199-206
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: Asset(key.asset),
+    //     assetReceiver: info.issuer,
+    //     assetAmount: 1,
+    //     assetCloseTo: info.issuer,
+    //     fee: 0,
+    //   })
+    pushint 4
     itxn_field TypeEnum
+    // smart_contracts/badges/vault.algo.ts:205
+    // fee: 0,
     intc_1 // 0
     itxn_field Fee
+    // smart_contracts/badges/vault.algo.ts:199-207
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: Asset(key.asset),
+    //     assetReceiver: info.issuer,
+    //     assetAmount: 1,
+    //     assetCloseTo: info.issuer,
+    //     fee: 0,
+    //   })
+    //   .submit()
     itxn_submit
-    // smart_contracts/badges/vault.algo.ts:59
+    // smart_contracts/badges/vault.algo.ts:76
     // badges = BoxMap<BadgeKey, BadgeInfo>({ keyPrefix: BadgeVaultBoxPrefixBadges })
     bytec_0 // "b"
     swap
     concat
-    // smart_contracts/badges/vault.algo.ts:172
+    // smart_contracts/badges/vault.algo.ts:208
     // this.badges(key).delete()
     box_del
     pop
-    // smart_contracts/badges/vault.algo.ts:180
+    // smart_contracts/badges/vault.algo.ts:216
     // return Global.currentApplicationAddress.minBalance
     global CurrentApplicationAddress
     acct_params_get AcctMinBalance
     assert // account funded
-    // smart_contracts/badges/vault.algo.ts:173
+    // smart_contracts/badges/vault.algo.ts:209
     // const refund: uint64 = before - this.appMinBalance()
     -
     dup
     cover 3
-    // smart_contracts/badges/vault.algo.ts:188
+    // smart_contracts/badges/vault.algo.ts:224
     // if (amount === 0) return
     bz revoke_after_inlined_smart_contracts/badges/vault.algo.ts::BadgeVault.refund@11
-    // smart_contracts/badges/vault.algo.ts:190
+    // smart_contracts/badges/vault.algo.ts:226
     // const [balance] = op.AcctParams.acctBalance(to)
     dup
     acct_params_get AcctBalance
     pop
-    // smart_contracts/badges/vault.algo.ts:191
+    // smart_contracts/badges/vault.algo.ts:227
     // if (balance === 0 && amount < Global.minBalance) receiver = Txn.sender
     bz revoke_and_contd@8
     dup
 
 revoke_after_if_else@10:
-    // smart_contracts/badges/vault.algo.ts:192
+    // smart_contracts/badges/vault.algo.ts:228
     // itxn.payment({ receiver, amount, fee: 0 }).submit()
     itxn_begin
     dig 3
@@ -458,7 +666,7 @@ revoke_after_if_else@10:
     itxn_submit
 
 revoke_after_inlined_smart_contracts/badges/vault.algo.ts::BadgeVault.refund@11:
-    // smart_contracts/badges/vault.algo.ts:175
+    // smart_contracts/badges/vault.algo.ts:211
     // emit<BadgeRevoked>({ asset: key.asset, holder: key.holder, issuer: info.issuer })
     swap
     extract 0 32
@@ -472,7 +680,7 @@ revoke_after_inlined_smart_contracts/badges/vault.algo.ts::BadgeVault.refund@11:
     swap
     concat
     log
-    // smart_contracts/badges/vault.algo.ts:117
+    // smart_contracts/badges/vault.algo.ts:145
     // @abimethod()
     itob
     bytec_1 // 0x151f7c75
@@ -483,7 +691,7 @@ revoke_after_inlined_smart_contracts/badges/vault.algo.ts::BadgeVault.refund@11:
     return
 
 revoke_and_contd@8:
-    // smart_contracts/badges/vault.algo.ts:191
+    // smart_contracts/badges/vault.algo.ts:227
     // if (balance === 0 && amount < Global.minBalance) receiver = Txn.sender
     dig 2
     global MinBalance
@@ -493,7 +701,7 @@ revoke_and_contd@8:
     b revoke_after_if_else@10
 
 revoke_if_body@9:
-    // smart_contracts/badges/vault.algo.ts:191
+    // smart_contracts/badges/vault.algo.ts:227
     // if (balance === 0 && amount < Global.minBalance) receiver = Txn.sender
     txn Sender
     b revoke_after_if_else@10
@@ -501,42 +709,42 @@ revoke_if_body@9:
 
 // smart_contracts/badges/vault.algo.ts::BadgeVault.makePermanent[routing]() -> void:
 makePermanent:
-    // smart_contracts/badges/vault.algo.ts:127
+    // smart_contracts/badges/vault.algo.ts:155
     // @abimethod()
     txna ApplicationArgs 1
     dup
     len
-    intc_2 // 32
+    intc_3 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
     txna ApplicationArgs 2
     dup
     len
-    intc_3 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/badges/vault.algo.ts:129
+    // smart_contracts/badges/vault.algo.ts:157
     // const key: BadgeKey = { holder, asset }
     itob
     concat
-    // smart_contracts/badges/vault.algo.ts:130
+    // smart_contracts/badges/vault.algo.ts:158
     // const info = this.badge(key)
     callsub badge
     swap
     dup
-    // smart_contracts/badges/vault.algo.ts:131
+    // smart_contracts/badges/vault.algo.ts:159
     // loggedAssert(info.issuer === Txn.sender, errNotIssuer)
     extract 0 32
     txn Sender
     ==
     bnz makePermanent_after_assert@3
-    bytec_2 // "ERR:errBgNi"
+    bytec 4 // "ERR:errBgNi"
     log
     err // ERR:errBgNi
 
 makePermanent_after_assert@3:
-    // smart_contracts/badges/vault.algo.ts:132
+    // smart_contracts/badges/vault.algo.ts:160
     // loggedAssert((info.flags.asUint64() & BadgePermanent) === 0, errPermanent)
     dup
     pushint 40
@@ -545,39 +753,39 @@ makePermanent_after_assert@3:
     intc_0 // 1
     &
     bz makePermanent_after_assert@5
-    bytec_3 // "ERR:errBgPm"
+    bytec 5 // "ERR:errBgPm"
     log
     err // ERR:errBgPm
 
 makePermanent_after_assert@5:
-    // smart_contracts/badges/vault.algo.ts:133
+    // smart_contracts/badges/vault.algo.ts:161
     // this.setFlags(key, info, info.flags.asUint64() | BadgePermanent)
     intc_0 // 1
     |
-    // smart_contracts/badges/vault.algo.ts:163
+    // smart_contracts/badges/vault.algo.ts:191
     // updated.flags = new Uint8(flags)
     itob
     dup
     bitlen
-    intc_3 // 8
+    intc_2 // 8
     <=
     assert // overflow
     extract 7 1
     swap
     dig 1
     replace2 40
-    // smart_contracts/badges/vault.algo.ts:59
+    // smart_contracts/badges/vault.algo.ts:76
     // badges = BoxMap<BadgeKey, BadgeInfo>({ keyPrefix: BadgeVaultBoxPrefixBadges })
     bytec_0 // "b"
     uncover 3
     dup
     cover 3
     concat
-    // smart_contracts/badges/vault.algo.ts:164
+    // smart_contracts/badges/vault.algo.ts:192
     // this.badges(key).value = clone(updated)
     swap
     box_put
-    // smart_contracts/badges/vault.algo.ts:165
+    // smart_contracts/badges/vault.algo.ts:193
     // emit<BadgeChanged>({ asset: key.asset, holder: key.holder, flags: new Uint8(flags) })
     dup
     extract 32 8
@@ -590,7 +798,7 @@ makePermanent_after_assert@5:
     swap
     concat
     log
-    // smart_contracts/badges/vault.algo.ts:127
+    // smart_contracts/badges/vault.algo.ts:155
     // @abimethod()
     intc_0 // 1
     return
@@ -598,12 +806,12 @@ makePermanent_after_assert@5:
 
 // smart_contracts/badges/vault.algo.ts::BadgeVault.grantCost[routing]() -> void:
 grantCost:
-    // smart_contracts/badges/vault.algo.ts:141
-    // return BoxFlatMbr + BoxByteMbr * (BadgeKeyBytes + BadgeValueBytes) + Global.assetCreateMinBalance
+    // smart_contracts/badges/vault.algo.ts:169
+    // return BoxFlatMbr + BoxByteMbr * (BadgeKeyBytes + BadgeValueBytes) + Global.assetOptInMinBalance
     pushint 41700
-    global AssetCreateMinBalance
+    global AssetOptInMinBalance
     +
-    // smart_contracts/badges/vault.algo.ts:139
+    // smart_contracts/badges/vault.algo.ts:167
     // @abimethod({ readonly: true })
     itob
     bytec_1 // 0x151f7c75
@@ -616,43 +824,43 @@ grantCost:
 
 // smart_contracts/badges/vault.algo.ts::BadgeVault.getBadge[routing]() -> void:
 getBadge:
-    // smart_contracts/badges/vault.algo.ts:144
+    // smart_contracts/badges/vault.algo.ts:172
     // @abimethod({ readonly: true })
     txna ApplicationArgs 1
     dup
     len
-    intc_2 // 32
+    intc_3 // 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
     txna ApplicationArgs 2
     dup
     len
-    intc_3 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/badges/vault.algo.ts:146
+    // smart_contracts/badges/vault.algo.ts:174
     // const key: BadgeKey = { holder, asset }
     itob
     concat
-    // smart_contracts/badges/vault.algo.ts:59
+    // smart_contracts/badges/vault.algo.ts:76
     // badges = BoxMap<BadgeKey, BadgeInfo>({ keyPrefix: BadgeVaultBoxPrefixBadges })
     bytec_0 // "b"
     swap
     concat
     dup
-    // smart_contracts/badges/vault.algo.ts:147
+    // smart_contracts/badges/vault.algo.ts:175
     // if (!this.badges(key).exists) {
     box_len
     bury 1
     bnz getBadge_after_if_else@3
     pop
-    // smart_contracts/badges/vault.algo.ts:148
+    // smart_contracts/badges/vault.algo.ts:176
     // return { exists: false, issuer: Global.zeroAddress, classId: 0, flags: new Uint8(0), round: 0, timestamp: 0 }
     pushbytes base32(AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA)
 
 getBadge_after_inlined_smart_contracts/badges/vault.algo.ts::BadgeVault.getBadge@4:
-    // smart_contracts/badges/vault.algo.ts:144
+    // smart_contracts/badges/vault.algo.ts:172
     // @abimethod({ readonly: true })
     bytec_1 // 0x151f7c75
     swap
@@ -662,11 +870,11 @@ getBadge_after_inlined_smart_contracts/badges/vault.algo.ts::BadgeVault.getBadge
     return
 
 getBadge_after_if_else@3:
-    // smart_contracts/badges/vault.algo.ts:150
+    // smart_contracts/badges/vault.algo.ts:178
     // const info = clone(this.badges(key).value)
     box_get
     assert // Box must have value
-    // smart_contracts/badges/vault.algo.ts:151
+    // smart_contracts/badges/vault.algo.ts:179
     // return { exists: true, issuer: info.issuer, classId: info.classId, flags: info.flags, round: info.round, timestamp: info.timestamp }
     dup
     extract 0 32
@@ -689,23 +897,23 @@ getBadge_after_if_else@3:
     concat
     swap
     concat
-    // smart_contracts/badges/vault.algo.ts:144
+    // smart_contracts/badges/vault.algo.ts:172
     // @abimethod({ readonly: true })
     b getBadge_after_inlined_smart_contracts/badges/vault.algo.ts::BadgeVault.getBadge@4
 
 
 // smart_contracts/badges/vault.algo.ts::BadgeVault.badge(key: bytes) -> bytes, bytes:
 badge:
-    // smart_contracts/badges/vault.algo.ts:156
+    // smart_contracts/badges/vault.algo.ts:184
     // private badge(key: BadgeKey): BadgeInfo {
     proto 1 2
-    // smart_contracts/badges/vault.algo.ts:59
+    // smart_contracts/badges/vault.algo.ts:76
     // badges = BoxMap<BadgeKey, BadgeInfo>({ keyPrefix: BadgeVaultBoxPrefixBadges })
     bytec_0 // "b"
     frame_dig -1
     concat
     dup
-    // smart_contracts/badges/vault.algo.ts:157
+    // smart_contracts/badges/vault.algo.ts:185
     // loggedAssert(this.badges(key).exists, errNoBadge)
     box_len
     bury 1
@@ -715,7 +923,7 @@ badge:
     err // ERR:errBgNb
 
 badge_after_assert@2:
-    // smart_contracts/badges/vault.algo.ts:158
+    // smart_contracts/badges/vault.algo.ts:186
     // return clone(this.badges(key).value)
     box_get
     assert // Box must have value

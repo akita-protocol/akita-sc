@@ -1,3 +1,4 @@
+import { sha256 } from '@noble/hashes/sha2.js';
 import algosdk from 'algosdk';
 
 /**
@@ -33,6 +34,15 @@ export const badgePrefix = (holder: string) => concat(enc('b'), pk(holder));
 export const badgeBoxName = (holder: string, asset: bigint) => concat(badgePrefix(holder), be64(asset));
 /** `'i' || issuer` */
 export const issuerBoxName = (issuer: string) => concat(enc('i'), pk(issuer));
+/** `'d' || metadata hash` */
+export const designBoxName = (hash: Uint8Array) => concat(enc('d'), hash);
+
+/**
+ * The ARC-3 metadata hash of a badge design: the SHA-256 of its metadata JSON, exactly as served.
+ * Every NFT of the design carries it, and the registry approves designs by it.
+ */
+export const designHash = (metadataJson: string | Uint8Array) =>
+  sha256(typeof metadataJson === 'string' ? enc(metadataJson) : metadataJson);
 
 export type Badge = {
   asset: bigint;

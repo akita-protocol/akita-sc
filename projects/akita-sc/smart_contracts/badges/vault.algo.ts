@@ -1,13 +1,14 @@
 import {
   Account,
+  Application,
   Asset,
   BoxMap,
-  bytes,
   clone,
   Contract,
   contract,
   emit,
   Global,
+  GlobalState,
   gtxn,
   itxn,
   loggedAssert,
@@ -15,26 +16,41 @@ import {
   Txn,
   uint64,
 } from '@algorandfoundation/algorand-typescript'
-import { abimethod, Uint8 } from '@algorandfoundation/algorand-typescript/arc4'
+import { abiCall, abimethod, Uint8 } from '@algorandfoundation/algorand-typescript/arc4'
+import type { BadgeRegistry } from './registry.algo'
 import {
   BadgeKeyBytes,
   BadgePermanent,
   BadgeValueBytes,
   BadgeVaultBoxPrefixBadges,
+  BadgeVaultGlobalStateKeyRegistry,
   BoxByteMbr,
   BoxFlatMbr,
 } from './constants'
-import { errBadArgument, errBadPayment, errNoBadge, errNotIssuer, errPermanent } from './errors'
+import {
+  errBadArgument,
+  errBadAsset,
+  errBadPayment,
+  errNoBadge,
+  errNoTransfer,
+  errNotApproved,
+  errNotIssuer,
+  errPermanent,
+} from './errors'
 import { BadgeChanged, BadgeGranted, BadgeInfo, BadgeKey, BadgeRevoked, BadgeView } from './types'
 
 /**
  * Badge vault: on-chain labels. Any account or app (the issuer) can label any account (the holder)
  * with a badge NFT that this vault keeps on the holder's behalf.
  *
- * A badge is a 1-of-1 ASA that this app creates and keeps. Its creator and manager are this app,
- * its reserve is the holder (so the asset alone names who it belongs to), and it has no freeze or
- * clawback address. No method sends a badge out of this app, so no badge can ever be transferred;
- * a badge leaves only by being destroyed.
+ * A badge is a 1-of-1 ASA that its issuer mints (the issuer is its creator) and sends here. It
+ * must have no freeze or clawback address, which can never be added later, so once it is here only
+ * this vault can move it. The only way out is a revocation, which sends it back to its issuer; it
+ * never reaches another account.
+ *
+ * Badges are 3D pins. A contract cannot open the files, so the vault takes only NFTs whose metadata
+ * hash is a design of the issuer that the Akita DAO approved in the BadgeRegistry, which it asks
+ * on every grant.
  *
  * Two modes, chosen per badge by the issuer:
  *  - Revocable ("semi soul-bound"): only the issuer that granted it can revoke it.
@@ -46,8 +62,9 @@ import { BadgeChanged, BadgeGranted, BadgeInfo, BadgeKey, BadgeRevoked, BadgeVie
  * example the registry's listed issuers.
  *
  * This app can never be updated or deleted: no method accepts UpdateApplication or
- * DeleteApplication, and it reads no other app. A permanent badge is only permanent because of
- * that, so the guarantee does not depend on the DAO or on any other contract.
+ * DeleteApplication. A permanent badge is only permanent because of that. Only `grant` reads
+ * another app (the registry, which the DAO can upgrade); revoking and making permanent read
+ * nothing, so neither the DAO nor the registry can remove a badge or change its mode.
  *
  * Deposits: every box and badge MBR is measured from this app's own minimum balance and paid by a
  * payment argument of exactly that amount (zero when nothing grows). The deposit owner is a role:
@@ -57,47 +74,59 @@ import { BadgeChanged, BadgeGranted, BadgeInfo, BadgeKey, BadgeRevoked, BadgeVie
 @contract({ avmVersion: 13 })
 export class BadgeVault extends Contract {
   badges = BoxMap<BadgeKey, BadgeInfo>({ keyPrefix: BadgeVaultBoxPrefixBadges })
+  /** The BadgeRegistry whose approved designs this vault takes. Set once, at creation. */
+  registry = GlobalState<Application>({ key: BadgeVaultGlobalStateKeyRegistry })
 
   // LIFECYCLE ------------------------------------------------------------------------------------
 
   @abimethod({ onCreate: 'require' })
-  create(): void {}
+  create(registry: uint64): void {
+    this.registry.value = Application(registry)
+  }
 
   // ISSUING (sender is the issuer) --------------------------------------------------------------
 
   /**
-   * Create a badge for `holder` and keep it in this vault. Takes a deposit of exactly `grantCost`.
-   * The asset fields follow ARC-3 (`url`, `metadataHash`); pass a zero hash when unused.
-   * Returns the badge's asset ID.
+   * Put a badge the sender minted into this vault for `holder`. The vault opts in to `asset`; the
+   * transaction right after this call must send it the one unit. Takes a deposit of exactly
+   * `grantCost`.
+   *
+   * The asset must be the sender's own (the sender is its creator), a single unit with no decimals,
+   * and have no freeze or clawback address, so that once it is here only this vault can move it.
+   * Its metadata hash must be a design of the sender's that the DAO approved in the registry.
    */
   @abimethod()
-  grant(
-    payment: gtxn.PaymentTxn,
-    holder: Account,
-    classId: uint64,
-    permanent: boolean,
-    assetName: bytes,
-    unitName: bytes,
-    url: bytes,
-    metadataHash: bytes<32>,
-  ): uint64 {
+  grant(payment: gtxn.PaymentTxn, asset: Asset, holder: Account, classId: uint64, permanent: boolean): void {
     loggedAssert(holder !== Global.zeroAddress, errBadArgument)
+    loggedAssert(
+      asset.creator === Txn.sender &&
+        asset.total === 1 &&
+        asset.decimals === 0 &&
+        asset.freeze === Global.zeroAddress &&
+        asset.clawback === Global.zeroAddress &&
+        !Global.currentApplicationAddress.isOptedIn(asset),
+      errBadAsset,
+    )
+    const approved = abiCall<typeof BadgeRegistry.prototype.isApprovedDesign>({
+      appId: this.registry.value,
+      args: [Txn.sender, asset.metadataHash.toFixed({ length: 32 })],
+      fee: 0,
+    }).returnValue
+    loggedAssert(approved, errNotApproved)
 
     const before = this.appMinBalance()
-    const asset = itxn
-      .assetConfig({
-        total: 1,
-        decimals: 0,
-        defaultFrozen: false,
-        assetName,
-        unitName,
-        url,
-        metadataHash,
-        manager: Global.currentApplicationAddress,
-        reserve: holder,
-        fee: 0,
-      })
-      .submit().createdAsset
+    itxn.assetTransfer({ xferAsset: asset, assetReceiver: Global.currentApplicationAddress, assetAmount: 0, fee: 0 }).submit()
+
+    const next: uint64 = Txn.groupIndex + 1
+    loggedAssert(next < Global.groupSize, errNoTransfer)
+    const transfer = gtxn.AssetTransferTxn(next)
+    loggedAssert(
+      transfer.xferAsset === asset &&
+        transfer.assetAmount === 1 &&
+        transfer.assetReceiver === Global.currentApplicationAddress &&
+        transfer.assetCloseTo === Global.zeroAddress,
+      errNoTransfer,
+    )
 
     const flags: uint64 = permanent ? BadgePermanent : 0
     this.badges({ holder, asset: asset.id }).value = {
@@ -110,10 +139,9 @@ export class BadgeVault extends Contract {
     this.checkPayment(payment, this.appMinBalance() - before)
 
     emit<BadgeGranted>({ asset: asset.id, holder, issuer: Txn.sender, classId, flags: new Uint8(flags) })
-    return asset.id
   }
 
-  /** Revoke a revocable badge the sender issued. The deposit is refunded to the sender. */
+  /** Revoke a revocable badge the sender issued: the NFT and the deposit go back to the sender. */
   @abimethod()
   revoke(holder: Account, asset: uint64): uint64 {
     const key: BadgeKey = { holder, asset }
@@ -135,10 +163,10 @@ export class BadgeVault extends Contract {
 
   // READS ----------------------------------------------------------------------------------------
 
-  /** The deposit `grant` takes: the badge box and the asset. */
+  /** The deposit `grant` takes: the badge box and the vault's opt-in to the asset. */
   @abimethod({ readonly: true })
   grantCost(): uint64 {
-    return BoxFlatMbr + BoxByteMbr * (BadgeKeyBytes + BadgeValueBytes) + Global.assetCreateMinBalance
+    return BoxFlatMbr + BoxByteMbr * (BadgeKeyBytes + BadgeValueBytes) + Global.assetOptInMinBalance
   }
 
   @abimethod({ readonly: true })
@@ -165,10 +193,18 @@ export class BadgeVault extends Contract {
     emit<BadgeChanged>({ asset: key.asset, holder: key.holder, flags: new Uint8(flags) })
   }
 
-  /** Destroy the asset, delete its box and refund the issuer. */
+  /** Send the NFT back to its issuer and close the vault's holding, delete its box and refund the issuer. */
   private remove(key: BadgeKey, info: BadgeInfo): uint64 {
     const before = this.appMinBalance()
-    itxn.assetConfig({ configAsset: Asset(key.asset), fee: 0 }).submit()
+    itxn
+      .assetTransfer({
+        xferAsset: Asset(key.asset),
+        assetReceiver: info.issuer,
+        assetAmount: 1,
+        assetCloseTo: info.issuer,
+        fee: 0,
+      })
+      .submit()
     this.badges(key).delete()
     const refund: uint64 = before - this.appMinBalance()
     this.refund(info.issuer, refund)

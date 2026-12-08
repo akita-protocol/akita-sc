@@ -46,7 +46,15 @@ export type BadgesPluginContractArgs = {
             registry: bigint | number;
             akitaDao: bigint | number;
         };
-        'grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': {
+        'grant(uint64,bool,uint64,address,uint64,bool)void': {
+            wallet: bigint | number;
+            rekeyBack: boolean;
+            asset: bigint | number;
+            holder: string;
+            classId: bigint | number;
+            permanent: boolean;
+        };
+        'mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': {
             wallet: bigint | number;
             rekeyBack: boolean;
             holder: string;
@@ -76,6 +84,17 @@ export type BadgesPluginContractArgs = {
             image: string;
             criteria: string;
         };
+        'proposeDesign(uint64,bool,byte[32],string)void': {
+            wallet: bigint | number;
+            rekeyBack: boolean;
+            hash: Uint8Array;
+            uri: string;
+        };
+        'removeDesign(uint64,bool,byte[32])void': {
+            wallet: bigint | number;
+            rekeyBack: boolean;
+            hash: Uint8Array;
+        };
         'removeIssuer(uint64,bool)void': {
             wallet: bigint | number;
             rekeyBack: boolean;
@@ -85,6 +104,12 @@ export type BadgesPluginContractArgs = {
             rekeyBack: boolean;
             issuer: string;
             listed: boolean;
+        };
+        'setDesignApproved(uint64,bool,byte[32],bool)void': {
+            wallet: bigint | number;
+            rekeyBack: boolean;
+            hash: Uint8Array;
+            approved: boolean;
         };
         'updateAkitaDAO(uint64)void': {
             akitaDao: bigint | number;
@@ -96,12 +121,16 @@ export type BadgesPluginContractArgs = {
      */
     tuple: {
         'create(string,uint64,uint64,uint64)void': [version: string, vault: bigint | number, registry: bigint | number, akitaDao: bigint | number];
-        'grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': [wallet: bigint | number, rekeyBack: boolean, holder: string, classId: bigint | number, permanent: boolean, assetName: Uint8Array, unitName: Uint8Array, url: Uint8Array, metadataHash: Uint8Array];
+        'grant(uint64,bool,uint64,address,uint64,bool)void': [wallet: bigint | number, rekeyBack: boolean, asset: bigint | number, holder: string, classId: bigint | number, permanent: boolean];
+        'mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': [wallet: bigint | number, rekeyBack: boolean, holder: string, classId: bigint | number, permanent: boolean, assetName: Uint8Array, unitName: Uint8Array, url: Uint8Array, metadataHash: Uint8Array];
         'revoke(uint64,bool,address,uint64)void': [wallet: bigint | number, rekeyBack: boolean, holder: string, asset: bigint | number];
         'makePermanent(uint64,bool,address,uint64)void': [wallet: bigint | number, rekeyBack: boolean, holder: string, asset: bigint | number];
         'setIssuer(uint64,bool,string,string,string)void': [wallet: bigint | number, rekeyBack: boolean, name: string, image: string, criteria: string];
+        'proposeDesign(uint64,bool,byte[32],string)void': [wallet: bigint | number, rekeyBack: boolean, hash: Uint8Array, uri: string];
+        'removeDesign(uint64,bool,byte[32])void': [wallet: bigint | number, rekeyBack: boolean, hash: Uint8Array];
         'removeIssuer(uint64,bool)void': [wallet: bigint | number, rekeyBack: boolean];
         'setListed(uint64,bool,address,bool)void': [wallet: bigint | number, rekeyBack: boolean, issuer: string, listed: boolean];
+        'setDesignApproved(uint64,bool,byte[32],bool)void': [wallet: bigint | number, rekeyBack: boolean, hash: Uint8Array, approved: boolean];
         'updateAkitaDAO(uint64)void': [akitaDao: bigint | number];
         'opUp()void': [];
     };
@@ -111,12 +140,16 @@ export type BadgesPluginContractArgs = {
  */
 export type BadgesPluginContractReturns = {
     'create(string,uint64,uint64,uint64)void': void;
-    'grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': bigint;
+    'grant(uint64,bool,uint64,address,uint64,bool)void': void;
+    'mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': bigint;
     'revoke(uint64,bool,address,uint64)void': void;
     'makePermanent(uint64,bool,address,uint64)void': void;
     'setIssuer(uint64,bool,string,string,string)void': void;
+    'proposeDesign(uint64,bool,byte[32],string)void': void;
+    'removeDesign(uint64,bool,byte[32])void': void;
     'removeIssuer(uint64,bool)void': void;
     'setListed(uint64,bool,address,bool)void': void;
+    'setDesignApproved(uint64,bool,byte[32],bool)void': void;
     'updateAkitaDAO(uint64)void': void;
     'opUp()void': void;
 };
@@ -131,10 +164,14 @@ export type BadgesPluginContractTypes = {
         argsObj: BadgesPluginContractArgs['obj']['create(string,uint64,uint64,uint64)void'];
         argsTuple: BadgesPluginContractArgs['tuple']['create(string,uint64,uint64,uint64)void'];
         returns: BadgesPluginContractReturns['create(string,uint64,uint64,uint64)void'];
-    }> & Record<'grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64' | 'grant', {
-        argsObj: BadgesPluginContractArgs['obj']['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'];
-        argsTuple: BadgesPluginContractArgs['tuple']['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'];
-        returns: BadgesPluginContractReturns['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'];
+    }> & Record<'grant(uint64,bool,uint64,address,uint64,bool)void' | 'grant', {
+        argsObj: BadgesPluginContractArgs['obj']['grant(uint64,bool,uint64,address,uint64,bool)void'];
+        argsTuple: BadgesPluginContractArgs['tuple']['grant(uint64,bool,uint64,address,uint64,bool)void'];
+        returns: BadgesPluginContractReturns['grant(uint64,bool,uint64,address,uint64,bool)void'];
+    }> & Record<'mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64' | 'mintAndGrant', {
+        argsObj: BadgesPluginContractArgs['obj']['mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'];
+        argsTuple: BadgesPluginContractArgs['tuple']['mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'];
+        returns: BadgesPluginContractReturns['mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'];
     }> & Record<'revoke(uint64,bool,address,uint64)void' | 'revoke', {
         argsObj: BadgesPluginContractArgs['obj']['revoke(uint64,bool,address,uint64)void'];
         argsTuple: BadgesPluginContractArgs['tuple']['revoke(uint64,bool,address,uint64)void'];
@@ -147,6 +184,14 @@ export type BadgesPluginContractTypes = {
         argsObj: BadgesPluginContractArgs['obj']['setIssuer(uint64,bool,string,string,string)void'];
         argsTuple: BadgesPluginContractArgs['tuple']['setIssuer(uint64,bool,string,string,string)void'];
         returns: BadgesPluginContractReturns['setIssuer(uint64,bool,string,string,string)void'];
+    }> & Record<'proposeDesign(uint64,bool,byte[32],string)void' | 'proposeDesign', {
+        argsObj: BadgesPluginContractArgs['obj']['proposeDesign(uint64,bool,byte[32],string)void'];
+        argsTuple: BadgesPluginContractArgs['tuple']['proposeDesign(uint64,bool,byte[32],string)void'];
+        returns: BadgesPluginContractReturns['proposeDesign(uint64,bool,byte[32],string)void'];
+    }> & Record<'removeDesign(uint64,bool,byte[32])void' | 'removeDesign', {
+        argsObj: BadgesPluginContractArgs['obj']['removeDesign(uint64,bool,byte[32])void'];
+        argsTuple: BadgesPluginContractArgs['tuple']['removeDesign(uint64,bool,byte[32])void'];
+        returns: BadgesPluginContractReturns['removeDesign(uint64,bool,byte[32])void'];
     }> & Record<'removeIssuer(uint64,bool)void' | 'removeIssuer', {
         argsObj: BadgesPluginContractArgs['obj']['removeIssuer(uint64,bool)void'];
         argsTuple: BadgesPluginContractArgs['tuple']['removeIssuer(uint64,bool)void'];
@@ -155,6 +200,10 @@ export type BadgesPluginContractTypes = {
         argsObj: BadgesPluginContractArgs['obj']['setListed(uint64,bool,address,bool)void'];
         argsTuple: BadgesPluginContractArgs['tuple']['setListed(uint64,bool,address,bool)void'];
         returns: BadgesPluginContractReturns['setListed(uint64,bool,address,bool)void'];
+    }> & Record<'setDesignApproved(uint64,bool,byte[32],bool)void' | 'setDesignApproved', {
+        argsObj: BadgesPluginContractArgs['obj']['setDesignApproved(uint64,bool,byte[32],bool)void'];
+        argsTuple: BadgesPluginContractArgs['tuple']['setDesignApproved(uint64,bool,byte[32],bool)void'];
+        returns: BadgesPluginContractReturns['setDesignApproved(uint64,bool,byte[32],bool)void'];
     }> & Record<'updateAkitaDAO(uint64)void' | 'updateAkitaDAO', {
         argsObj: BadgesPluginContractArgs['obj']['updateAkitaDAO(uint64)void'];
         argsTuple: BadgesPluginContractArgs['tuple']['updateAkitaDAO(uint64)void'];
@@ -280,12 +329,25 @@ export declare abstract class BadgesPluginContractParamsFactory {
         };
     };
     /**
-     * Constructs a no op call for the grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64 ABI method
+     * Constructs a no op call for the grant(uint64,bool,uint64,address,uint64,bool)void ABI method
+     *
+     * Grant a badge NFT the spending account already minted (creator), with no freeze or clawback.
      *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
      */
-    static grant(params: CallParams<BadgesPluginContractArgs['obj']['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'] | BadgesPluginContractArgs['tuple']['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    static grant(params: CallParams<BadgesPluginContractArgs['obj']['grant(uint64,bool,uint64,address,uint64,bool)void'] | BadgesPluginContractArgs['tuple']['grant(uint64,bool,uint64,address,uint64,bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64 ABI method
+     *
+    * Mint a 1-of-1 badge NFT from the spending account (its manager, with no freeze or clawback)
+    and grant it. Returns the asset ID.
+  
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static mintAndGrant(params: CallParams<BadgesPluginContractArgs['obj']['mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'] | BadgesPluginContractArgs['tuple']['mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the revoke(uint64,bool,address,uint64)void ABI method
      *
@@ -308,6 +370,22 @@ export declare abstract class BadgesPluginContractParamsFactory {
      */
     static setIssuer(params: CallParams<BadgesPluginContractArgs['obj']['setIssuer(uint64,bool,string,string,string)void'] | BadgesPluginContractArgs['tuple']['setIssuer(uint64,bool,string,string,string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
+     * Constructs a no op call for the proposeDesign(uint64,bool,byte[32],string)void ABI method
+     *
+     * Propose a badge design for the DAO to approve; the vault only takes NFTs of approved designs.
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static proposeDesign(params: CallParams<BadgesPluginContractArgs['obj']['proposeDesign(uint64,bool,byte[32],string)void'] | BadgesPluginContractArgs['tuple']['proposeDesign(uint64,bool,byte[32],string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the removeDesign(uint64,bool,byte[32])void ABI method
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static removeDesign(params: CallParams<BadgesPluginContractArgs['obj']['removeDesign(uint64,bool,byte[32])void'] | BadgesPluginContractArgs['tuple']['removeDesign(uint64,bool,byte[32])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
      * Constructs a no op call for the removeIssuer(uint64,bool)void ABI method
      *
      * @param params Parameters for the call
@@ -321,6 +399,13 @@ export declare abstract class BadgesPluginContractParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static setListed(params: CallParams<BadgesPluginContractArgs['obj']['setListed(uint64,bool,address,bool)void'] | BadgesPluginContractArgs['tuple']['setListed(uint64,bool,address,bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the setDesignApproved(uint64,bool,byte[32],bool)void ABI method
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static setDesignApproved(params: CallParams<BadgesPluginContractArgs['obj']['setDesignApproved(uint64,bool,byte[32],bool)void'] | BadgesPluginContractArgs['tuple']['setDesignApproved(uint64,bool,byte[32],bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the updateAkitaDAO(uint64)void ABI method
      *
@@ -701,12 +786,27 @@ export declare class BadgesPluginContractClient {
          */
         clearState: (params?: Expand<AppClientBareCallParams>) => any;
         /**
-         * Makes a call to the BadgesPluginContract smart contract using the `grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
+         * Makes a call to the BadgesPluginContract smart contract using the `grant(uint64,bool,uint64,address,uint64,bool)void` ABI method.
+         *
+         * Grant a badge NFT the spending account already minted (creator), with no freeze or clawback.
          *
          * @param params The params for the smart contract call
          * @returns The call params
          */
-        grant: (params: CallParams<BadgesPluginContractArgs["obj"]["grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"] | BadgesPluginContractArgs["tuple"]["grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"]> & {
+        grant: (params: CallParams<BadgesPluginContractArgs["obj"]["grant(uint64,bool,uint64,address,uint64,bool)void"] | BadgesPluginContractArgs["tuple"]["grant(uint64,bool,uint64,address,uint64,bool)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
+         *
+        * Mint a 1-of-1 badge NFT from the spending account (its manager, with no freeze or clawback)
+        and grant it. Returns the asset ID.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        mintAndGrant: (params: CallParams<BadgesPluginContractArgs["obj"]["mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"] | BadgesPluginContractArgs["tuple"]["mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
@@ -737,6 +837,26 @@ export declare class BadgesPluginContractClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
+         * Makes a call to the BadgesPluginContract smart contract using the `proposeDesign(uint64,bool,byte[32],string)void` ABI method.
+         *
+         * Propose a badge design for the DAO to approve; the vault only takes NFTs of approved designs.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        proposeDesign: (params: CallParams<BadgesPluginContractArgs["obj"]["proposeDesign(uint64,bool,byte[32],string)void"] | BadgesPluginContractArgs["tuple"]["proposeDesign(uint64,bool,byte[32],string)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `removeDesign(uint64,bool,byte[32])void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        removeDesign: (params: CallParams<BadgesPluginContractArgs["obj"]["removeDesign(uint64,bool,byte[32])void"] | BadgesPluginContractArgs["tuple"]["removeDesign(uint64,bool,byte[32])void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
          * Makes a call to the BadgesPluginContract smart contract using the `removeIssuer(uint64,bool)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -752,6 +872,15 @@ export declare class BadgesPluginContractClient {
          * @returns The call params
          */
         setListed: (params: CallParams<BadgesPluginContractArgs["obj"]["setListed(uint64,bool,address,bool)void"] | BadgesPluginContractArgs["tuple"]["setListed(uint64,bool,address,bool)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `setDesignApproved(uint64,bool,byte[32],bool)void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        setDesignApproved: (params: CallParams<BadgesPluginContractArgs["obj"]["setDesignApproved(uint64,bool,byte[32],bool)void"] | BadgesPluginContractArgs["tuple"]["setDesignApproved(uint64,bool,byte[32],bool)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
@@ -785,12 +914,31 @@ export declare class BadgesPluginContractClient {
          */
         clearState: (params?: Expand<AppClientBareCallParams>) => any;
         /**
-         * Makes a call to the BadgesPluginContract smart contract using the `grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
+         * Makes a call to the BadgesPluginContract smart contract using the `grant(uint64,bool,uint64,address,uint64,bool)void` ABI method.
+         *
+         * Grant a badge NFT the spending account already minted (creator), with no freeze or clawback.
          *
          * @param params The params for the smart contract call
          * @returns The call transaction
          */
-        grant: (params: CallParams<BadgesPluginContractArgs["obj"]["grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"] | BadgesPluginContractArgs["tuple"]["grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"]> & {
+        grant: (params: CallParams<BadgesPluginContractArgs["obj"]["grant(uint64,bool,uint64,address,uint64,bool)void"] | BadgesPluginContractArgs["tuple"]["grant(uint64,bool,uint64,address,uint64,bool)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
+         *
+        * Mint a 1-of-1 badge NFT from the spending account (its manager, with no freeze or clawback)
+        and grant it. Returns the asset ID.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        mintAndGrant: (params: CallParams<BadgesPluginContractArgs["obj"]["mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"] | BadgesPluginContractArgs["tuple"]["mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -837,6 +985,34 @@ export declare class BadgesPluginContractClient {
             signers: Map<number, TransactionSigner>;
         }>;
         /**
+         * Makes a call to the BadgesPluginContract smart contract using the `proposeDesign(uint64,bool,byte[32],string)void` ABI method.
+         *
+         * Propose a badge design for the DAO to approve; the vault only takes NFTs of approved designs.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        proposeDesign: (params: CallParams<BadgesPluginContractArgs["obj"]["proposeDesign(uint64,bool,byte[32],string)void"] | BadgesPluginContractArgs["tuple"]["proposeDesign(uint64,bool,byte[32],string)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `removeDesign(uint64,bool,byte[32])void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        removeDesign: (params: CallParams<BadgesPluginContractArgs["obj"]["removeDesign(uint64,bool,byte[32])void"] | BadgesPluginContractArgs["tuple"]["removeDesign(uint64,bool,byte[32])void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
          * Makes a call to the BadgesPluginContract smart contract using the `removeIssuer(uint64,bool)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -856,6 +1032,19 @@ export declare class BadgesPluginContractClient {
          * @returns The call transaction
          */
         setListed: (params: CallParams<BadgesPluginContractArgs["obj"]["setListed(uint64,bool,address,bool)void"] | BadgesPluginContractArgs["tuple"]["setListed(uint64,bool,address,bool)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `setDesignApproved(uint64,bool,byte[32],bool)void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        setDesignApproved: (params: CallParams<BadgesPluginContractArgs["obj"]["setDesignApproved(uint64,bool,byte[32],bool)void"] | BadgesPluginContractArgs["tuple"]["setDesignApproved(uint64,bool,byte[32],bool)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -901,15 +1090,39 @@ export declare class BadgesPluginContractClient {
          */
         clearState: (params?: Expand<AppClientBareCallParams & SendParams>) => any;
         /**
-         * Makes a call to the BadgesPluginContract smart contract using the `grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
+         * Makes a call to the BadgesPluginContract smart contract using the `grant(uint64,bool,uint64,address,uint64,bool)void` ABI method.
+         *
+         * Grant a badge NFT the spending account already minted (creator), with no freeze or clawback.
          *
          * @param params The params for the smart contract call
          * @returns The call result
          */
-        grant: (params: CallParams<BadgesPluginContractArgs["obj"]["grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"] | BadgesPluginContractArgs["tuple"]["grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"]> & SendParams & {
+        grant: (params: CallParams<BadgesPluginContractArgs["obj"]["grant(uint64,bool,uint64,address,uint64,bool)void"] | BadgesPluginContractArgs["tuple"]["grant(uint64,bool,uint64,address,uint64,bool)void"]> & SendParams & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
-            return: (undefined | BadgesPluginContractReturns["grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"]);
+            return: (undefined | BadgesPluginContractReturns["grant(uint64,bool,uint64,address,uint64,bool)void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
+         *
+        * Mint a 1-of-1 badge NFT from the spending account (its manager, with no freeze or clawback)
+        and grant it. Returns the asset ID.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        mintAndGrant: (params: CallParams<BadgesPluginContractArgs["obj"]["mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"] | BadgesPluginContractArgs["tuple"]["mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | BadgesPluginContractReturns["mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -973,6 +1186,44 @@ export declare class BadgesPluginContractClient {
             transaction: Transaction;
         }>;
         /**
+         * Makes a call to the BadgesPluginContract smart contract using the `proposeDesign(uint64,bool,byte[32],string)void` ABI method.
+         *
+         * Propose a badge design for the DAO to approve; the vault only takes NFTs of approved designs.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        proposeDesign: (params: CallParams<BadgesPluginContractArgs["obj"]["proposeDesign(uint64,bool,byte[32],string)void"] | BadgesPluginContractArgs["tuple"]["proposeDesign(uint64,bool,byte[32],string)void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | BadgesPluginContractReturns["proposeDesign(uint64,bool,byte[32],string)void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `removeDesign(uint64,bool,byte[32])void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        removeDesign: (params: CallParams<BadgesPluginContractArgs["obj"]["removeDesign(uint64,bool,byte[32])void"] | BadgesPluginContractArgs["tuple"]["removeDesign(uint64,bool,byte[32])void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | BadgesPluginContractReturns["removeDesign(uint64,bool,byte[32])void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
          * Makes a call to the BadgesPluginContract smart contract using the `removeIssuer(uint64,bool)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -1000,6 +1251,24 @@ export declare class BadgesPluginContractClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             return: (undefined | BadgesPluginContractReturns["setListed(uint64,bool,address,bool)void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the BadgesPluginContract smart contract using the `setDesignApproved(uint64,bool,byte[32],bool)void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        setDesignApproved: (params: CallParams<BadgesPluginContractArgs["obj"]["setDesignApproved(uint64,bool,byte[32],bool)void"] | BadgesPluginContractArgs["tuple"]["setDesignApproved(uint64,bool,byte[32],bool)void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | BadgesPluginContractReturns["setDesignApproved(uint64,bool,byte[32],bool)void"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -1086,13 +1355,27 @@ export declare class BadgesPluginContractClient {
 }
 export type BadgesPluginContractComposer<TReturns extends [...any[]] = []> = {
     /**
-     * Calls the grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64 ABI method.
+     * Calls the grant(uint64,bool,uint64,address,uint64,bool)void ABI method.
+     *
+     * Grant a badge NFT the spending account already minted (creator), with no freeze or clawback.
      *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    grant(params?: CallParams<BadgesPluginContractArgs['obj']['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'] | BadgesPluginContractArgs['tuple']['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'] | undefined]>;
+    grant(params?: CallParams<BadgesPluginContractArgs['obj']['grant(uint64,bool,uint64,address,uint64,bool)void'] | BadgesPluginContractArgs['tuple']['grant(uint64,bool,uint64,address,uint64,bool)void']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['grant(uint64,bool,uint64,address,uint64,bool)void'] | undefined]>;
+    /**
+     * Calls the mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64 ABI method.
+     *
+    * Mint a 1-of-1 badge NFT from the spending account (its manager, with no freeze or clawback)
+    and grant it. Returns the asset ID.
+  
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    mintAndGrant(params?: CallParams<BadgesPluginContractArgs['obj']['mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'] | BadgesPluginContractArgs['tuple']['mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'] | undefined]>;
     /**
      * Calls the revoke(uint64,bool,address,uint64)void ABI method.
      *
@@ -1118,6 +1401,24 @@ export type BadgesPluginContractComposer<TReturns extends [...any[]] = []> = {
      */
     setIssuer(params?: CallParams<BadgesPluginContractArgs['obj']['setIssuer(uint64,bool,string,string,string)void'] | BadgesPluginContractArgs['tuple']['setIssuer(uint64,bool,string,string,string)void']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['setIssuer(uint64,bool,string,string,string)void'] | undefined]>;
     /**
+     * Calls the proposeDesign(uint64,bool,byte[32],string)void ABI method.
+     *
+     * Propose a badge design for the DAO to approve; the vault only takes NFTs of approved designs.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    proposeDesign(params?: CallParams<BadgesPluginContractArgs['obj']['proposeDesign(uint64,bool,byte[32],string)void'] | BadgesPluginContractArgs['tuple']['proposeDesign(uint64,bool,byte[32],string)void']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['proposeDesign(uint64,bool,byte[32],string)void'] | undefined]>;
+    /**
+     * Calls the removeDesign(uint64,bool,byte[32])void ABI method.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    removeDesign(params?: CallParams<BadgesPluginContractArgs['obj']['removeDesign(uint64,bool,byte[32])void'] | BadgesPluginContractArgs['tuple']['removeDesign(uint64,bool,byte[32])void']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['removeDesign(uint64,bool,byte[32])void'] | undefined]>;
+    /**
      * Calls the removeIssuer(uint64,bool)void ABI method.
      *
      * @param args The arguments for the contract call
@@ -1133,6 +1434,14 @@ export type BadgesPluginContractComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     setListed(params?: CallParams<BadgesPluginContractArgs['obj']['setListed(uint64,bool,address,bool)void'] | BadgesPluginContractArgs['tuple']['setListed(uint64,bool,address,bool)void']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['setListed(uint64,bool,address,bool)void'] | undefined]>;
+    /**
+     * Calls the setDesignApproved(uint64,bool,byte[32],bool)void ABI method.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    setDesignApproved(params?: CallParams<BadgesPluginContractArgs['obj']['setDesignApproved(uint64,bool,byte[32],bool)void'] | BadgesPluginContractArgs['tuple']['setDesignApproved(uint64,bool,byte[32],bool)void']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['setDesignApproved(uint64,bool,byte[32],bool)void'] | undefined]>;
     /**
      * Calls the updateAkitaDAO(uint64)void ABI method.
      *
