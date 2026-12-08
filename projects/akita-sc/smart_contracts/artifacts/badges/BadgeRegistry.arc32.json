@@ -118,7 +118,7 @@
     },
     "contract": {
         "name": "BadgeRegistry",
-        "desc": "Badge registry: the public profiles of badge issuers, and which ones the Akita DAO lists.\n\nAn issuer registers itself: the sender is the issuer, so an issuer app registers through an\ninner app call and its app ID is recorded when the caller app is also the sender. The profile is display data only.\nThe BadgeVault never reads it; a holder's consent is what lets an issuer grant.\n\nListing is the DAO's mark that it has reviewed an issuer's criteria. Any change to a profile\nclears it, so a listed issuer cannot swap its name or criteria after review.\n\nDeposits are measured from this app's minimum balance. The issuer pays any growth with a\npayment argument of exactly that amount (zero otherwise) and is refunded any shrink.",
+        "desc": "Badge registry: the public profiles of badge issuers, and which ones the Akita DAO lists.\n\nAn issuer registers itself: the sender is the issuer, so an issuer app registers through an\ninner app call and its app ID is recorded when the caller app is also the sender. The profile is display data only.\nThe BadgeVault never reads it: any account can grant badges, registered or not.\n\nListing is the DAO's mark that it has reviewed an issuer's criteria. Any change to a profile\nclears it, so a listed issuer cannot swap its name or criteria after review.\n\nDeposits are measured from this app's minimum balance. The issuer pays any growth with a\npayment argument of exactly that amount (zero otherwise) and is refunded any shrink.",
         "methods": [
             {
                 "name": "create",

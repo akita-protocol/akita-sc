@@ -6,7 +6,7 @@ import {
   WalletSDK,
   prepareGroup,
   sendPrepared
-} from "./chunk-KYG6JUFB.mjs";
+} from "./chunk-XJ5F6ALR.mjs";
 import {
   AllowancesToTuple,
   assertEscrowCanBeDeleted
@@ -2459,4 +2459,4 @@ export {
   translateDaoError,
   AkitaDaoSDK
 };
-//# sourceMappingURL=chunk-MAIW5COB.mjs.map
+//# sourceMappingURL=chunk-IWH6NLJO.mjs.map

@@ -7,8 +7,6 @@ import { getTxns } from "../utils";
 type ContractArgs = BadgesPluginContractArgs["obj"];
 type Wrap<T> = Omit<T, 'wallet' | 'rekeyBack'> & MaybeSigner & { rekeyBack?: boolean };
 
-type SetConsentArgs = Wrap<ContractArgs['setConsent(uint64,bool,address,uint64)void']>;
-type WithdrawConsentArgs = Wrap<ContractArgs['withdrawConsent(uint64,bool,address)void']>;
 type DiscardArgs = Wrap<ContractArgs['discard(uint64,bool,uint64)void']>;
 type SetHiddenArgs = Wrap<ContractArgs['setHidden(uint64,bool,uint64,bool)void']>;
 type GrantArgs = Wrap<ContractArgs['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64']>;
@@ -19,8 +17,6 @@ type RemoveIssuerArgs = Wrap<ContractArgs['removeIssuer(uint64,bool)void']>;
 type SetListedArgs = Wrap<ContractArgs['setListed(uint64,bool,address,bool)void']>;
 
 type Method =
-  | 'setConsent'
-  | 'withdrawConsent'
   | 'discard'
   | 'setHidden'
   | 'grant'
@@ -60,8 +56,6 @@ export class BadgesPluginSDK extends BaseSDK<BadgesPluginContractClient> {
     });
   }
 
-  setConsent(args?: SetConsentArgs): PluginSDKReturn { return this.plugin('setConsent', args); }
-  withdrawConsent(args?: WithdrawConsentArgs): PluginSDKReturn { return this.plugin('withdrawConsent', args); }
   discard(args?: DiscardArgs): PluginSDKReturn { return this.plugin('discard', args); }
   setHidden(args?: SetHiddenArgs): PluginSDKReturn { return this.plugin('setHidden', args); }
   grant(args?: GrantArgs): PluginSDKReturn { return this.plugin('grant', args); }

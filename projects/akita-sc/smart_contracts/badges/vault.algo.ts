@@ -23,38 +23,31 @@ import {
   BadgePermanent,
   BadgeValueBytes,
   BadgeVaultBoxPrefixBadges,
-  BadgeVaultBoxPrefixConsents,
   BoxByteMbr,
   BoxFlatMbr,
-  ConsentAll,
-  ConsentKeyBytes,
-  ConsentPermanent,
-  ConsentRevocable,
-  ConsentValueBytes,
 } from './constants'
-import { errBadArgument, errBadPayment, errNoBadge, errNoConsent, errNotIssuer, errPermanent } from './errors'
-import { BadgeChanged, BadgeGranted, BadgeInfo, BadgeKey, BadgeRemoved, BadgeView, ConsentChanged, ConsentKey } from './types'
+import { errBadArgument, errBadPayment, errNoBadge, errNotIssuer, errPermanent } from './errors'
+import { BadgeChanged, BadgeGranted, BadgeInfo, BadgeKey, BadgeRemoved, BadgeView } from './types'
 
 const RemovedByIssuer: uint64 = 1
 const RemovedByHolder: uint64 = 2
 
 /**
- * Badge vault: an escrow that holds badge NFTs for holders who opt in, issuer by issuer.
+ * Badge vault: an escrow that holds badge NFTs for their holders.
  *
  * A badge is a 1-of-1 ASA that this app creates and keeps. Its creator and manager are this app,
  * its reserve is the holder (so the asset alone names who it belongs to), and it has no freeze or
  * clawback address. No method sends a badge out of this app, so no badge can ever be transferred;
  * a badge leaves only by being destroyed.
  *
- * Two modes, chosen per badge by the issuer and allowed per issuer by the holder:
+ * Two modes, chosen per badge by the issuer:
  *  - Revocable ("semi soul-bound"): the issuer can revoke it and the holder can discard it.
  *  - Permanent (soul-bound): nobody can remove it, the holder included. The holder can hide it.
- * An issuer can turn a revocable badge permanent (never the reverse) while the holder's consent
- * allows permanent badges.
+ * An issuer can turn a revocable badge permanent, never the reverse.
  *
- * Consent: a holder sets, per issuer, which modes that issuer may grant (`setConsent`). Withdrawing
- * consent stops new grants and upgrades; badges already granted keep their mode, so a revocable one
- * can still be revoked by its issuer or discarded by its holder.
+ * Open issuing: any account or app can grant any account a badge in either mode, with no opt-in.
+ * The holder cannot remove a permanent badge, so the hidden flag is how a holder keeps an unwanted
+ * one off their profile. Clients can also filter by issuer, such as the registry's listed issuers.
  *
  * This app can never be updated or deleted: no method accepts UpdateApplication or
  * DeleteApplication, and it reads no other app. A permanent badge is only permanent because of
@@ -62,47 +55,17 @@ const RemovedByHolder: uint64 = 2
  *
  * Deposits: every box and badge MBR is measured from this app's own minimum balance and paid by a
  * payment argument of exactly that amount (zero when nothing grows). The deposit owner is a role:
- * the holder for a consent box, the issuer for a badge (box and asset). Refunds go to the owner, or
+ * the issuer of a badge, for its box and asset. Refunds go to the issuer, or
  * to the sender when the owner's account is closed and the refund is below the minimum balance.
  */
 @contract({ avmVersion: 13 })
 export class BadgeVault extends Contract {
-  consents = BoxMap<ConsentKey, Uint8>({ keyPrefix: BadgeVaultBoxPrefixConsents })
   badges = BoxMap<BadgeKey, BadgeInfo>({ keyPrefix: BadgeVaultBoxPrefixBadges })
 
   // LIFECYCLE ------------------------------------------------------------------------------------
 
   @abimethod({ onCreate: 'require' })
   create(): void {}
-
-  // CONSENT (sender is the holder) --------------------------------------------------------------
-
-  /**
-   * Allow `issuer` to grant the sender badges in `modes` (ConsentRevocable, ConsentPermanent or
-   * both). Creating the consent takes a deposit of `consentCost`; changing it takes a zero payment.
-   */
-  @abimethod()
-  setConsent(payment: gtxn.PaymentTxn, issuer: Account, modes: uint64): void {
-    loggedAssert(issuer !== Global.zeroAddress && modes !== 0 && modes <= ConsentAll, errBadArgument)
-    const key: ConsentKey = { holder: Txn.sender, issuer }
-    const before = this.appMinBalance()
-    this.consents(key).value = new Uint8(modes)
-    this.checkPayment(payment, this.appMinBalance() - before)
-    emit<ConsentChanged>({ holder: Txn.sender, issuer, modes: new Uint8(modes) })
-  }
-
-  /** Withdraw the sender's consent for `issuer` and refund its deposit. Existing badges stay. */
-  @abimethod()
-  withdrawConsent(issuer: Account): uint64 {
-    const key: ConsentKey = { holder: Txn.sender, issuer }
-    loggedAssert(this.consents(key).exists, errNoConsent)
-    const before = this.appMinBalance()
-    this.consents(key).delete()
-    const refund: uint64 = before - this.appMinBalance()
-    this.refund(Txn.sender, refund)
-    emit<ConsentChanged>({ holder: Txn.sender, issuer, modes: new Uint8(0) })
-    return refund
-  }
 
   // ISSUING (sender is the issuer) --------------------------------------------------------------
 
@@ -123,7 +86,6 @@ export class BadgeVault extends Contract {
     metadataHash: bytes<32>,
   ): uint64 {
     loggedAssert(holder !== Global.zeroAddress, errBadArgument)
-    loggedAssert(this.allows(holder, Txn.sender, permanent ? ConsentPermanent : ConsentRevocable), errNoConsent)
 
     const before = this.appMinBalance()
     const asset = itxn
@@ -165,14 +127,13 @@ export class BadgeVault extends Contract {
     return this.remove(key, info, RemovedByIssuer)
   }
 
-  /** Turn a revocable badge the sender issued into a permanent one. Needs the holder's permanent consent. */
+  /** Turn a revocable badge the sender issued into a permanent one. */
   @abimethod()
   makePermanent(holder: Account, asset: uint64): void {
     const key: BadgeKey = { holder, asset }
     const info = this.badge(key)
     loggedAssert(info.issuer === Txn.sender, errNotIssuer)
     loggedAssert((info.flags.asUint64() & BadgePermanent) === 0, errPermanent)
-    loggedAssert(this.allows(holder, Txn.sender, ConsentPermanent), errNoConsent)
     this.setFlags(key, info, info.flags.asUint64() | BadgePermanent)
   }
 
@@ -205,20 +166,6 @@ export class BadgeVault extends Contract {
     return BoxFlatMbr + BoxByteMbr * (BadgeKeyBytes + BadgeValueBytes) + Global.assetCreateMinBalance
   }
 
-  /** The deposit `setConsent` takes from `holder` for `issuer`: zero when the consent exists. */
-  @abimethod({ readonly: true })
-  consentCost(holder: Account, issuer: Account): uint64 {
-    if (this.consents({ holder, issuer }).exists) return 0
-    return BoxFlatMbr + BoxByteMbr * (ConsentKeyBytes + ConsentValueBytes)
-  }
-
-  /** The modes `holder` allows `issuer`; 0 when there is no consent. */
-  @abimethod({ readonly: true })
-  getConsent(holder: Account, issuer: Account): uint64 {
-    const key: ConsentKey = { holder, issuer }
-    return this.consents(key).exists ? this.consents(key).value.asUint64() : 0
-  }
-
   @abimethod({ readonly: true })
   getBadge(holder: Account, asset: uint64): BadgeView {
     const key: BadgeKey = { holder, asset }
@@ -230,12 +177,6 @@ export class BadgeVault extends Contract {
   }
 
   // PRIVATE --------------------------------------------------------------------------------------
-
-  private allows(holder: Account, issuer: Account, mode: uint64): boolean {
-    const key: ConsentKey = { holder, issuer }
-    if (!this.consents(key).exists) return false
-    return (this.consents(key).value.asUint64() & mode) !== 0
-  }
 
   private badge(key: BadgeKey): BadgeInfo {
     loggedAssert(this.badges(key).exists, errNoBadge)

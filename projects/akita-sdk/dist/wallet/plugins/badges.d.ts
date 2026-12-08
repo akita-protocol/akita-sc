@@ -5,8 +5,6 @@ type ContractArgs = BadgesPluginContractArgs["obj"];
 type Wrap<T> = Omit<T, 'wallet' | 'rekeyBack'> & MaybeSigner & {
     rekeyBack?: boolean;
 };
-type SetConsentArgs = Wrap<ContractArgs['setConsent(uint64,bool,address,uint64)void']>;
-type WithdrawConsentArgs = Wrap<ContractArgs['withdrawConsent(uint64,bool,address)void']>;
 type DiscardArgs = Wrap<ContractArgs['discard(uint64,bool,uint64)void']>;
 type SetHiddenArgs = Wrap<ContractArgs['setHidden(uint64,bool,uint64,bool)void']>;
 type GrantArgs = Wrap<ContractArgs['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64']>;
@@ -23,8 +21,6 @@ type SetListedArgs = Wrap<ContractArgs['setListed(uint64,bool,address,bool)void'
 export declare class BadgesPluginSDK extends BaseSDK<BadgesPluginContractClient> {
     constructor(params: NewContractSDKParams);
     private plugin;
-    setConsent(args?: SetConsentArgs): PluginSDKReturn;
-    withdrawConsent(args?: WithdrawConsentArgs): PluginSDKReturn;
     discard(args?: DiscardArgs): PluginSDKReturn;
     setHidden(args?: SetHiddenArgs): PluginSDKReturn;
     grant(args?: GrantArgs): PluginSDKReturn;

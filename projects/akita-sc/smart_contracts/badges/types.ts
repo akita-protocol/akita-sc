@@ -3,12 +3,6 @@ import { Uint8 } from '@algorandfoundation/algorand-typescript/arc4'
 
 // VAULT ------------------------------------------------------------------------------------------
 
-/** Consent box key: `holder || issuer` (64 bytes, no prefix). The value is the modes bitmask (`Uint8`). */
-export type ConsentKey = {
-  holder: Account
-  issuer: Account
-}
-
 /** Badge box key: `'b' || holder || asset`, so a holder's badges share a prefix. */
 export type BadgeKey = {
   holder: Account
@@ -53,13 +47,6 @@ export type IssuerInfo = {
 }
 
 // ARC-28 EVENTS ----------------------------------------------------------------------------------
-
-export type ConsentChanged = {
-  holder: Account
-  issuer: Account
-  /** 0 when withdrawn. */
-  modes: Uint8
-}
 
 export type BadgeGranted = {
   asset: uint64

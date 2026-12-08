@@ -8,16 +8,13 @@ import {
   BadgeRegistrySDK,
   BadgeVaultSDK,
   badgeBoxName,
-  ConsentAll,
-  ConsentPermanent,
-  ConsentRevocable,
 } from '../../../akita-sdk/src/badges'
 import { BadgeRegistryFactory } from '../artifacts/badges/BadgeRegistryClient'
 import { BadgeVaultClient, BadgeVaultFactory } from '../artifacts/badges/BadgeVaultClient'
 import { MockBadgeDaoClient, MockBadgeDaoFactory } from '../artifacts/mocks/badges/MockBadgeDaoClient'
 import { MockBadgeIssuerClient, MockBadgeIssuerFactory } from '../artifacts/mocks/badges/MockBadgeIssuerClient'
 import { errNotAkitaDao } from '../errors'
-import { errBadArgument, errBadPayment, errNoBadge, errNoConsent, errNoIssuer, errNotIssuer, errPermanent, errTooLarge } from './errors'
+import { errBadArgument, errBadPayment, errNoBadge, errNoIssuer, errNotIssuer, errPermanent, errTooLarge } from './errors'
 
 algokit.Config.configure({ populateAppCallResources: true })
 
@@ -26,7 +23,6 @@ const enc = (s: string) => new TextEncoder().encode(s)
 const ZERO = algosdk.encodeAddress(new Uint8Array(32))
 const SEND = { populateAppCallResources: true, coverAppCallInnerTransactionFees: true, maxFee: microAlgo(20_000) } as const
 const mbr = (name: number, value: number) => 2500n + 400n * BigInt(name + value)
-const CONSENT_MBR = mbr(64, 1)
 const BADGE_MBR = mbr(41, 57)
 const ASSET_MBR = 100_000n
 
@@ -105,37 +101,17 @@ describe('Badge vault and registry', () => {
 
     test('quotes its deposits', async () => {
       expect(await vault.grantCost()).toBe(BADGE_MBR + ASSET_MBR)
-      expect(await vault.consentCost(stranger.addr.toString(), issuer.addr.toString())).toBe(CONSENT_MBR)
     })
 
-    test('an issuer cannot grant without the holder\'s consent', async () => {
+    test('any account can grant any account a badge, with no opt-in', async () => {
       const holder = await newAccount()
-      await expect(vaultFor(issuer).grant(grantArgs(holder))).rejects.toThrow(errNoConsent)
-    })
-
-    test('consent takes exactly its deposit, rejects bad modes and changes for free', async () => {
-      const holder = await newAccount()
-      const client = rawVault(holder)
-      const args = (payment: Promise<algosdk.Transaction>, modes: bigint) => ({ args: { payment, issuer: issuer.addr.toString(), modes }, ...SEND })
-      await expect(client.send.setConsent(args(pay(holder, CONSENT_MBR - 1n), 1n))).rejects.toThrow(errBadPayment)
-      await expect(client.send.setConsent(args(pay(holder, CONSENT_MBR), 0n))).rejects.toThrow(errBadArgument)
-      await expect(client.send.setConsent(args(pay(holder, CONSENT_MBR), 4n))).rejects.toThrow(errBadArgument)
-
-      const before = await minBalance(vaultAddress)
-      await client.send.setConsent(args(pay(holder, CONSENT_MBR), 1n))
-      expect((await minBalance(vaultAddress)) - before).toBe(CONSENT_MBR)
-      expect(await vault.getConsent(holder.addr.toString(), issuer.addr.toString())).toBe(ConsentRevocable)
-
-      // changing an existing consent takes a zero payment
-      await expect(client.send.setConsent(args(pay(holder, CONSENT_MBR), 3n))).rejects.toThrow(errBadPayment)
-      await client.send.setConsent(args(pay(holder, 0n), 3n))
-      expect(await vault.getConsent(holder.addr.toString(), issuer.addr.toString())).toBe(ConsentAll)
-      expect(await vault.consentCost(holder.addr.toString(), issuer.addr.toString())).toBe(0n)
+      const asset = await vaultFor(stranger).grant(grantArgs(holder))
+      expect((await vault.getBadge(holder.addr.toString(), asset))?.issuer).toBe(stranger.addr.toString())
+      await expect(vaultFor(stranger).grant(grantArgs(ZERO))).rejects.toThrow(errBadArgument)
     })
 
     test('a revocable grant: a 1-of-1 asset kept by the vault, with no freeze or clawback', async () => {
       const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentRevocable })
 
       const client = rawVault(issuer)
       const wrongPay = client.send.grant({
@@ -173,19 +149,16 @@ describe('Badge vault and registry', () => {
       expect(await algorand.app.getBoxValue(vaultApp, badgeBoxName(holder.addr.toString(), asset))).toHaveLength(57)
     })
 
-    test('a permanent grant needs permanent consent', async () => {
+    test('the issuer picks the mode for each badge', async () => {
       const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentRevocable })
-      await expect(vaultFor(issuer).grant(grantArgs(holder, true))).rejects.toThrow(errNoConsent)
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentPermanent })
-      await expect(vaultFor(issuer).grant(grantArgs(holder, false))).rejects.toThrow(errNoConsent)
-      const asset = await vaultFor(issuer).grant(grantArgs(holder, true))
-      expect((await vault.getBadge(holder.addr.toString(), asset))?.permanent).toBe(true)
+      const revocable = await vaultFor(issuer).grant(grantArgs(holder, false))
+      const permanent = await vaultFor(issuer).grant(grantArgs(holder, true))
+      expect((await vault.getBadge(holder.addr.toString(), revocable))?.permanent).toBe(false)
+      expect((await vault.getBadge(holder.addr.toString(), permanent))?.permanent).toBe(true)
     })
 
     test('only its issuer revokes a revocable badge; the asset is destroyed and the issuer refunded', async () => {
       const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentRevocable })
       const asset = await vaultFor(issuer).grant(grantArgs(holder))
       const before = await minBalance(vaultAddress)
 
@@ -205,7 +178,6 @@ describe('Badge vault and registry', () => {
 
     test('a holder discards a revocable badge; the issuer gets the deposit', async () => {
       const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentRevocable })
       const asset = await vaultFor(issuer).grant(grantArgs(holder))
       await expect(vaultFor(stranger).discard({ asset })).rejects.toThrow(errNoBadge)
 
@@ -217,7 +189,6 @@ describe('Badge vault and registry', () => {
 
     test('a permanent badge cannot be revoked or discarded, only hidden', async () => {
       const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentAll })
       const asset = await vaultFor(issuer).grant(grantArgs(holder, true))
 
       await expect(vaultFor(issuer).revoke({ holder: holder.addr.toString(), asset })).rejects.toThrow(errPermanent)
@@ -229,46 +200,20 @@ describe('Badge vault and registry', () => {
       expect(await vault.getBadge(holder.addr.toString(), asset)).toMatchObject({ permanent: true, hidden: false })
       // only the holder hides its badges
       await expect(vaultFor(issuer).setHidden({ asset, hidden: true })).rejects.toThrow(errNoBadge)
-
-      // withdrawing consent leaves it in place
-      await vaultFor(holder).withdrawConsent({ issuer: issuer.addr.toString() })
-      expect((await vault.getBadge(holder.addr.toString(), asset))?.permanent).toBe(true)
-      await expect(vaultFor(issuer).revoke({ holder: holder.addr.toString(), asset })).rejects.toThrow(errPermanent)
       expect((await algorand.asset.getAccountInformation(vaultAddress, asset)).balance).toBe(1n)
     })
 
-    test('makePermanent is one-way and needs permanent consent', async () => {
+    test('makePermanent is one-way and only for the issuer', async () => {
       const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentRevocable })
       const asset = await vaultFor(issuer).grant(grantArgs(holder))
       const target = { holder: holder.addr.toString(), asset }
 
-      await expect(vaultFor(issuer).makePermanent(target)).rejects.toThrow(errNoConsent)
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentAll })
       await expect(vaultFor(stranger).makePermanent(target)).rejects.toThrow(errNotIssuer)
       await vaultFor(issuer).makePermanent(target)
       expect((await vault.getBadge(target.holder, asset))?.permanent).toBe(true)
       await expect(vaultFor(issuer).makePermanent(target)).rejects.toThrow(errPermanent)
       await expect(vaultFor(issuer).revoke(target)).rejects.toThrow(errPermanent)
       await expect(vaultFor(holder).discard({ asset })).rejects.toThrow(errPermanent)
-    })
-
-    test('withdrawing consent refunds the holder and stops new grants; revocable badges stay revocable', async () => {
-      const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentRevocable })
-      const asset = await vaultFor(issuer).grant(grantArgs(holder))
-
-      await expect(vaultFor(stranger).withdrawConsent({ issuer: issuer.addr.toString() })).rejects.toThrow(errNoConsent)
-      expect(await vaultFor(holder).withdrawConsent({ issuer: issuer.addr.toString() })).toBe(CONSENT_MBR)
-      expect(await vault.getConsent(holder.addr.toString(), issuer.addr.toString())).toBe(0)
-      await expect(vaultFor(issuer).grant(grantArgs(holder))).rejects.toThrow(errNoConsent)
-      expect(await vaultFor(issuer).revoke({ holder: holder.addr.toString(), asset })).toBe(BADGE_MBR + ASSET_MBR)
-    })
-
-    test('consent is per issuer', async () => {
-      const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuer.addr.toString(), modes: ConsentAll })
-      await expect(vaultFor(stranger).grant(grantArgs(holder))).rejects.toThrow(errNoConsent)
     })
 
     test('an issuer app grants and revokes through inner calls', async () => {
@@ -280,7 +225,6 @@ describe('Badge vault and registry', () => {
       await app.appClient.fundAppAccount({ amount: microAlgo(1_000_000) })
       const issuerApp: MockBadgeIssuerClient = app
       const holder = await newAccount()
-      await vaultFor(holder).setConsent({ issuer: issuerApp.appAddress.toString(), modes: ConsentRevocable })
 
       const { return: asset } = await issuerApp.send.issue({
         args: { vault: vaultApp, holder: holder.addr.toString(), classId: 1n, permanent: false },
@@ -291,9 +235,11 @@ describe('Badge vault and registry', () => {
         classId: 1n,
         permanent: false,
       })
-      await expect(
-        issuerApp.send.issue({ args: { vault: vaultApp, holder: holder.addr.toString(), classId: 1n, permanent: true }, ...SEND }),
-      ).rejects.toThrow(errNoConsent)
+      const { return: permanent } = await issuerApp.send.issue({
+        args: { vault: vaultApp, holder: holder.addr.toString(), classId: 2n, permanent: true },
+        ...SEND,
+      })
+      expect((await vault.getBadge(holder.addr.toString(), permanent!))?.permanent).toBe(true)
 
       const { return: refund } = await issuerApp.send.revoke({
         args: { vault: vaultApp, holder: holder.addr.toString(), asset: asset! },

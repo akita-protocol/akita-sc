@@ -8,7 +8,6 @@ import { makeErrorTranslator } from '../errors';
 export const BADGES_ERROR_MESSAGES: Record<string, string> = {
   errBgBa: 'Invalid argument',
   errBgBp: 'Deposit payment missing, wrong receiver or wrong amount',
-  errBgNc: 'The holder has not consented to this issuer for this badge mode',
   errBgNb: 'No such badge for this holder',
   errBgNi: 'Sender is not the issuer of this badge',
   errBgPm: 'The badge is permanent and cannot be removed or changed this way',

@@ -29,7 +29,7 @@ const IssuerKeyBytes: uint64 = 33
  *
  * An issuer registers itself: the sender is the issuer, so an issuer app registers through an
  * inner app call and its app ID is recorded when the caller app is also the sender. The profile is display data only.
- * The BadgeVault never reads it; a holder's consent is what lets an issuer grant.
+ * The BadgeVault never reads it: any account can grant badges, registered or not.
  *
  * Listing is the DAO's mark that it has reviewed an issuer's criteria. Any change to a profile
  * clears it, so a listed issuer cannot swap its name or criteria after review.

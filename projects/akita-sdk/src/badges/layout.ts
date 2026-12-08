@@ -5,11 +5,6 @@ import algosdk from 'algosdk';
  * `akita-sc/smart_contracts/badges/constants.ts`.
  */
 
-/** Consent modes, a bitmask a holder sets per issuer. */
-export const ConsentRevocable = 1;
-export const ConsentPermanent = 2;
-export const ConsentAll = 3;
-
 /** Badge flags. */
 export const BadgePermanent = 1;
 export const BadgeHidden = 2;
@@ -33,8 +28,6 @@ const concat = (...parts: Uint8Array[]) => {
 };
 const pk = (address: string) => algosdk.decodeAddress(address).publicKey;
 
-/** `holder || issuer`: 64 bytes, no prefix, since a box name is at most 64 bytes. */
-export const consentBoxName = (holder: string, issuer: string) => concat(pk(holder), pk(issuer));
 /** `'b' || holder`, the prefix every badge box of `holder` shares. */
 export const badgePrefix = (holder: string) => concat(enc('b'), pk(holder));
 /** `'b' || holder || asset` */

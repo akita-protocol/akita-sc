@@ -12,12 +12,6 @@ export type { IssuerInfo } from '../generated/BadgeRegistryClient';
 const enc = (s: string | Uint8Array) => (typeof s === 'string' ? new TextEncoder().encode(s) : s);
 const ZERO_HASH = new Uint8Array(32);
 
-export type SetConsentParams = MaybeSigner & {
-  issuer: string;
-  /** ConsentRevocable, ConsentPermanent or ConsentAll. */
-  modes: number;
-};
-
 export type GrantParams = MaybeSigner & {
   holder: string;
   classId: bigint;
@@ -36,8 +30,8 @@ export type HolderBadgeParams = MaybeSigner & { holder: string; asset: bigint };
 export type OwnBadgeParams = MaybeSigner & { asset: bigint };
 
 /**
- * Badge vault: holders consent to issuers, issuers grant revocable or permanent badges, holders hide
- * them or discard revocable ones. Every deposit is paid by the SDK in front of the call.
+ * Badge vault: anyone grants revocable or permanent badges to anyone; holders hide them or discard
+ * revocable ones. Every deposit is paid by the SDK in front of the call.
  */
 export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
   constructor(params: NewContractSDKParams) {
@@ -46,15 +40,6 @@ export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
 
   async grantCost(): Promise<bigint> {
     return await this.client.grantCost({ ...this.getReaderSendParams(), args: {} });
-  }
-
-  async consentCost(holder: string, issuer: string): Promise<bigint> {
-    return await this.client.consentCost({ ...this.getReaderSendParams(), args: { holder, issuer } });
-  }
-
-  /** The modes `holder` allows `issuer`; 0 when there is no consent. */
-  async getConsent(holder: string, issuer: string): Promise<number> {
-    return Number(await this.client.getConsent({ ...this.getReaderSendParams(), args: { holder, issuer } }));
   }
 
   /** The badge, or undefined when `holder` has no badge `asset`. */
@@ -82,27 +67,6 @@ export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
     );
     const values = await this.algorand.app.getBoxValues(this.appId, mine.map(({ nameRaw }) => nameRaw));
     return mine.map(({ nameRaw }, i) => decodeBadge(nameRaw, values[i]));
-  }
-
-  /** Create or change the sender's consent for `issuer`. */
-  async setConsent({ sender, signer, issuer, modes }: SetConsentParams): Promise<void> {
-    const sendParams = this.getRequiredSendParams({ sender, signer });
-    const amount = await this.consentCost(sendParams.sender.toString(), issuer);
-    const payment = await this.algorand.createTransaction.payment({
-      ...sendParams,
-      receiver: this.client.appAddress,
-      amount: microAlgo(amount),
-    });
-    await this.client.send.setConsent({ ...sendParams, args: { payment, issuer, modes: BigInt(modes) } });
-  }
-
-  async withdrawConsent({ sender, signer, issuer }: MaybeSigner & { issuer: string }): Promise<bigint> {
-    const sendParams = this.getRequiredSendParams({ sender, signer });
-    const { return: refund } = await this.client.send.withdrawConsent({
-      ...sendParams,
-      args: { issuer },
-    });
-    return refund ?? 0n;
   }
 
   /** Grant a badge to `holder`. Returns its asset ID. */

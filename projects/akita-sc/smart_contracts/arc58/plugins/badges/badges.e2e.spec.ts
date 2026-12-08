@@ -2,7 +2,7 @@ import { Config, microAlgo } from '@algorandfoundation/algokit-utils'
 import { algorandFixture } from '@algorandfoundation/algokit-utils/testing'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { CallerType, newWallet, WalletFactorySDK, WalletSDK } from 'akita-sdk/wallet'
-import { BadgeRegistrySDK, BadgeVaultSDK, ConsentAll, ConsentRevocable } from '../../../../../akita-sdk/src/badges'
+import { BadgeRegistrySDK, BadgeVaultSDK } from '../../../../../akita-sdk/src/badges'
 import { BadgesPluginSDK } from '../../../../../akita-sdk/src/wallet/plugins/badges'
 import { deployAbstractedAccountFactory } from '../../../../tests/fixtures/abstracted-account'
 import { deployAkitaDAO } from '../../../../tests/fixtures/dao'
@@ -92,9 +92,7 @@ describe('Badges plugin (LocalNet)', () => {
     else process.env.WALLET_MBR_APP_ID = previousMbrApp
   })
 
-  test('a wallet consents, an issuer wallet grants, and each side manages the badge', async () => {
-    await use(holderWallet, plugin.setConsent({ issuer, modes: BigInt(ConsentRevocable) }))
-    expect(await vault.getConsent(holder, issuer)).toBe(ConsentRevocable)
+  test('an issuer wallet grants and each side manages the badge', async () => {
 
     const grant = (permanent: boolean) =>
       plugin.grant({
@@ -115,7 +113,6 @@ describe('Badges plugin (LocalNet)', () => {
     await use(holderWallet, plugin.discard({ asset: revocable.asset }))
     expect(await vault.getBadge(holder, revocable.asset)).toBeUndefined()
 
-    await use(holderWallet, plugin.setConsent({ issuer, modes: BigInt(ConsentAll) }))
     await use(issuerWallet, grant(false))
     const [second] = await vault.listBadges(holder)
     await use(issuerWallet, plugin.makePermanent({ holder, asset: second.asset }))
@@ -128,8 +125,6 @@ describe('Badges plugin (LocalNet)', () => {
     await use(issuerWallet, plugin.revoke({ holder, asset: third.asset }))
     expect(await vault.getBadge(holder, third.asset)).toBeUndefined()
 
-    await use(holderWallet, plugin.withdrawConsent({ issuer }))
-    expect(await vault.getConsent(holder, issuer)).toBe(0)
     expect((await vault.listBadges(holder)).map(({ asset }) => asset)).toEqual([second.asset])
   })
 

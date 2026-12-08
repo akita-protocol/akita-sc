@@ -63,14 +63,6 @@ export type BadgeView = {
  * Converts the ABI tuple representation of a BadgeView to the struct representation
  */
 export declare function BadgeViewFromTuple(abiTuple: [boolean, string, bigint, number, bigint, bigint]): BadgeView;
-export type ConsentKey = {
-    holder: string;
-    issuer: string;
-};
-/**
- * Converts the ABI tuple representation of a ConsentKey to the struct representation
- */
-export declare function ConsentKeyFromTuple(abiTuple: [string, string]): ConsentKey;
 /**
  * The argument types for the BadgeVault contract
  */
@@ -80,14 +72,6 @@ export type BadgeVaultArgs = {
      */
     obj: {
         'create()void': Record<string, never>;
-        'setConsent(pay,address,uint64)void': {
-            payment: AppMethodCallTransactionArgument;
-            issuer: string;
-            modes: bigint | number;
-        };
-        'withdrawConsent(address)uint64': {
-            issuer: string;
-        };
         'grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': {
             payment: AppMethodCallTransactionArgument;
             holder: string;
@@ -114,14 +98,6 @@ export type BadgeVaultArgs = {
             hidden: boolean;
         };
         'grantCost()uint64': Record<string, never>;
-        'consentCost(address,address)uint64': {
-            holder: string;
-            issuer: string;
-        };
-        'getConsent(address,address)uint64': {
-            holder: string;
-            issuer: string;
-        };
         'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': {
             holder: string;
             asset: bigint | number;
@@ -132,16 +108,12 @@ export type BadgeVaultArgs = {
      */
     tuple: {
         'create()void': [];
-        'setConsent(pay,address,uint64)void': [payment: AppMethodCallTransactionArgument, issuer: string, modes: bigint | number];
-        'withdrawConsent(address)uint64': [issuer: string];
         'grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': [payment: AppMethodCallTransactionArgument, holder: string, classId: bigint | number, permanent: boolean, assetName: Uint8Array, unitName: Uint8Array, url: Uint8Array, metadataHash: Uint8Array];
         'revoke(address,uint64)uint64': [holder: string, asset: bigint | number];
         'makePermanent(address,uint64)void': [holder: string, asset: bigint | number];
         'discard(uint64)uint64': [asset: bigint | number];
         'setHidden(uint64,bool)void': [asset: bigint | number, hidden: boolean];
         'grantCost()uint64': [];
-        'consentCost(address,address)uint64': [holder: string, issuer: string];
-        'getConsent(address,address)uint64': [holder: string, issuer: string];
         'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': [holder: string, asset: bigint | number];
     };
 };
@@ -150,16 +122,12 @@ export type BadgeVaultArgs = {
  */
 export type BadgeVaultReturns = {
     'create()void': void;
-    'setConsent(pay,address,uint64)void': void;
-    'withdrawConsent(address)uint64': bigint;
     'grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': bigint;
     'revoke(address,uint64)uint64': bigint;
     'makePermanent(address,uint64)void': void;
     'discard(uint64)uint64': bigint;
     'setHidden(uint64,bool)void': void;
     'grantCost()uint64': bigint;
-    'consentCost(address,address)uint64': bigint;
-    'getConsent(address,address)uint64': bigint;
     'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': BadgeView;
 };
 /**
@@ -173,14 +141,6 @@ export type BadgeVaultTypes = {
         argsObj: BadgeVaultArgs['obj']['create()void'];
         argsTuple: BadgeVaultArgs['tuple']['create()void'];
         returns: BadgeVaultReturns['create()void'];
-    }> & Record<'setConsent(pay,address,uint64)void' | 'setConsent', {
-        argsObj: BadgeVaultArgs['obj']['setConsent(pay,address,uint64)void'];
-        argsTuple: BadgeVaultArgs['tuple']['setConsent(pay,address,uint64)void'];
-        returns: BadgeVaultReturns['setConsent(pay,address,uint64)void'];
-    }> & Record<'withdrawConsent(address)uint64' | 'withdrawConsent', {
-        argsObj: BadgeVaultArgs['obj']['withdrawConsent(address)uint64'];
-        argsTuple: BadgeVaultArgs['tuple']['withdrawConsent(address)uint64'];
-        returns: BadgeVaultReturns['withdrawConsent(address)uint64'];
     }> & Record<'grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64' | 'grant', {
         argsObj: BadgeVaultArgs['obj']['grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'];
         argsTuple: BadgeVaultArgs['tuple']['grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64'];
@@ -205,14 +165,6 @@ export type BadgeVaultTypes = {
         argsObj: BadgeVaultArgs['obj']['grantCost()uint64'];
         argsTuple: BadgeVaultArgs['tuple']['grantCost()uint64'];
         returns: BadgeVaultReturns['grantCost()uint64'];
-    }> & Record<'consentCost(address,address)uint64' | 'consentCost', {
-        argsObj: BadgeVaultArgs['obj']['consentCost(address,address)uint64'];
-        argsTuple: BadgeVaultArgs['tuple']['consentCost(address,address)uint64'];
-        returns: BadgeVaultReturns['consentCost(address,address)uint64'];
-    }> & Record<'getConsent(address,address)uint64' | 'getConsent', {
-        argsObj: BadgeVaultArgs['obj']['getConsent(address,address)uint64'];
-        argsTuple: BadgeVaultArgs['tuple']['getConsent(address,address)uint64'];
-        returns: BadgeVaultReturns['getConsent(address,address)uint64'];
     }> & Record<'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)' | 'getBadge', {
         argsObj: BadgeVaultArgs['obj']['getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)'];
         argsTuple: BadgeVaultArgs['tuple']['getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)'];
@@ -225,7 +177,6 @@ export type BadgeVaultTypes = {
         box: {
             keys: {};
             maps: {
-                consents: Map<ConsentKey, number>;
                 badges: Map<BadgeKey, BadgeInfo>;
             };
         };
@@ -326,26 +277,6 @@ export declare abstract class BadgeVaultParamsFactory {
         };
     };
     /**
-     * Constructs a no op call for the setConsent(pay,address,uint64)void ABI method
-     *
-    * Allow `issuer` to grant the sender badges in `modes` (ConsentRevocable, ConsentPermanent or
-    both). Creating the consent takes a deposit of `consentCost`; changing it takes a zero payment.
-  
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static setConsent(params: CallParams<BadgeVaultArgs['obj']['setConsent(pay,address,uint64)void'] | BadgeVaultArgs['tuple']['setConsent(pay,address,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the withdrawConsent(address)uint64 ABI method
-     *
-     * Withdraw the sender's consent for `issuer` and refund its deposit. Existing badges stay.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static withdrawConsent(params: CallParams<BadgeVaultArgs['obj']['withdrawConsent(address)uint64'] | BadgeVaultArgs['tuple']['withdrawConsent(address)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
      * Constructs a no op call for the grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64 ABI method
      *
     * Create a badge for `holder` and keep it in this vault. Takes a deposit of exactly `grantCost`.
@@ -369,7 +300,7 @@ export declare abstract class BadgeVaultParamsFactory {
     /**
      * Constructs a no op call for the makePermanent(address,uint64)void ABI method
      *
-     * Turn a revocable badge the sender issued into a permanent one. Needs the holder's permanent consent.
+     * Turn a revocable badge the sender issued into a permanent one.
      *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
@@ -402,24 +333,6 @@ export declare abstract class BadgeVaultParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static grantCost(params: CallParams<BadgeVaultArgs['obj']['grantCost()uint64'] | BadgeVaultArgs['tuple']['grantCost()uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the consentCost(address,address)uint64 ABI method
-     *
-     * The deposit `setConsent` takes from `holder` for `issuer`: zero when the consent exists.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static consentCost(params: CallParams<BadgeVaultArgs['obj']['consentCost(address,address)uint64'] | BadgeVaultArgs['tuple']['consentCost(address,address)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the getConsent(address,address)uint64 ABI method
-     *
-     * The modes `holder` allows `issuer`; 0 when there is no consent.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static getConsent(params: CallParams<BadgeVaultArgs['obj']['getConsent(address,address)uint64'] | BadgeVaultArgs['tuple']['getConsent(address,address)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64) ABI method
      *
@@ -793,30 +706,6 @@ export declare class BadgeVaultClient {
          */
         clearState: (params?: Expand<AppClientBareCallParams>) => any;
         /**
-         * Makes a call to the BadgeVault smart contract using the `setConsent(pay,address,uint64)void` ABI method.
-         *
-        * Allow `issuer` to grant the sender badges in `modes` (ConsentRevocable, ConsentPermanent or
-        both). Creating the consent takes a deposit of `consentCost`; changing it takes a zero payment.
-    
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        setConsent: (params: CallParams<BadgeVaultArgs["obj"]["setConsent(pay,address,uint64)void"] | BadgeVaultArgs["tuple"]["setConsent(pay,address,uint64)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `withdrawConsent(address)uint64` ABI method.
-         *
-         * Withdraw the sender's consent for `issuer` and refund its deposit. Existing badges stay.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        withdrawConsent: (params: CallParams<BadgeVaultArgs["obj"]["withdrawConsent(address)uint64"] | BadgeVaultArgs["tuple"]["withdrawConsent(address)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
          * Makes a call to the BadgeVault smart contract using the `grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
          *
         * Create a badge for `holder` and keep it in this vault. Takes a deposit of exactly `grantCost`.
@@ -844,7 +733,7 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `makePermanent(address,uint64)void` ABI method.
          *
-         * Turn a revocable badge the sender issued into a permanent one. Needs the holder's permanent consent.
+         * Turn a revocable badge the sender issued into a permanent one.
          *
          * @param params The params for the smart contract call
          * @returns The call params
@@ -885,32 +774,6 @@ export declare class BadgeVaultClient {
          * @returns The call params
          */
         grantCost: (params?: CallParams<BadgeVaultArgs["obj"]["grantCost()uint64"] | BadgeVaultArgs["tuple"]["grantCost()uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `consentCost(address,address)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The deposit `setConsent` takes from `holder` for `issuer`: zero when the consent exists.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        consentCost: (params: CallParams<BadgeVaultArgs["obj"]["consentCost(address,address)uint64"] | BadgeVaultArgs["tuple"]["consentCost(address,address)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `getConsent(address,address)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The modes `holder` allows `issuer`; 0 when there is no consent.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        getConsent: (params: CallParams<BadgeVaultArgs["obj"]["getConsent(address,address)uint64"] | BadgeVaultArgs["tuple"]["getConsent(address,address)uint64"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
@@ -937,38 +800,6 @@ export declare class BadgeVaultClient {
          */
         clearState: (params?: Expand<AppClientBareCallParams>) => any;
         /**
-         * Makes a call to the BadgeVault smart contract using the `setConsent(pay,address,uint64)void` ABI method.
-         *
-        * Allow `issuer` to grant the sender badges in `modes` (ConsentRevocable, ConsentPermanent or
-        both). Creating the consent takes a deposit of `consentCost`; changing it takes a zero payment.
-    
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        setConsent: (params: CallParams<BadgeVaultArgs["obj"]["setConsent(pay,address,uint64)void"] | BadgeVaultArgs["tuple"]["setConsent(pay,address,uint64)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `withdrawConsent(address)uint64` ABI method.
-         *
-         * Withdraw the sender's consent for `issuer` and refund its deposit. Existing badges stay.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        withdrawConsent: (params: CallParams<BadgeVaultArgs["obj"]["withdrawConsent(address)uint64"] | BadgeVaultArgs["tuple"]["withdrawConsent(address)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
          * Makes a call to the BadgeVault smart contract using the `grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
          *
         * Create a badge for `holder` and keep it in this vault. Takes a deposit of exactly `grantCost`.
@@ -1004,7 +835,7 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `makePermanent(address,uint64)void` ABI method.
          *
-         * Turn a revocable badge the sender issued into a permanent one. Needs the holder's permanent consent.
+         * Turn a revocable badge the sender issued into a permanent one.
          *
          * @param params The params for the smart contract call
          * @returns The call transaction
@@ -1057,40 +888,6 @@ export declare class BadgeVaultClient {
          * @returns The call transaction
          */
         grantCost: (params?: CallParams<BadgeVaultArgs["obj"]["grantCost()uint64"] | BadgeVaultArgs["tuple"]["grantCost()uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `consentCost(address,address)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The deposit `setConsent` takes from `holder` for `issuer`: zero when the consent exists.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        consentCost: (params: CallParams<BadgeVaultArgs["obj"]["consentCost(address,address)uint64"] | BadgeVaultArgs["tuple"]["consentCost(address,address)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `getConsent(address,address)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The modes `holder` allows `issuer`; 0 when there is no consent.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        getConsent: (params: CallParams<BadgeVaultArgs["obj"]["getConsent(address,address)uint64"] | BadgeVaultArgs["tuple"]["getConsent(address,address)uint64"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -1124,48 +921,6 @@ export declare class BadgeVaultClient {
          * @returns The clearState result
          */
         clearState: (params?: Expand<AppClientBareCallParams & SendParams>) => any;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `setConsent(pay,address,uint64)void` ABI method.
-         *
-        * Allow `issuer` to grant the sender badges in `modes` (ConsentRevocable, ConsentPermanent or
-        both). Creating the consent takes a deposit of `consentCost`; changing it takes a zero payment.
-    
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        setConsent: (params: CallParams<BadgeVaultArgs["obj"]["setConsent(pay,address,uint64)void"] | BadgeVaultArgs["tuple"]["setConsent(pay,address,uint64)void"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeVaultReturns["setConsent(pay,address,uint64)void"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `withdrawConsent(address)uint64` ABI method.
-         *
-         * Withdraw the sender's consent for `issuer` and refund its deposit. Existing badges stay.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        withdrawConsent: (params: CallParams<BadgeVaultArgs["obj"]["withdrawConsent(address)uint64"] | BadgeVaultArgs["tuple"]["withdrawConsent(address)uint64"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeVaultReturns["withdrawConsent(address)uint64"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
         /**
          * Makes a call to the BadgeVault smart contract using the `grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64` ABI method.
          *
@@ -1212,7 +967,7 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `makePermanent(address,uint64)void` ABI method.
          *
-         * Turn a revocable badge the sender issued into a permanent one. Needs the holder's permanent consent.
+         * Turn a revocable badge the sender issued into a permanent one.
          *
          * @param params The params for the smart contract call
          * @returns The call result
@@ -1292,50 +1047,6 @@ export declare class BadgeVaultClient {
             transaction: Transaction;
         }>;
         /**
-         * Makes a call to the BadgeVault smart contract using the `consentCost(address,address)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The deposit `setConsent` takes from `holder` for `issuer`: zero when the consent exists.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        consentCost: (params: CallParams<BadgeVaultArgs["obj"]["consentCost(address,address)uint64"] | BadgeVaultArgs["tuple"]["consentCost(address,address)uint64"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeVaultReturns["consentCost(address,address)uint64"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `getConsent(address,address)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The modes `holder` allows `issuer`; 0 when there is no consent.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        getConsent: (params: CallParams<BadgeVaultArgs["obj"]["getConsent(address,address)uint64"] | BadgeVaultArgs["tuple"]["getConsent(address,address)uint64"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeVaultReturns["getConsent(address,address)uint64"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
          * Makes a call to the BadgeVault smart contract using the `getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)` ABI method.
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
@@ -1375,28 +1086,6 @@ export declare class BadgeVaultClient {
      */
     grantCost(params?: CallParams<BadgeVaultArgs['obj']['grantCost()uint64'] | BadgeVaultArgs['tuple']['grantCost()uint64']>): Promise<bigint>;
     /**
-     * Makes a readonly (simulated) call to the BadgeVault smart contract using the `consentCost(address,address)uint64` ABI method.
-     *
-     * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-     *
-     * The deposit `setConsent` takes from `holder` for `issuer`: zero when the consent exists.
-     *
-     * @param params The params for the smart contract call
-     * @returns The call result
-     */
-    consentCost(params: CallParams<BadgeVaultArgs['obj']['consentCost(address,address)uint64'] | BadgeVaultArgs['tuple']['consentCost(address,address)uint64']>): Promise<bigint>;
-    /**
-     * Makes a readonly (simulated) call to the BadgeVault smart contract using the `getConsent(address,address)uint64` ABI method.
-     *
-     * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-     *
-     * The modes `holder` allows `issuer`; 0 when there is no consent.
-     *
-     * @param params The params for the smart contract call
-     * @returns The call result
-     */
-    getConsent(params: CallParams<BadgeVaultArgs['obj']['getConsent(address,address)uint64'] | BadgeVaultArgs['tuple']['getConsent(address,address)uint64']>): Promise<bigint>;
-    /**
      * Makes a readonly (simulated) call to the BadgeVault smart contract using the `getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)` ABI method.
      *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
@@ -1418,19 +1107,6 @@ export declare class BadgeVaultClient {
              */
             getAll: () => Promise<Partial<Expand<BoxKeysState>>>;
             /**
-             * Get values from the consents map in box state
-             */
-            consents: {
-                /**
-                 * Get all current values of the consents map in box state
-                 */
-                getMap: () => Promise<Map<ConsentKey, number>>;
-                /**
-                 * Get a current value of the consents map by key from box state
-                 */
-                value: (key: ConsentKey) => Promise<number | undefined>;
-            };
-            /**
              * Get values from the badges map in box state
              */
             badges: {
@@ -1448,28 +1124,6 @@ export declare class BadgeVaultClient {
     newGroup(): BadgeVaultComposer;
 }
 export type BadgeVaultComposer<TReturns extends [...any[]] = []> = {
-    /**
-     * Calls the setConsent(pay,address,uint64)void ABI method.
-     *
-    * Allow `issuer` to grant the sender badges in `modes` (ConsentRevocable, ConsentPermanent or
-    both). Creating the consent takes a deposit of `consentCost`; changing it takes a zero payment.
-  
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    setConsent(params?: CallParams<BadgeVaultArgs['obj']['setConsent(pay,address,uint64)void'] | BadgeVaultArgs['tuple']['setConsent(pay,address,uint64)void']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['setConsent(pay,address,uint64)void'] | undefined]>;
-    /**
-     * Calls the withdrawConsent(address)uint64 ABI method.
-     *
-     * Withdraw the sender's consent for `issuer` and refund its deposit. Existing badges stay.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    withdrawConsent(params?: CallParams<BadgeVaultArgs['obj']['withdrawConsent(address)uint64'] | BadgeVaultArgs['tuple']['withdrawConsent(address)uint64']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['withdrawConsent(address)uint64'] | undefined]>;
     /**
      * Calls the grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64 ABI method.
      *
@@ -1496,7 +1150,7 @@ export type BadgeVaultComposer<TReturns extends [...any[]] = []> = {
     /**
      * Calls the makePermanent(address,uint64)void ABI method.
      *
-     * Turn a revocable badge the sender issued into a permanent one. Needs the holder's permanent consent.
+     * Turn a revocable badge the sender issued into a permanent one.
      *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call
@@ -1533,26 +1187,6 @@ export type BadgeVaultComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     grantCost(params?: CallParams<BadgeVaultArgs['obj']['grantCost()uint64'] | BadgeVaultArgs['tuple']['grantCost()uint64']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['grantCost()uint64'] | undefined]>;
-    /**
-     * Calls the consentCost(address,address)uint64 ABI method.
-     *
-     * The deposit `setConsent` takes from `holder` for `issuer`: zero when the consent exists.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    consentCost(params?: CallParams<BadgeVaultArgs['obj']['consentCost(address,address)uint64'] | BadgeVaultArgs['tuple']['consentCost(address,address)uint64']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['consentCost(address,address)uint64'] | undefined]>;
-    /**
-     * Calls the getConsent(address,address)uint64 ABI method.
-     *
-     * The modes `holder` allows `issuer`; 0 when there is no consent.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    getConsent(params?: CallParams<BadgeVaultArgs['obj']['getConsent(address,address)uint64'] | BadgeVaultArgs['tuple']['getConsent(address,address)uint64']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['getConsent(address,address)uint64'] | undefined]>;
     /**
      * Calls the getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64) ABI method.
      *

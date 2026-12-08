@@ -1,13 +1,12 @@
 import algosdk from 'algosdk';
 import { describe, expect, test } from 'vitest';
-import { badgeBoxName, BadgeHidden, BadgePermanent, consentBoxName, decodeBadge, issuerBoxName } from './layout';
+import { badgeBoxName, BadgeHidden, BadgePermanent, decodeBadge, issuerBoxName } from './layout';
 
 const a = algosdk.generateAccount().addr.toString();
 const b = algosdk.generateAccount().addr.toString();
 
 describe('badge box layout', () => {
   test('box names', () => {
-    expect(consentBoxName(a, b)).toHaveLength(64);
     expect(issuerBoxName(a)).toHaveLength(33);
     const name = badgeBoxName(a, 1234n);
     expect(name).toHaveLength(41);
@@ -35,6 +34,6 @@ describe('badge box layout', () => {
   });
 
   test('rejects other boxes', () => {
-    expect(() => decodeBadge(consentBoxName(a, b), new Uint8Array(1))).toThrow();
+    expect(() => decodeBadge(issuerBoxName(a), new Uint8Array(57))).toThrow();
   });
 });

@@ -46,17 +46,6 @@ export type BadgesPluginContractArgs = {
             registry: bigint | number;
             akitaDao: bigint | number;
         };
-        'setConsent(uint64,bool,address,uint64)void': {
-            wallet: bigint | number;
-            rekeyBack: boolean;
-            issuer: string;
-            modes: bigint | number;
-        };
-        'withdrawConsent(uint64,bool,address)void': {
-            wallet: bigint | number;
-            rekeyBack: boolean;
-            issuer: string;
-        };
         'discard(uint64,bool,uint64)void': {
             wallet: bigint | number;
             rekeyBack: boolean;
@@ -118,8 +107,6 @@ export type BadgesPluginContractArgs = {
      */
     tuple: {
         'create(string,uint64,uint64,uint64)void': [version: string, vault: bigint | number, registry: bigint | number, akitaDao: bigint | number];
-        'setConsent(uint64,bool,address,uint64)void': [wallet: bigint | number, rekeyBack: boolean, issuer: string, modes: bigint | number];
-        'withdrawConsent(uint64,bool,address)void': [wallet: bigint | number, rekeyBack: boolean, issuer: string];
         'discard(uint64,bool,uint64)void': [wallet: bigint | number, rekeyBack: boolean, asset: bigint | number];
         'setHidden(uint64,bool,uint64,bool)void': [wallet: bigint | number, rekeyBack: boolean, asset: bigint | number, hidden: boolean];
         'grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': [wallet: bigint | number, rekeyBack: boolean, holder: string, classId: bigint | number, permanent: boolean, assetName: Uint8Array, unitName: Uint8Array, url: Uint8Array, metadataHash: Uint8Array];
@@ -137,8 +124,6 @@ export type BadgesPluginContractArgs = {
  */
 export type BadgesPluginContractReturns = {
     'create(string,uint64,uint64,uint64)void': void;
-    'setConsent(uint64,bool,address,uint64)void': void;
-    'withdrawConsent(uint64,bool,address)void': void;
     'discard(uint64,bool,uint64)void': void;
     'setHidden(uint64,bool,uint64,bool)void': void;
     'grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': bigint;
@@ -161,14 +146,6 @@ export type BadgesPluginContractTypes = {
         argsObj: BadgesPluginContractArgs['obj']['create(string,uint64,uint64,uint64)void'];
         argsTuple: BadgesPluginContractArgs['tuple']['create(string,uint64,uint64,uint64)void'];
         returns: BadgesPluginContractReturns['create(string,uint64,uint64,uint64)void'];
-    }> & Record<'setConsent(uint64,bool,address,uint64)void' | 'setConsent', {
-        argsObj: BadgesPluginContractArgs['obj']['setConsent(uint64,bool,address,uint64)void'];
-        argsTuple: BadgesPluginContractArgs['tuple']['setConsent(uint64,bool,address,uint64)void'];
-        returns: BadgesPluginContractReturns['setConsent(uint64,bool,address,uint64)void'];
-    }> & Record<'withdrawConsent(uint64,bool,address)void' | 'withdrawConsent', {
-        argsObj: BadgesPluginContractArgs['obj']['withdrawConsent(uint64,bool,address)void'];
-        argsTuple: BadgesPluginContractArgs['tuple']['withdrawConsent(uint64,bool,address)void'];
-        returns: BadgesPluginContractReturns['withdrawConsent(uint64,bool,address)void'];
     }> & Record<'discard(uint64,bool,uint64)void' | 'discard', {
         argsObj: BadgesPluginContractArgs['obj']['discard(uint64,bool,uint64)void'];
         argsTuple: BadgesPluginContractArgs['tuple']['discard(uint64,bool,uint64)void'];
@@ -325,20 +302,6 @@ export declare abstract class BadgesPluginContractParamsFactory {
             onComplete?: OnApplicationComplete.NoOpOC;
         };
     };
-    /**
-     * Constructs a no op call for the setConsent(uint64,bool,address,uint64)void ABI method
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static setConsent(params: CallParams<BadgesPluginContractArgs['obj']['setConsent(uint64,bool,address,uint64)void'] | BadgesPluginContractArgs['tuple']['setConsent(uint64,bool,address,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the withdrawConsent(uint64,bool,address)void ABI method
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static withdrawConsent(params: CallParams<BadgesPluginContractArgs['obj']['withdrawConsent(uint64,bool,address)void'] | BadgesPluginContractArgs['tuple']['withdrawConsent(uint64,bool,address)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the discard(uint64,bool,uint64)void ABI method
      *
@@ -775,24 +738,6 @@ export declare class BadgesPluginContractClient {
          */
         clearState: (params?: Expand<AppClientBareCallParams>) => any;
         /**
-         * Makes a call to the BadgesPluginContract smart contract using the `setConsent(uint64,bool,address,uint64)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        setConsent: (params: CallParams<BadgesPluginContractArgs["obj"]["setConsent(uint64,bool,address,uint64)void"] | BadgesPluginContractArgs["tuple"]["setConsent(uint64,bool,address,uint64)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgesPluginContract smart contract using the `withdrawConsent(uint64,bool,address)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        withdrawConsent: (params: CallParams<BadgesPluginContractArgs["obj"]["withdrawConsent(uint64,bool,address)void"] | BadgesPluginContractArgs["tuple"]["withdrawConsent(uint64,bool,address)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
          * Makes a call to the BadgesPluginContract smart contract using the `discard(uint64,bool,uint64)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -894,32 +839,6 @@ export declare class BadgesPluginContractClient {
          * @returns The clearState result
          */
         clearState: (params?: Expand<AppClientBareCallParams>) => any;
-        /**
-         * Makes a call to the BadgesPluginContract smart contract using the `setConsent(uint64,bool,address,uint64)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        setConsent: (params: CallParams<BadgesPluginContractArgs["obj"]["setConsent(uint64,bool,address,uint64)void"] | BadgesPluginContractArgs["tuple"]["setConsent(uint64,bool,address,uint64)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgesPluginContract smart contract using the `withdrawConsent(uint64,bool,address)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        withdrawConsent: (params: CallParams<BadgesPluginContractArgs["obj"]["withdrawConsent(uint64,bool,address)void"] | BadgesPluginContractArgs["tuple"]["withdrawConsent(uint64,bool,address)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
         /**
          * Makes a call to the BadgesPluginContract smart contract using the `discard(uint64,bool,uint64)void` ABI method.
          *
@@ -1062,42 +981,6 @@ export declare class BadgesPluginContractClient {
          * @returns The clearState result
          */
         clearState: (params?: Expand<AppClientBareCallParams & SendParams>) => any;
-        /**
-         * Makes a call to the BadgesPluginContract smart contract using the `setConsent(uint64,bool,address,uint64)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        setConsent: (params: CallParams<BadgesPluginContractArgs["obj"]["setConsent(uint64,bool,address,uint64)void"] | BadgesPluginContractArgs["tuple"]["setConsent(uint64,bool,address,uint64)void"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgesPluginContractReturns["setConsent(uint64,bool,address,uint64)void"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgesPluginContract smart contract using the `withdrawConsent(uint64,bool,address)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        withdrawConsent: (params: CallParams<BadgesPluginContractArgs["obj"]["withdrawConsent(uint64,bool,address)void"] | BadgesPluginContractArgs["tuple"]["withdrawConsent(uint64,bool,address)void"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgesPluginContractReturns["withdrawConsent(uint64,bool,address)void"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
         /**
          * Makes a call to the BadgesPluginContract smart contract using the `discard(uint64,bool,uint64)void` ABI method.
          *
@@ -1319,22 +1202,6 @@ export declare class BadgesPluginContractClient {
     newGroup(): BadgesPluginContractComposer;
 }
 export type BadgesPluginContractComposer<TReturns extends [...any[]] = []> = {
-    /**
-     * Calls the setConsent(uint64,bool,address,uint64)void ABI method.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    setConsent(params?: CallParams<BadgesPluginContractArgs['obj']['setConsent(uint64,bool,address,uint64)void'] | BadgesPluginContractArgs['tuple']['setConsent(uint64,bool,address,uint64)void']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['setConsent(uint64,bool,address,uint64)void'] | undefined]>;
-    /**
-     * Calls the withdrawConsent(uint64,bool,address)void ABI method.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    withdrawConsent(params?: CallParams<BadgesPluginContractArgs['obj']['withdrawConsent(uint64,bool,address)void'] | BadgesPluginContractArgs['tuple']['withdrawConsent(uint64,bool,address)void']>): BadgesPluginContractComposer<[...TReturns, BadgesPluginContractReturns['withdrawConsent(uint64,bool,address)void'] | undefined]>;
     /**
      * Calls the discard(uint64,bool,uint64)void ABI method.
      *

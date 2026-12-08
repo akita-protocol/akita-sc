@@ -5,7 +5,6 @@
 
 export const errBadArgument = 'errBgBa'
 export const errBadPayment = 'errBgBp'
-export const errNoConsent = 'errBgNc'
 export const errNoBadge = 'errBgNb'
 export const errNotIssuer = 'errBgNi'
 export const errPermanent = 'errBgPm'

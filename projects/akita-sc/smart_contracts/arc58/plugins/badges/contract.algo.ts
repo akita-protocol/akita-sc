@@ -12,8 +12,8 @@ const BadgesPluginGlobalStateKeyRegistry = 'registry'
 
 /**
  * ARC-58 plugin for the badge vault and registry. The wallet's spending account is the holder or
- * the issuer, and it pays every deposit. Install the holder methods (setConsent, withdrawConsent,
- * discard, setHidden) to manage a wallet's badges, and the issuer methods (grant, revoke,
+ * the issuer, and it pays every deposit. Install the holder methods (discard,
+ * setHidden) to manage a wallet's badges, and the issuer methods (grant, revoke,
  * makePermanent, setIssuer, removeIssuer) on a wallet that issues them. The DAO wallet lists
  * issuers through setListed.
  *
@@ -35,28 +35,6 @@ export class BadgesPluginContract extends AkitaBaseContract {
   }
 
   // HOLDER METHODS -------------------------------------------------------------------------------
-
-  setConsent(wallet: Application, rekeyBack: boolean, issuer: Account, modes: uint64): void {
-    const sender = getControlledSpendingAccount(wallet)
-    const vault = this.vault.value
-    const amount = abiCall<typeof BadgeVault.prototype.consentCost>({ appId: vault, args: [sender, issuer] }).returnValue
-    abiCall<typeof BadgeVault.prototype.setConsent>({
-      sender,
-      appId: vault,
-      args: [itxn.payment({ sender, receiver: vault.address, amount }), issuer, modes],
-      rekeyTo: rekeyAddress(rekeyBack, wallet),
-    })
-  }
-
-  withdrawConsent(wallet: Application, rekeyBack: boolean, issuer: Account): void {
-    const sender = getControlledSpendingAccount(wallet)
-    abiCall<typeof BadgeVault.prototype.withdrawConsent>({
-      sender,
-      appId: this.vault.value,
-      args: [issuer],
-      rekeyTo: rekeyAddress(rekeyBack, wallet),
-    })
-  }
 
   discard(wallet: Application, rekeyBack: boolean, asset: uint64): void {
     const sender = getControlledSpendingAccount(wallet)
