@@ -71,9 +71,7 @@ export type BadgeVaultArgs = {
      * The object representation of the arguments for each method
      */
     obj: {
-        'create(uint64)void': {
-            registry: bigint | number;
-        };
+        'create()void': Record<string, never>;
         'grant(pay,uint64,address,uint64,bool)void': {
             payment: AppMethodCallTransactionArgument;
             asset: bigint | number;
@@ -89,7 +87,9 @@ export type BadgeVaultArgs = {
             holder: string;
             asset: bigint | number;
         };
-        'grantCost()uint64': Record<string, never>;
+        'grantCost(uint64)uint64': {
+            asset: bigint | number;
+        };
         'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': {
             holder: string;
             asset: bigint | number;
@@ -99,11 +99,11 @@ export type BadgeVaultArgs = {
      * The tuple representation of the arguments for each method
      */
     tuple: {
-        'create(uint64)void': [registry: bigint | number];
+        'create()void': [];
         'grant(pay,uint64,address,uint64,bool)void': [payment: AppMethodCallTransactionArgument, asset: bigint | number, holder: string, classId: bigint | number, permanent: boolean];
         'revoke(address,uint64)uint64': [holder: string, asset: bigint | number];
         'makePermanent(address,uint64)void': [holder: string, asset: bigint | number];
-        'grantCost()uint64': [];
+        'grantCost(uint64)uint64': [asset: bigint | number];
         'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': [holder: string, asset: bigint | number];
     };
 };
@@ -111,11 +111,11 @@ export type BadgeVaultArgs = {
  * The return type for each method
  */
 export type BadgeVaultReturns = {
-    'create(uint64)void': void;
+    'create()void': void;
     'grant(pay,uint64,address,uint64,bool)void': void;
     'revoke(address,uint64)uint64': bigint;
     'makePermanent(address,uint64)void': void;
-    'grantCost()uint64': bigint;
+    'grantCost(uint64)uint64': bigint;
     'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': BadgeView;
 };
 /**
@@ -125,10 +125,10 @@ export type BadgeVaultTypes = {
     /**
      * Maps method signatures / names to their argument and return types.
      */
-    methods: Record<'create(uint64)void' | 'create', {
-        argsObj: BadgeVaultArgs['obj']['create(uint64)void'];
-        argsTuple: BadgeVaultArgs['tuple']['create(uint64)void'];
-        returns: BadgeVaultReturns['create(uint64)void'];
+    methods: Record<'create()void' | 'create', {
+        argsObj: BadgeVaultArgs['obj']['create()void'];
+        argsTuple: BadgeVaultArgs['tuple']['create()void'];
+        returns: BadgeVaultReturns['create()void'];
     }> & Record<'grant(pay,uint64,address,uint64,bool)void' | 'grant', {
         argsObj: BadgeVaultArgs['obj']['grant(pay,uint64,address,uint64,bool)void'];
         argsTuple: BadgeVaultArgs['tuple']['grant(pay,uint64,address,uint64,bool)void'];
@@ -141,10 +141,10 @@ export type BadgeVaultTypes = {
         argsObj: BadgeVaultArgs['obj']['makePermanent(address,uint64)void'];
         argsTuple: BadgeVaultArgs['tuple']['makePermanent(address,uint64)void'];
         returns: BadgeVaultReturns['makePermanent(address,uint64)void'];
-    }> & Record<'grantCost()uint64' | 'grantCost', {
-        argsObj: BadgeVaultArgs['obj']['grantCost()uint64'];
-        argsTuple: BadgeVaultArgs['tuple']['grantCost()uint64'];
-        returns: BadgeVaultReturns['grantCost()uint64'];
+    }> & Record<'grantCost(uint64)uint64' | 'grantCost', {
+        argsObj: BadgeVaultArgs['obj']['grantCost(uint64)uint64'];
+        argsTuple: BadgeVaultArgs['tuple']['grantCost(uint64)uint64'];
+        returns: BadgeVaultReturns['grantCost(uint64)uint64'];
     }> & Record<'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)' | 'getBadge', {
         argsObj: BadgeVaultArgs['obj']['getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)'];
         argsTuple: BadgeVaultArgs['tuple']['getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)'];
@@ -154,19 +154,14 @@ export type BadgeVaultTypes = {
      * Defines the shape of the state of the application.
      */
     state: {
-        global: {
-            keys: {
-                /**
-                 * The BadgeRegistry whose approved designs this vault takes. Set once, at creation.
-                 */
-                registry: bigint;
-            };
-            maps: {};
-        };
         box: {
             keys: {};
             maps: {
                 badges: Map<BadgeKey, BadgeInfo>;
+                /**
+                 * How many badges of each asset the vault holds; the vault stays opted in while it is above zero.
+                 */
+                units: Map<bigint | number, bigint>;
             };
         };
     };
@@ -195,22 +190,18 @@ export type MethodArgs<TSignature extends BadgeVaultSignatures> = BadgeVaultType
  */
 export type MethodReturn<TSignature extends BadgeVaultSignatures> = BadgeVaultTypes['methods'][TSignature]['returns'];
 /**
- * Defines the shape of the keyed global state of the application.
- */
-export type GlobalKeysState = BadgeVaultTypes['state']['global']['keys'];
-/**
  * Defines the shape of the keyed box state of the application.
  */
 export type BoxKeysState = BadgeVaultTypes['state']['box']['keys'];
 /**
  * Defines supported create method params for this smart contract
  */
-export type BadgeVaultCreateCallParams = Expand<CallParams<BadgeVaultArgs['obj']['create(uint64)void'] | BadgeVaultArgs['tuple']['create(uint64)void']> & {
+export type BadgeVaultCreateCallParams = Expand<CallParams<BadgeVaultArgs['obj']['create()void'] | BadgeVaultArgs['tuple']['create()void']> & {
     method: 'create';
 } & {
     onComplete?: OnApplicationComplete.NoOpOC;
-} & CreateSchema> | Expand<CallParams<BadgeVaultArgs['obj']['create(uint64)void'] | BadgeVaultArgs['tuple']['create(uint64)void']> & {
-    method: 'create(uint64)void';
+} & CreateSchema> | Expand<CallParams<BadgeVaultArgs['obj']['create()void'] | BadgeVaultArgs['tuple']['create()void']> & {
+    method: 'create()void';
 } & {
     onComplete?: OnApplicationComplete.NoOpOC;
 } & CreateSchema>;
@@ -258,12 +249,12 @@ export declare abstract class BadgeVaultParamsFactory {
             onComplete?: OnApplicationComplete.NoOpOC;
         };
         /**
-         * Constructs create ABI call params for the BadgeVault smart contract using the create(uint64)void ABI method
+         * Constructs create ABI call params for the BadgeVault smart contract using the create()void ABI method
          *
          * @param params Parameters for the call
          * @returns An `AppClientMethodCallParams` object for the call
          */
-        create(params: CallParams<BadgeVaultArgs["obj"]["create(uint64)void"] | BadgeVaultArgs["tuple"]["create(uint64)void"]> & AppClientCompilationParams & {
+        create(params: CallParams<BadgeVaultArgs["obj"]["create()void"] | BadgeVaultArgs["tuple"]["create()void"]> & AppClientCompilationParams & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }): AppClientMethodCallParams & AppClientCompilationParams & {
             onComplete?: OnApplicationComplete.NoOpOC;
@@ -272,13 +263,12 @@ export declare abstract class BadgeVaultParamsFactory {
     /**
      * Constructs a no op call for the grant(pay,uint64,address,uint64,bool)void ABI method
      *
-    * Put a badge the sender minted into this vault for `holder`. The vault opts in to `asset`; the
-    transaction right after this call must send it the one unit. Takes a deposit of exactly
-    `grantCost`.
+    * Put one unit of an asset the sender created into this vault as a badge for `holder`. The
+    transaction right after this call must send the vault that unit. Takes a deposit of exactly
+    `grantCost(asset)`.
   
-    The asset must be the sender's own (the sender is its creator), a single unit with no decimals,
-    and have no freeze or clawback address, so that once it is here only this vault can move it.
-    Its metadata hash must be a design of the sender's that the DAO approved in the registry.
+    The asset must have no clawback address, so that once a unit is here only this vault can move
+    it. A holder can have at most one badge of an asset.
   
      *
      * @param params Parameters for the call
@@ -288,7 +278,7 @@ export declare abstract class BadgeVaultParamsFactory {
     /**
      * Constructs a no op call for the revoke(address,uint64)uint64 ABI method
      *
-     * Revoke a revocable badge the sender issued: the NFT and the deposit go back to the sender.
+     * Revoke a revocable badge the sender issued: the unit and the deposit go back to the sender.
      *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
@@ -304,14 +294,16 @@ export declare abstract class BadgeVaultParamsFactory {
      */
     static makePermanent(params: CallParams<BadgeVaultArgs['obj']['makePermanent(address,uint64)void'] | BadgeVaultArgs['tuple']['makePermanent(address,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
-     * Constructs a no op call for the grantCost()uint64 ABI method
+     * Constructs a no op call for the grantCost(uint64)uint64 ABI method
      *
-     * The deposit `grant` takes: the badge box and the vault's opt-in to the asset.
+    * The deposit `grant` takes for `asset`: the badge box, and for the asset's first badge in the
+    vault also the vault's opt-in and its unit count box.
+  
      *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
      */
-    static grantCost(params: CallParams<BadgeVaultArgs['obj']['grantCost()uint64'] | BadgeVaultArgs['tuple']['grantCost()uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    static grantCost(params: CallParams<BadgeVaultArgs['obj']['grantCost(uint64)uint64'] | BadgeVaultArgs['tuple']['grantCost(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64) ABI method
      *
@@ -464,12 +456,12 @@ export declare class BadgeVaultFactory {
          */
         create: {
             /**
-             * Creates a new instance of the BadgeVault smart contract using the create(uint64)void ABI method.
+             * Creates a new instance of the BadgeVault smart contract using the create()void ABI method.
              *
              * @param params The params for the smart contract call
              * @returns The create params
              */
-            create: (params: CallParams<BadgeVaultArgs["obj"]["create(uint64)void"] | BadgeVaultArgs["tuple"]["create(uint64)void"]> & AppClientCompilationParams & CreateSchema & {
+            create: (params?: CallParams<BadgeVaultArgs["obj"]["create()void"] | BadgeVaultArgs["tuple"]["create()void"]> & AppClientCompilationParams & CreateSchema & {
                 onComplete?: OnApplicationComplete.NoOpOC;
             }) => Promise<{
                 deployTimeParams: import("@algorandfoundation/algokit-utils/types/app").TealTemplateParams | undefined;
@@ -574,12 +566,12 @@ export declare class BadgeVaultFactory {
          */
         create: {
             /**
-             * Creates a new instance of the BadgeVault smart contract using the create(uint64)void ABI method.
+             * Creates a new instance of the BadgeVault smart contract using the create()void ABI method.
              *
              * @param params The params for the smart contract call
              * @returns The create transaction
              */
-            create: (params: CallParams<BadgeVaultArgs["obj"]["create(uint64)void"] | BadgeVaultArgs["tuple"]["create(uint64)void"]> & AppClientCompilationParams & CreateSchema & {
+            create: (params?: CallParams<BadgeVaultArgs["obj"]["create()void"] | BadgeVaultArgs["tuple"]["create()void"]> & AppClientCompilationParams & CreateSchema & {
                 onComplete?: OnApplicationComplete.NoOpOC;
             }) => Promise<{
                 transactions: Transaction[];
@@ -597,16 +589,16 @@ export declare class BadgeVaultFactory {
          */
         create: {
             /**
-             * Creates a new instance of the BadgeVault smart contract using an ABI method call using the create(uint64)void ABI method.
+             * Creates a new instance of the BadgeVault smart contract using an ABI method call using the create()void ABI method.
              *
              * @param params The params for the smart contract call
              * @returns The create result
              */
-            create: (params: CallParams<BadgeVaultArgs["obj"]["create(uint64)void"] | BadgeVaultArgs["tuple"]["create(uint64)void"]> & AppClientCompilationParams & CreateSchema & SendParams & {
+            create: (params?: CallParams<BadgeVaultArgs["obj"]["create()void"] | BadgeVaultArgs["tuple"]["create()void"]> & AppClientCompilationParams & CreateSchema & SendParams & {
                 onComplete?: OnApplicationComplete.NoOpOC;
             }) => Promise<{
                 result: {
-                    return: (undefined | BadgeVaultReturns["create(uint64)void"]);
+                    return: (undefined | BadgeVaultReturns["create()void"]);
                     compiledApproval?: import("@algorandfoundation/algokit-utils/types/app").CompiledTeal | undefined;
                     compiledClear?: import("@algorandfoundation/algokit-utils/types/app").CompiledTeal | undefined;
                     appId: bigint;
@@ -687,13 +679,12 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `grant(pay,uint64,address,uint64,bool)void` ABI method.
          *
-        * Put a badge the sender minted into this vault for `holder`. The vault opts in to `asset`; the
-        transaction right after this call must send it the one unit. Takes a deposit of exactly
-        `grantCost`.
+        * Put one unit of an asset the sender created into this vault as a badge for `holder`. The
+        transaction right after this call must send the vault that unit. Takes a deposit of exactly
+        `grantCost(asset)`.
     
-        The asset must be the sender's own (the sender is its creator), a single unit with no decimals,
-        and have no freeze or clawback address, so that once it is here only this vault can move it.
-        Its metadata hash must be a design of the sender's that the DAO approved in the registry.
+        The asset must have no clawback address, so that once a unit is here only this vault can move
+        it. A holder can have at most one badge of an asset.
     
          *
          * @param params The params for the smart contract call
@@ -705,7 +696,7 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `revoke(address,uint64)uint64` ABI method.
          *
-         * Revoke a revocable badge the sender issued: the NFT and the deposit go back to the sender.
+         * Revoke a revocable badge the sender issued: the unit and the deposit go back to the sender.
          *
          * @param params The params for the smart contract call
          * @returns The call params
@@ -725,16 +716,18 @@ export declare class BadgeVaultClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
-         * Makes a call to the BadgeVault smart contract using the `grantCost()uint64` ABI method.
+         * Makes a call to the BadgeVault smart contract using the `grantCost(uint64)uint64` ABI method.
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-         * The deposit `grant` takes: the badge box and the vault's opt-in to the asset.
+        * The deposit `grant` takes for `asset`: the badge box, and for the asset's first badge in the
+        vault also the vault's opt-in and its unit count box.
+    
          *
          * @param params The params for the smart contract call
          * @returns The call params
          */
-        grantCost: (params?: CallParams<BadgeVaultArgs["obj"]["grantCost()uint64"] | BadgeVaultArgs["tuple"]["grantCost()uint64"]> & {
+        grantCost: (params: CallParams<BadgeVaultArgs["obj"]["grantCost(uint64)uint64"] | BadgeVaultArgs["tuple"]["grantCost(uint64)uint64"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
@@ -763,13 +756,12 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `grant(pay,uint64,address,uint64,bool)void` ABI method.
          *
-        * Put a badge the sender minted into this vault for `holder`. The vault opts in to `asset`; the
-        transaction right after this call must send it the one unit. Takes a deposit of exactly
-        `grantCost`.
+        * Put one unit of an asset the sender created into this vault as a badge for `holder`. The
+        transaction right after this call must send the vault that unit. Takes a deposit of exactly
+        `grantCost(asset)`.
     
-        The asset must be the sender's own (the sender is its creator), a single unit with no decimals,
-        and have no freeze or clawback address, so that once it is here only this vault can move it.
-        Its metadata hash must be a design of the sender's that the DAO approved in the registry.
+        The asset must have no clawback address, so that once a unit is here only this vault can move
+        it. A holder can have at most one badge of an asset.
     
          *
          * @param params The params for the smart contract call
@@ -785,7 +777,7 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `revoke(address,uint64)uint64` ABI method.
          *
-         * Revoke a revocable badge the sender issued: the NFT and the deposit go back to the sender.
+         * Revoke a revocable badge the sender issued: the unit and the deposit go back to the sender.
          *
          * @param params The params for the smart contract call
          * @returns The call transaction
@@ -813,16 +805,18 @@ export declare class BadgeVaultClient {
             signers: Map<number, TransactionSigner>;
         }>;
         /**
-         * Makes a call to the BadgeVault smart contract using the `grantCost()uint64` ABI method.
+         * Makes a call to the BadgeVault smart contract using the `grantCost(uint64)uint64` ABI method.
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-         * The deposit `grant` takes: the badge box and the vault's opt-in to the asset.
+        * The deposit `grant` takes for `asset`: the badge box, and for the asset's first badge in the
+        vault also the vault's opt-in and its unit count box.
+    
          *
          * @param params The params for the smart contract call
          * @returns The call transaction
          */
-        grantCost: (params?: CallParams<BadgeVaultArgs["obj"]["grantCost()uint64"] | BadgeVaultArgs["tuple"]["grantCost()uint64"]> & {
+        grantCost: (params: CallParams<BadgeVaultArgs["obj"]["grantCost(uint64)uint64"] | BadgeVaultArgs["tuple"]["grantCost(uint64)uint64"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -859,13 +853,12 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `grant(pay,uint64,address,uint64,bool)void` ABI method.
          *
-        * Put a badge the sender minted into this vault for `holder`. The vault opts in to `asset`; the
-        transaction right after this call must send it the one unit. Takes a deposit of exactly
-        `grantCost`.
+        * Put one unit of an asset the sender created into this vault as a badge for `holder`. The
+        transaction right after this call must send the vault that unit. Takes a deposit of exactly
+        `grantCost(asset)`.
     
-        The asset must be the sender's own (the sender is its creator), a single unit with no decimals,
-        and have no freeze or clawback address, so that once it is here only this vault can move it.
-        Its metadata hash must be a design of the sender's that the DAO approved in the registry.
+        The asset must have no clawback address, so that once a unit is here only this vault can move
+        it. A holder can have at most one badge of an asset.
     
          *
          * @param params The params for the smart contract call
@@ -886,7 +879,7 @@ export declare class BadgeVaultClient {
         /**
          * Makes a call to the BadgeVault smart contract using the `revoke(address,uint64)uint64` ABI method.
          *
-         * Revoke a revocable badge the sender issued: the NFT and the deposit go back to the sender.
+         * Revoke a revocable badge the sender issued: the unit and the deposit go back to the sender.
          *
          * @param params The params for the smart contract call
          * @returns The call result
@@ -924,19 +917,21 @@ export declare class BadgeVaultClient {
             transaction: Transaction;
         }>;
         /**
-         * Makes a call to the BadgeVault smart contract using the `grantCost()uint64` ABI method.
+         * Makes a call to the BadgeVault smart contract using the `grantCost(uint64)uint64` ABI method.
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
          *
-         * The deposit `grant` takes: the badge box and the vault's opt-in to the asset.
+        * The deposit `grant` takes for `asset`: the badge box, and for the asset's first badge in the
+        vault also the vault's opt-in and its unit count box.
+    
          *
          * @param params The params for the smart contract call
          * @returns The call result
          */
-        grantCost: (params?: CallParams<BadgeVaultArgs["obj"]["grantCost()uint64"] | BadgeVaultArgs["tuple"]["grantCost()uint64"]> & SendParams & {
+        grantCost: (params: CallParams<BadgeVaultArgs["obj"]["grantCost(uint64)uint64"] | BadgeVaultArgs["tuple"]["grantCost(uint64)uint64"]> & SendParams & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
-            return: (undefined | BadgeVaultReturns["grantCost()uint64"]);
+            return: (undefined | BadgeVaultReturns["grantCost(uint64)uint64"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -974,16 +969,18 @@ export declare class BadgeVaultClient {
      */
     clone(params: CloneAppClientParams): BadgeVaultClient;
     /**
-     * Makes a readonly (simulated) call to the BadgeVault smart contract using the `grantCost()uint64` ABI method.
+     * Makes a readonly (simulated) call to the BadgeVault smart contract using the `grantCost(uint64)uint64` ABI method.
      *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
      *
-     * The deposit `grant` takes: the badge box and the vault's opt-in to the asset.
+    * The deposit `grant` takes for `asset`: the badge box, and for the asset's first badge in the
+    vault also the vault's opt-in and its unit count box.
+  
      *
      * @param params The params for the smart contract call
      * @returns The call result
      */
-    grantCost(params?: CallParams<BadgeVaultArgs['obj']['grantCost()uint64'] | BadgeVaultArgs['tuple']['grantCost()uint64']>): Promise<bigint>;
+    grantCost(params: CallParams<BadgeVaultArgs['obj']['grantCost(uint64)uint64'] | BadgeVaultArgs['tuple']['grantCost(uint64)uint64']>): Promise<bigint>;
     /**
      * Makes a readonly (simulated) call to the BadgeVault smart contract using the `getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)` ABI method.
      *
@@ -997,19 +994,6 @@ export declare class BadgeVaultClient {
      * Methods to access state for the current BadgeVault app
      */
     state: {
-        /**
-         * Methods to access global state for the current BadgeVault app
-         */
-        global: {
-            /**
-             * Get all current keyed values from global state
-             */
-            getAll: () => Promise<Partial<Expand<GlobalKeysState>>>;
-            /**
-             * Get the current value of the registry key in global state
-             */
-            registry: () => Promise<bigint | undefined>;
-        };
         /**
          * Methods to access box state for the current BadgeVault app
          */
@@ -1031,6 +1015,19 @@ export declare class BadgeVaultClient {
                  */
                 value: (key: BadgeKey) => Promise<BadgeInfo | undefined>;
             };
+            /**
+             * Get values from the units map in box state
+             */
+            units: {
+                /**
+                 * Get all current values of the units map in box state
+                 */
+                getMap: () => Promise<Map<bigint, bigint>>;
+                /**
+                 * Get a current value of the units map by key from box state
+                 */
+                value: (key: bigint | number) => Promise<bigint | undefined>;
+            };
         };
     };
     newGroup(): BadgeVaultComposer;
@@ -1039,13 +1036,12 @@ export type BadgeVaultComposer<TReturns extends [...any[]] = []> = {
     /**
      * Calls the grant(pay,uint64,address,uint64,bool)void ABI method.
      *
-    * Put a badge the sender minted into this vault for `holder`. The vault opts in to `asset`; the
-    transaction right after this call must send it the one unit. Takes a deposit of exactly
-    `grantCost`.
+    * Put one unit of an asset the sender created into this vault as a badge for `holder`. The
+    transaction right after this call must send the vault that unit. Takes a deposit of exactly
+    `grantCost(asset)`.
   
-    The asset must be the sender's own (the sender is its creator), a single unit with no decimals,
-    and have no freeze or clawback address, so that once it is here only this vault can move it.
-    Its metadata hash must be a design of the sender's that the DAO approved in the registry.
+    The asset must have no clawback address, so that once a unit is here only this vault can move
+    it. A holder can have at most one badge of an asset.
   
      *
      * @param args The arguments for the contract call
@@ -1056,7 +1052,7 @@ export type BadgeVaultComposer<TReturns extends [...any[]] = []> = {
     /**
      * Calls the revoke(address,uint64)uint64 ABI method.
      *
-     * Revoke a revocable badge the sender issued: the NFT and the deposit go back to the sender.
+     * Revoke a revocable badge the sender issued: the unit and the deposit go back to the sender.
      *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call
@@ -1074,15 +1070,17 @@ export type BadgeVaultComposer<TReturns extends [...any[]] = []> = {
      */
     makePermanent(params?: CallParams<BadgeVaultArgs['obj']['makePermanent(address,uint64)void'] | BadgeVaultArgs['tuple']['makePermanent(address,uint64)void']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['makePermanent(address,uint64)void'] | undefined]>;
     /**
-     * Calls the grantCost()uint64 ABI method.
+     * Calls the grantCost(uint64)uint64 ABI method.
      *
-     * The deposit `grant` takes: the badge box and the vault's opt-in to the asset.
+    * The deposit `grant` takes for `asset`: the badge box, and for the asset's first badge in the
+    vault also the vault's opt-in and its unit count box.
+  
      *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    grantCost(params?: CallParams<BadgeVaultArgs['obj']['grantCost()uint64'] | BadgeVaultArgs['tuple']['grantCost()uint64']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['grantCost()uint64'] | undefined]>;
+    grantCost(params?: CallParams<BadgeVaultArgs['obj']['grantCost(uint64)uint64'] | BadgeVaultArgs['tuple']['grantCost(uint64)uint64']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['grantCost(uint64)uint64'] | undefined]>;
     /**
      * Calls the getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64) ABI method.
      *

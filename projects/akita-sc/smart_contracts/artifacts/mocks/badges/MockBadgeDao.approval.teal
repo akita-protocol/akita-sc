@@ -3,21 +3,20 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 1 8 32 6
-    // smart_contracts/mocks/badges/contract.algo.ts:64
+    // smart_contracts/mocks/badges/contract.algo.ts:55
     // export class MockBadgeDao extends Contract {
     txn OnCompletion
     !
     assert
     txn ApplicationID
-    bz main_create_NoOp@6
-    pushbytess 0xee7a20d0 0x729199c0 // method "list(uint64,address,bool)void", method "approve(uint64,byte[32],bool)void"
+    bz main_create_NoOp@5
+    pushbytes 0xee7a20d0 // method "list(uint64,address,bool)void"
     txna ApplicationArgs 0
-    match list approve
+    match list
     err
 
-main_create_NoOp@6:
-    // smart_contracts/mocks/badges/contract.algo.ts:64
+main_create_NoOp@5:
+    // smart_contracts/mocks/badges/contract.algo.ts:55
     // export class MockBadgeDao extends Contract {
     pushbytes 0x4c5c61ba // method "create()void"
     txna ApplicationArgs 0
@@ -27,43 +26,43 @@ main_create_NoOp@6:
 
 // smart_contracts/mocks/badges/contract.algo.ts::MockBadgeDao.create[routing]() -> void:
 create:
-    // smart_contracts/mocks/badges/contract.algo.ts:65
+    // smart_contracts/mocks/badges/contract.algo.ts:56
     // wallet = GlobalState<uint64>({ key: AkitaDAOGlobalStateKeysWallet })
     pushbytes "wallet"
-    // smart_contracts/mocks/badges/contract.algo.ts:69
+    // smart_contracts/mocks/badges/contract.algo.ts:60
     // this.wallet.value = Global.currentApplicationId.id
     global CurrentApplicationID
     app_global_put
-    // smart_contracts/mocks/badges/contract.algo.ts:67
+    // smart_contracts/mocks/badges/contract.algo.ts:58
     // @abimethod({ onCreate: 'require' })
-    intc_0 // 1
+    pushint 1
     return
 
 
 // smart_contracts/mocks/badges/contract.algo.ts::MockBadgeDao.list[routing]() -> void:
 list:
-    // smart_contracts/mocks/badges/contract.algo.ts:72
+    // smart_contracts/mocks/badges/contract.algo.ts:63
     // list(registry: uint64, issuer: Account, listed: boolean): void {
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    pushint 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 32
+    pushint 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
     txna ApplicationArgs 3
     dup
     len
-    intc_0 // 1
+    pushint 1
     ==
     assert // invalid number of bytes for arc4.bool
-    // smart_contracts/mocks/badges/contract.algo.ts:73
+    // smart_contracts/mocks/badges/contract.algo.ts:64
     // abiCall<typeof BadgeRegistry.prototype.setListed>({ appId: registry, args: [issuer, listed] })
     itxn_begin
     uncover 2
@@ -73,56 +72,12 @@ list:
     swap
     itxn_field ApplicationArgs
     itxn_field ApplicationArgs
-    intc_3 // appl
+    pushint 6 // appl
     itxn_field TypeEnum
     pushint 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/mocks/badges/contract.algo.ts:72
+    // smart_contracts/mocks/badges/contract.algo.ts:63
     // list(registry: uint64, issuer: Account, listed: boolean): void {
-    intc_0 // 1
-    return
-
-
-// smart_contracts/mocks/badges/contract.algo.ts::MockBadgeDao.approve[routing]() -> void:
-approve:
-    // smart_contracts/mocks/badges/contract.algo.ts:76
-    // approve(registry: uint64, hash: bytes<32>, approved: boolean): void {
-    txna ApplicationArgs 1
-    dup
-    len
-    intc_1 // 8
-    ==
-    assert // invalid number of bytes for arc4.uint64
-    btoi
-    txna ApplicationArgs 2
-    dup
-    len
-    intc_2 // 32
-    ==
-    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    txna ApplicationArgs 3
-    dup
-    len
-    intc_0 // 1
-    ==
-    assert // invalid number of bytes for arc4.bool
-    // smart_contracts/mocks/badges/contract.algo.ts:77
-    // abiCall<typeof BadgeRegistry.prototype.setDesignApproved>({ appId: registry, args: [hash, approved] })
-    itxn_begin
-    uncover 2
-    itxn_field ApplicationID
-    pushbytes 0xac3c70aa // method "setDesignApproved(byte[32],bool)void"
-    itxn_field ApplicationArgs
-    swap
-    itxn_field ApplicationArgs
-    itxn_field ApplicationArgs
-    intc_3 // appl
-    itxn_field TypeEnum
-    pushint 0
-    itxn_field Fee
-    itxn_submit
-    // smart_contracts/mocks/badges/contract.algo.ts:76
-    // approve(registry: uint64, hash: bytes<32>, approved: boolean): void {
-    intc_0 // 1
+    pushint 1
     return

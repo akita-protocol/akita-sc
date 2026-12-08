@@ -32,15 +32,6 @@ export interface BinaryState {
 export type Expand<T> = T extends (...args: infer A) => infer R ? (...args: Expand<A>) => Expand<R> : T extends infer O ? {
     [K in keyof O]: O[K];
 } : never;
-export type DesignInfo = {
-    issuer: string;
-    approved: boolean;
-    uri: string;
-};
-/**
- * Converts the ABI tuple representation of a DesignInfo to the struct representation
- */
-export declare function DesignInfoFromTuple(abiTuple: [string, boolean, string]): DesignInfo;
 export type IssuerInfo = {
     app: bigint;
     listed: boolean;
@@ -71,18 +62,6 @@ export type BadgeRegistryArgs = {
             criteria: string;
         };
         'removeIssuer()uint64': Record<string, never>;
-        'proposeDesign(pay,byte[32],string)void': {
-            payment: AppMethodCallTransactionArgument;
-            hash: Uint8Array;
-            uri: string;
-        };
-        'removeDesign(byte[32])uint64': {
-            hash: Uint8Array;
-        };
-        'setDesignApproved(byte[32],bool)void': {
-            hash: Uint8Array;
-            approved: boolean;
-        };
         'setListed(address,bool)void': {
             issuer: string;
             listed: boolean;
@@ -92,16 +71,6 @@ export type BadgeRegistryArgs = {
             name: string;
             image: string;
             criteria: string;
-        };
-        'designCost(string)uint64': {
-            uri: string;
-        };
-        'isApprovedDesign(address,byte[32])bool': {
-            issuer: string;
-            hash: Uint8Array;
-        };
-        'getDesign(byte[32])(address,bool,string)': {
-            hash: Uint8Array;
         };
         'isIssuer(address)bool': {
             issuer: string;
@@ -124,14 +93,8 @@ export type BadgeRegistryArgs = {
         'create(string,uint64)void': [version: string, akitaDao: bigint | number];
         'setIssuer(pay,string,string,string)void': [payment: AppMethodCallTransactionArgument, name: string, image: string, criteria: string];
         'removeIssuer()uint64': [];
-        'proposeDesign(pay,byte[32],string)void': [payment: AppMethodCallTransactionArgument, hash: Uint8Array, uri: string];
-        'removeDesign(byte[32])uint64': [hash: Uint8Array];
-        'setDesignApproved(byte[32],bool)void': [hash: Uint8Array, approved: boolean];
         'setListed(address,bool)void': [issuer: string, listed: boolean];
         'issuerCost(address,string,string,string)uint64': [issuer: string, name: string, image: string, criteria: string];
-        'designCost(string)uint64': [uri: string];
-        'isApprovedDesign(address,byte[32])bool': [issuer: string, hash: Uint8Array];
-        'getDesign(byte[32])(address,bool,string)': [hash: Uint8Array];
         'isIssuer(address)bool': [issuer: string];
         'getIssuer(address)(uint64,bool,string,string,string)': [issuer: string];
         'update(string)void': [newVersion: string];
@@ -146,14 +109,8 @@ export type BadgeRegistryReturns = {
     'create(string,uint64)void': void;
     'setIssuer(pay,string,string,string)void': void;
     'removeIssuer()uint64': bigint;
-    'proposeDesign(pay,byte[32],string)void': void;
-    'removeDesign(byte[32])uint64': bigint;
-    'setDesignApproved(byte[32],bool)void': void;
     'setListed(address,bool)void': void;
     'issuerCost(address,string,string,string)uint64': bigint;
-    'designCost(string)uint64': bigint;
-    'isApprovedDesign(address,byte[32])bool': boolean;
-    'getDesign(byte[32])(address,bool,string)': DesignInfo;
     'isIssuer(address)bool': boolean;
     'getIssuer(address)(uint64,bool,string,string,string)': IssuerInfo;
     'update(string)void': void;
@@ -179,18 +136,6 @@ export type BadgeRegistryTypes = {
         argsObj: BadgeRegistryArgs['obj']['removeIssuer()uint64'];
         argsTuple: BadgeRegistryArgs['tuple']['removeIssuer()uint64'];
         returns: BadgeRegistryReturns['removeIssuer()uint64'];
-    }> & Record<'proposeDesign(pay,byte[32],string)void' | 'proposeDesign', {
-        argsObj: BadgeRegistryArgs['obj']['proposeDesign(pay,byte[32],string)void'];
-        argsTuple: BadgeRegistryArgs['tuple']['proposeDesign(pay,byte[32],string)void'];
-        returns: BadgeRegistryReturns['proposeDesign(pay,byte[32],string)void'];
-    }> & Record<'removeDesign(byte[32])uint64' | 'removeDesign', {
-        argsObj: BadgeRegistryArgs['obj']['removeDesign(byte[32])uint64'];
-        argsTuple: BadgeRegistryArgs['tuple']['removeDesign(byte[32])uint64'];
-        returns: BadgeRegistryReturns['removeDesign(byte[32])uint64'];
-    }> & Record<'setDesignApproved(byte[32],bool)void' | 'setDesignApproved', {
-        argsObj: BadgeRegistryArgs['obj']['setDesignApproved(byte[32],bool)void'];
-        argsTuple: BadgeRegistryArgs['tuple']['setDesignApproved(byte[32],bool)void'];
-        returns: BadgeRegistryReturns['setDesignApproved(byte[32],bool)void'];
     }> & Record<'setListed(address,bool)void' | 'setListed', {
         argsObj: BadgeRegistryArgs['obj']['setListed(address,bool)void'];
         argsTuple: BadgeRegistryArgs['tuple']['setListed(address,bool)void'];
@@ -199,18 +144,6 @@ export type BadgeRegistryTypes = {
         argsObj: BadgeRegistryArgs['obj']['issuerCost(address,string,string,string)uint64'];
         argsTuple: BadgeRegistryArgs['tuple']['issuerCost(address,string,string,string)uint64'];
         returns: BadgeRegistryReturns['issuerCost(address,string,string,string)uint64'];
-    }> & Record<'designCost(string)uint64' | 'designCost', {
-        argsObj: BadgeRegistryArgs['obj']['designCost(string)uint64'];
-        argsTuple: BadgeRegistryArgs['tuple']['designCost(string)uint64'];
-        returns: BadgeRegistryReturns['designCost(string)uint64'];
-    }> & Record<'isApprovedDesign(address,byte[32])bool' | 'isApprovedDesign', {
-        argsObj: BadgeRegistryArgs['obj']['isApprovedDesign(address,byte[32])bool'];
-        argsTuple: BadgeRegistryArgs['tuple']['isApprovedDesign(address,byte[32])bool'];
-        returns: BadgeRegistryReturns['isApprovedDesign(address,byte[32])bool'];
-    }> & Record<'getDesign(byte[32])(address,bool,string)' | 'getDesign', {
-        argsObj: BadgeRegistryArgs['obj']['getDesign(byte[32])(address,bool,string)'];
-        argsTuple: BadgeRegistryArgs['tuple']['getDesign(byte[32])(address,bool,string)'];
-        returns: BadgeRegistryReturns['getDesign(byte[32])(address,bool,string)'];
     }> & Record<'isIssuer(address)bool' | 'isIssuer', {
         argsObj: BadgeRegistryArgs['obj']['isIssuer(address)bool'];
         argsTuple: BadgeRegistryArgs['tuple']['isIssuer(address)bool'];
@@ -253,7 +186,6 @@ export type BadgeRegistryTypes = {
             keys: {};
             maps: {
                 issuers: Map<string, IssuerInfo>;
-                designs: Map<Uint8Array | string, DesignInfo>;
             };
         };
     };
@@ -423,35 +355,6 @@ export declare abstract class BadgeRegistryParamsFactory {
      */
     static removeIssuer(params: CallParams<BadgeRegistryArgs['obj']['removeIssuer()uint64'] | BadgeRegistryArgs['tuple']['removeIssuer()uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
-     * Constructs a no op call for the proposeDesign(pay,byte[32],string)void ABI method
-     *
-    * Propose a badge design for review: `hash` is the metadata hash its NFTs will carry, `uri` where
-    its files are. The sender becomes the design's issuer. Takes a deposit of exactly `designCost`.
-  
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static proposeDesign(params: CallParams<BadgeRegistryArgs['obj']['proposeDesign(pay,byte[32],string)void'] | BadgeRegistryArgs['tuple']['proposeDesign(pay,byte[32],string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the removeDesign(byte[32])uint64 ABI method
-     *
-     * Remove a design the sender proposed and refund its deposit. Badges already granted stay.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static removeDesign(params: CallParams<BadgeRegistryArgs['obj']['removeDesign(byte[32])uint64'] | BadgeRegistryArgs['tuple']['removeDesign(byte[32])uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the setDesignApproved(byte[32],bool)void ABI method
-     *
-     * Approve a design once it renders, or withdraw the approval. Only the Akita DAO's wallet.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static setDesignApproved(params: CallParams<BadgeRegistryArgs['obj']['setDesignApproved(byte[32],bool)void'] | BadgeRegistryArgs['tuple']['setDesignApproved(byte[32],bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
      * Constructs a no op call for the setListed(address,bool)void ABI method
      *
      * List or unlist an issuer. Only the Akita DAO's wallet.
@@ -471,31 +374,6 @@ export declare abstract class BadgeRegistryParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static issuerCost(params: CallParams<BadgeRegistryArgs['obj']['issuerCost(address,string,string,string)uint64'] | BadgeRegistryArgs['tuple']['issuerCost(address,string,string,string)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the designCost(string)uint64 ABI method
-     *
-     * The deposit `proposeDesign` takes for a design with this URI.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static designCost(params: CallParams<BadgeRegistryArgs['obj']['designCost(string)uint64'] | BadgeRegistryArgs['tuple']['designCost(string)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the isApprovedDesign(address,byte[32])bool ABI method
-     *
-     * Whether `hash` is a design `issuer` proposed and the DAO approved. The vault asks this on every grant.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static isApprovedDesign(params: CallParams<BadgeRegistryArgs['obj']['isApprovedDesign(address,byte[32])bool'] | BadgeRegistryArgs['tuple']['isApprovedDesign(address,byte[32])bool']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the getDesign(byte[32])(address,bool,string) ABI method
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static getDesign(params: CallParams<BadgeRegistryArgs['obj']['getDesign(byte[32])(address,bool,string)'] | BadgeRegistryArgs['tuple']['getDesign(byte[32])(address,bool,string)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the isIssuer(address)bool ABI method
      *
@@ -1102,41 +980,6 @@ export declare class BadgeRegistryClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
-         * Makes a call to the BadgeRegistry smart contract using the `proposeDesign(pay,byte[32],string)void` ABI method.
-         *
-        * Propose a badge design for review: `hash` is the metadata hash its NFTs will carry, `uri` where
-        its files are. The sender becomes the design's issuer. Takes a deposit of exactly `designCost`.
-    
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        proposeDesign: (params: CallParams<BadgeRegistryArgs["obj"]["proposeDesign(pay,byte[32],string)void"] | BadgeRegistryArgs["tuple"]["proposeDesign(pay,byte[32],string)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `removeDesign(byte[32])uint64` ABI method.
-         *
-         * Remove a design the sender proposed and refund its deposit. Badges already granted stay.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        removeDesign: (params: CallParams<BadgeRegistryArgs["obj"]["removeDesign(byte[32])uint64"] | BadgeRegistryArgs["tuple"]["removeDesign(byte[32])uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `setDesignApproved(byte[32],bool)void` ABI method.
-         *
-         * Approve a design once it renders, or withdraw the approval. Only the Akita DAO's wallet.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        setDesignApproved: (params: CallParams<BadgeRegistryArgs["obj"]["setDesignApproved(byte[32],bool)void"] | BadgeRegistryArgs["tuple"]["setDesignApproved(byte[32],bool)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
          * Makes a call to the BadgeRegistry smart contract using the `setListed(address,bool)void` ABI method.
          *
          * List or unlist an issuer. Only the Akita DAO's wallet.
@@ -1160,43 +1003,6 @@ export declare class BadgeRegistryClient {
          * @returns The call params
          */
         issuerCost: (params: CallParams<BadgeRegistryArgs["obj"]["issuerCost(address,string,string,string)uint64"] | BadgeRegistryArgs["tuple"]["issuerCost(address,string,string,string)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `designCost(string)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The deposit `proposeDesign` takes for a design with this URI.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        designCost: (params: CallParams<BadgeRegistryArgs["obj"]["designCost(string)uint64"] | BadgeRegistryArgs["tuple"]["designCost(string)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `isApprovedDesign(address,byte[32])bool` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * Whether `hash` is a design `issuer` proposed and the DAO approved. The vault asks this on every grant.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        isApprovedDesign: (params: CallParams<BadgeRegistryArgs["obj"]["isApprovedDesign(address,byte[32])bool"] | BadgeRegistryArgs["tuple"]["isApprovedDesign(address,byte[32])bool"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `getDesign(byte[32])(address,bool,string)` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        getDesign: (params: CallParams<BadgeRegistryArgs["obj"]["getDesign(byte[32])(address,bool,string)"] | BadgeRegistryArgs["tuple"]["getDesign(byte[32])(address,bool,string)"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
@@ -1298,53 +1104,6 @@ export declare class BadgeRegistryClient {
             signers: Map<number, TransactionSigner>;
         }>;
         /**
-         * Makes a call to the BadgeRegistry smart contract using the `proposeDesign(pay,byte[32],string)void` ABI method.
-         *
-        * Propose a badge design for review: `hash` is the metadata hash its NFTs will carry, `uri` where
-        its files are. The sender becomes the design's issuer. Takes a deposit of exactly `designCost`.
-    
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        proposeDesign: (params: CallParams<BadgeRegistryArgs["obj"]["proposeDesign(pay,byte[32],string)void"] | BadgeRegistryArgs["tuple"]["proposeDesign(pay,byte[32],string)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `removeDesign(byte[32])uint64` ABI method.
-         *
-         * Remove a design the sender proposed and refund its deposit. Badges already granted stay.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        removeDesign: (params: CallParams<BadgeRegistryArgs["obj"]["removeDesign(byte[32])uint64"] | BadgeRegistryArgs["tuple"]["removeDesign(byte[32])uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `setDesignApproved(byte[32],bool)void` ABI method.
-         *
-         * Approve a design once it renders, or withdraw the approval. Only the Akita DAO's wallet.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        setDesignApproved: (params: CallParams<BadgeRegistryArgs["obj"]["setDesignApproved(byte[32],bool)void"] | BadgeRegistryArgs["tuple"]["setDesignApproved(byte[32],bool)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
          * Makes a call to the BadgeRegistry smart contract using the `setListed(address,bool)void` ABI method.
          *
          * List or unlist an issuer. Only the Akita DAO's wallet.
@@ -1372,55 +1131,6 @@ export declare class BadgeRegistryClient {
          * @returns The call transaction
          */
         issuerCost: (params: CallParams<BadgeRegistryArgs["obj"]["issuerCost(address,string,string,string)uint64"] | BadgeRegistryArgs["tuple"]["issuerCost(address,string,string,string)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `designCost(string)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The deposit `proposeDesign` takes for a design with this URI.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        designCost: (params: CallParams<BadgeRegistryArgs["obj"]["designCost(string)uint64"] | BadgeRegistryArgs["tuple"]["designCost(string)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `isApprovedDesign(address,byte[32])bool` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * Whether `hash` is a design `issuer` proposed and the DAO approved. The vault asks this on every grant.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        isApprovedDesign: (params: CallParams<BadgeRegistryArgs["obj"]["isApprovedDesign(address,byte[32])bool"] | BadgeRegistryArgs["tuple"]["isApprovedDesign(address,byte[32])bool"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `getDesign(byte[32])(address,bool,string)` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        getDesign: (params: CallParams<BadgeRegistryArgs["obj"]["getDesign(byte[32])(address,bool,string)"] | BadgeRegistryArgs["tuple"]["getDesign(byte[32])(address,bool,string)"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -1559,68 +1269,6 @@ export declare class BadgeRegistryClient {
             transaction: Transaction;
         }>;
         /**
-         * Makes a call to the BadgeRegistry smart contract using the `proposeDesign(pay,byte[32],string)void` ABI method.
-         *
-        * Propose a badge design for review: `hash` is the metadata hash its NFTs will carry, `uri` where
-        its files are. The sender becomes the design's issuer. Takes a deposit of exactly `designCost`.
-    
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        proposeDesign: (params: CallParams<BadgeRegistryArgs["obj"]["proposeDesign(pay,byte[32],string)void"] | BadgeRegistryArgs["tuple"]["proposeDesign(pay,byte[32],string)void"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeRegistryReturns["proposeDesign(pay,byte[32],string)void"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `removeDesign(byte[32])uint64` ABI method.
-         *
-         * Remove a design the sender proposed and refund its deposit. Badges already granted stay.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        removeDesign: (params: CallParams<BadgeRegistryArgs["obj"]["removeDesign(byte[32])uint64"] | BadgeRegistryArgs["tuple"]["removeDesign(byte[32])uint64"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeRegistryReturns["removeDesign(byte[32])uint64"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `setDesignApproved(byte[32],bool)void` ABI method.
-         *
-         * Approve a design once it renders, or withdraw the approval. Only the Akita DAO's wallet.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        setDesignApproved: (params: CallParams<BadgeRegistryArgs["obj"]["setDesignApproved(byte[32],bool)void"] | BadgeRegistryArgs["tuple"]["setDesignApproved(byte[32],bool)void"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeRegistryReturns["setDesignApproved(byte[32],bool)void"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
          * Makes a call to the BadgeRegistry smart contract using the `setListed(address,bool)void` ABI method.
          *
          * List or unlist an issuer. Only the Akita DAO's wallet.
@@ -1656,70 +1304,6 @@ export declare class BadgeRegistryClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             return: (undefined | BadgeRegistryReturns["issuerCost(address,string,string,string)uint64"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `designCost(string)uint64` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * The deposit `proposeDesign` takes for a design with this URI.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        designCost: (params: CallParams<BadgeRegistryArgs["obj"]["designCost(string)uint64"] | BadgeRegistryArgs["tuple"]["designCost(string)uint64"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeRegistryReturns["designCost(string)uint64"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `isApprovedDesign(address,byte[32])bool` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * Whether `hash` is a design `issuer` proposed and the DAO approved. The vault asks this on every grant.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        isApprovedDesign: (params: CallParams<BadgeRegistryArgs["obj"]["isApprovedDesign(address,byte[32])bool"] | BadgeRegistryArgs["tuple"]["isApprovedDesign(address,byte[32])bool"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeRegistryReturns["isApprovedDesign(address,byte[32])bool"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeRegistry smart contract using the `getDesign(byte[32])(address,bool,string)` ABI method.
-         *
-         * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        getDesign: (params: CallParams<BadgeRegistryArgs["obj"]["getDesign(byte[32])(address,bool,string)"] | BadgeRegistryArgs["tuple"]["getDesign(byte[32])(address,bool,string)"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeRegistryReturns["getDesign(byte[32])(address,bool,string)"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -1826,37 +1410,6 @@ export declare class BadgeRegistryClient {
      */
     issuerCost(params: CallParams<BadgeRegistryArgs['obj']['issuerCost(address,string,string,string)uint64'] | BadgeRegistryArgs['tuple']['issuerCost(address,string,string,string)uint64']>): Promise<bigint>;
     /**
-     * Makes a readonly (simulated) call to the BadgeRegistry smart contract using the `designCost(string)uint64` ABI method.
-     *
-     * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-     *
-     * The deposit `proposeDesign` takes for a design with this URI.
-     *
-     * @param params The params for the smart contract call
-     * @returns The call result
-     */
-    designCost(params: CallParams<BadgeRegistryArgs['obj']['designCost(string)uint64'] | BadgeRegistryArgs['tuple']['designCost(string)uint64']>): Promise<bigint>;
-    /**
-     * Makes a readonly (simulated) call to the BadgeRegistry smart contract using the `isApprovedDesign(address,byte[32])bool` ABI method.
-     *
-     * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-     *
-     * Whether `hash` is a design `issuer` proposed and the DAO approved. The vault asks this on every grant.
-     *
-     * @param params The params for the smart contract call
-     * @returns The call result
-     */
-    isApprovedDesign(params: CallParams<BadgeRegistryArgs['obj']['isApprovedDesign(address,byte[32])bool'] | BadgeRegistryArgs['tuple']['isApprovedDesign(address,byte[32])bool']>): Promise<boolean>;
-    /**
-     * Makes a readonly (simulated) call to the BadgeRegistry smart contract using the `getDesign(byte[32])(address,bool,string)` ABI method.
-     *
-     * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
-     *
-     * @param params The params for the smart contract call
-     * @returns The call result
-     */
-    getDesign(params: CallParams<BadgeRegistryArgs['obj']['getDesign(byte[32])(address,bool,string)'] | BadgeRegistryArgs['tuple']['getDesign(byte[32])(address,bool,string)']>): Promise<DesignInfo>;
-    /**
      * Makes a readonly (simulated) call to the BadgeRegistry smart contract using the `isIssuer(address)bool` ABI method.
      *
      * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
@@ -1916,19 +1469,6 @@ export declare class BadgeRegistryClient {
                  */
                 value: (key: string) => Promise<IssuerInfo | undefined>;
             };
-            /**
-             * Get values from the designs map in box state
-             */
-            designs: {
-                /**
-                 * Get all current values of the designs map in box state
-                 */
-                getMap: () => Promise<Map<Uint8Array, DesignInfo>>;
-                /**
-                 * Get a current value of the designs map by key from box state
-                 */
-                value: (key: Uint8Array | string) => Promise<DesignInfo | undefined>;
-            };
         };
     };
     newGroup(): BadgeRegistryComposer;
@@ -1955,38 +1495,6 @@ export type BadgeRegistryComposer<TReturns extends [...any[]] = []> = {
      */
     removeIssuer(params?: CallParams<BadgeRegistryArgs['obj']['removeIssuer()uint64'] | BadgeRegistryArgs['tuple']['removeIssuer()uint64']>): BadgeRegistryComposer<[...TReturns, BadgeRegistryReturns['removeIssuer()uint64'] | undefined]>;
     /**
-     * Calls the proposeDesign(pay,byte[32],string)void ABI method.
-     *
-    * Propose a badge design for review: `hash` is the metadata hash its NFTs will carry, `uri` where
-    its files are. The sender becomes the design's issuer. Takes a deposit of exactly `designCost`.
-  
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    proposeDesign(params?: CallParams<BadgeRegistryArgs['obj']['proposeDesign(pay,byte[32],string)void'] | BadgeRegistryArgs['tuple']['proposeDesign(pay,byte[32],string)void']>): BadgeRegistryComposer<[...TReturns, BadgeRegistryReturns['proposeDesign(pay,byte[32],string)void'] | undefined]>;
-    /**
-     * Calls the removeDesign(byte[32])uint64 ABI method.
-     *
-     * Remove a design the sender proposed and refund its deposit. Badges already granted stay.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    removeDesign(params?: CallParams<BadgeRegistryArgs['obj']['removeDesign(byte[32])uint64'] | BadgeRegistryArgs['tuple']['removeDesign(byte[32])uint64']>): BadgeRegistryComposer<[...TReturns, BadgeRegistryReturns['removeDesign(byte[32])uint64'] | undefined]>;
-    /**
-     * Calls the setDesignApproved(byte[32],bool)void ABI method.
-     *
-     * Approve a design once it renders, or withdraw the approval. Only the Akita DAO's wallet.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    setDesignApproved(params?: CallParams<BadgeRegistryArgs['obj']['setDesignApproved(byte[32],bool)void'] | BadgeRegistryArgs['tuple']['setDesignApproved(byte[32],bool)void']>): BadgeRegistryComposer<[...TReturns, BadgeRegistryReturns['setDesignApproved(byte[32],bool)void'] | undefined]>;
-    /**
      * Calls the setListed(address,bool)void ABI method.
      *
      * List or unlist an issuer. Only the Akita DAO's wallet.
@@ -2008,34 +1516,6 @@ export type BadgeRegistryComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     issuerCost(params?: CallParams<BadgeRegistryArgs['obj']['issuerCost(address,string,string,string)uint64'] | BadgeRegistryArgs['tuple']['issuerCost(address,string,string,string)uint64']>): BadgeRegistryComposer<[...TReturns, BadgeRegistryReturns['issuerCost(address,string,string,string)uint64'] | undefined]>;
-    /**
-     * Calls the designCost(string)uint64 ABI method.
-     *
-     * The deposit `proposeDesign` takes for a design with this URI.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    designCost(params?: CallParams<BadgeRegistryArgs['obj']['designCost(string)uint64'] | BadgeRegistryArgs['tuple']['designCost(string)uint64']>): BadgeRegistryComposer<[...TReturns, BadgeRegistryReturns['designCost(string)uint64'] | undefined]>;
-    /**
-     * Calls the isApprovedDesign(address,byte[32])bool ABI method.
-     *
-     * Whether `hash` is a design `issuer` proposed and the DAO approved. The vault asks this on every grant.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    isApprovedDesign(params?: CallParams<BadgeRegistryArgs['obj']['isApprovedDesign(address,byte[32])bool'] | BadgeRegistryArgs['tuple']['isApprovedDesign(address,byte[32])bool']>): BadgeRegistryComposer<[...TReturns, BadgeRegistryReturns['isApprovedDesign(address,byte[32])bool'] | undefined]>;
-    /**
-     * Calls the getDesign(byte[32])(address,bool,string) ABI method.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    getDesign(params?: CallParams<BadgeRegistryArgs['obj']['getDesign(byte[32])(address,bool,string)'] | BadgeRegistryArgs['tuple']['getDesign(byte[32])(address,bool,string)']>): BadgeRegistryComposer<[...TReturns, BadgeRegistryReturns['getDesign(byte[32])(address,bool,string)'] | undefined]>;
     /**
      * Calls the isIssuer(address)bool ABI method.
      *

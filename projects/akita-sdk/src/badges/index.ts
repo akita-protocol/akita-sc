@@ -1,20 +1,17 @@
 import { microAlgo } from '@algorandfoundation/algokit-utils';
 import { BaseSDK } from '../base';
-import { BadgeRegistryClient, BadgeRegistryFactory, DesignInfo, IssuerInfo } from '../generated/BadgeRegistryClient';
+import { BadgeRegistryClient, BadgeRegistryFactory, IssuerInfo } from '../generated/BadgeRegistryClient';
 import { BadgeVaultClient, BadgeVaultFactory } from '../generated/BadgeVaultClient';
 import { MaybeSigner, NewContractSDKParams } from '../types';
-import { Badge, badgePrefix, BadgePermanent, decodeBadge, designBoxName } from './layout';
+import { Badge, badgePrefix, BadgePermanent, decodeBadge } from './layout';
 
 export * from './errors';
 export * from './layout';
-export type { DesignInfo, IssuerInfo } from '../generated/BadgeRegistryClient';
+export type { IssuerInfo } from '../generated/BadgeRegistryClient';
 
 
 export type GrantParams = MaybeSigner & {
-  /**
-   * A badge NFT the sender minted: one unit, no decimals, no freeze or clawback address, and a
-   * metadata hash that is one of the sender's approved designs.
-   */
+  /** An asset the sender created, with no clawback address. One unit of it becomes the badge. */
   asset: bigint;
   holder: string;
   classId: bigint;
@@ -22,14 +19,16 @@ export type GrantParams = MaybeSigner & {
 };
 
 export type MintAndGrantParams = Omit<GrantParams, 'asset'> & {
+  /** Units to mint, default 1. One goes to `holder`; grant the rest later with `grant`. */
+  total?: bigint;
   /** At most 32 bytes. */
   assetName: string;
   /** At most 8 bytes. */
   unitName: string;
   /** At most 96 bytes, such as an ARC-3 metadata URL ending in `#arc3`. */
   url: string;
-  /** An approved design of the sender: see `designHash`. */
-  metadataHash: Uint8Array;
+  /** 32 bytes, such as the ARC-3 metadata hash; omit for none. */
+  metadataHash?: Uint8Array;
 };
 
 export type HolderBadgeParams = MaybeSigner & { holder: string; asset: bigint };
@@ -43,8 +42,9 @@ export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
     super({ factory: BadgeVaultFactory, ...params });
   }
 
-  async grantCost(): Promise<bigint> {
-    return await this.client.grantCost({ ...this.getReaderSendParams(), args: {} });
+  /** The deposit a grant of `asset` takes; more for the asset's first badge in the vault. */
+  async grantCost(asset: bigint): Promise<bigint> {
+    return await this.client.grantCost({ ...this.getReaderSendParams(), args: { asset } });
   }
 
   /** The badge, or undefined when `holder` has no badge `asset`. */
@@ -74,15 +74,15 @@ export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
   }
 
   /**
-   * Put a badge NFT the sender minted into the vault for `holder`: the deposit, the grant call and
-   * the transfer of the unit, in one group.
+   * Put one unit of an asset the sender created into the vault for `holder`: the deposit, the grant
+   * call and the transfer of the unit, in one group.
    */
   async grant(params: GrantParams): Promise<void> {
     const sendParams = this.getRequiredSendParams(params);
     const payment = await this.algorand.createTransaction.payment({
       ...sendParams,
       receiver: this.client.appAddress,
-      amount: microAlgo(await this.grantCost()),
+      amount: microAlgo(await this.grantCost(params.asset)),
     });
     const transfer = await this.algorand.createTransaction.assetTransfer({
       ...sendParams,
@@ -107,15 +107,15 @@ export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
   }
 
   /**
-   * Mint a badge NFT from the sender (its manager, with no freeze or clawback), then grant it to
-   * `holder`. Returns the asset ID.
+   * Mint a badge asset from the sender (its manager, with no freeze or clawback), then grant one
+   * unit to `holder`. Returns the asset ID.
    */
   async mintAndGrant(params: MintAndGrantParams): Promise<bigint> {
     const sendParams = this.getRequiredSendParams(params);
     const { assetId } = await this.algorand.send.assetCreate({
       sender: sendParams.sender,
       signer: sendParams.signer,
-      total: 1n,
+      total: params.total ?? 1n,
       decimals: 0,
       assetName: params.assetName,
       unitName: params.unitName,
@@ -149,14 +149,7 @@ export type SetIssuerParams = MaybeSigner & {
   criteria?: string;
 };
 
-export type ProposeDesignParams = MaybeSigner & {
-  /** The metadata hash the design's NFTs carry: see `designHash`. */
-  hash: Uint8Array;
-  /** Where the design's files are, for the DAO's review. At most 256 bytes. */
-  uri: string;
-};
-
-/** Badge registry: issuer profiles, the DAO's listing, and the badge designs the DAO approved. */
+/** Badge registry: issuer profiles and the DAO's listing. */
 export class BadgeRegistrySDK extends BaseSDK<BadgeRegistryClient> {
   constructor(params: NewContractSDKParams) {
     super({ factory: BadgeRegistryFactory, ...params });
@@ -192,36 +185,6 @@ export class BadgeRegistrySDK extends BaseSDK<BadgeRegistryClient> {
       ...sendParams,
       args: {},
     });
-    return refund ?? 0n;
-  }
-
-  /** The design with this metadata hash, or undefined. */
-  async getDesign(hash: Uint8Array): Promise<DesignInfo | undefined> {
-    const box = await this.algorand.app.getBoxValue(this.appId, designBoxName(hash)).catch(() => undefined);
-    if (box === undefined) return undefined;
-    return await this.client.getDesign({ ...this.getReaderSendParams(), args: { hash } });
-  }
-
-  async isApprovedDesign(issuer: string, hash: Uint8Array): Promise<boolean> {
-    return await this.client.isApprovedDesign({ ...this.getReaderSendParams(), args: { issuer, hash } });
-  }
-
-  /** Propose a badge design for the DAO to approve. The vault only takes NFTs of approved designs. */
-  async proposeDesign({ sender, signer, hash, uri }: ProposeDesignParams): Promise<void> {
-    const sendParams = this.getRequiredSendParams({ sender, signer });
-    const amount = await this.client.designCost({ ...this.getReaderSendParams(), args: { uri } });
-    const payment = await this.algorand.createTransaction.payment({
-      ...sendParams,
-      receiver: this.client.appAddress,
-      amount: microAlgo(amount),
-    });
-    await this.client.send.proposeDesign({ ...sendParams, args: { payment, hash, uri } });
-  }
-
-  /** Remove a design the sender proposed. Badges already granted stay. Returns the refund. */
-  async removeDesign({ sender, signer, hash }: MaybeSigner & { hash: Uint8Array }): Promise<bigint> {
-    const sendParams = this.getRequiredSendParams({ sender, signer });
-    const { return: refund } = await this.client.send.removeDesign({ ...sendParams, args: { hash } });
     return refund ?? 0n;
   }
 }

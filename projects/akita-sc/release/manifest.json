@@ -305,8 +305,8 @@
     "arc58/plugins/badges/BadgesPluginContract": {
       "name": "BadgesPluginContract",
       "approval": {
-        "bytes": 1580,
-        "sha256": "697c9c5b18dd745ecf290c858f13558db6bdd9f1333dcd52d335c859030294e6"
+        "bytes": 1268,
+        "sha256": "0f6d050b6f6bc1aab99348b219338168d9c46024d0cac280d8a5978d7f37b7cd"
       },
       "clear": {
         "bytes": 4,
@@ -694,8 +694,8 @@
     "badges/BadgeRegistry": {
       "name": "BadgeRegistry",
       "approval": {
-        "bytes": 1687,
-        "sha256": "636eba4e09c546264b609e2245c4d0df0c2d8707b9e2ee5396ffa4319b736877"
+        "bytes": 1082,
+        "sha256": "05f9aeac13cd0ac6b841f2421713a5c456a5884ac499a89c4b010fc84a281929"
       },
       "clear": {
         "bytes": 4,
@@ -706,8 +706,8 @@
     "badges/BadgeVault": {
       "name": "BadgeVault",
       "approval": {
-        "bytes": 1046,
-        "sha256": "eec2221405c22153affa06f754dc1aec0584431ac81af7bb389191c36442af56"
+        "bytes": 1044,
+        "sha256": "9e9d6969ebfe4eb3ec67843712d10684725a16e2b611b73fbb0d0b38bf680b4b"
       },
       "clear": {
         "bytes": 4,
@@ -1070,8 +1070,8 @@
       "name": "MockBadgeDao",
       "testOnly": true,
       "approval": {
-        "bytes": 171,
-        "sha256": "9d5df4df54a7e3cfa9fd7a008f1b268aa179524137ffe6175ea07fe07ce69a0d"
+        "bytes": 110,
+        "sha256": "58c257a78a190ed9bd89d984ed6e75282cf46cf6f965cc7d6dcdfbf37d261f44"
       },
       "clear": {
         "bytes": 4,
@@ -1083,8 +1083,8 @@
       "name": "MockBadgeIssuer",
       "testOnly": true,
       "approval": {
-        "bytes": 631,
-        "sha256": "7ff1adf31652aa956b4b0bf395786df1d4c472c2818092b1d7351b0fcb493fe4"
+        "bytes": 499,
+        "sha256": "8f94b697dc87c138c2d32473ff42c198bef43873fd782740d11892c43f5a0d0b"
       },
       "clear": {
         "bytes": 4,

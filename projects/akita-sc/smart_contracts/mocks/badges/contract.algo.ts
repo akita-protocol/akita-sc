@@ -1,4 +1,4 @@
-import { Account, Application, bytes, Global, GlobalState, itxn, itxnCompose, uint64 } from '@algorandfoundation/algorand-typescript'
+import { Account, Application, Global, GlobalState, itxn, itxnCompose, uint64 } from '@algorandfoundation/algorand-typescript'
 import { abiCall, abimethod, Contract } from '@algorandfoundation/algorand-typescript/arc4'
 import { AkitaDAOGlobalStateKeysWallet } from '../../arc58/dao/constants'
 import type { BadgeRegistry } from '../../badges/registry.algo'
@@ -20,16 +20,8 @@ export class MockBadgeIssuer extends Contract {
     })
   }
 
-  proposeDesign(registry: uint64, hash: bytes<32>, uri: string): void {
-    const cost = abiCall<typeof BadgeRegistry.prototype.designCost>({ appId: registry, args: [uri] }).returnValue
-    abiCall<typeof BadgeRegistry.prototype.proposeDesign>({
-      appId: registry,
-      args: [itxn.payment({ receiver: Application(registry).address, amount: cost }), hash, uri],
-    })
-  }
-
-  /** Mint a 1-of-1 badge NFT of design `hash` and grant it into the vault in one inner group. */
-  issue(vault: uint64, holder: Account, classId: uint64, permanent: boolean, hash: bytes<32>): uint64 {
+  /** Mint a 1-of-1 badge NFT and grant it into the vault in one inner group. */
+  issue(vault: uint64, holder: Account, classId: uint64, permanent: boolean): uint64 {
     const asset = itxn
       .assetConfig({
         total: 1,
@@ -37,12 +29,11 @@ export class MockBadgeIssuer extends Contract {
         assetName: 'Mock badge',
         unitName: 'MOCK',
         url: 'https://example.com/badge.json#arc3',
-        metadataHash: hash,
         manager: Global.currentApplicationAddress,
         fee: 0,
       })
       .submit().createdAsset
-    const cost = abiCall<typeof BadgeVault.prototype.grantCost>({ appId: vault }).returnValue
+    const cost = abiCall<typeof BadgeVault.prototype.grantCost>({ appId: vault, args: [asset.id] }).returnValue
     itxnCompose.begin<typeof BadgeVault.prototype.grant>({
       appId: vault,
       args: [itxn.payment({ receiver: Application(vault).address, amount: cost }), asset, holder, classId, permanent],
@@ -59,7 +50,7 @@ export class MockBadgeIssuer extends Contract {
 
 /**
  * TEST-ONLY. Stands in for the Akita DAO: its `wallet` global names itself, so its own address is
- * "the DAO wallet" to `getAkitaDAOWallet`, and `list` and `approve` forward DAO-only calls. Never deploy.
+ * "the DAO wallet" to `getAkitaDAOWallet`, and `list` forwards a DAO-only call. Never deploy.
  */
 export class MockBadgeDao extends Contract {
   wallet = GlobalState<uint64>({ key: AkitaDAOGlobalStateKeysWallet })
@@ -73,7 +64,4 @@ export class MockBadgeDao extends Contract {
     abiCall<typeof BadgeRegistry.prototype.setListed>({ appId: registry, args: [issuer, listed] })
   }
 
-  approve(registry: uint64, hash: bytes<32>, approved: boolean): void {
-    abiCall<typeof BadgeRegistry.prototype.setDesignApproved>({ appId: registry, args: [hash, approved] })
-  }
 }

@@ -44,17 +44,11 @@ export type MockBadgeIssuerArgs = {
             registry: bigint | number;
             name: string;
         };
-        'proposeDesign(uint64,byte[32],string)void': {
-            registry: bigint | number;
-            hash: Uint8Array;
-            uri: string;
-        };
-        'issue(uint64,address,uint64,bool,byte[32])uint64': {
+        'issue(uint64,address,uint64,bool)uint64': {
             vault: bigint | number;
             holder: string;
             classId: bigint | number;
             permanent: boolean;
-            hash: Uint8Array;
         };
         'revoke(uint64,address,uint64)uint64': {
             vault: bigint | number;
@@ -67,8 +61,7 @@ export type MockBadgeIssuerArgs = {
      */
     tuple: {
         'register(uint64,string)void': [registry: bigint | number, name: string];
-        'proposeDesign(uint64,byte[32],string)void': [registry: bigint | number, hash: Uint8Array, uri: string];
-        'issue(uint64,address,uint64,bool,byte[32])uint64': [vault: bigint | number, holder: string, classId: bigint | number, permanent: boolean, hash: Uint8Array];
+        'issue(uint64,address,uint64,bool)uint64': [vault: bigint | number, holder: string, classId: bigint | number, permanent: boolean];
         'revoke(uint64,address,uint64)uint64': [vault: bigint | number, holder: string, asset: bigint | number];
     };
 };
@@ -77,8 +70,7 @@ export type MockBadgeIssuerArgs = {
  */
 export type MockBadgeIssuerReturns = {
     'register(uint64,string)void': void;
-    'proposeDesign(uint64,byte[32],string)void': void;
-    'issue(uint64,address,uint64,bool,byte[32])uint64': bigint;
+    'issue(uint64,address,uint64,bool)uint64': bigint;
     'revoke(uint64,address,uint64)uint64': bigint;
 };
 /**
@@ -92,14 +84,10 @@ export type MockBadgeIssuerTypes = {
         argsObj: MockBadgeIssuerArgs['obj']['register(uint64,string)void'];
         argsTuple: MockBadgeIssuerArgs['tuple']['register(uint64,string)void'];
         returns: MockBadgeIssuerReturns['register(uint64,string)void'];
-    }> & Record<'proposeDesign(uint64,byte[32],string)void' | 'proposeDesign', {
-        argsObj: MockBadgeIssuerArgs['obj']['proposeDesign(uint64,byte[32],string)void'];
-        argsTuple: MockBadgeIssuerArgs['tuple']['proposeDesign(uint64,byte[32],string)void'];
-        returns: MockBadgeIssuerReturns['proposeDesign(uint64,byte[32],string)void'];
-    }> & Record<'issue(uint64,address,uint64,bool,byte[32])uint64' | 'issue', {
-        argsObj: MockBadgeIssuerArgs['obj']['issue(uint64,address,uint64,bool,byte[32])uint64'];
-        argsTuple: MockBadgeIssuerArgs['tuple']['issue(uint64,address,uint64,bool,byte[32])uint64'];
-        returns: MockBadgeIssuerReturns['issue(uint64,address,uint64,bool,byte[32])uint64'];
+    }> & Record<'issue(uint64,address,uint64,bool)uint64' | 'issue', {
+        argsObj: MockBadgeIssuerArgs['obj']['issue(uint64,address,uint64,bool)uint64'];
+        argsTuple: MockBadgeIssuerArgs['tuple']['issue(uint64,address,uint64,bool)uint64'];
+        returns: MockBadgeIssuerReturns['issue(uint64,address,uint64,bool)uint64'];
     }> & Record<'revoke(uint64,address,uint64)uint64' | 'revoke', {
         argsObj: MockBadgeIssuerArgs['obj']['revoke(uint64,address,uint64)uint64'];
         argsTuple: MockBadgeIssuerArgs['tuple']['revoke(uint64,address,uint64)uint64'];
@@ -158,21 +146,14 @@ export declare abstract class MockBadgeIssuerParamsFactory {
      */
     static register(params: CallParams<MockBadgeIssuerArgs['obj']['register(uint64,string)void'] | MockBadgeIssuerArgs['tuple']['register(uint64,string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
-     * Constructs a no op call for the proposeDesign(uint64,byte[32],string)void ABI method
+     * Constructs a no op call for the issue(uint64,address,uint64,bool)uint64 ABI method
+     *
+     * Mint a 1-of-1 badge NFT and grant it into the vault in one inner group.
      *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
      */
-    static proposeDesign(params: CallParams<MockBadgeIssuerArgs['obj']['proposeDesign(uint64,byte[32],string)void'] | MockBadgeIssuerArgs['tuple']['proposeDesign(uint64,byte[32],string)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the issue(uint64,address,uint64,bool,byte[32])uint64 ABI method
-     *
-     * Mint a 1-of-1 badge NFT of design `hash` and grant it into the vault in one inner group.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static issue(params: CallParams<MockBadgeIssuerArgs['obj']['issue(uint64,address,uint64,bool,byte[32])uint64'] | MockBadgeIssuerArgs['tuple']['issue(uint64,address,uint64,bool,byte[32])uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    static issue(params: CallParams<MockBadgeIssuerArgs['obj']['issue(uint64,address,uint64,bool)uint64'] | MockBadgeIssuerArgs['tuple']['issue(uint64,address,uint64,bool)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the revoke(uint64,address,uint64)uint64 ABI method
      *
@@ -498,23 +479,14 @@ export declare class MockBadgeIssuerClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
-         * Makes a call to the MockBadgeIssuer smart contract using the `proposeDesign(uint64,byte[32],string)void` ABI method.
+         * Makes a call to the MockBadgeIssuer smart contract using the `issue(uint64,address,uint64,bool)uint64` ABI method.
+         *
+         * Mint a 1-of-1 badge NFT and grant it into the vault in one inner group.
          *
          * @param params The params for the smart contract call
          * @returns The call params
          */
-        proposeDesign: (params: CallParams<MockBadgeIssuerArgs["obj"]["proposeDesign(uint64,byte[32],string)void"] | MockBadgeIssuerArgs["tuple"]["proposeDesign(uint64,byte[32],string)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the MockBadgeIssuer smart contract using the `issue(uint64,address,uint64,bool,byte[32])uint64` ABI method.
-         *
-         * Mint a 1-of-1 badge NFT of design `hash` and grant it into the vault in one inner group.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        issue: (params: CallParams<MockBadgeIssuerArgs["obj"]["issue(uint64,address,uint64,bool,byte[32])uint64"] | MockBadgeIssuerArgs["tuple"]["issue(uint64,address,uint64,bool,byte[32])uint64"]> & {
+        issue: (params: CallParams<MockBadgeIssuerArgs["obj"]["issue(uint64,address,uint64,bool)uint64"] | MockBadgeIssuerArgs["tuple"]["issue(uint64,address,uint64,bool)uint64"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
@@ -552,27 +524,14 @@ export declare class MockBadgeIssuerClient {
             signers: Map<number, TransactionSigner>;
         }>;
         /**
-         * Makes a call to the MockBadgeIssuer smart contract using the `proposeDesign(uint64,byte[32],string)void` ABI method.
+         * Makes a call to the MockBadgeIssuer smart contract using the `issue(uint64,address,uint64,bool)uint64` ABI method.
+         *
+         * Mint a 1-of-1 badge NFT and grant it into the vault in one inner group.
          *
          * @param params The params for the smart contract call
          * @returns The call transaction
          */
-        proposeDesign: (params: CallParams<MockBadgeIssuerArgs["obj"]["proposeDesign(uint64,byte[32],string)void"] | MockBadgeIssuerArgs["tuple"]["proposeDesign(uint64,byte[32],string)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the MockBadgeIssuer smart contract using the `issue(uint64,address,uint64,bool,byte[32])uint64` ABI method.
-         *
-         * Mint a 1-of-1 badge NFT of design `hash` and grant it into the vault in one inner group.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        issue: (params: CallParams<MockBadgeIssuerArgs["obj"]["issue(uint64,address,uint64,bool,byte[32])uint64"] | MockBadgeIssuerArgs["tuple"]["issue(uint64,address,uint64,bool,byte[32])uint64"]> & {
+        issue: (params: CallParams<MockBadgeIssuerArgs["obj"]["issue(uint64,address,uint64,bool)uint64"] | MockBadgeIssuerArgs["tuple"]["issue(uint64,address,uint64,bool)uint64"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -623,35 +582,17 @@ export declare class MockBadgeIssuerClient {
             transaction: Transaction;
         }>;
         /**
-         * Makes a call to the MockBadgeIssuer smart contract using the `proposeDesign(uint64,byte[32],string)void` ABI method.
+         * Makes a call to the MockBadgeIssuer smart contract using the `issue(uint64,address,uint64,bool)uint64` ABI method.
+         *
+         * Mint a 1-of-1 badge NFT and grant it into the vault in one inner group.
          *
          * @param params The params for the smart contract call
          * @returns The call result
          */
-        proposeDesign: (params: CallParams<MockBadgeIssuerArgs["obj"]["proposeDesign(uint64,byte[32],string)void"] | MockBadgeIssuerArgs["tuple"]["proposeDesign(uint64,byte[32],string)void"]> & SendParams & {
+        issue: (params: CallParams<MockBadgeIssuerArgs["obj"]["issue(uint64,address,uint64,bool)uint64"] | MockBadgeIssuerArgs["tuple"]["issue(uint64,address,uint64,bool)uint64"]> & SendParams & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
-            return: (undefined | MockBadgeIssuerReturns["proposeDesign(uint64,byte[32],string)void"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the MockBadgeIssuer smart contract using the `issue(uint64,address,uint64,bool,byte[32])uint64` ABI method.
-         *
-         * Mint a 1-of-1 badge NFT of design `hash` and grant it into the vault in one inner group.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        issue: (params: CallParams<MockBadgeIssuerArgs["obj"]["issue(uint64,address,uint64,bool,byte[32])uint64"] | MockBadgeIssuerArgs["tuple"]["issue(uint64,address,uint64,bool,byte[32])uint64"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | MockBadgeIssuerReturns["issue(uint64,address,uint64,bool,byte[32])uint64"]);
+            return: (undefined | MockBadgeIssuerReturns["issue(uint64,address,uint64,bool)uint64"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -702,23 +643,15 @@ export type MockBadgeIssuerComposer<TReturns extends [...any[]] = []> = {
      */
     register(params?: CallParams<MockBadgeIssuerArgs['obj']['register(uint64,string)void'] | MockBadgeIssuerArgs['tuple']['register(uint64,string)void']>): MockBadgeIssuerComposer<[...TReturns, MockBadgeIssuerReturns['register(uint64,string)void'] | undefined]>;
     /**
-     * Calls the proposeDesign(uint64,byte[32],string)void ABI method.
+     * Calls the issue(uint64,address,uint64,bool)uint64 ABI method.
+     *
+     * Mint a 1-of-1 badge NFT and grant it into the vault in one inner group.
      *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    proposeDesign(params?: CallParams<MockBadgeIssuerArgs['obj']['proposeDesign(uint64,byte[32],string)void'] | MockBadgeIssuerArgs['tuple']['proposeDesign(uint64,byte[32],string)void']>): MockBadgeIssuerComposer<[...TReturns, MockBadgeIssuerReturns['proposeDesign(uint64,byte[32],string)void'] | undefined]>;
-    /**
-     * Calls the issue(uint64,address,uint64,bool,byte[32])uint64 ABI method.
-     *
-     * Mint a 1-of-1 badge NFT of design `hash` and grant it into the vault in one inner group.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    issue(params?: CallParams<MockBadgeIssuerArgs['obj']['issue(uint64,address,uint64,bool,byte[32])uint64'] | MockBadgeIssuerArgs['tuple']['issue(uint64,address,uint64,bool,byte[32])uint64']>): MockBadgeIssuerComposer<[...TReturns, MockBadgeIssuerReturns['issue(uint64,address,uint64,bool,byte[32])uint64'] | undefined]>;
+    issue(params?: CallParams<MockBadgeIssuerArgs['obj']['issue(uint64,address,uint64,bool)uint64'] | MockBadgeIssuerArgs['tuple']['issue(uint64,address,uint64,bool)uint64']>): MockBadgeIssuerComposer<[...TReturns, MockBadgeIssuerReturns['issue(uint64,address,uint64,bool)uint64'] | undefined]>;
     /**
      * Calls the revoke(uint64,address,uint64)uint64 ABI method.
      *

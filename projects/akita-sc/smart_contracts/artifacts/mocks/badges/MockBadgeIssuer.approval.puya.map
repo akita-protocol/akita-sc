@@ -3,7 +3,7 @@
   "sources": [
     "../../../mocks/badges/contract.algo.ts"
   ],
-  "mappings": ";;;;;;;;;;;;;;;;;AAUA;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AACE;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AACe;AAEJ;;;;;;AAFI;;;;;;;;;;;;;AAEoC;;;AAAA;;;AAFpC;;;AAAA;;;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAIb;AAEkC;;AAAA;;AAAA;;;;;AAAzB;;;AAAA;;;AAFT;;;;AAAA;;;;;;;;;;AAFiD;;;AAAA;;;AAEjD;;;AAAA;;;AAAA;AALF;AAAA;AAWA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AACe;;;;;AAAA;;;;;;;;;;;AAAA;;;AAAA;;;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AACb;AAEkC;;AAAA;;AAAA;;;;;AAAzB;;;AAAA;;;AAFT;;;;;AAAA;;;;;;;;;;;;;AAAA;;;AAAA;;;AAAA;AAFF;AAAA;AASA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AACgB;AAQD;;;;;;AAFJ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AADK;;;;;;;;AADC;;;;;;;;;;;;;;AADD;;;AADH;;;AAFG;;;;AASL;;;AATK;AAAA;;AAYD;;;;;AAAA;;;;;;;;AAAA;;;AAAA;;;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AACb;AAEkC;;AAAA;;AAAA;;;;;AAAzB;;;AAAA;;;AAFT;AAE+E;AAAA;;;;;AAF/E;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;AAIA;AAAuE;;AAAA;;AAAA;AAAyC;;;;;;;;AAA/F;;;;AAAA;;;AACjB;AAnBF;AAAA;AAAA;AAAA;AAAA;AAAA;AAuBA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACS;;;;;AAAA;;;;;;;;;;;;;AAAA;;;AAAA;;;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AADT;AAAA;AAAA;AAAA;AAAA;AAAA",
+  "mappings": ";;;;;;;;;;;;;;;;;AAUA;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AACE;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AACe;AAEJ;;;;;;AAFI;;;;;;;;;;;;;AAEoC;;;AAAA;;;AAFpC;;;AAAA;;;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAIb;AAEkC;;AAAA;;AAAA;;;;;AAAzB;;;AAAA;;;AAFT;;;;AAAA;;;;;;;;;;AAFiD;;;AAAA;;;AAEjD;;;AAAA;;;AAAA;AALF;AAAA;AAYA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACgB;AAOD;;;;AADJ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AADK;;;;;;;;AADC;;;;;;;;;;;;;;AADD;;;AADH;;;AAFG;;;;AAQL;;;AARK;AAAA;;AAWD;AAAsE;AAAA;;;;;AAAtE;;;;;;;;;;;AAAA;;;AAAA;;;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AACb;AAEkC;;AAAA;;AAAA;;;;;AAAzB;;;AAAA;;;AAFT;;;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;AAIA;AAAuE;;AAAA;;AAAA;AAAyC;;;;;;;;AAA/F;;;;AAAA;;;AACjB;AAlBF;AAAA;AAAA;AAAA;AAAA;AAAA;AAsBA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACS;;;;;AAAA;;;;;;;;;;;;;AAAA;;;AAAA;;;AAAA;AAAA;;AAAA;AAAA;;;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AADT;AAAA;AAAA;AAAA;AAAA;AAAA",
   "op_pc_offset": 0,
   "pc_events": {
     "1": {
@@ -26,7 +26,7 @@
       ]
     },
     "19": {
-      "op": "bz main___algots__.defaultCreate@11",
+      "op": "bz main___algots__.defaultCreate@10",
       "stack_out": []
     },
     "22": {
@@ -65,46 +65,42 @@
       "stack_out": []
     },
     "29": {
-      "op": "pushbytess 0x999e3e8a 0xfdcf5354 0x7f6efc6e 0xb917884b // method \"register(uint64,string)void\", method \"proposeDesign(uint64,byte[32],string)void\", method \"issue(uint64,address,uint64,bool,byte[32])uint64\", method \"revoke(uint64,address,uint64)uint64\"",
+      "op": "pushbytess 0x999e3e8a 0xe99fab59 0xb917884b // method \"register(uint64,string)void\", method \"issue(uint64,address,uint64,bool)uint64\", method \"revoke(uint64,address,uint64)uint64\"",
       "defined_out": [
-        "Method(issue(uint64,address,uint64,bool,byte[32])uint64)",
-        "Method(proposeDesign(uint64,byte[32],string)void)",
+        "Method(issue(uint64,address,uint64,bool)uint64)",
         "Method(register(uint64,string)void)",
         "Method(revoke(uint64,address,uint64)uint64)"
       ],
       "stack_out": [
         "Method(register(uint64,string)void)",
-        "Method(proposeDesign(uint64,byte[32],string)void)",
-        "Method(issue(uint64,address,uint64,bool,byte[32])uint64)",
+        "Method(issue(uint64,address,uint64,bool)uint64)",
         "Method(revoke(uint64,address,uint64)uint64)"
       ]
     },
-    "51": {
+    "46": {
       "op": "txna ApplicationArgs 0",
       "defined_out": [
-        "Method(issue(uint64,address,uint64,bool,byte[32])uint64)",
-        "Method(proposeDesign(uint64,byte[32],string)void)",
+        "Method(issue(uint64,address,uint64,bool)uint64)",
         "Method(register(uint64,string)void)",
         "Method(revoke(uint64,address,uint64)uint64)",
         "tmp%6#0"
       ],
       "stack_out": [
         "Method(register(uint64,string)void)",
-        "Method(proposeDesign(uint64,byte[32],string)void)",
-        "Method(issue(uint64,address,uint64,bool,byte[32])uint64)",
+        "Method(issue(uint64,address,uint64,bool)uint64)",
         "Method(revoke(uint64,address,uint64)uint64)",
         "tmp%6#0"
       ]
     },
-    "54": {
-      "op": "match register proposeDesign issue revoke",
+    "49": {
+      "op": "match register issue revoke",
       "stack_out": []
     },
-    "64": {
+    "57": {
       "op": "err"
     },
-    "65": {
-      "block": "main___algots__.defaultCreate@11",
+    "58": {
+      "block": "main___algots__.defaultCreate@10",
       "stack_in": [],
       "op": "txn OnCompletion",
       "defined_out": [
@@ -114,7 +110,7 @@
         "tmp%7#0"
       ]
     },
-    "67": {
+    "60": {
       "op": "!",
       "defined_out": [
         "tmp%8#0"
@@ -123,7 +119,7 @@
         "tmp%8#0"
       ]
     },
-    "68": {
+    "61": {
       "op": "txn ApplicationID",
       "defined_out": [
         "tmp%8#0",
@@ -134,7 +130,7 @@
         "tmp%9#0"
       ]
     },
-    "70": {
+    "63": {
       "op": "!",
       "defined_out": [
         "tmp%10#0",
@@ -145,7 +141,7 @@
         "tmp%10#0"
       ]
     },
-    "71": {
+    "64": {
       "op": "&&",
       "defined_out": [
         "tmp%11#0"
@@ -154,12 +150,12 @@
         "tmp%11#0"
       ]
     },
-    "72": {
+    "65": {
       "op": "return",
       "defined_out": [],
       "stack_out": []
     },
-    "73": {
+    "66": {
       "subroutine": "smart_contracts/mocks/badges/contract.algo.ts::MockBadgeIssuer.register[routing]",
       "params": {},
       "block": "register",
@@ -172,7 +168,7 @@
         "tmp%0#0"
       ]
     },
-    "76": {
+    "69": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -183,7 +179,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "77": {
+    "70": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -194,7 +190,7 @@
         "len%0#0"
       ]
     },
-    "78": {
+    "71": {
       "op": "intc_1 // 8",
       "defined_out": [
         "8",
@@ -207,7 +203,7 @@
         "8"
       ]
     },
-    "79": {
+    "72": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -218,14 +214,14 @@
         "eq%0#0"
       ]
     },
-    "80": {
+    "73": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "81": {
+    "74": {
       "op": "btoi",
       "defined_out": [
         "registry#0"
@@ -234,7 +230,7 @@
         "registry#0"
       ]
     },
-    "82": {
+    "75": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "registry#0",
@@ -245,7 +241,7 @@
         "tmp%2#0"
       ]
     },
-    "85": {
+    "78": {
       "op": "dup",
       "defined_out": [
         "registry#0",
@@ -258,7 +254,7 @@
         "tmp%2#0 (copy)"
       ]
     },
-    "86": {
+    "79": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -273,7 +269,7 @@
         "0"
       ]
     },
-    "87": {
+    "80": {
       "error": "invalid array length header",
       "op": "extract_uint16 // on error: invalid array length header",
       "defined_out": [
@@ -287,7 +283,7 @@
         "aggregate%array_length%0#0"
       ]
     },
-    "88": {
+    "81": {
       "op": "pushint 2",
       "defined_out": [
         "2",
@@ -302,7 +298,7 @@
         "2"
       ]
     },
-    "90": {
+    "83": {
       "op": "+",
       "defined_out": [
         "add%0#0",
@@ -315,7 +311,7 @@
         "add%0#0"
       ]
     },
-    "91": {
+    "84": {
       "op": "dig 1",
       "stack_out": [
         "registry#0",
@@ -324,7 +320,7 @@
         "tmp%2#0 (copy)"
       ]
     },
-    "93": {
+    "86": {
       "op": "len",
       "defined_out": [
         "add%0#0",
@@ -339,7 +335,7 @@
         "len%1#0"
       ]
     },
-    "94": {
+    "87": {
       "op": "==",
       "defined_out": [
         "eq%1#0",
@@ -352,7 +348,7 @@
         "eq%1#0"
       ]
     },
-    "95": {
+    "88": {
       "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "stack_out": [
@@ -360,10 +356,10 @@
         "tmp%2#0"
       ]
     },
-    "96": {
+    "89": {
       "op": "itxn_begin"
     },
-    "97": {
+    "90": {
       "op": "global CurrentApplicationAddress",
       "defined_out": [
         "registry#0",
@@ -376,7 +372,7 @@
         "tmp%0#1"
       ]
     },
-    "99": {
+    "92": {
       "op": "dig 2",
       "defined_out": [
         "registry#0",
@@ -391,7 +387,7 @@
         "registry#0 (copy)"
       ]
     },
-    "101": {
+    "94": {
       "op": "itxn_field ApplicationID",
       "stack_out": [
         "registry#0",
@@ -399,7 +395,7 @@
         "tmp%0#1"
       ]
     },
-    "103": {
+    "96": {
       "op": "pushbytes 0x2dfb0dc2 // method \"issuerCost(address,string,string,string)uint64\"",
       "defined_out": [
         "Method(issuerCost(address,string,string,string)uint64)",
@@ -414,7 +410,7 @@
         "Method(issuerCost(address,string,string,string)uint64)"
       ]
     },
-    "109": {
+    "102": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "registry#0",
@@ -422,14 +418,14 @@
         "tmp%0#1"
       ]
     },
-    "111": {
+    "104": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "113": {
+    "106": {
       "op": "dup",
       "stack_out": [
         "registry#0",
@@ -437,14 +433,14 @@
         "tmp%2#0 (copy)"
       ]
     },
-    "114": {
+    "107": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "116": {
+    "109": {
       "op": "bytec_1 // 0x0000",
       "defined_out": [
         "0x0000",
@@ -457,14 +453,14 @@
         "0x0000"
       ]
     },
-    "117": {
+    "110": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "119": {
+    "112": {
       "op": "bytec_1 // 0x0000",
       "stack_out": [
         "registry#0",
@@ -472,14 +468,14 @@
         "0x0000"
       ]
     },
-    "120": {
+    "113": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "122": {
+    "115": {
       "op": "intc_3 // appl",
       "defined_out": [
         "appl",
@@ -492,14 +488,14 @@
         "appl"
       ]
     },
-    "123": {
+    "116": {
       "op": "itxn_field TypeEnum",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "125": {
+    "118": {
       "op": "intc_0 // 0",
       "stack_out": [
         "registry#0",
@@ -507,17 +503,17 @@
         "0"
       ]
     },
-    "126": {
+    "119": {
       "op": "itxn_field Fee",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "128": {
+    "121": {
       "op": "itxn_submit"
     },
-    "129": {
+    "122": {
       "op": "itxn LastLog",
       "defined_out": [
         "awst_tmp%0#0",
@@ -530,7 +526,7 @@
         "awst_tmp%0#0"
       ]
     },
-    "131": {
+    "124": {
       "op": "dup",
       "defined_out": [
         "awst_tmp%0#0",
@@ -545,7 +541,7 @@
         "awst_tmp%0#0 (copy)"
       ]
     },
-    "132": {
+    "125": {
       "op": "extract 4 0",
       "defined_out": [
         "awst_tmp%0#0",
@@ -560,7 +556,7 @@
         "tmp%5#0"
       ]
     },
-    "135": {
+    "128": {
       "op": "swap",
       "stack_out": [
         "registry#0",
@@ -569,7 +565,7 @@
         "awst_tmp%0#0"
       ]
     },
-    "136": {
+    "129": {
       "op": "extract 0 4",
       "defined_out": [
         "registry#0",
@@ -584,7 +580,7 @@
         "tmp%6#0"
       ]
     },
-    "139": {
+    "132": {
       "op": "bytec_0 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
@@ -601,7 +597,7 @@
         "0x151f7c75"
       ]
     },
-    "140": {
+    "133": {
       "op": "==",
       "defined_out": [
         "registry#0",
@@ -616,7 +612,7 @@
         "tmp%7#0"
       ]
     },
-    "141": {
+    "134": {
       "error": "Bytes has valid prefix",
       "op": "assert // Bytes has valid prefix",
       "stack_out": [
@@ -625,7 +621,7 @@
         "tmp%5#0"
       ]
     },
-    "142": {
+    "135": {
       "op": "dup",
       "defined_out": [
         "registry#0",
@@ -640,7 +636,7 @@
         "tmp%5#0 (copy)"
       ]
     },
-    "143": {
+    "136": {
       "op": "len",
       "stack_out": [
         "registry#0",
@@ -649,7 +645,7 @@
         "len%0#0"
       ]
     },
-    "144": {
+    "137": {
       "op": "intc_1 // 8",
       "stack_out": [
         "registry#0",
@@ -659,7 +655,7 @@
         "8"
       ]
     },
-    "145": {
+    "138": {
       "op": "==",
       "stack_out": [
         "registry#0",
@@ -668,7 +664,7 @@
         "eq%0#0"
       ]
     },
-    "146": {
+    "139": {
       "error": "invalid number of bytes for uint64",
       "op": "assert // invalid number of bytes for uint64",
       "stack_out": [
@@ -677,7 +673,7 @@
         "tmp%5#0"
       ]
     },
-    "147": {
+    "140": {
       "op": "btoi",
       "defined_out": [
         "cost#0",
@@ -690,10 +686,10 @@
         "cost#0"
       ]
     },
-    "148": {
+    "141": {
       "op": "itxn_begin"
     },
-    "149": {
+    "142": {
       "op": "dig 2",
       "stack_out": [
         "registry#0",
@@ -702,7 +698,7 @@
         "registry#0 (copy)"
       ]
     },
-    "151": {
+    "144": {
       "op": "app_params_get AppAddress",
       "defined_out": [
         "check%0#0",
@@ -719,7 +715,7 @@
         "check%0#0"
       ]
     },
-    "153": {
+    "146": {
       "error": "application exists",
       "op": "assert // application exists",
       "stack_out": [
@@ -729,17 +725,17 @@
         "value%0#0"
       ]
     },
-    "154": {
+    "147": {
       "op": "itxn_field Receiver"
     },
-    "156": {
+    "149": {
       "op": "itxn_field Amount",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "158": {
+    "151": {
       "op": "intc_2 // 1",
       "defined_out": [
         "1",
@@ -752,14 +748,14 @@
         "1"
       ]
     },
-    "159": {
+    "152": {
       "op": "itxn_field TypeEnum",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "161": {
+    "154": {
       "op": "intc_0 // 0",
       "stack_out": [
         "registry#0",
@@ -767,30 +763,30 @@
         "0"
       ]
     },
-    "162": {
+    "155": {
       "op": "itxn_field Fee",
       "stack_out": [
         "registry#0",
         "tmp%2#0"
       ]
     },
-    "164": {
+    "157": {
       "op": "itxn_next"
     },
-    "165": {
+    "158": {
       "op": "swap",
       "stack_out": [
         "tmp%2#0",
         "registry#0"
       ]
     },
-    "166": {
+    "159": {
       "op": "itxn_field ApplicationID",
       "stack_out": [
         "tmp%2#0"
       ]
     },
-    "168": {
+    "161": {
       "op": "pushbytes 0x2c1be3a5 // method \"setIssuer(pay,string,string,string)void\"",
       "defined_out": [
         "Method(setIssuer(pay,string,string,string)void)",
@@ -801,848 +797,70 @@
         "Method(setIssuer(pay,string,string,string)void)"
       ]
     },
-    "174": {
+    "167": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "tmp%2#0"
       ]
     },
-    "176": {
+    "169": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": []
     },
-    "178": {
+    "171": {
       "op": "bytec_1 // 0x0000",
       "stack_out": [
         "0x0000"
       ]
     },
-    "179": {
+    "172": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": []
     },
-    "181": {
+    "174": {
       "op": "bytec_1 // 0x0000",
       "stack_out": [
         "0x0000"
       ]
     },
-    "182": {
+    "175": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": []
     },
-    "184": {
+    "177": {
       "op": "intc_3 // appl",
       "stack_out": [
         "appl"
+      ]
+    },
+    "178": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": []
+    },
+    "180": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "0"
+      ]
+    },
+    "181": {
+      "op": "itxn_field Fee",
+      "stack_out": []
+    },
+    "183": {
+      "op": "itxn_submit"
+    },
+    "184": {
+      "op": "intc_2 // 1",
+      "stack_out": [
+        "1"
       ]
     },
     "185": {
-      "op": "itxn_field TypeEnum",
-      "stack_out": []
-    },
-    "187": {
-      "op": "intc_0 // 0",
-      "stack_out": [
-        "0"
-      ]
-    },
-    "188": {
-      "op": "itxn_field Fee",
-      "stack_out": []
-    },
-    "190": {
-      "op": "itxn_submit"
-    },
-    "191": {
-      "op": "intc_2 // 1",
-      "stack_out": [
-        "1"
-      ]
-    },
-    "192": {
       "op": "return",
       "stack_out": []
     },
-    "193": {
-      "subroutine": "smart_contracts/mocks/badges/contract.algo.ts::MockBadgeIssuer.proposeDesign[routing]",
-      "params": {},
-      "block": "proposeDesign",
-      "stack_in": [],
-      "op": "txna ApplicationArgs 1",
-      "defined_out": [
-        "tmp%0#0"
-      ],
-      "stack_out": [
-        "tmp%0#0"
-      ]
-    },
-    "196": {
-      "op": "dup",
-      "defined_out": [
-        "tmp%0#0",
-        "tmp%0#0 (copy)"
-      ],
-      "stack_out": [
-        "tmp%0#0",
-        "tmp%0#0 (copy)"
-      ]
-    },
-    "197": {
-      "op": "len",
-      "defined_out": [
-        "len%0#0",
-        "tmp%0#0"
-      ],
-      "stack_out": [
-        "tmp%0#0",
-        "len%0#0"
-      ]
-    },
-    "198": {
-      "op": "intc_1 // 8",
-      "defined_out": [
-        "8",
-        "len%0#0",
-        "tmp%0#0"
-      ],
-      "stack_out": [
-        "tmp%0#0",
-        "len%0#0",
-        "8"
-      ]
-    },
-    "199": {
-      "op": "==",
-      "defined_out": [
-        "eq%0#0",
-        "tmp%0#0"
-      ],
-      "stack_out": [
-        "tmp%0#0",
-        "eq%0#0"
-      ]
-    },
-    "200": {
-      "error": "invalid number of bytes for arc4.uint64",
-      "op": "assert // invalid number of bytes for arc4.uint64",
-      "stack_out": [
-        "tmp%0#0"
-      ]
-    },
-    "201": {
-      "op": "btoi",
-      "defined_out": [
-        "registry#0"
-      ],
-      "stack_out": [
-        "registry#0"
-      ]
-    },
-    "202": {
-      "op": "txna ApplicationArgs 2",
-      "defined_out": [
-        "hash#0",
-        "registry#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0"
-      ]
-    },
-    "205": {
-      "op": "dup",
-      "defined_out": [
-        "hash#0",
-        "hash#0 (copy)",
-        "registry#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "hash#0 (copy)"
-      ]
-    },
-    "206": {
-      "op": "len",
-      "defined_out": [
-        "hash#0",
-        "len%1#0",
-        "registry#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "len%1#0"
-      ]
-    },
-    "207": {
-      "op": "pushint 32",
-      "defined_out": [
-        "32",
-        "hash#0",
-        "len%1#0",
-        "registry#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "len%1#0",
-        "32"
-      ]
-    },
-    "209": {
-      "op": "==",
-      "defined_out": [
-        "eq%1#0",
-        "hash#0",
-        "registry#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "eq%1#0"
-      ]
-    },
-    "210": {
-      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
-      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
-      "stack_out": [
-        "registry#0",
-        "hash#0"
-      ]
-    },
-    "211": {
-      "op": "txna ApplicationArgs 3",
-      "defined_out": [
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "214": {
-      "op": "dup",
-      "defined_out": [
-        "hash#0",
-        "registry#0",
-        "tmp%4#0",
-        "tmp%4#0 (copy)"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%4#0 (copy)"
-      ]
-    },
-    "215": {
-      "op": "intc_0 // 0",
-      "defined_out": [
-        "0",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0",
-        "tmp%4#0 (copy)"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%4#0 (copy)",
-        "0"
-      ]
-    },
-    "216": {
-      "error": "invalid array length header",
-      "op": "extract_uint16 // on error: invalid array length header",
-      "defined_out": [
-        "aggregate%array_length%0#0",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "aggregate%array_length%0#0"
-      ]
-    },
-    "217": {
-      "op": "pushint 2",
-      "defined_out": [
-        "2",
-        "aggregate%array_length%0#0",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "aggregate%array_length%0#0",
-        "2"
-      ]
-    },
-    "219": {
-      "op": "+",
-      "defined_out": [
-        "add%0#0",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "add%0#0"
-      ]
-    },
-    "220": {
-      "op": "dig 1",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "add%0#0",
-        "tmp%4#0 (copy)"
-      ]
-    },
-    "222": {
-      "op": "len",
-      "defined_out": [
-        "add%0#0",
-        "hash#0",
-        "len%2#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "add%0#0",
-        "len%2#0"
-      ]
-    },
-    "223": {
-      "op": "==",
-      "defined_out": [
-        "eq%2#0",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "eq%2#0"
-      ]
-    },
-    "224": {
-      "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
-      "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "225": {
-      "op": "itxn_begin"
-    },
-    "226": {
-      "op": "dig 2",
-      "defined_out": [
-        "hash#0",
-        "registry#0",
-        "registry#0 (copy)",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "registry#0 (copy)"
-      ]
-    },
-    "228": {
-      "op": "itxn_field ApplicationID",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "230": {
-      "op": "pushbytes 0xcb2c9a45 // method \"designCost(string)uint64\"",
-      "defined_out": [
-        "Method(designCost(string)uint64)",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "Method(designCost(string)uint64)"
-      ]
-    },
-    "236": {
-      "op": "itxn_field ApplicationArgs",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "238": {
-      "op": "dup",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%4#0 (copy)"
-      ]
-    },
-    "239": {
-      "op": "itxn_field ApplicationArgs",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "241": {
-      "op": "intc_3 // appl",
-      "defined_out": [
-        "appl",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "appl"
-      ]
-    },
-    "242": {
-      "op": "itxn_field TypeEnum",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "244": {
-      "op": "intc_0 // 0",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "0"
-      ]
-    },
-    "245": {
-      "op": "itxn_field Fee",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "247": {
-      "op": "itxn_submit"
-    },
-    "248": {
-      "op": "itxn LastLog",
-      "defined_out": [
-        "awst_tmp%0#0",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "awst_tmp%0#0"
-      ]
-    },
-    "250": {
-      "op": "dup",
-      "defined_out": [
-        "awst_tmp%0#0",
-        "awst_tmp%0#0 (copy)",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "awst_tmp%0#0",
-        "awst_tmp%0#0 (copy)"
-      ]
-    },
-    "251": {
-      "op": "extract 4 0",
-      "defined_out": [
-        "awst_tmp%0#0",
-        "hash#0",
-        "registry#0",
-        "tmp%1#1",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "awst_tmp%0#0",
-        "tmp%1#1"
-      ]
-    },
-    "254": {
-      "op": "swap",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1",
-        "awst_tmp%0#0"
-      ]
-    },
-    "255": {
-      "op": "extract 0 4",
-      "defined_out": [
-        "hash#0",
-        "registry#0",
-        "tmp%1#1",
-        "tmp%2#1",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1",
-        "tmp%2#1"
-      ]
-    },
-    "258": {
-      "op": "bytec_0 // 0x151f7c75",
-      "defined_out": [
-        "0x151f7c75",
-        "hash#0",
-        "registry#0",
-        "tmp%1#1",
-        "tmp%2#1",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1",
-        "tmp%2#1",
-        "0x151f7c75"
-      ]
-    },
-    "259": {
-      "op": "==",
-      "defined_out": [
-        "hash#0",
-        "registry#0",
-        "tmp%1#1",
-        "tmp%3#1",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1",
-        "tmp%3#1"
-      ]
-    },
-    "260": {
-      "error": "Bytes has valid prefix",
-      "op": "assert // Bytes has valid prefix",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1"
-      ]
-    },
-    "261": {
-      "op": "dup",
-      "defined_out": [
-        "hash#0",
-        "registry#0",
-        "tmp%1#1",
-        "tmp%1#1 (copy)",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1",
-        "tmp%1#1 (copy)"
-      ]
-    },
-    "262": {
-      "op": "len",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1",
-        "len%0#0"
-      ]
-    },
-    "263": {
-      "op": "intc_1 // 8",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1",
-        "len%0#0",
-        "8"
-      ]
-    },
-    "264": {
-      "op": "==",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1",
-        "eq%0#0"
-      ]
-    },
-    "265": {
-      "error": "invalid number of bytes for uint64",
-      "op": "assert // invalid number of bytes for uint64",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "tmp%1#1"
-      ]
-    },
-    "266": {
-      "op": "btoi",
-      "defined_out": [
-        "cost#0",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "cost#0"
-      ]
-    },
-    "267": {
-      "op": "itxn_begin"
-    },
-    "268": {
-      "op": "dig 3",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "cost#0",
-        "registry#0 (copy)"
-      ]
-    },
-    "270": {
-      "op": "app_params_get AppAddress",
-      "defined_out": [
-        "check%0#0",
-        "cost#0",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0",
-        "value%0#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "cost#0",
-        "value%0#0",
-        "check%0#0"
-      ]
-    },
-    "272": {
-      "error": "application exists",
-      "op": "assert // application exists",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "cost#0",
-        "value%0#0"
-      ]
-    },
-    "273": {
-      "op": "itxn_field Receiver"
-    },
-    "275": {
-      "op": "itxn_field Amount",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "277": {
-      "op": "intc_2 // 1",
-      "defined_out": [
-        "1",
-        "hash#0",
-        "registry#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "1"
-      ]
-    },
-    "278": {
-      "op": "itxn_field TypeEnum",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "280": {
-      "op": "intc_0 // 0",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0",
-        "0"
-      ]
-    },
-    "281": {
-      "op": "itxn_field Fee",
-      "stack_out": [
-        "registry#0",
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "283": {
-      "op": "itxn_next"
-    },
-    "284": {
-      "op": "uncover 2",
-      "stack_out": [
-        "hash#0",
-        "tmp%4#0",
-        "registry#0"
-      ]
-    },
-    "286": {
-      "op": "itxn_field ApplicationID",
-      "stack_out": [
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "288": {
-      "op": "pushbytes 0x06a365ee // method \"proposeDesign(pay,byte[32],string)void\"",
-      "defined_out": [
-        "Method(proposeDesign(pay,byte[32],string)void)",
-        "hash#0",
-        "tmp%4#0"
-      ],
-      "stack_out": [
-        "hash#0",
-        "tmp%4#0",
-        "Method(proposeDesign(pay,byte[32],string)void)"
-      ]
-    },
-    "294": {
-      "op": "itxn_field ApplicationArgs",
-      "stack_out": [
-        "hash#0",
-        "tmp%4#0"
-      ]
-    },
-    "296": {
-      "op": "swap",
-      "stack_out": [
-        "tmp%4#0",
-        "hash#0"
-      ]
-    },
-    "297": {
-      "op": "itxn_field ApplicationArgs",
-      "stack_out": [
-        "tmp%4#0"
-      ]
-    },
-    "299": {
-      "op": "itxn_field ApplicationArgs",
-      "stack_out": []
-    },
-    "301": {
-      "op": "intc_3 // appl",
-      "stack_out": [
-        "appl"
-      ]
-    },
-    "302": {
-      "op": "itxn_field TypeEnum",
-      "stack_out": []
-    },
-    "304": {
-      "op": "intc_0 // 0",
-      "stack_out": [
-        "0"
-      ]
-    },
-    "305": {
-      "op": "itxn_field Fee",
-      "stack_out": []
-    },
-    "307": {
-      "op": "itxn_submit"
-    },
-    "308": {
-      "op": "intc_2 // 1",
-      "stack_out": [
-        "1"
-      ]
-    },
-    "309": {
-      "op": "return",
-      "stack_out": []
-    },
-    "310": {
+    "186": {
       "subroutine": "smart_contracts/mocks/badges/contract.algo.ts::MockBadgeIssuer.issue[routing]",
       "params": {},
       "block": "issue",
@@ -1655,7 +873,7 @@
         "tmp%0#0"
       ]
     },
-    "313": {
+    "189": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -1666,7 +884,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "314": {
+    "190": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -1677,7 +895,7 @@
         "len%0#0"
       ]
     },
-    "315": {
+    "191": {
       "op": "intc_1 // 8",
       "defined_out": [
         "8",
@@ -1690,7 +908,7 @@
         "8"
       ]
     },
-    "316": {
+    "192": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -1701,14 +919,14 @@
         "eq%0#0"
       ]
     },
-    "317": {
+    "193": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "318": {
+    "194": {
       "op": "btoi",
       "defined_out": [
         "vault#0"
@@ -1717,7 +935,7 @@
         "vault#0"
       ]
     },
-    "319": {
+    "195": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "tmp%2#0",
@@ -1728,7 +946,7 @@
         "tmp%2#0"
       ]
     },
-    "322": {
+    "198": {
       "op": "dup",
       "defined_out": [
         "tmp%2#0",
@@ -1741,7 +959,7 @@
         "tmp%2#0 (copy)"
       ]
     },
-    "323": {
+    "199": {
       "op": "len",
       "defined_out": [
         "len%1#0",
@@ -1754,7 +972,7 @@
         "len%1#0"
       ]
     },
-    "324": {
+    "200": {
       "op": "pushint 32",
       "defined_out": [
         "32",
@@ -1769,7 +987,7 @@
         "32"
       ]
     },
-    "326": {
+    "202": {
       "op": "==",
       "defined_out": [
         "eq%1#0",
@@ -1782,7 +1000,7 @@
         "eq%1#0"
       ]
     },
-    "327": {
+    "203": {
       "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "stack_out": [
@@ -1790,7 +1008,7 @@
         "tmp%2#0"
       ]
     },
-    "328": {
+    "204": {
       "op": "txna ApplicationArgs 3",
       "defined_out": [
         "tmp%2#0",
@@ -1803,7 +1021,7 @@
         "tmp%4#0"
       ]
     },
-    "331": {
+    "207": {
       "op": "dup",
       "defined_out": [
         "tmp%2#0",
@@ -1818,7 +1036,7 @@
         "tmp%4#0 (copy)"
       ]
     },
-    "332": {
+    "208": {
       "op": "len",
       "defined_out": [
         "len%2#0",
@@ -1833,7 +1051,7 @@
         "len%2#0"
       ]
     },
-    "333": {
+    "209": {
       "op": "intc_1 // 8",
       "stack_out": [
         "vault#0",
@@ -1843,7 +1061,7 @@
         "8"
       ]
     },
-    "334": {
+    "210": {
       "op": "==",
       "defined_out": [
         "eq%2#0",
@@ -1858,7 +1076,7 @@
         "eq%2#0"
       ]
     },
-    "335": {
+    "211": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": [
@@ -1867,7 +1085,7 @@
         "tmp%4#0"
       ]
     },
-    "336": {
+    "212": {
       "op": "txna ApplicationArgs 4",
       "defined_out": [
         "tmp%2#0",
@@ -1882,7 +1100,7 @@
         "tmp%6#0"
       ]
     },
-    "339": {
+    "215": {
       "op": "dup",
       "defined_out": [
         "tmp%2#0",
@@ -1899,7 +1117,7 @@
         "tmp%6#0 (copy)"
       ]
     },
-    "340": {
+    "216": {
       "op": "len",
       "defined_out": [
         "len%3#0",
@@ -1916,7 +1134,7 @@
         "len%3#0"
       ]
     },
-    "341": {
+    "217": {
       "op": "intc_2 // 1",
       "defined_out": [
         "1",
@@ -1935,7 +1153,7 @@
         "1"
       ]
     },
-    "342": {
+    "218": {
       "op": "==",
       "defined_out": [
         "eq%3#0",
@@ -1952,7 +1170,7 @@
         "eq%3#0"
       ]
     },
-    "343": {
+    "219": {
       "error": "invalid number of bytes for arc4.bool",
       "op": "assert // invalid number of bytes for arc4.bool",
       "stack_out": [
@@ -1962,110 +1180,12 @@
         "tmp%6#0"
       ]
     },
-    "344": {
-      "op": "txna ApplicationArgs 5",
-      "defined_out": [
-        "hash#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "hash#0"
-      ]
-    },
-    "347": {
-      "op": "dup",
-      "defined_out": [
-        "hash#0",
-        "hash#0 (copy)",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "hash#0",
-        "hash#0 (copy)"
-      ]
-    },
-    "348": {
-      "op": "len",
-      "defined_out": [
-        "hash#0",
-        "len%4#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "hash#0",
-        "len%4#0"
-      ]
-    },
-    "349": {
-      "op": "pushint 32",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "hash#0",
-        "len%4#0",
-        "32"
-      ]
-    },
-    "351": {
-      "op": "==",
-      "defined_out": [
-        "eq%4#0",
-        "hash#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "hash#0",
-        "eq%4#0"
-      ]
-    },
-    "352": {
-      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
-      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "hash#0"
-      ]
-    },
-    "353": {
+    "220": {
       "op": "itxn_begin"
     },
-    "354": {
+    "221": {
       "op": "global CurrentApplicationAddress",
       "defined_out": [
-        "hash#0",
         "inner_txn_params%0%%param_ConfigAssetManager_idx_0#0",
         "tmp%2#0",
         "tmp%4#0",
@@ -2077,22 +1197,11 @@
         "tmp%2#0",
         "tmp%4#0",
         "tmp%6#0",
-        "hash#0",
         "inner_txn_params%0%%param_ConfigAssetManager_idx_0#0"
       ]
     },
-    "356": {
+    "223": {
       "op": "itxn_field ConfigAssetManager",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "hash#0"
-      ]
-    },
-    "358": {
-      "op": "itxn_field ConfigAssetMetadataHash",
       "stack_out": [
         "vault#0",
         "tmp%2#0",
@@ -2100,7 +1209,7 @@
         "tmp%6#0"
       ]
     },
-    "360": {
+    "225": {
       "op": "pushbytes \"https://example.com/badge.json#arc3\"",
       "defined_out": [
         "\"https://example.com/badge.json#arc3\"",
@@ -2117,7 +1226,7 @@
         "\"https://example.com/badge.json#arc3\""
       ]
     },
-    "397": {
+    "262": {
       "op": "itxn_field ConfigAssetURL",
       "stack_out": [
         "vault#0",
@@ -2126,7 +1235,7 @@
         "tmp%6#0"
       ]
     },
-    "399": {
+    "264": {
       "op": "pushbytes \"MOCK\"",
       "defined_out": [
         "\"MOCK\"",
@@ -2143,7 +1252,7 @@
         "\"MOCK\""
       ]
     },
-    "405": {
+    "270": {
       "op": "itxn_field ConfigAssetUnitName",
       "stack_out": [
         "vault#0",
@@ -2152,7 +1261,7 @@
         "tmp%6#0"
       ]
     },
-    "407": {
+    "272": {
       "op": "pushbytes \"Mock badge\"",
       "defined_out": [
         "\"Mock badge\"",
@@ -2169,7 +1278,7 @@
         "\"Mock badge\""
       ]
     },
-    "419": {
+    "284": {
       "op": "itxn_field ConfigAssetName",
       "stack_out": [
         "vault#0",
@@ -2178,7 +1287,7 @@
         "tmp%6#0"
       ]
     },
-    "421": {
+    "286": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -2195,7 +1304,7 @@
         "0"
       ]
     },
-    "422": {
+    "287": {
       "op": "itxn_field ConfigAssetDecimals",
       "stack_out": [
         "vault#0",
@@ -2204,7 +1313,7 @@
         "tmp%6#0"
       ]
     },
-    "424": {
+    "289": {
       "op": "intc_2 // 1",
       "stack_out": [
         "vault#0",
@@ -2214,7 +1323,7 @@
         "1"
       ]
     },
-    "425": {
+    "290": {
       "op": "itxn_field ConfigAssetTotal",
       "stack_out": [
         "vault#0",
@@ -2223,7 +1332,7 @@
         "tmp%6#0"
       ]
     },
-    "427": {
+    "292": {
       "op": "pushint 3",
       "defined_out": [
         "3",
@@ -2240,7 +1349,7 @@
         "3"
       ]
     },
-    "429": {
+    "294": {
       "op": "itxn_field TypeEnum",
       "stack_out": [
         "vault#0",
@@ -2249,7 +1358,7 @@
         "tmp%6#0"
       ]
     },
-    "431": {
+    "296": {
       "op": "intc_0 // 0",
       "stack_out": [
         "vault#0",
@@ -2259,7 +1368,7 @@
         "0"
       ]
     },
-    "432": {
+    "297": {
       "op": "itxn_field Fee",
       "stack_out": [
         "vault#0",
@@ -2268,10 +1377,10 @@
         "tmp%6#0"
       ]
     },
-    "434": {
+    "299": {
       "op": "itxn_submit"
     },
-    "435": {
+    "300": {
       "op": "itxn CreatedAssetID",
       "defined_out": [
         "asset#0",
@@ -2288,469 +1397,10 @@
         "asset#0"
       ]
     },
-    "437": {
+    "302": {
       "op": "itxn_begin"
     },
-    "438": {
-      "op": "dig 4",
-      "defined_out": [
-        "asset#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0",
-        "vault#0 (copy)"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "vault#0 (copy)"
-      ]
-    },
-    "440": {
-      "op": "itxn_field ApplicationID",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0"
-      ]
-    },
-    "442": {
-      "op": "pushbytes 0x83dc473b // method \"grantCost()uint64\"",
-      "defined_out": [
-        "Method(grantCost()uint64)",
-        "asset#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "Method(grantCost()uint64)"
-      ]
-    },
-    "448": {
-      "op": "itxn_field ApplicationArgs",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0"
-      ]
-    },
-    "450": {
-      "op": "intc_3 // appl",
-      "defined_out": [
-        "appl",
-        "asset#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "appl"
-      ]
-    },
-    "451": {
-      "op": "itxn_field TypeEnum",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0"
-      ]
-    },
-    "453": {
-      "op": "intc_0 // 0",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "0"
-      ]
-    },
-    "454": {
-      "op": "itxn_field Fee",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0"
-      ]
-    },
-    "456": {
-      "op": "itxn_submit"
-    },
-    "457": {
-      "op": "itxn LastLog",
-      "defined_out": [
-        "asset#0",
-        "awst_tmp%0#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "awst_tmp%0#0"
-      ]
-    },
-    "459": {
-      "op": "dup",
-      "defined_out": [
-        "asset#0",
-        "awst_tmp%0#0",
-        "awst_tmp%0#0 (copy)",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "awst_tmp%0#0",
-        "awst_tmp%0#0 (copy)"
-      ]
-    },
-    "460": {
-      "op": "extract 4 0",
-      "defined_out": [
-        "asset#0",
-        "awst_tmp%0#0",
-        "tmp%1#1",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "awst_tmp%0#0",
-        "tmp%1#1"
-      ]
-    },
-    "463": {
-      "op": "swap",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1",
-        "awst_tmp%0#0"
-      ]
-    },
-    "464": {
-      "op": "extract 0 4",
-      "defined_out": [
-        "asset#0",
-        "tmp%1#1",
-        "tmp%2#0",
-        "tmp%2#1",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1",
-        "tmp%2#1"
-      ]
-    },
-    "467": {
-      "op": "bytec_0 // 0x151f7c75",
-      "defined_out": [
-        "0x151f7c75",
-        "asset#0",
-        "tmp%1#1",
-        "tmp%2#0",
-        "tmp%2#1",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1",
-        "tmp%2#1",
-        "0x151f7c75"
-      ]
-    },
-    "468": {
-      "op": "==",
-      "defined_out": [
-        "asset#0",
-        "tmp%1#1",
-        "tmp%2#0",
-        "tmp%3#1",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1",
-        "tmp%3#1"
-      ]
-    },
-    "469": {
-      "error": "Bytes has valid prefix",
-      "op": "assert // Bytes has valid prefix",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1"
-      ]
-    },
-    "470": {
-      "op": "dup",
-      "defined_out": [
-        "asset#0",
-        "tmp%1#1",
-        "tmp%1#1 (copy)",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1",
-        "tmp%1#1 (copy)"
-      ]
-    },
-    "471": {
-      "op": "len",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1",
-        "len%0#0"
-      ]
-    },
-    "472": {
-      "op": "intc_1 // 8",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1",
-        "len%0#0",
-        "8"
-      ]
-    },
-    "473": {
-      "op": "==",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1",
-        "eq%0#0"
-      ]
-    },
-    "474": {
-      "error": "invalid number of bytes for uint64",
-      "op": "assert // invalid number of bytes for uint64",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "tmp%1#1"
-      ]
-    },
-    "475": {
-      "op": "btoi",
-      "defined_out": [
-        "asset#0",
-        "cost#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "cost#0"
-      ]
-    },
-    "476": {
-      "op": "itxn_begin"
-    },
-    "477": {
-      "op": "dig 5",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "cost#0",
-        "vault#0 (copy)"
-      ]
-    },
-    "479": {
-      "op": "app_params_get AppAddress",
-      "defined_out": [
-        "asset#0",
-        "check%0#0",
-        "cost#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "value%0#0",
-        "vault#0"
-      ],
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "cost#0",
-        "value%0#0",
-        "check%0#0"
-      ]
-    },
-    "481": {
-      "error": "application exists",
-      "op": "assert // application exists",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "cost#0",
-        "value%0#0"
-      ]
-    },
-    "482": {
-      "op": "itxn_field Receiver"
-    },
-    "484": {
-      "op": "itxn_field Amount",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0"
-      ]
-    },
-    "486": {
-      "op": "intc_2 // 1",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "1"
-      ]
-    },
-    "487": {
-      "op": "itxn_field TypeEnum",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0"
-      ]
-    },
-    "489": {
-      "op": "intc_0 // 0",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0",
-        "0"
-      ]
-    },
-    "490": {
-      "op": "itxn_field Fee",
-      "stack_out": [
-        "vault#0",
-        "tmp%2#0",
-        "tmp%4#0",
-        "tmp%6#0",
-        "asset#0"
-      ]
-    },
-    "492": {
-      "op": "itxn_next"
-    },
-    "493": {
+    "303": {
       "op": "dup",
       "defined_out": [
         "asset#0",
@@ -2769,7 +1419,7 @@
         "asset#0 (copy)"
       ]
     },
-    "494": {
+    "304": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -2788,8 +1438,17 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "495": {
+    "305": {
       "op": "dig 5",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0",
+        "vault#0 (copy)"
+      ],
       "stack_out": [
         "vault#0",
         "tmp%2#0",
@@ -2800,7 +1459,7 @@
         "vault#0 (copy)"
       ]
     },
-    "497": {
+    "307": {
       "op": "itxn_field ApplicationID",
       "stack_out": [
         "vault#0",
@@ -2811,10 +1470,10 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "499": {
-      "op": "pushbytes 0xf1321516 // method \"grant(pay,uint64,address,uint64,bool)void\"",
+    "309": {
+      "op": "pushbytes 0x68b8eb6d // method \"grantCost(uint64)uint64\"",
       "defined_out": [
-        "Method(grant(pay,uint64,address,uint64,bool)void)",
+        "Method(grantCost(uint64)uint64)",
         "aggregate%val_as_bytes%0#0",
         "asset#0",
         "tmp%2#0",
@@ -2829,10 +1488,10 @@
         "tmp%6#0",
         "asset#0",
         "aggregate%val_as_bytes%0#0",
-        "Method(grant(pay,uint64,address,uint64,bool)void)"
+        "Method(grantCost(uint64)uint64)"
       ]
     },
-    "505": {
+    "315": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "vault#0",
@@ -2843,7 +1502,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "507": {
+    "317": {
       "op": "dup",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -2864,7 +1523,7 @@
         "aggregate%val_as_bytes%0#0 (copy)"
       ]
     },
-    "508": {
+    "318": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "vault#0",
@@ -2875,7 +1534,522 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "510": {
+    "320": {
+      "op": "intc_3 // appl",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "appl",
+        "asset#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "appl"
+      ]
+    },
+    "321": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "323": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "0"
+      ]
+    },
+    "324": {
+      "op": "itxn_field Fee",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "326": {
+      "op": "itxn_submit"
+    },
+    "327": {
+      "op": "itxn LastLog",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "awst_tmp%0#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "awst_tmp%0#0"
+      ]
+    },
+    "329": {
+      "op": "dup",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "awst_tmp%0#0",
+        "awst_tmp%0#0 (copy)",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "awst_tmp%0#0",
+        "awst_tmp%0#0 (copy)"
+      ]
+    },
+    "330": {
+      "op": "extract 4 0",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "awst_tmp%0#0",
+        "tmp%2#0",
+        "tmp%2#1",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "awst_tmp%0#0",
+        "tmp%2#1"
+      ]
+    },
+    "333": {
+      "op": "swap",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1",
+        "awst_tmp%0#0"
+      ]
+    },
+    "334": {
+      "op": "extract 0 4",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "tmp%2#0",
+        "tmp%2#1",
+        "tmp%3#1",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1",
+        "tmp%3#1"
+      ]
+    },
+    "337": {
+      "op": "bytec_0 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "tmp%2#0",
+        "tmp%2#1",
+        "tmp%3#1",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1",
+        "tmp%3#1",
+        "0x151f7c75"
+      ]
+    },
+    "338": {
+      "op": "==",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "tmp%2#0",
+        "tmp%2#1",
+        "tmp%4#0",
+        "tmp%4#1",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1",
+        "tmp%4#1"
+      ]
+    },
+    "339": {
+      "error": "Bytes has valid prefix",
+      "op": "assert // Bytes has valid prefix",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1"
+      ]
+    },
+    "340": {
+      "op": "dup",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "tmp%2#0",
+        "tmp%2#1",
+        "tmp%2#1 (copy)",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1",
+        "tmp%2#1 (copy)"
+      ]
+    },
+    "341": {
+      "op": "len",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1",
+        "len%0#0"
+      ]
+    },
+    "342": {
+      "op": "intc_1 // 8",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "343": {
+      "op": "==",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1",
+        "eq%0#0"
+      ]
+    },
+    "344": {
+      "error": "invalid number of bytes for uint64",
+      "op": "assert // invalid number of bytes for uint64",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "tmp%2#1"
+      ]
+    },
+    "345": {
+      "op": "btoi",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "cost#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "cost#0"
+      ]
+    },
+    "346": {
+      "op": "itxn_begin"
+    },
+    "347": {
+      "op": "dig 6",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "cost#0",
+        "vault#0 (copy)"
+      ]
+    },
+    "349": {
+      "op": "app_params_get AppAddress",
+      "defined_out": [
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "check%0#0",
+        "cost#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "value%0#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "cost#0",
+        "value%0#0",
+        "check%0#0"
+      ]
+    },
+    "351": {
+      "error": "application exists",
+      "op": "assert // application exists",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "cost#0",
+        "value%0#0"
+      ]
+    },
+    "352": {
+      "op": "itxn_field Receiver"
+    },
+    "354": {
+      "op": "itxn_field Amount",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "356": {
+      "op": "intc_2 // 1",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "1"
+      ]
+    },
+    "357": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "359": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "0"
+      ]
+    },
+    "360": {
+      "op": "itxn_field Fee",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "362": {
+      "op": "itxn_next"
+    },
+    "363": {
+      "op": "dig 5",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "vault#0 (copy)"
+      ]
+    },
+    "365": {
+      "op": "itxn_field ApplicationID",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "367": {
+      "op": "pushbytes 0xf1321516 // method \"grant(pay,uint64,address,uint64,bool)void\"",
+      "defined_out": [
+        "Method(grant(pay,uint64,address,uint64,bool)void)",
+        "aggregate%val_as_bytes%0#0",
+        "asset#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "vault#0"
+      ],
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "Method(grant(pay,uint64,address,uint64,bool)void)"
+      ]
+    },
+    "373": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "375": {
+      "op": "dup",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0",
+        "aggregate%val_as_bytes%0#0 (copy)"
+      ]
+    },
+    "376": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": [
+        "vault#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%6#0",
+        "asset#0",
+        "aggregate%val_as_bytes%0#0"
+      ]
+    },
+    "378": {
       "op": "uncover 4",
       "stack_out": [
         "vault#0",
@@ -2886,7 +2060,7 @@
         "tmp%2#0"
       ]
     },
-    "512": {
+    "380": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "vault#0",
@@ -2896,7 +2070,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "514": {
+    "382": {
       "op": "uncover 3",
       "stack_out": [
         "vault#0",
@@ -2906,7 +2080,7 @@
         "tmp%4#0"
       ]
     },
-    "516": {
+    "384": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "vault#0",
@@ -2915,7 +2089,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "518": {
+    "386": {
       "op": "uncover 2",
       "stack_out": [
         "vault#0",
@@ -2924,7 +2098,7 @@
         "tmp%6#0"
       ]
     },
-    "520": {
+    "388": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "vault#0",
@@ -2932,7 +2106,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "522": {
+    "390": {
       "op": "intc_3 // appl",
       "stack_out": [
         "vault#0",
@@ -2941,7 +2115,7 @@
         "appl"
       ]
     },
-    "523": {
+    "391": {
       "op": "itxn_field TypeEnum",
       "stack_out": [
         "vault#0",
@@ -2949,7 +2123,7 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "525": {
+    "393": {
       "op": "intc_0 // 0",
       "stack_out": [
         "vault#0",
@@ -2958,7 +2132,7 @@
         "0"
       ]
     },
-    "526": {
+    "394": {
       "op": "itxn_field Fee",
       "stack_out": [
         "vault#0",
@@ -2966,10 +2140,10 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "528": {
+    "396": {
       "op": "itxn_next"
     },
-    "529": {
+    "397": {
       "op": "uncover 2",
       "stack_out": [
         "asset#0",
@@ -2977,7 +2151,7 @@
         "vault#0"
       ]
     },
-    "531": {
+    "399": {
       "op": "app_params_get AppAddress",
       "defined_out": [
         "aggregate%val_as_bytes%0#0",
@@ -2992,7 +2166,7 @@
         "check%1#0"
       ]
     },
-    "533": {
+    "401": {
       "error": "application exists",
       "op": "assert // application exists",
       "stack_out": [
@@ -3001,7 +2175,7 @@
         "value%1#0"
       ]
     },
-    "534": {
+    "402": {
       "op": "intc_2 // 1",
       "stack_out": [
         "asset#0",
@@ -3010,7 +2184,7 @@
         "1"
       ]
     },
-    "535": {
+    "403": {
       "op": "itxn_field AssetAmount",
       "stack_out": [
         "asset#0",
@@ -3018,27 +2192,27 @@
         "value%1#0"
       ]
     },
-    "537": {
+    "405": {
       "op": "itxn_field AssetReceiver",
       "stack_out": [
         "asset#0",
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "539": {
+    "407": {
       "op": "swap",
       "stack_out": [
         "aggregate%val_as_bytes%0#0",
         "asset#0"
       ]
     },
-    "540": {
+    "408": {
       "op": "itxn_field XferAsset",
       "stack_out": [
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "542": {
+    "410": {
       "op": "pushint 4",
       "defined_out": [
         "4",
@@ -3049,66 +2223,66 @@
         "4"
       ]
     },
-    "544": {
+    "412": {
       "op": "itxn_field TypeEnum",
       "stack_out": [
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "546": {
+    "414": {
       "op": "intc_0 // 0",
       "stack_out": [
         "aggregate%val_as_bytes%0#0",
         "0"
       ]
     },
-    "547": {
+    "415": {
       "op": "itxn_field Fee",
       "stack_out": [
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "549": {
+    "417": {
       "op": "itxn_submit"
     },
-    "550": {
+    "418": {
       "op": "bytec_0 // 0x151f7c75",
       "stack_out": [
         "aggregate%val_as_bytes%0#0",
         "0x151f7c75"
       ]
     },
-    "551": {
+    "419": {
       "op": "swap",
       "stack_out": [
         "0x151f7c75",
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "552": {
+    "420": {
       "op": "concat",
       "defined_out": [
-        "tmp%12#0"
+        "tmp%10#0"
       ],
       "stack_out": [
-        "tmp%12#0"
+        "tmp%10#0"
       ]
     },
-    "553": {
+    "421": {
       "op": "log",
       "stack_out": []
     },
-    "554": {
+    "422": {
       "op": "intc_2 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "555": {
+    "423": {
       "op": "return",
       "stack_out": []
     },
-    "556": {
+    "424": {
       "subroutine": "smart_contracts/mocks/badges/contract.algo.ts::MockBadgeIssuer.revoke[routing]",
       "params": {},
       "block": "revoke",
@@ -3121,7 +2295,7 @@
         "tmp%0#0"
       ]
     },
-    "559": {
+    "427": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -3132,7 +2306,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "560": {
+    "428": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -3143,7 +2317,7 @@
         "len%0#0"
       ]
     },
-    "561": {
+    "429": {
       "op": "intc_1 // 8",
       "defined_out": [
         "8",
@@ -3156,7 +2330,7 @@
         "8"
       ]
     },
-    "562": {
+    "430": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -3167,14 +2341,14 @@
         "eq%0#0"
       ]
     },
-    "563": {
+    "431": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "564": {
+    "432": {
       "op": "btoi",
       "defined_out": [
         "vault#0"
@@ -3183,7 +2357,7 @@
         "vault#0"
       ]
     },
-    "565": {
+    "433": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "tmp%2#0",
@@ -3194,7 +2368,7 @@
         "tmp%2#0"
       ]
     },
-    "568": {
+    "436": {
       "op": "dup",
       "defined_out": [
         "tmp%2#0",
@@ -3207,7 +2381,7 @@
         "tmp%2#0 (copy)"
       ]
     },
-    "569": {
+    "437": {
       "op": "len",
       "defined_out": [
         "len%1#0",
@@ -3220,7 +2394,7 @@
         "len%1#0"
       ]
     },
-    "570": {
+    "438": {
       "op": "pushint 32",
       "defined_out": [
         "32",
@@ -3235,7 +2409,7 @@
         "32"
       ]
     },
-    "572": {
+    "440": {
       "op": "==",
       "defined_out": [
         "eq%1#0",
@@ -3248,7 +2422,7 @@
         "eq%1#0"
       ]
     },
-    "573": {
+    "441": {
       "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "stack_out": [
@@ -3256,7 +2430,7 @@
         "tmp%2#0"
       ]
     },
-    "574": {
+    "442": {
       "op": "txna ApplicationArgs 3",
       "defined_out": [
         "tmp%2#0",
@@ -3269,7 +2443,7 @@
         "tmp%4#0"
       ]
     },
-    "577": {
+    "445": {
       "op": "dup",
       "defined_out": [
         "tmp%2#0",
@@ -3284,7 +2458,7 @@
         "tmp%4#0 (copy)"
       ]
     },
-    "578": {
+    "446": {
       "op": "len",
       "defined_out": [
         "len%2#0",
@@ -3299,7 +2473,7 @@
         "len%2#0"
       ]
     },
-    "579": {
+    "447": {
       "op": "intc_1 // 8",
       "stack_out": [
         "vault#0",
@@ -3309,7 +2483,7 @@
         "8"
       ]
     },
-    "580": {
+    "448": {
       "op": "==",
       "defined_out": [
         "eq%2#0",
@@ -3324,7 +2498,7 @@
         "eq%2#0"
       ]
     },
-    "581": {
+    "449": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": [
@@ -3333,10 +2507,10 @@
         "tmp%4#0"
       ]
     },
-    "582": {
+    "450": {
       "op": "itxn_begin"
     },
-    "583": {
+    "451": {
       "op": "uncover 2",
       "stack_out": [
         "tmp%2#0",
@@ -3344,14 +2518,14 @@
         "vault#0"
       ]
     },
-    "585": {
+    "453": {
       "op": "itxn_field ApplicationID",
       "stack_out": [
         "tmp%2#0",
         "tmp%4#0"
       ]
     },
-    "587": {
+    "455": {
       "op": "pushbytes 0x21bdceaf // method \"revoke(address,uint64)uint64\"",
       "defined_out": [
         "Method(revoke(address,uint64)uint64)",
@@ -3364,31 +2538,31 @@
         "Method(revoke(address,uint64)uint64)"
       ]
     },
-    "593": {
+    "461": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "tmp%2#0",
         "tmp%4#0"
       ]
     },
-    "595": {
+    "463": {
       "op": "swap",
       "stack_out": [
         "tmp%4#0",
         "tmp%2#0"
       ]
     },
-    "596": {
+    "464": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": [
         "tmp%4#0"
       ]
     },
-    "598": {
+    "466": {
       "op": "itxn_field ApplicationArgs",
       "stack_out": []
     },
-    "600": {
+    "468": {
       "op": "intc_3 // appl",
       "defined_out": [
         "appl"
@@ -3397,11 +2571,11 @@
         "appl"
       ]
     },
-    "601": {
+    "469": {
       "op": "itxn_field TypeEnum",
       "stack_out": []
     },
-    "603": {
+    "471": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0"
@@ -3410,14 +2584,14 @@
         "0"
       ]
     },
-    "604": {
+    "472": {
       "op": "itxn_field Fee",
       "stack_out": []
     },
-    "606": {
+    "474": {
       "op": "itxn_submit"
     },
-    "607": {
+    "475": {
       "op": "itxn LastLog",
       "defined_out": [
         "awst_tmp%0#0"
@@ -3426,7 +2600,7 @@
         "awst_tmp%0#0"
       ]
     },
-    "609": {
+    "477": {
       "op": "dup",
       "defined_out": [
         "awst_tmp%0#0",
@@ -3437,21 +2611,21 @@
         "awst_tmp%0#0 (copy)"
       ]
     },
-    "610": {
+    "478": {
       "op": "extract 4 0",
       "stack_out": [
         "awst_tmp%0#0",
         "tmp%2#0"
       ]
     },
-    "613": {
+    "481": {
       "op": "swap",
       "stack_out": [
         "tmp%2#0",
         "awst_tmp%0#0"
       ]
     },
-    "614": {
+    "482": {
       "op": "extract 0 4",
       "defined_out": [
         "tmp%2#0",
@@ -3462,7 +2636,7 @@
         "tmp%3#1"
       ]
     },
-    "617": {
+    "485": {
       "op": "bytec_0 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
@@ -3475,7 +2649,7 @@
         "0x151f7c75"
       ]
     },
-    "618": {
+    "486": {
       "op": "==",
       "defined_out": [
         "tmp%2#0",
@@ -3486,28 +2660,28 @@
         "tmp%4#1"
       ]
     },
-    "619": {
+    "487": {
       "error": "Bytes has valid prefix",
       "op": "assert // Bytes has valid prefix",
       "stack_out": [
         "tmp%2#0"
       ]
     },
-    "620": {
+    "488": {
       "op": "dup",
       "stack_out": [
         "tmp%2#0",
         "tmp%2#0 (copy)"
       ]
     },
-    "621": {
+    "489": {
       "op": "len",
       "stack_out": [
         "tmp%2#0",
         "len%0#0"
       ]
     },
-    "622": {
+    "490": {
       "op": "intc_1 // 8",
       "stack_out": [
         "tmp%2#0",
@@ -3515,35 +2689,35 @@
         "8"
       ]
     },
-    "623": {
+    "491": {
       "op": "==",
       "stack_out": [
         "tmp%2#0",
         "eq%0#0"
       ]
     },
-    "624": {
+    "492": {
       "error": "invalid number of bytes for uint64",
       "op": "assert // invalid number of bytes for uint64",
       "stack_out": [
         "tmp%2#0"
       ]
     },
-    "625": {
+    "493": {
       "op": "bytec_0 // 0x151f7c75",
       "stack_out": [
         "tmp%2#0",
         "0x151f7c75"
       ]
     },
-    "626": {
+    "494": {
       "op": "swap",
       "stack_out": [
         "0x151f7c75",
         "tmp%2#0"
       ]
     },
-    "627": {
+    "495": {
       "op": "concat",
       "defined_out": [
         "tmp%8#0"
@@ -3552,11 +2726,11 @@
         "tmp%8#0"
       ]
     },
-    "628": {
+    "496": {
       "op": "log",
       "stack_out": []
     },
-    "629": {
+    "497": {
       "op": "intc_2 // 1",
       "defined_out": [
         "1"
@@ -3565,7 +2739,7 @@
         "1"
       ]
     },
-    "630": {
+    "498": {
       "op": "return",
       "stack_out": []
     }

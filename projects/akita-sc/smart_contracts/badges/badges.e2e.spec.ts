@@ -8,7 +8,6 @@ import {
   BadgeRegistrySDK,
   BadgeVaultSDK,
   badgeBoxName,
-  designHash,
 } from '../../../akita-sdk/src/badges'
 import { BadgeRegistryFactory } from '../artifacts/badges/BadgeRegistryClient'
 import { BadgeVaultClient, BadgeVaultFactory } from '../artifacts/badges/BadgeVaultClient'
@@ -18,13 +17,11 @@ import { errNotAkitaDao } from '../errors'
 import {
   errBadArgument,
   errBadAsset,
+  errAlreadyGranted,
   errBadPayment,
-  errDesignExists,
   errNoBadge,
-  errNoDesign,
   errNoIssuer,
   errNoTransfer,
-  errNotApproved,
   errNotIssuer,
   errPermanent,
   errTooLarge,
@@ -38,6 +35,8 @@ const SEND = { populateAppCallResources: true, coverAppCallInnerTransactionFees:
 const mbr = (name: number, value: number) => 2500n + 400n * BigInt(name + value)
 const BADGE_MBR = mbr(41, 57)
 const ASSET_MBR = 100_000n
+/** The vault's opt-in and unit count box, on an asset's first badge. */
+const FIRST_MBR = ASSET_MBR + mbr(9, 8)
 
 describe('Badge vault and registry', () => {
   const fixture = algorandFixture()
@@ -73,14 +72,13 @@ describe('Badge vault and registry', () => {
   const minBalance = async (address: string) => (await algorand.account.getInformation(address)).minBalance.microAlgo
   const pay = (from: Account, amount: bigint) =>
     algorand.createTransaction.payment({ sender: from.addr, receiver: vaultAddress, amount: microAlgo(amount) })
-  const grantArgs = (holder: Account | string, permanent = false, from: Account = issuer) => ({
+  const grantArgs = (holder: Account | string, permanent = false) => ({
     holder: typeof holder === 'string' ? holder : holder.addr.toString(),
     classId: 7n,
     permanent,
     assetName: 'Early supporter',
     unitName: 'BADGE',
     url: 'https://example.com/badge.json#arc3',
-    metadataHash: design(from.addr),
   })
   const registryFor = (account: Account) =>
     new BadgeRegistrySDK({
@@ -88,23 +86,8 @@ describe('Badge vault and registry', () => {
       readerAccount: account.addr.toString(),
       factoryParams: { appId: registryApp, defaultSender: account.addr, defaultSigner: account.signer },
     })
-  /** Each issuer's pin design: the hash of its ARC-3 metadata JSON. */
-  const design = (owner: { toString(): string }, name = 'pin') =>
-    designHash(JSON.stringify({ name, issuer: owner.toString(), properties: { pin: 'ipfs://pin/meta.json' } }))
-  const approve = (hash: Uint8Array, approved = true) =>
-    dao.send.approve({ args: { registry: registryApp, hash, approved }, ...SEND })
-  /** Propose `owner`'s design and have the DAO approve it. */
-  const approvedDesign = async (owner: Account, name = 'pin') => {
-    const hash = design(owner.addr, name)
-    await registryFor(owner).proposeDesign({ hash, uri: 'ipfs://pin' })
-    await approve(hash)
-    return hash
-  }
-  /** A badge NFT of `from`'s approved design; overrides make it invalid. */
-  const mint = async (
-    from: Account,
-    overrides: { total?: bigint; decimals?: number; freeze?: string; clawback?: string; metadataHash?: Uint8Array } = {},
-  ) =>
+  /** A badge asset created by `from`. */
+  const mint = async (from: Account, overrides: { total?: bigint; decimals?: number; freeze?: string; clawback?: string } = {}) =>
     (
       await algorand.send.assetCreate({
         sender: from.addr,
@@ -114,7 +97,6 @@ describe('Badge vault and registry', () => {
         assetName: 'Early supporter',
         unitName: 'BADGE',
         url: 'https://example.com/badge.json#arc3',
-        metadataHash: design(from.addr),
         manager: from.addr,
         ...overrides,
       })
@@ -124,7 +106,7 @@ describe('Badge vault and registry', () => {
     from: Account,
     asset: bigint,
     holder: Account,
-    { payment = BADGE_MBR + ASSET_MBR, transfer = true }: { payment?: bigint; transfer?: boolean } = {},
+    { payment = BADGE_MBR + FIRST_MBR, transfer = true }: { payment?: bigint; transfer?: boolean } = {},
   ) => {
     let group = rawVault(from)
       .newGroup()
@@ -173,13 +155,11 @@ describe('Badge vault and registry', () => {
       defaultSender: deployer.addr,
       defaultSigner: deployer.signer,
     })
-    const { appClient } = await factory.send.create.create({ args: { registry: registryApp } })
+    const { appClient } = await factory.send.create.create({ args: {} })
     await appClient.appClient.fundAppAccount({ amount: microAlgo(100_000) })
     vaultApp = appClient.appId
     vaultAddress = appClient.appAddress.toString()
     vault = vaultFor(deployer)
-    await approvedDesign(issuer)
-    await approvedDesign(stranger)
   })
 
   describe('vault', () => {
@@ -197,12 +177,15 @@ describe('Badge vault and registry', () => {
     })
 
     test('quotes its deposits', async () => {
-      expect(await vault.grantCost()).toBe(BADGE_MBR + ASSET_MBR)
+      const asset = await mint(issuer, { total: 2n })
+      expect(await vault.grantCost(asset)).toBe(BADGE_MBR + FIRST_MBR)
+      await rawGrant(issuer, asset, await newAccount())
+      expect(await vault.grantCost(asset)).toBe(BADGE_MBR)
     })
 
     test('any account can grant any account a badge, with no opt-in', async () => {
       const holder = await newAccount()
-      const asset = await vaultFor(stranger).mintAndGrant(grantArgs(holder, false, stranger))
+      const asset = await vaultFor(stranger).mintAndGrant(grantArgs(holder))
       expect((await vault.getBadge(holder.addr.toString(), asset))?.issuer).toBe(stranger.addr.toString())
       await expect(vaultFor(stranger).grant({ ...grantArgs(ZERO), asset: await mint(stranger) })).rejects.toThrow(errBadArgument)
     })
@@ -213,7 +196,7 @@ describe('Badge vault and registry', () => {
 
       const before = await minBalance(vaultAddress)
       await vaultFor(issuer).grant({ ...grantArgs(holder), asset })
-      expect((await minBalance(vaultAddress)) - before).toBe(BADGE_MBR + ASSET_MBR)
+      expect((await minBalance(vaultAddress)) - before).toBe(BADGE_MBR + FIRST_MBR)
 
       const info = await algorand.asset.getById(asset)
       expect(info.creator).toBe(issuer.addr.toString())
@@ -227,40 +210,41 @@ describe('Badge vault and registry', () => {
       expect(await algorand.app.getBoxValue(vaultApp, badgeBoxName(holder.addr.toString(), asset))).toHaveLength(57)
     })
 
-    test('rejects an NFT that is not a 1-of-1 with no freeze or clawback, or not the sender\'s', async () => {
+    test('takes any asset the sender created with no clawback: freeze, many units and decimals are fine', async () => {
       const holder = await newAccount()
       const address = issuer.addr.toString()
-      for (const overrides of [{ total: 2n }, { total: 10n, decimals: 1 }, { freeze: address }, { clawback: address }]) {
-        await expect(rawGrant(issuer, await mint(issuer, overrides), holder)).rejects.toThrow(errBadAsset)
+      await expect(rawGrant(issuer, await mint(issuer, { clawback: address }), holder)).rejects.toThrow(errBadAsset)
+      for (const overrides of [{ freeze: address }, { total: 5n }, { total: 10n, decimals: 1 }]) {
+        const asset = await mint(issuer, overrides)
+        await rawGrant(issuer, asset, holder)
+        expect(await balanceOf(vaultAddress, asset)).toBe(1n)
       }
 
-      // minted by someone else, even when the sender holds it
+      // created by someone else, even when the sender holds it
       const foreign = await mint(stranger)
       await algorand.send.assetOptIn({ sender: issuer.addr, signer: issuer.signer, assetId: foreign })
       await algorand.send.assetTransfer({ sender: stranger.addr, signer: stranger.signer, assetId: foreign, receiver: issuer.addr, amount: 1n })
       await expect(rawGrant(issuer, foreign, holder)).rejects.toThrow(errBadAsset)
     })
 
-    test('takes only NFTs of an approved 3D pin design of the issuer', async () => {
-      const holder = await newAccount()
-      // no metadata hash, a design nobody proposed, another issuer's approved design
-      for (const metadataHash of [undefined, design(issuer.addr, 'unknown'), design(stranger.addr)]) {
-        const asset = await mint(issuer, { metadataHash })
-        await expect(rawGrant(issuer, asset, holder)).rejects.toThrow(errNotApproved)
-      }
+    test('one asset badges many holders, once each; the last revoke closes the vault out', async () => {
+      const [first, second] = [await newAccount(), await newAccount()]
+      const asset = await vaultFor(issuer).mintAndGrant({ ...grantArgs(first), total: 3n })
+      await vaultFor(issuer).grant({ ...grantArgs(second), asset })
+      expect(await balanceOf(vaultAddress, asset)).toBe(2n)
+      await expect(rawGrant(issuer, asset, first)).rejects.toThrow(errAlreadyGranted)
 
-      // proposed but not yet approved, then approved
-      const hash = design(issuer.addr, 'pending')
-      await registryFor(issuer).proposeDesign({ hash, uri: 'ipfs://pending' })
-      const asset = await mint(issuer, { metadataHash: hash })
-      await expect(rawGrant(issuer, asset, holder)).rejects.toThrow(errNotApproved)
-      await approve(hash)
-      await rawGrant(issuer, asset, holder)
+      // someone sends a unit outside a grant; it goes back to the issuer with the last revoke
+      const outsider = await newAccount()
+      await algorand.send.assetOptIn({ sender: outsider.addr, signer: outsider.signer, assetId: asset })
+      await algorand.send.assetTransfer({ sender: issuer.addr, signer: issuer.signer, assetId: asset, receiver: outsider.addr, amount: 1n })
+      await algorand.send.assetTransfer({ sender: outsider.addr, signer: outsider.signer, assetId: asset, receiver: vaultAddress, amount: 1n })
 
-      // withdrawing the approval stops new grants; the badge already granted stays
-      await approve(hash, false)
-      await expect(rawGrant(issuer, await mint(issuer, { metadataHash: hash }), holder)).rejects.toThrow(errNotApproved)
-      expect(await vault.getBadge(holder.addr.toString(), asset)).toBeDefined()
+      expect(await vaultFor(issuer).revoke({ holder: first.addr.toString(), asset })).toBe(BADGE_MBR)
+      expect(await balanceOf(vaultAddress, asset)).toBe(2n)
+      expect(await vaultFor(issuer).revoke({ holder: second.addr.toString(), asset })).toBe(BADGE_MBR + FIRST_MBR)
+      expect(await balanceOf(vaultAddress, asset)).toBeUndefined()
+      expect(await balanceOf(issuer.addr.toString(), asset)).toBe(3n)
     })
 
     test('the grant needs the exact deposit and the unit in the next transaction', async () => {
@@ -269,8 +253,7 @@ describe('Badge vault and registry', () => {
       await expect(rawGrant(issuer, asset, holder, { payment: BADGE_MBR })).rejects.toThrow(errBadPayment)
       await expect(rawGrant(issuer, asset, holder, { transfer: false })).rejects.toThrow(errNoTransfer)
       await rawGrant(issuer, asset, holder)
-      // already in the vault, for this holder or another
-      await expect(rawGrant(issuer, asset, await newAccount())).rejects.toThrow(errBadAsset)
+      await expect(rawGrant(issuer, asset, holder)).rejects.toThrow(errAlreadyGranted)
     })
 
     test('the issuer picks the mode for each badge', async () => {
@@ -291,10 +274,10 @@ describe('Badge vault and registry', () => {
 
       const issuerBefore = (await algorand.account.getInformation(issuer.addr)).balance.microAlgo
       const result = await rawVault(issuer).send.revoke({ args: { holder: holder.addr.toString(), asset }, ...SEND })
-      expect(result.return).toBe(BADGE_MBR + ASSET_MBR)
+      expect(result.return).toBe(BADGE_MBR + FIRST_MBR)
       const fee = BigInt(result.transaction.fee)
-      expect((await algorand.account.getInformation(issuer.addr)).balance.microAlgo).toBe(issuerBefore + BADGE_MBR + ASSET_MBR - fee)
-      expect(before - (await minBalance(vaultAddress))).toBe(BADGE_MBR + ASSET_MBR)
+      expect((await algorand.account.getInformation(issuer.addr)).balance.microAlgo).toBe(issuerBefore + BADGE_MBR + FIRST_MBR - fee)
+      expect(before - (await minBalance(vaultAddress))).toBe(BADGE_MBR + FIRST_MBR)
       expect(await balanceOf(issuer.addr.toString(), asset)).toBe(1n)
       expect(await balanceOf(vaultAddress, asset)).toBeUndefined()
       expect(await vault.getBadge(holder.addr.toString(), asset)).toBeUndefined()
@@ -335,12 +318,9 @@ describe('Badge vault and registry', () => {
       await app.appClient.fundAppAccount({ amount: microAlgo(1_000_000) })
       const issuerApp: MockBadgeIssuerClient = app
       const holder = await newAccount()
-      const hash = design(issuerApp.appAddress)
-      await issuerApp.send.proposeDesign({ args: { registry: registryApp, hash, uri: 'ipfs://pin' }, ...SEND })
-      await approve(hash)
 
       const { return: asset } = await issuerApp.send.issue({
-        args: { vault: vaultApp, holder: holder.addr.toString(), classId: 1n, permanent: false, hash },
+        args: { vault: vaultApp, holder: holder.addr.toString(), classId: 1n, permanent: false },
         ...SEND,
       })
       expect(await vault.getBadge(holder.addr.toString(), asset!)).toMatchObject({
@@ -349,7 +329,7 @@ describe('Badge vault and registry', () => {
         permanent: false,
       })
       const { return: permanent } = await issuerApp.send.issue({
-        args: { vault: vaultApp, holder: holder.addr.toString(), classId: 2n, permanent: true, hash },
+        args: { vault: vaultApp, holder: holder.addr.toString(), classId: 2n, permanent: true },
         ...SEND,
       })
       expect((await vault.getBadge(holder.addr.toString(), permanent!))?.permanent).toBe(true)
@@ -358,47 +338,13 @@ describe('Badge vault and registry', () => {
         args: { vault: vaultApp, holder: holder.addr.toString(), asset: asset! },
         ...SEND,
       })
-      expect(refund).toBe(BADGE_MBR + ASSET_MBR)
+      expect(refund).toBe(BADGE_MBR + FIRST_MBR)
       expect(await vault.getBadge(holder.addr.toString(), asset!)).toBeUndefined()
       expect(await balanceOf(issuerApp.appAddress.toString(), asset!)).toBe(1n)
     })
   })
 
   describe('registry', () => {
-    test('an issuer proposes a design and pays exactly its box; only the DAO wallet approves', async () => {
-      const account = await newAccount()
-      const hash = design(account.addr)
-      const registryAddress = algosdk.getApplicationAddress(registryApp).toString()
-      const before = await minBalance(registryAddress)
-      await registryFor(account).proposeDesign({ hash, uri: 'ipfs://pin-files' })
-      // value: issuer (32) + approved (1) + offset (2) + length-prefixed uri
-      expect((await minBalance(registryAddress)) - before).toBe(mbr(33, 32 + 1 + 2 + 2 + 16))
-      expect(await registry.getDesign(hash)).toEqual({ issuer: account.addr.toString(), approved: false, uri: 'ipfs://pin-files' })
-      expect(await registry.isApprovedDesign(account.addr.toString(), hash)).toBe(false)
-
-      await expect(registryFor(stranger).proposeDesign({ hash, uri: 'ipfs://copy' })).rejects.toThrow(errDesignExists)
-      await expect(registryFor(account).proposeDesign({ hash: new Uint8Array(32), uri: 'ipfs://x' })).rejects.toThrow(errBadArgument)
-      await expect(registryFor(account).proposeDesign({ hash: design(account.addr, 'b'), uri: '' })).rejects.toThrow(errBadArgument)
-      await expect(
-        registry.client.send.setDesignApproved({ args: { hash, approved: true }, ...SEND }),
-      ).rejects.toThrow(errNotAkitaDao)
-      await expect(approve(design(account.addr, 'none'))).rejects.toThrow(errNoDesign)
-      await approve(hash)
-      expect(await registry.isApprovedDesign(account.addr.toString(), hash)).toBe(true)
-      expect(await registry.isApprovedDesign(stranger.addr.toString(), hash)).toBe(false)
-    })
-
-    test('only its issuer removes a design, and is refunded', async () => {
-      const account = await newAccount()
-      const hash = await approvedDesign(account, 'removable')
-      const registryAddress = algosdk.getApplicationAddress(registryApp).toString()
-      const before = await minBalance(registryAddress)
-      await expect(registryFor(stranger).removeDesign({ hash })).rejects.toThrow(errNotIssuer)
-      expect(await registryFor(account).removeDesign({ hash })).toBe(before - (await minBalance(registryAddress)))
-      expect(await registry.getDesign(hash)).toBeUndefined()
-      await expect(registryFor(account).removeDesign({ hash })).rejects.toThrow(errNoDesign)
-    })
-
     test('an issuer registers itself and pays exactly the box', async () => {
       const account = await newAccount()
       const before = await minBalance(algosdk.getApplicationAddress(registryApp).toString())

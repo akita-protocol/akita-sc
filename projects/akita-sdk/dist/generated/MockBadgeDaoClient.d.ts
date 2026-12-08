@@ -46,11 +46,6 @@ export type MockBadgeDaoArgs = {
             issuer: string;
             listed: boolean;
         };
-        'approve(uint64,byte[32],bool)void': {
-            registry: bigint | number;
-            hash: Uint8Array;
-            approved: boolean;
-        };
     };
     /**
      * The tuple representation of the arguments for each method
@@ -58,7 +53,6 @@ export type MockBadgeDaoArgs = {
     tuple: {
         'create()void': [];
         'list(uint64,address,bool)void': [registry: bigint | number, issuer: string, listed: boolean];
-        'approve(uint64,byte[32],bool)void': [registry: bigint | number, hash: Uint8Array, approved: boolean];
     };
 };
 /**
@@ -67,7 +61,6 @@ export type MockBadgeDaoArgs = {
 export type MockBadgeDaoReturns = {
     'create()void': void;
     'list(uint64,address,bool)void': void;
-    'approve(uint64,byte[32],bool)void': void;
 };
 /**
  * Defines the types of available calls and state of the MockBadgeDao smart contract.
@@ -84,10 +77,6 @@ export type MockBadgeDaoTypes = {
         argsObj: MockBadgeDaoArgs['obj']['list(uint64,address,bool)void'];
         argsTuple: MockBadgeDaoArgs['tuple']['list(uint64,address,bool)void'];
         returns: MockBadgeDaoReturns['list(uint64,address,bool)void'];
-    }> & Record<'approve(uint64,byte[32],bool)void' | 'approve', {
-        argsObj: MockBadgeDaoArgs['obj']['approve(uint64,byte[32],bool)void'];
-        argsTuple: MockBadgeDaoArgs['tuple']['approve(uint64,byte[32],bool)void'];
-        returns: MockBadgeDaoReturns['approve(uint64,byte[32],bool)void'];
     }>;
     /**
      * Defines the shape of the state of the application.
@@ -198,13 +187,6 @@ export declare abstract class MockBadgeDaoParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static list(params: CallParams<MockBadgeDaoArgs['obj']['list(uint64,address,bool)void'] | MockBadgeDaoArgs['tuple']['list(uint64,address,bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the approve(uint64,byte[32],bool)void ABI method
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static approve(params: CallParams<MockBadgeDaoArgs['obj']['approve(uint64,byte[32],bool)void'] | MockBadgeDaoArgs['tuple']['approve(uint64,byte[32],bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
 }
 /**
  * A factory to create and deploy one or more instance of the MockBadgeDao smart contract and to create one or more app clients to interact with those (or other) app instances
@@ -433,7 +415,9 @@ export declare class MockBadgeDaoFactory {
                     extraFee?: import("@algorandfoundation/algokit-utils/types/amount").AlgoAmount | undefined;
                     maxFee?: import("@algorandfoundation/algokit-utils/types/amount").AlgoAmount | undefined;
                     validityWindow?: number | bigint | undefined;
-                    firstValidRound?: bigint | undefined;
+                    firstValidRound? /**
+                     * The underlying `AppFactory` for when you want to have more flexibility
+                     */: bigint | undefined;
                     lastValidRound?: bigint | undefined;
                     appId: bigint;
                     onComplete?: OnApplicationComplete.UpdateApplicationOC | undefined;
@@ -574,15 +558,6 @@ export declare class MockBadgeDaoClient {
         list: (params: CallParams<MockBadgeDaoArgs["obj"]["list(uint64,address,bool)void"] | MockBadgeDaoArgs["tuple"]["list(uint64,address,bool)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the MockBadgeDao smart contract using the `approve(uint64,byte[32],bool)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        approve: (params: CallParams<MockBadgeDaoArgs["obj"]["approve(uint64,byte[32],bool)void"] | MockBadgeDaoArgs["tuple"]["approve(uint64,byte[32],bool)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
     };
     /**
      * Create transactions for the current app
@@ -602,19 +577,6 @@ export declare class MockBadgeDaoClient {
          * @returns The call transaction
          */
         list: (params: CallParams<MockBadgeDaoArgs["obj"]["list(uint64,address,bool)void"] | MockBadgeDaoArgs["tuple"]["list(uint64,address,bool)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the MockBadgeDao smart contract using the `approve(uint64,byte[32],bool)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        approve: (params: CallParams<MockBadgeDaoArgs["obj"]["approve(uint64,byte[32],bool)void"] | MockBadgeDaoArgs["tuple"]["approve(uint64,byte[32],bool)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -643,24 +605,6 @@ export declare class MockBadgeDaoClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             return: (undefined | MockBadgeDaoReturns["list(uint64,address,bool)void"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the MockBadgeDao smart contract using the `approve(uint64,byte[32],bool)void` ABI method.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        approve: (params: CallParams<MockBadgeDaoArgs["obj"]["approve(uint64,byte[32],bool)void"] | MockBadgeDaoArgs["tuple"]["approve(uint64,byte[32],bool)void"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | MockBadgeDaoReturns["approve(uint64,byte[32],bool)void"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -706,14 +650,6 @@ export type MockBadgeDaoComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     list(params?: CallParams<MockBadgeDaoArgs['obj']['list(uint64,address,bool)void'] | MockBadgeDaoArgs['tuple']['list(uint64,address,bool)void']>): MockBadgeDaoComposer<[...TReturns, MockBadgeDaoReturns['list(uint64,address,bool)void'] | undefined]>;
-    /**
-     * Calls the approve(uint64,byte[32],bool)void ABI method.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    approve(params?: CallParams<MockBadgeDaoArgs['obj']['approve(uint64,byte[32],bool)void'] | MockBadgeDaoArgs['tuple']['approve(uint64,byte[32],bool)void']>): MockBadgeDaoComposer<[...TReturns, MockBadgeDaoReturns['approve(uint64,byte[32],bool)void'] | undefined]>;
     /**
      * Makes a clear_state call to an existing instance of the MockBadgeDao smart contract.
      *

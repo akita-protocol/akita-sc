@@ -4,27 +4,27 @@
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
     intcblock 0 1 8 6
-    bytecblock "registry" 0x151f7c75 "vault" "akita_dao"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:20
+    bytecblock 0x151f7c75 "vault" "registry" "akita_dao"
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:19
     // export class BadgesPluginContract extends AkitaBaseContract {
     txn OnCompletion
     !
     assert
     txn ApplicationID
-    bz main_create_NoOp@16
-    pushbytess 0x44fcaf41 0xa36a0db1 0xd76cd37a 0x79759a64 0x037ef9e1 0x8f3d5adc 0xcc19c77b 0x15760361 0x7495c0dc 0xafd12aaa 0x33e92c94 0x854dede0 // method "grant(uint64,bool,uint64,address,uint64,bool)void", method "mintAndGrant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64", method "revoke(uint64,bool,address,uint64)void", method "makePermanent(uint64,bool,address,uint64)void", method "setIssuer(uint64,bool,string,string,string)void", method "proposeDesign(uint64,bool,byte[32],string)void", method "removeDesign(uint64,bool,byte[32])void", method "removeIssuer(uint64,bool)void", method "setListed(uint64,bool,address,bool)void", method "setDesignApproved(uint64,bool,byte[32],bool)void", method "updateAkitaDAO(uint64)void", method "opUp()void"
+    bz main_create_NoOp@13
+    pushbytess 0x44fcaf41 0xc4a34348 0xd76cd37a 0x79759a64 0x037ef9e1 0x15760361 0x7495c0dc 0x33e92c94 0x854dede0 // method "grant(uint64,bool,uint64,address,uint64,bool)void", method "mintAndGrant(uint64,bool,address,uint64,bool,uint64,byte[],byte[],byte[],byte[32])uint64", method "revoke(uint64,bool,address,uint64)void", method "makePermanent(uint64,bool,address,uint64)void", method "setIssuer(uint64,bool,string,string,string)void", method "removeIssuer(uint64,bool)void", method "setListed(uint64,bool,address,bool)void", method "updateAkitaDAO(uint64)void", method "opUp()void"
     txna ApplicationArgs 0
-    match grant mintAndGrant revoke makePermanent setIssuer proposeDesign removeDesign removeIssuer setListed setDesignApproved updateAkitaDAO main_opUp_route@14
+    match grant mintAndGrant revoke makePermanent setIssuer removeIssuer setListed updateAkitaDAO main_opUp_route@11
     err
 
-main_opUp_route@14:
+main_opUp_route@11:
     // smart_contracts/utils/base-contracts/upgradeable.ts:30
     // opUp(): void { }
     intc_1 // 1
     return
 
-main_create_NoOp@16:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:20
+main_create_NoOp@13:
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:19
     // export class BadgesPluginContract extends AkitaBaseContract {
     pushbytes 0x813a00b9 // method "create(string,uint64,uint64,uint64)void"
     txna ApplicationArgs 0
@@ -96,7 +96,7 @@ rekeyAddress_after_if_else@2:
 
 // smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.create[routing]() -> void:
 create:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:26
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:25
     // @abimethod({ onCreate: 'require' })
     txna ApplicationArgs 1
     dup
@@ -133,32 +133,32 @@ create:
     // smart_contracts/utils/base-contracts/upgradeable.ts:14
     // version = GlobalState<string>({ key: GlobalStateKeyVersion })
     pushbytes "version"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:28
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:27
     // this.version.value = version
     uncover 4
     app_global_put
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:21
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:20
     // vault = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyVault })
-    bytec_2 // "vault"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:29
+    bytec_1 // "vault"
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:28
     // this.vault.value = Application(vault)
     uncover 3
     app_global_put
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:22
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:21
     // registry = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyRegistry })
-    bytec_0 // "registry"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:30
+    bytec_2 // "registry"
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:29
     // this.registry.value = Application(registry)
     uncover 2
     app_global_put
     // smart_contracts/utils/base-contracts/upgradeable.ts:16
     // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
     bytec_3 // "akita_dao"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:31
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:30
     // this.akitaDAO.value = Application(akitaDAO)
     swap
     app_global_put
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:26
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:25
     // @abimethod({ onCreate: 'require' })
     intc_1 // 1
     return
@@ -166,7 +166,7 @@ create:
 
 // smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.grant[routing]() -> void:
 grant:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:37
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:36
     // grant(wallet: Application, rekeyBack: boolean, asset: Asset, holder: Account, classId: uint64, permanent: boolean): void {
     txna ApplicationArgs 1
     dup
@@ -211,20 +211,21 @@ grant:
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
     getbit
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:38
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:37
     // const sender = getControlledSpendingAccount(wallet)
     dig 5
     callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:39
-    // this.sendGrant(wallet, rekeyBack, sender, asset, holder, classId, permanent)
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:38
+    // this.sendGrant(wallet, rekeyBack, sender, asset, holder, classId, permanent, false)
     uncover 6
     uncover 6
     uncover 2
     cover 6
     cover 6
     cover 6
+    intc_0 // 0
     callsub sendGrant
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:37
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:36
     // grant(wallet: Application, rekeyBack: boolean, asset: Asset, holder: Account, classId: uint64, permanent: boolean): void {
     intc_1 // 1
     return
@@ -232,13 +233,14 @@ grant:
 
 // smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.mintAndGrant[routing]() -> void:
 mintAndGrant:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:46-56
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:45-56
     // mintAndGrant(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   holder: Account,
     //   classId: uint64,
     //   permanent: boolean,
+    //   total: uint64,
     //   assetName: bytes,
     //   unitName: bytes,
     //   url: bytes,
@@ -282,15 +284,11 @@ mintAndGrant:
     getbit
     txna ApplicationArgs 6
     dup
-    intc_0 // 0
-    extract_uint16 // on error: invalid array length header
-    pushint 2
-    +
-    dig 1
     len
+    intc_2 // 8
     ==
-    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    extract 2 0
+    assert // invalid number of bytes for arc4.uint64
+    btoi
     txna ApplicationArgs 7
     dup
     intc_0 // 0
@@ -315,19 +313,30 @@ mintAndGrant:
     extract 2 0
     txna ApplicationArgs 9
     dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 10
+    dup
     len
     pushint 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:57
     // const sender = getControlledSpendingAccount(wallet)
-    dig 8
+    dig 9
     callsub getControlledSpendingAccount
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:58-69
     // const asset = itxn
     //   .assetConfig({
     //     sender,
-    //     total: 1,
+    //     total,
     //     decimals: 0,
     //     assetName,
     //     unitName,
@@ -351,9 +360,7 @@ mintAndGrant:
     // decimals: 0,
     intc_0 // 0
     itxn_field ConfigAssetDecimals
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:61
-    // total: 1,
-    intc_1 // 1
+    swap
     itxn_field ConfigAssetTotal
     dup
     itxn_field Sender
@@ -361,7 +368,7 @@ mintAndGrant:
     // const asset = itxn
     //   .assetConfig({
     //     sender,
-    //     total: 1,
+    //     total,
     //     decimals: 0,
     //     assetName,
     //     unitName,
@@ -377,7 +384,7 @@ mintAndGrant:
     // const asset = itxn
     //   .assetConfig({
     //     sender,
-    //     total: 1,
+    //     total,
     //     decimals: 0,
     //     assetName,
     //     unitName,
@@ -389,7 +396,7 @@ mintAndGrant:
     itxn_submit
     itxn CreatedAssetID
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:70
-    // this.sendGrant(wallet, rekeyBack, sender, asset, holder, classId, permanent)
+    // this.sendGrant(wallet, rekeyBack, sender, asset, holder, classId, permanent, true)
     uncover 6
     uncover 6
     uncover 3
@@ -397,21 +404,23 @@ mintAndGrant:
     uncover 7
     uncover 7
     uncover 7
+    intc_1 // 1
     callsub sendGrant
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:46-56
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:45-56
     // mintAndGrant(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   holder: Account,
     //   classId: uint64,
     //   permanent: boolean,
+    //   total: uint64,
     //   assetName: bytes,
     //   unitName: bytes,
     //   url: bytes,
     //   metadataHash: bytes<32>,
     // ): uint64 {
     itob
-    bytec_1 // 0x151f7c75
+    bytec_0 // 0x151f7c75
     swap
     concat
     log
@@ -465,9 +474,9 @@ revoke:
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:78
     // appId: this.vault.value,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:21
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:20
     // vault = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyVault })
-    bytec_2 // "vault"
+    bytec_1 // "vault"
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:78
     // appId: this.vault.value,
     app_global_get_ex
@@ -502,7 +511,7 @@ revoke:
     extract 4 0
     swap
     extract 0 4
-    bytec_1 // 0x151f7c75
+    bytec_0 // 0x151f7c75
     ==
     assert // Bytes has valid prefix
     len
@@ -561,9 +570,9 @@ makePermanent:
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:88
     // appId: this.vault.value,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:21
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:20
     // vault = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyVault })
-    bytec_2 // "vault"
+    bytec_1 // "vault"
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:88
     // appId: this.vault.value,
     app_global_get_ex
@@ -655,9 +664,9 @@ setIssuer:
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:96
     // const registry = this.registry.value
     intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:22
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:21
     // registry = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyRegistry })
-    bytec_0 // "registry"
+    bytec_2 // "registry"
     // smart_contracts/arc58/plugins/badges/contract.algo.ts:96
     // const registry = this.registry.value
     app_global_get_ex
@@ -690,7 +699,7 @@ setIssuer:
     extract 4 0
     swap
     extract 0 4
-    bytec_1 // 0x151f7c75
+    bytec_0 // 0x151f7c75
     ==
     assert // Bytes has valid prefix
     dup
@@ -761,234 +770,9 @@ setIssuer:
     return
 
 
-// smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.proposeDesign[routing]() -> void:
-proposeDesign:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:110
-    // proposeDesign(wallet: Application, rekeyBack: boolean, hash: bytes<32>, uri: string): void {
-    txna ApplicationArgs 1
-    dup
-    len
-    intc_2 // 8
-    ==
-    assert // invalid number of bytes for arc4.uint64
-    btoi
-    txna ApplicationArgs 2
-    dup
-    len
-    intc_1 // 1
-    ==
-    assert // invalid number of bytes for arc4.bool
-    intc_0 // 0
-    getbit
-    txna ApplicationArgs 3
-    dup
-    len
-    pushint 32
-    ==
-    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    txna ApplicationArgs 4
-    dup
-    intc_0 // 0
-    extract_uint16 // on error: invalid array length header
-    pushint 2
-    +
-    dig 1
-    len
-    ==
-    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:111
-    // const sender = getControlledSpendingAccount(wallet)
-    dig 3
-    callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:112
-    // const registry = this.registry.value
-    intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:22
-    // registry = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyRegistry })
-    bytec_0 // "registry"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:112
-    // const registry = this.registry.value
-    app_global_get_ex
-    assert // check GlobalState exists
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:113
-    // const amount = abiCall<typeof BadgeRegistry.prototype.designCost>({ appId: registry, args: [uri] }).returnValue
-    itxn_begin
-    dup
-    itxn_field ApplicationID
-    pushbytes 0xcb2c9a45 // method "designCost(string)uint64"
-    itxn_field ApplicationArgs
-    dig 2
-    itxn_field ApplicationArgs
-    intc_3 // appl
-    itxn_field TypeEnum
-    intc_0 // 0
-    itxn_field Fee
-    itxn_submit
-    itxn LastLog
-    dup
-    extract 4 0
-    swap
-    extract 0 4
-    bytec_1 // 0x151f7c75
-    ==
-    assert // Bytes has valid prefix
-    dup
-    len
-    intc_2 // 8
-    ==
-    assert // invalid number of bytes for uint64
-    btoi
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:114-119
-    // abiCall<typeof BadgeRegistry.prototype.proposeDesign>({
-    //   sender,
-    //   appId: registry,
-    //   args: [itxn.payment({ sender, receiver: registry.address, amount }), hash, uri],
-    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
-    // })
-    itxn_begin
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:117
-    // args: [itxn.payment({ sender, receiver: registry.address, amount }), hash, uri],
-    dig 1
-    app_params_get AppAddress
-    assert // application exists
-    itxn_field Receiver
-    itxn_field Amount
-    dig 1
-    itxn_field Sender
-    intc_1 // 1
-    itxn_field TypeEnum
-    intc_0 // 0
-    itxn_field Fee
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:114-119
-    // abiCall<typeof BadgeRegistry.prototype.proposeDesign>({
-    //   sender,
-    //   appId: registry,
-    //   args: [itxn.payment({ sender, receiver: registry.address, amount }), hash, uri],
-    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
-    // })
-    itxn_next
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:118
-    // rekeyTo: rekeyAddress(rekeyBack, wallet),
-    uncover 4
-    uncover 5
-    callsub rekeyAddress
-    itxn_field RekeyTo
-    itxn_field ApplicationID
-    itxn_field Sender
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:114-119
-    // abiCall<typeof BadgeRegistry.prototype.proposeDesign>({
-    //   sender,
-    //   appId: registry,
-    //   args: [itxn.payment({ sender, receiver: registry.address, amount }), hash, uri],
-    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
-    // })
-    pushbytes 0x06a365ee // method "proposeDesign(pay,byte[32],string)void"
-    itxn_field ApplicationArgs
-    swap
-    itxn_field ApplicationArgs
-    itxn_field ApplicationArgs
-    intc_3 // appl
-    itxn_field TypeEnum
-    intc_0 // 0
-    itxn_field Fee
-    itxn_submit
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:110
-    // proposeDesign(wallet: Application, rekeyBack: boolean, hash: bytes<32>, uri: string): void {
-    intc_1 // 1
-    return
-
-
-// smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.removeDesign[routing]() -> void:
-removeDesign:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:122
-    // removeDesign(wallet: Application, rekeyBack: boolean, hash: bytes<32>): void {
-    txna ApplicationArgs 1
-    dup
-    len
-    intc_2 // 8
-    ==
-    assert // invalid number of bytes for arc4.uint64
-    btoi
-    txna ApplicationArgs 2
-    dup
-    len
-    intc_1 // 1
-    ==
-    assert // invalid number of bytes for arc4.bool
-    intc_0 // 0
-    getbit
-    txna ApplicationArgs 3
-    dup
-    len
-    pushint 32
-    ==
-    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:123
-    // const sender = getControlledSpendingAccount(wallet)
-    dig 2
-    callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:124-129
-    // abiCall<typeof BadgeRegistry.prototype.removeDesign>({
-    //   sender,
-    //   appId: this.registry.value,
-    //   args: [hash],
-    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
-    // })
-    itxn_begin
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:126
-    // appId: this.registry.value,
-    intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:22
-    // registry = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyRegistry })
-    bytec_0 // "registry"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:126
-    // appId: this.registry.value,
-    app_global_get_ex
-    assert // check GlobalState exists
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:128
-    // rekeyTo: rekeyAddress(rekeyBack, wallet),
-    uncover 3
-    uncover 4
-    callsub rekeyAddress
-    itxn_field RekeyTo
-    itxn_field ApplicationID
-    itxn_field Sender
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:124-129
-    // abiCall<typeof BadgeRegistry.prototype.removeDesign>({
-    //   sender,
-    //   appId: this.registry.value,
-    //   args: [hash],
-    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
-    // })
-    pushbytes 0xd725f2c3 // method "removeDesign(byte[32])uint64"
-    itxn_field ApplicationArgs
-    itxn_field ApplicationArgs
-    intc_3 // appl
-    itxn_field TypeEnum
-    intc_0 // 0
-    itxn_field Fee
-    itxn_submit
-    itxn LastLog
-    dup
-    extract 4 0
-    swap
-    extract 0 4
-    bytec_1 // 0x151f7c75
-    ==
-    assert // Bytes has valid prefix
-    len
-    intc_2 // 8
-    ==
-    assert // invalid number of bytes for uint64
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:122
-    // removeDesign(wallet: Application, rekeyBack: boolean, hash: bytes<32>): void {
-    intc_1 // 1
-    return
-
-
 // smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.removeIssuer[routing]() -> void:
 removeIssuer:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:132
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:109
     // removeIssuer(wallet: Application, rekeyBack: boolean): void {
     txna ApplicationArgs 1
     dup
@@ -1005,28 +789,28 @@ removeIssuer:
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
     getbit
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:133
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:110
     // const sender = getControlledSpendingAccount(wallet)
     dig 1
     callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:134-138
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:111-115
     // abiCall<typeof BadgeRegistry.prototype.removeIssuer>({
     //   sender,
     //   appId: this.registry.value,
     //   rekeyTo: rekeyAddress(rekeyBack, wallet),
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:136
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:113
     // appId: this.registry.value,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:22
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:21
     // registry = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyRegistry })
-    bytec_0 // "registry"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:136
+    bytec_2 // "registry"
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:113
     // appId: this.registry.value,
     app_global_get_ex
     assert // check GlobalState exists
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:137
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:114
     // rekeyTo: rekeyAddress(rekeyBack, wallet),
     uncover 2
     uncover 3
@@ -1034,7 +818,7 @@ removeIssuer:
     itxn_field RekeyTo
     itxn_field ApplicationID
     itxn_field Sender
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:134-138
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:111-115
     // abiCall<typeof BadgeRegistry.prototype.removeIssuer>({
     //   sender,
     //   appId: this.registry.value,
@@ -1052,14 +836,14 @@ removeIssuer:
     extract 4 0
     swap
     extract 0 4
-    bytec_1 // 0x151f7c75
+    bytec_0 // 0x151f7c75
     ==
     assert // Bytes has valid prefix
     len
     intc_2 // 8
     ==
     assert // invalid number of bytes for uint64
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:132
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:109
     // removeIssuer(wallet: Application, rekeyBack: boolean): void {
     intc_1 // 1
     return
@@ -1067,7 +851,7 @@ removeIssuer:
 
 // smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.setListed[routing]() -> void:
 setListed:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:143
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:120
     // setListed(wallet: Application, rekeyBack: boolean, issuer: Account, listed: boolean): void {
     txna ApplicationArgs 1
     dup
@@ -1096,11 +880,11 @@ setListed:
     intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:144
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:121
     // const sender = getControlledSpendingAccount(wallet)
     dig 3
     callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:145-150
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:122-127
     // abiCall<typeof BadgeRegistry.prototype.setListed>({
     //   sender,
     //   appId: this.registry.value,
@@ -1108,17 +892,17 @@ setListed:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet),
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:147
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:124
     // appId: this.registry.value,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:22
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:21
     // registry = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyRegistry })
-    bytec_0 // "registry"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:147
+    bytec_2 // "registry"
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:124
     // appId: this.registry.value,
     app_global_get_ex
     assert // check GlobalState exists
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:149
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:126
     // rekeyTo: rekeyAddress(rekeyBack, wallet),
     uncover 4
     uncover 5
@@ -1126,7 +910,7 @@ setListed:
     itxn_field RekeyTo
     itxn_field ApplicationID
     itxn_field Sender
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:145-150
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:122-127
     // abiCall<typeof BadgeRegistry.prototype.setListed>({
     //   sender,
     //   appId: this.registry.value,
@@ -1143,92 +927,8 @@ setListed:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:143
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:120
     // setListed(wallet: Application, rekeyBack: boolean, issuer: Account, listed: boolean): void {
-    intc_1 // 1
-    return
-
-
-// smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.setDesignApproved[routing]() -> void:
-setDesignApproved:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:153
-    // setDesignApproved(wallet: Application, rekeyBack: boolean, hash: bytes<32>, approved: boolean): void {
-    txna ApplicationArgs 1
-    dup
-    len
-    intc_2 // 8
-    ==
-    assert // invalid number of bytes for arc4.uint64
-    btoi
-    txna ApplicationArgs 2
-    dup
-    len
-    intc_1 // 1
-    ==
-    assert // invalid number of bytes for arc4.bool
-    intc_0 // 0
-    getbit
-    txna ApplicationArgs 3
-    dup
-    len
-    pushint 32
-    ==
-    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    txna ApplicationArgs 4
-    dup
-    len
-    intc_1 // 1
-    ==
-    assert // invalid number of bytes for arc4.bool
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:154
-    // const sender = getControlledSpendingAccount(wallet)
-    dig 3
-    callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:155-160
-    // abiCall<typeof BadgeRegistry.prototype.setDesignApproved>({
-    //   sender,
-    //   appId: this.registry.value,
-    //   args: [hash, approved],
-    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
-    // })
-    itxn_begin
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:157
-    // appId: this.registry.value,
-    intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:22
-    // registry = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyRegistry })
-    bytec_0 // "registry"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:157
-    // appId: this.registry.value,
-    app_global_get_ex
-    assert // check GlobalState exists
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:159
-    // rekeyTo: rekeyAddress(rekeyBack, wallet),
-    uncover 4
-    uncover 5
-    callsub rekeyAddress
-    itxn_field RekeyTo
-    itxn_field ApplicationID
-    itxn_field Sender
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:155-160
-    // abiCall<typeof BadgeRegistry.prototype.setDesignApproved>({
-    //   sender,
-    //   appId: this.registry.value,
-    //   args: [hash, approved],
-    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
-    // })
-    pushbytes 0xac3c70aa // method "setDesignApproved(byte[32],bool)void"
-    itxn_field ApplicationArgs
-    swap
-    itxn_field ApplicationArgs
-    itxn_field ApplicationArgs
-    intc_3 // appl
-    itxn_field TypeEnum
-    intc_0 // 0
-    itxn_field Fee
-    itxn_submit
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:153
-    // setDesignApproved(wallet: Application, rekeyBack: boolean, hash: bytes<32>, approved: boolean): void {
     intc_1 // 1
     return
 
@@ -1284,9 +984,9 @@ updateAkitaDAO_after_assert@3:
     return
 
 
-// smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.sendGrant(wallet: uint64, rekeyBack: uint64, sender: bytes, asset: uint64, holder: bytes, classId: uint64, permanent: uint64) -> void:
+// smart_contracts/arc58/plugins/badges/contract.algo.ts::BadgesPluginContract.sendGrant(wallet: uint64, rekeyBack: uint64, sender: bytes, asset: uint64, holder: bytes, classId: uint64, permanent: uint64, minted: uint64) -> void:
 sendGrant:
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:166-174
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:133-142
     // private sendGrant(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1295,24 +995,34 @@ sendGrant:
     //   holder: Account,
     //   classId: uint64,
     //   permanent: boolean,
+    //   minted: boolean,
     // ): void {
-    proto 7 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:175
+    proto 8 0
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:143
     // const vault = this.vault.value
     intc_0 // 0
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:21
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:20
     // vault = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyVault })
-    bytec_2 // "vault"
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:175
+    bytec_1 // "vault"
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:143
     // const vault = this.vault.value
     app_global_get_ex
     assert // check GlobalState exists
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:176
-    // const amount = abiCall<typeof BadgeVault.prototype.grantCost>({ appId: vault }).returnValue
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:146
+    // const quoted: uint64 = minted ? 0 : asset.id
+    frame_dig -1
+    bz sendGrant_ternary_false@2
+    intc_0 // 0
+
+sendGrant_ternary_merge@3:
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:147
+    // const amount = abiCall<typeof BadgeVault.prototype.grantCost>({ appId: vault, args: [quoted] }).returnValue
     itxn_begin
-    dup
+    itob
+    dig 1
     itxn_field ApplicationID
-    pushbytes 0x83dc473b // method "grantCost()uint64"
+    pushbytes 0x68b8eb6d // method "grantCost(uint64)uint64"
+    itxn_field ApplicationArgs
     itxn_field ApplicationArgs
     intc_3 // appl
     itxn_field TypeEnum
@@ -1324,7 +1034,7 @@ sendGrant:
     extract 4 0
     swap
     extract 0 4
-    bytec_1 // 0x151f7c75
+    bytec_0 // 0x151f7c75
     ==
     assert // Bytes has valid prefix
     dup
@@ -1333,48 +1043,48 @@ sendGrant:
     ==
     assert // invalid number of bytes for uint64
     btoi
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:177-181
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:148-152
     // itxnCompose.begin<typeof BadgeVault.prototype.grant>({
     //   sender,
     //   appId: vault,
     //   args: [itxn.payment({ sender, receiver: vault.address, amount }), asset, holder, classId, permanent],
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:180
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:151
     // args: [itxn.payment({ sender, receiver: vault.address, amount }), asset, holder, classId, permanent],
     dig 1
     app_params_get AppAddress
     assert // application exists
     itxn_field Receiver
     itxn_field Amount
-    frame_dig -5
+    frame_dig -6
     itxn_field Sender
     intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:177-181
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:148-152
     // itxnCompose.begin<typeof BadgeVault.prototype.grant>({
     //   sender,
     //   appId: vault,
     //   args: [itxn.payment({ sender, receiver: vault.address, amount }), asset, holder, classId, permanent],
     // })
     itxn_next
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:180
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:151
     // args: [itxn.payment({ sender, receiver: vault.address, amount }), asset, holder, classId, permanent],
-    frame_dig -4
+    frame_dig -5
     itob
-    frame_dig -2
+    frame_dig -3
     itob
     pushbytes 0x00
     intc_0 // 0
-    frame_dig -1
+    frame_dig -2
     setbit
     dig 3
     itxn_field ApplicationID
-    frame_dig -5
+    frame_dig -6
     itxn_field Sender
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:177-181
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:148-152
     // itxnCompose.begin<typeof BadgeVault.prototype.grant>({
     //   sender,
     //   appId: vault,
@@ -1384,7 +1094,7 @@ sendGrant:
     itxn_field ApplicationArgs
     uncover 2
     itxn_field ApplicationArgs
-    frame_dig -3
+    frame_dig -4
     itxn_field ApplicationArgs
     swap
     itxn_field ApplicationArgs
@@ -1393,7 +1103,7 @@ sendGrant:
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:182-190
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:153-161
     // itxnCompose.next(
     //   itxn.assetTransfer({
     //     sender,
@@ -1404,26 +1114,26 @@ sendGrant:
     //   }),
     // )
     itxn_next
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:186
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:157
     // assetReceiver: vault.address,
     app_params_get AppAddress
     assert // application exists
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:188
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:159
     // rekeyTo: rekeyAddress(rekeyBack, wallet),
-    frame_dig -6
     frame_dig -7
+    frame_dig -8
     callsub rekeyAddress
     itxn_field RekeyTo
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:187
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:158
     // assetAmount: 1,
     intc_1 // 1
     itxn_field AssetAmount
     itxn_field AssetReceiver
-    frame_dig -4
-    itxn_field XferAsset
     frame_dig -5
+    itxn_field XferAsset
+    frame_dig -6
     itxn_field Sender
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:183-189
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:154-160
     // itxn.assetTransfer({
     //   sender,
     //   xferAsset: asset,
@@ -1435,7 +1145,11 @@ sendGrant:
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/arc58/plugins/badges/contract.algo.ts:191
+    // smart_contracts/arc58/plugins/badges/contract.algo.ts:162
     // itxnCompose.submit()
     itxn_submit
     retsub
+
+sendGrant_ternary_false@2:
+    frame_dig -5
+    b sendGrant_ternary_merge@3

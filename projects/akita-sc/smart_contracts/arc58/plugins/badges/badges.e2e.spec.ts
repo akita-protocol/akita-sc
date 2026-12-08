@@ -2,7 +2,7 @@ import { Config, microAlgo } from '@algorandfoundation/algokit-utils'
 import { algorandFixture } from '@algorandfoundation/algokit-utils/testing'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { CallerType, newWallet, WalletFactorySDK, WalletSDK } from 'akita-sdk/wallet'
-import { BadgeRegistrySDK, BadgeVaultSDK, designHash } from '../../../../../akita-sdk/src/badges'
+import { BadgeRegistrySDK, BadgeVaultSDK } from '../../../../../akita-sdk/src/badges'
 import { BadgesPluginSDK } from '../../../../../akita-sdk/src/wallet/plugins/badges'
 import { deployAbstractedAccountFactory } from '../../../../tests/fixtures/abstracted-account'
 import { deployAkitaDAO } from '../../../../tests/fixtures/dao'
@@ -11,7 +11,6 @@ import { AbstractedAccountMbrFactory } from '../../../artifacts/arc58/account/Ab
 import { BadgesPluginContractFactory } from '../../../artifacts/arc58/plugins/badges/BadgesPluginContractClient'
 import { BadgeRegistryFactory } from '../../../artifacts/badges/BadgeRegistryClient'
 import { BadgeVaultFactory } from '../../../artifacts/badges/BadgeVaultClient'
-import { MockBadgeDaoClient, MockBadgeDaoFactory } from '../../../artifacts/mocks/badges/MockBadgeDaoClient'
 import { errPermanent } from '../../../badges/errors'
 
 describe('Badges plugin (LocalNet)', () => {
@@ -25,8 +24,6 @@ describe('Badges plugin (LocalNet)', () => {
   let issuerWallet: WalletSDK
   let holder: string
   let issuer: string
-  let badgeDao: MockBadgeDaoClient
-  let registryApp: bigint
 
   const use = (wallet: WalletSDK, call: ReturnType<BadgesPluginSDK['grant']>) =>
     wallet.usePlugin({ callerType: CallerType.Global, calls: [call] })
@@ -52,19 +49,13 @@ describe('Badges plugin (LocalNet)', () => {
       args: { akitaDao: dao.appId, escrowFactory: escrowFactory.appId },
     })
 
-    // The registry answers to a stand-in DAO, so the test can approve designs without a proposal.
-    const { appClient: daoClient } = await algorand.client
-      .getTypedAppFactory(MockBadgeDaoFactory, { defaultSender: owner, defaultSigner: signer })
-      .send.create.create({ args: {} })
-    badgeDao = daoClient
     const { appClient: registryClient } = await algorand.client
       .getTypedAppFactory(BadgeRegistryFactory, { defaultSender: owner, defaultSigner: signer })
-      .send.create.create({ args: { version: 'test', akitaDao: daoClient.appId } })
+      .send.create.create({ args: { version: 'test', akitaDao: dao.appId } })
     await registryClient.appClient.fundAppAccount({ amount: microAlgo(100_000) })
-    registryApp = registryClient.appId
     const { appClient: vaultClient } = await algorand.client
       .getTypedAppFactory(BadgeVaultFactory, { defaultSender: owner, defaultSigner: signer })
-      .send.create.create({ args: { registry: registryClient.appId } })
+      .send.create.create({ args: {} })
     await vaultClient.appClient.fundAppAccount({ amount: microAlgo(100_000) })
     const { appClient: pluginClient } = await algorand.client
       .getTypedAppFactory(BadgesPluginContractFactory, { defaultSender: owner, defaultSigner: signer })
@@ -102,25 +93,16 @@ describe('Badges plugin (LocalNet)', () => {
   })
 
   test('an issuer wallet mints, grants, makes permanent and revokes badges', async () => {
-    const hash = designHash('{"name":"Wallet pin"}')
-    await use(issuerWallet, plugin.proposeDesign({ hash, uri: 'ipfs://wallet-pin' }))
-    expect(await registry.getDesign(hash)).toEqual({ issuer, approved: false, uri: 'ipfs://wallet-pin' })
-    await badgeDao.send.approve({
-      args: { registry: registryApp, hash, approved: true },
-      populateAppCallResources: true,
-      coverAppCallInnerTransactionFees: true,
-      maxFee: microAlgo(10_000),
-    })
-
     const grant = (permanent: boolean) =>
       plugin.mintAndGrant({
         holder,
         classId: 3n,
         permanent,
+        total: 1n,
         assetName: new TextEncoder().encode('Wallet badge'),
         unitName: new TextEncoder().encode('WB'),
         url: new TextEncoder().encode('https://example.com/b.json#arc3'),
-        metadataHash: hash,
+        metadataHash: new Uint8Array(32),
       })
     await use(issuerWallet, grant(false))
     const [revocable] = await vault.listBadges(holder)
@@ -140,9 +122,6 @@ describe('Badges plugin (LocalNet)', () => {
     // The revoked NFT is back with its issuer, which can grant it again with plain grant.
     await use(issuerWallet, plugin.grant({ asset: second.asset, holder, classId: 4n, permanent: false }))
     expect(await vault.getBadge(holder, second.asset)).toMatchObject({ issuer, classId: 4n })
-
-    await use(issuerWallet, plugin.removeDesign({ hash }))
-    expect(await registry.getDesign(hash)).toBeUndefined()
   })
 
   test('an issuer wallet manages its registry profile', async () => {

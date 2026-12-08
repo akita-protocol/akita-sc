@@ -12,10 +12,9 @@ const BadgesPluginGlobalStateKeyRegistry = 'registry'
 
 /**
  * ARC-58 plugin for the badge vault and registry, so an Akita wallet can issue badges (mintAndGrant,
- * grant, revoke, makePermanent) and manage its issuer profile and designs (setIssuer, removeIssuer,
- * proposeDesign, removeDesign). The wallet's spending account is the issuer and pays every deposit.
- * The DAO wallet lists issuers and approves designs through setListed and setDesignApproved. A
- * wallet needs nothing installed to hold badges.
+ * grant, revoke, makePermanent) and manage its issuer profile (setIssuer, removeIssuer). The wallet's
+ * spending account is the issuer and pays every deposit. The DAO wallet lists issuers through
+ * setListed. A wallet needs nothing installed to hold badges.
  */
 export class BadgesPluginContract extends AkitaBaseContract {
   vault = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyVault })
@@ -33,15 +32,15 @@ export class BadgesPluginContract extends AkitaBaseContract {
 
   // ISSUER METHODS -------------------------------------------------------------------------------
 
-  /** Grant a badge NFT the spending account already minted (creator), with no freeze or clawback. */
+  /** Grant one unit of an asset the spending account created, which has no clawback. */
   grant(wallet: Application, rekeyBack: boolean, asset: Asset, holder: Account, classId: uint64, permanent: boolean): void {
     const sender = getControlledSpendingAccount(wallet)
-    this.sendGrant(wallet, rekeyBack, sender, asset, holder, classId, permanent)
+    this.sendGrant(wallet, rekeyBack, sender, asset, holder, classId, permanent, false)
   }
 
   /**
-   * Mint a 1-of-1 badge NFT from the spending account (its manager, with no freeze or clawback)
-   * and grant it. Returns the asset ID.
+   * Mint a badge asset of `total` units from the spending account (its manager, with no freeze or
+   * clawback) and grant one unit of it. Grant the rest later with `grant`. Returns the asset ID.
    */
   mintAndGrant(
     wallet: Application,
@@ -49,6 +48,7 @@ export class BadgesPluginContract extends AkitaBaseContract {
     holder: Account,
     classId: uint64,
     permanent: boolean,
+    total: uint64,
     assetName: bytes,
     unitName: bytes,
     url: bytes,
@@ -58,7 +58,7 @@ export class BadgesPluginContract extends AkitaBaseContract {
     const asset = itxn
       .assetConfig({
         sender,
-        total: 1,
+        total,
         decimals: 0,
         assetName,
         unitName,
@@ -67,7 +67,7 @@ export class BadgesPluginContract extends AkitaBaseContract {
         manager: sender,
       })
       .submit().createdAsset
-    this.sendGrant(wallet, rekeyBack, sender, asset, holder, classId, permanent)
+    this.sendGrant(wallet, rekeyBack, sender, asset, holder, classId, permanent, true)
     return asset.id
   }
 
@@ -106,29 +106,6 @@ export class BadgesPluginContract extends AkitaBaseContract {
     })
   }
 
-  /** Propose a badge design for the DAO to approve; the vault only takes NFTs of approved designs. */
-  proposeDesign(wallet: Application, rekeyBack: boolean, hash: bytes<32>, uri: string): void {
-    const sender = getControlledSpendingAccount(wallet)
-    const registry = this.registry.value
-    const amount = abiCall<typeof BadgeRegistry.prototype.designCost>({ appId: registry, args: [uri] }).returnValue
-    abiCall<typeof BadgeRegistry.prototype.proposeDesign>({
-      sender,
-      appId: registry,
-      args: [itxn.payment({ sender, receiver: registry.address, amount }), hash, uri],
-      rekeyTo: rekeyAddress(rekeyBack, wallet),
-    })
-  }
-
-  removeDesign(wallet: Application, rekeyBack: boolean, hash: bytes<32>): void {
-    const sender = getControlledSpendingAccount(wallet)
-    abiCall<typeof BadgeRegistry.prototype.removeDesign>({
-      sender,
-      appId: this.registry.value,
-      args: [hash],
-      rekeyTo: rekeyAddress(rekeyBack, wallet),
-    })
-  }
-
   removeIssuer(wallet: Application, rekeyBack: boolean): void {
     const sender = getControlledSpendingAccount(wallet)
     abiCall<typeof BadgeRegistry.prototype.removeIssuer>({
@@ -150,16 +127,6 @@ export class BadgesPluginContract extends AkitaBaseContract {
     })
   }
 
-  setDesignApproved(wallet: Application, rekeyBack: boolean, hash: bytes<32>, approved: boolean): void {
-    const sender = getControlledSpendingAccount(wallet)
-    abiCall<typeof BadgeRegistry.prototype.setDesignApproved>({
-      sender,
-      appId: this.registry.value,
-      args: [hash, approved],
-      rekeyTo: rekeyAddress(rekeyBack, wallet),
-    })
-  }
-
   // PRIVATE --------------------------------------------------------------------------------------
 
   /** payment, grant and the transfer of the unit, as one inner group; the transfer rekeys back. */
@@ -171,9 +138,13 @@ export class BadgesPluginContract extends AkitaBaseContract {
     holder: Account,
     classId: uint64,
     permanent: boolean,
+    minted: boolean,
   ): void {
     const vault = this.vault.value
-    const amount = abiCall<typeof BadgeVault.prototype.grantCost>({ appId: vault }).returnValue
+    // A new asset is quoted as asset 0, which is never in the vault: its ID isn't known when the
+    // group's box references are filled in.
+    const quoted: uint64 = minted ? 0 : asset.id
+    const amount = abiCall<typeof BadgeVault.prototype.grantCost>({ appId: vault, args: [quoted] }).returnValue
     itxnCompose.begin<typeof BadgeVault.prototype.grant>({
       sender,
       appId: vault,
