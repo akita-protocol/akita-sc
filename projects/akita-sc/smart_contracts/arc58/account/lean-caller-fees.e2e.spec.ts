@@ -67,4 +67,52 @@ describe('A lean caller can use plugins', () => {
     const spent = before - (await algorand.account.getInformation(admin.addr)).balance.microAlgo;
     expect(spent).toBeLessThan(50_000n);
   });
+
+  test('a 0.3 ALGO hot key on a fee-covering grant pays nothing, with consolidated fees', async () => {
+    const hotKey = await fixture.context.generateAccount({ initialFunds: algokit.microAlgos(300_000) });
+    await wallet.addPlugin({ sender: admin.addr, signer: admin.signer, client: payPluginSdk, callerType: CallerType.Other, caller: hotKey.addr.toString(), coverFees: true });
+    const receiver = await fixture.context.generateAccount({ initialFunds: (1).algo() });
+    const before = (await algorand.account.getInformation(hotKey.addr)).balance.microAlgo;
+
+    await wallet.usePlugin({
+      sender: hotKey.addr,
+      signer: hotKey.signer,
+      consolidateFees: true,
+      calls: [payPluginSdk.pay({ payments: [{ receiver: receiver.addr.toString(), asset: 0n, amount: 100_000n }] })],
+    });
+
+    expect((await algorand.account.getInformation(receiver.addr)).balance.microAlgo).toBe(1_100_000n);
+    // every fee sat on the rekey call and the wallet paid it back
+    expect((await algorand.account.getInformation(hotKey.addr)).balance.microAlgo).toBe(before);
+  });
+
+  test('a 0.3 ALGO hot key can draw ALGO from an escrow allowance on a fee-covering grant', async () => {
+    const hotKey = await fixture.context.generateAccount({ initialFunds: algokit.microAlgos(300_000) });
+    const escrow = 'hot';
+    await wallet.addPlugin({
+      sender: admin.addr,
+      signer: admin.signer,
+      client: payPluginSdk,
+      callerType: CallerType.Other,
+      caller: hotKey.addr.toString(),
+      escrow,
+      coverFees: true,
+      allowances: [{ type: 'flat', asset: 0n, amount: 1_000_000n }],
+    });
+    const receiver = await fixture.context.generateAccount({ initialFunds: (1).algo() });
+    const before = (await algorand.account.getInformation(hotKey.addr)).balance.microAlgo;
+
+    // An ALGO funds request on a fee-covering grant: the SDK simulates with the request raised by
+    // 272 × minFee (the most the wallet may reimburse) and lowers it to the real fees before sending.
+    await wallet.usePlugin({
+      sender: hotKey.addr,
+      signer: hotKey.signer,
+      escrow,
+      fundsRequest: [{ asset: 0n, amount: 100_000n }],
+      calls: [payPluginSdk.pay({ payments: [{ receiver: receiver.addr.toString(), asset: 0n, amount: 100_000n }] })],
+    });
+
+    expect((await algorand.account.getInformation(receiver.addr)).balance.microAlgo).toBe(1_100_000n);
+    expect((await algorand.account.getInformation(hotKey.addr)).balance.microAlgo).toBe(before);
+  });
 });
