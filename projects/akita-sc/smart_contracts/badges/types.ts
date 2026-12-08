@@ -15,7 +15,7 @@ export type BadgeInfo = {
   issuer: Account
   /** Issuer-defined badge class, so clients can group badges of one kind. */
   classId: uint64
-  /** BadgePermanent | BadgeHidden */
+  /** BadgePermanent */
   flags: Uint8
   round: uint64
   timestamp: uint64
@@ -56,12 +56,10 @@ export type BadgeGranted = {
   flags: Uint8
 }
 
-/** reason: 1 revoked by the issuer, 2 discarded by the holder. */
-export type BadgeRemoved = {
+export type BadgeRevoked = {
   asset: uint64
   holder: Account
   issuer: Account
-  reason: Uint8
 }
 
 export type BadgeChanged = {

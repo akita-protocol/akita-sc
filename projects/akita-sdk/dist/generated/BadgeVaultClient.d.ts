@@ -90,13 +90,6 @@ export type BadgeVaultArgs = {
             holder: string;
             asset: bigint | number;
         };
-        'discard(uint64)uint64': {
-            asset: bigint | number;
-        };
-        'setHidden(uint64,bool)void': {
-            asset: bigint | number;
-            hidden: boolean;
-        };
         'grantCost()uint64': Record<string, never>;
         'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': {
             holder: string;
@@ -111,8 +104,6 @@ export type BadgeVaultArgs = {
         'grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': [payment: AppMethodCallTransactionArgument, holder: string, classId: bigint | number, permanent: boolean, assetName: Uint8Array, unitName: Uint8Array, url: Uint8Array, metadataHash: Uint8Array];
         'revoke(address,uint64)uint64': [holder: string, asset: bigint | number];
         'makePermanent(address,uint64)void': [holder: string, asset: bigint | number];
-        'discard(uint64)uint64': [asset: bigint | number];
-        'setHidden(uint64,bool)void': [asset: bigint | number, hidden: boolean];
         'grantCost()uint64': [];
         'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': [holder: string, asset: bigint | number];
     };
@@ -125,8 +116,6 @@ export type BadgeVaultReturns = {
     'grant(pay,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64': bigint;
     'revoke(address,uint64)uint64': bigint;
     'makePermanent(address,uint64)void': void;
-    'discard(uint64)uint64': bigint;
-    'setHidden(uint64,bool)void': void;
     'grantCost()uint64': bigint;
     'getBadge(address,uint64)(bool,address,uint64,uint8,uint64,uint64)': BadgeView;
 };
@@ -153,14 +142,6 @@ export type BadgeVaultTypes = {
         argsObj: BadgeVaultArgs['obj']['makePermanent(address,uint64)void'];
         argsTuple: BadgeVaultArgs['tuple']['makePermanent(address,uint64)void'];
         returns: BadgeVaultReturns['makePermanent(address,uint64)void'];
-    }> & Record<'discard(uint64)uint64' | 'discard', {
-        argsObj: BadgeVaultArgs['obj']['discard(uint64)uint64'];
-        argsTuple: BadgeVaultArgs['tuple']['discard(uint64)uint64'];
-        returns: BadgeVaultReturns['discard(uint64)uint64'];
-    }> & Record<'setHidden(uint64,bool)void' | 'setHidden', {
-        argsObj: BadgeVaultArgs['obj']['setHidden(uint64,bool)void'];
-        argsTuple: BadgeVaultArgs['tuple']['setHidden(uint64,bool)void'];
-        returns: BadgeVaultReturns['setHidden(uint64,bool)void'];
     }> & Record<'grantCost()uint64' | 'grantCost', {
         argsObj: BadgeVaultArgs['obj']['grantCost()uint64'];
         argsTuple: BadgeVaultArgs['tuple']['grantCost()uint64'];
@@ -306,24 +287,6 @@ export declare abstract class BadgeVaultParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static makePermanent(params: CallParams<BadgeVaultArgs['obj']['makePermanent(address,uint64)void'] | BadgeVaultArgs['tuple']['makePermanent(address,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the discard(uint64)uint64 ABI method
-     *
-     * Discard one of the sender's revocable badges. The deposit is refunded to its issuer.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static discard(params: CallParams<BadgeVaultArgs['obj']['discard(uint64)uint64'] | BadgeVaultArgs['tuple']['discard(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
-    /**
-     * Constructs a no op call for the setHidden(uint64,bool)void ABI method
-     *
-     * Hide or show one of the sender's badges. Clients should not show a hidden badge on the profile.
-     *
-     * @param params Parameters for the call
-     * @returns An `AppClientMethodCallParams` object for the call
-     */
-    static setHidden(params: CallParams<BadgeVaultArgs['obj']['setHidden(uint64,bool)void'] | BadgeVaultArgs['tuple']['setHidden(uint64,bool)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the grantCost()uint64 ABI method
      *
@@ -742,28 +705,6 @@ export declare class BadgeVaultClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
-         * Makes a call to the BadgeVault smart contract using the `discard(uint64)uint64` ABI method.
-         *
-         * Discard one of the sender's revocable badges. The deposit is refunded to its issuer.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        discard: (params: CallParams<BadgeVaultArgs["obj"]["discard(uint64)uint64"] | BadgeVaultArgs["tuple"]["discard(uint64)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `setHidden(uint64,bool)void` ABI method.
-         *
-         * Hide or show one of the sender's badges. Clients should not show a hidden badge on the profile.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call params
-         */
-        setHidden: (params: CallParams<BadgeVaultArgs["obj"]["setHidden(uint64,bool)void"] | BadgeVaultArgs["tuple"]["setHidden(uint64,bool)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<AppCallMethodCall>;
-        /**
          * Makes a call to the BadgeVault smart contract using the `grantCost()uint64` ABI method.
          *
          * This method is a readonly method; calling it with onComplete of NoOp will result in a simulated transaction rather than a real transaction.
@@ -841,36 +782,6 @@ export declare class BadgeVaultClient {
          * @returns The call transaction
          */
         makePermanent: (params: CallParams<BadgeVaultArgs["obj"]["makePermanent(address,uint64)void"] | BadgeVaultArgs["tuple"]["makePermanent(address,uint64)void"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `discard(uint64)uint64` ABI method.
-         *
-         * Discard one of the sender's revocable badges. The deposit is refunded to its issuer.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        discard: (params: CallParams<BadgeVaultArgs["obj"]["discard(uint64)uint64"] | BadgeVaultArgs["tuple"]["discard(uint64)uint64"]> & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            transactions: Transaction[];
-            methodCalls: Map<number, import("algosdk").ABIMethod>;
-            signers: Map<number, TransactionSigner>;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `setHidden(uint64,bool)void` ABI method.
-         *
-         * Hide or show one of the sender's badges. Clients should not show a hidden badge on the profile.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call transaction
-         */
-        setHidden: (params: CallParams<BadgeVaultArgs["obj"]["setHidden(uint64,bool)void"] | BadgeVaultArgs["tuple"]["setHidden(uint64,bool)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -976,46 +887,6 @@ export declare class BadgeVaultClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             return: (undefined | BadgeVaultReturns["makePermanent(address,uint64)void"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `discard(uint64)uint64` ABI method.
-         *
-         * Discard one of the sender's revocable badges. The deposit is refunded to its issuer.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        discard: (params: CallParams<BadgeVaultArgs["obj"]["discard(uint64)uint64"] | BadgeVaultArgs["tuple"]["discard(uint64)uint64"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeVaultReturns["discard(uint64)uint64"]);
-            groupId: string;
-            txIds: string[];
-            returns?: ABIReturn[] | undefined | undefined;
-            confirmations: modelsv2.PendingTransactionResponse[];
-            transactions: Transaction[];
-            confirmation: modelsv2.PendingTransactionResponse;
-            transaction: Transaction;
-        }>;
-        /**
-         * Makes a call to the BadgeVault smart contract using the `setHidden(uint64,bool)void` ABI method.
-         *
-         * Hide or show one of the sender's badges. Clients should not show a hidden badge on the profile.
-         *
-         * @param params The params for the smart contract call
-         * @returns The call result
-         */
-        setHidden: (params: CallParams<BadgeVaultArgs["obj"]["setHidden(uint64,bool)void"] | BadgeVaultArgs["tuple"]["setHidden(uint64,bool)void"]> & SendParams & {
-            onComplete?: OnApplicationComplete.NoOpOC;
-        }) => Promise<{
-            return: (undefined | BadgeVaultReturns["setHidden(uint64,bool)void"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -1157,26 +1028,6 @@ export type BadgeVaultComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     makePermanent(params?: CallParams<BadgeVaultArgs['obj']['makePermanent(address,uint64)void'] | BadgeVaultArgs['tuple']['makePermanent(address,uint64)void']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['makePermanent(address,uint64)void'] | undefined]>;
-    /**
-     * Calls the discard(uint64)uint64 ABI method.
-     *
-     * Discard one of the sender's revocable badges. The deposit is refunded to its issuer.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    discard(params?: CallParams<BadgeVaultArgs['obj']['discard(uint64)uint64'] | BadgeVaultArgs['tuple']['discard(uint64)uint64']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['discard(uint64)uint64'] | undefined]>;
-    /**
-     * Calls the setHidden(uint64,bool)void ABI method.
-     *
-     * Hide or show one of the sender's badges. Clients should not show a hidden badge on the profile.
-     *
-     * @param args The arguments for the contract call
-     * @param params Any additional parameters for the call
-     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
-     */
-    setHidden(params?: CallParams<BadgeVaultArgs['obj']['setHidden(uint64,bool)void'] | BadgeVaultArgs['tuple']['setHidden(uint64,bool)void']>): BadgeVaultComposer<[...TReturns, BadgeVaultReturns['setHidden(uint64,bool)void'] | undefined]>;
     /**
      * Calls the grantCost()uint64 ABI method.
      *

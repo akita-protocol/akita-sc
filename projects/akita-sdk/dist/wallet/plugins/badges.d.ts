@@ -5,8 +5,6 @@ type ContractArgs = BadgesPluginContractArgs["obj"];
 type Wrap<T> = Omit<T, 'wallet' | 'rekeyBack'> & MaybeSigner & {
     rekeyBack?: boolean;
 };
-type DiscardArgs = Wrap<ContractArgs['discard(uint64,bool,uint64)void']>;
-type SetHiddenArgs = Wrap<ContractArgs['setHidden(uint64,bool,uint64,bool)void']>;
 type GrantArgs = Wrap<ContractArgs['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64']>;
 type RevokeArgs = Wrap<ContractArgs['revoke(uint64,bool,address,uint64)void']>;
 type MakePermanentArgs = Wrap<ContractArgs['makePermanent(uint64,bool,address,uint64)void']>;
@@ -16,13 +14,11 @@ type SetListedArgs = Wrap<ContractArgs['setListed(uint64,bool,address,bool)void'
 /**
  * ARC-58 plugin for the badge vault and registry. Each method, called without arguments, returns the
  * permission entry for installing it; called with arguments, it returns the plugin call for
- * `wallet.usePlugin`. The wallet's spending account is the holder or issuer and pays every deposit.
+ * `wallet.usePlugin`. The wallet's spending account is the issuer and pays every deposit.
  */
 export declare class BadgesPluginSDK extends BaseSDK<BadgesPluginContractClient> {
     constructor(params: NewContractSDKParams);
     private plugin;
-    discard(args?: DiscardArgs): PluginSDKReturn;
-    setHidden(args?: SetHiddenArgs): PluginSDKReturn;
     grant(args?: GrantArgs): PluginSDKReturn;
     revoke(args?: RevokeArgs): PluginSDKReturn;
     makePermanent(args?: MakePermanentArgs): PluginSDKReturn;

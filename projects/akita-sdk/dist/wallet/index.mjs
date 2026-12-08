@@ -123,7 +123,7 @@ import {
   verifyPayProof,
   voteOnGuildProposal,
   walletControlledAddress
-} from "../chunk-XJ5F6ALR.mjs";
+} from "../chunk-Z3XC2NRM.mjs";
 import "../chunk-LHUPJJI4.mjs";
 import "../chunk-TWVKGIBP.mjs";
 import "../chunk-DUGISEMV.mjs";

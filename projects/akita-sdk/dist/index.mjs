@@ -103,14 +103,14 @@ import {
 } from "./chunk-LQXT3VAN.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-IWH6NLJO.mjs";
+} from "./chunk-3RA2XQ24.mjs";
 import "./chunk-JGTO3CDP.mjs";
 import {
   WalletFactorySDK,
   WalletSDK,
   prepareGroup,
   sendPrepared
-} from "./chunk-XJ5F6ALR.mjs";
+} from "./chunk-Z3XC2NRM.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes

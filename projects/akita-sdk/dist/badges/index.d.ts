@@ -23,12 +23,9 @@ export type HolderBadgeParams = MaybeSigner & {
     holder: string;
     asset: bigint;
 };
-export type OwnBadgeParams = MaybeSigner & {
-    asset: bigint;
-};
 /**
- * Badge vault: anyone grants revocable or permanent badges to anyone; holders hide them or discard
- * revocable ones. Every deposit is paid by the SDK in front of the call.
+ * Badge vault: on-chain labels. Anyone grants revocable or permanent badges to anyone; only the
+ * issuer can revoke a revocable one, and nobody can remove a permanent one. Every deposit is paid by the SDK in front of the call.
  */
 export declare class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
     constructor(params: NewContractSDKParams);
@@ -41,10 +38,6 @@ export declare class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
     grant(params: GrantParams): Promise<bigint>;
     revoke({ sender, signer, holder, asset }: HolderBadgeParams): Promise<bigint>;
     makePermanent({ sender, signer, holder, asset }: HolderBadgeParams): Promise<void>;
-    discard({ sender, signer, asset }: OwnBadgeParams): Promise<bigint>;
-    setHidden({ sender, signer, asset, hidden }: OwnBadgeParams & {
-        hidden: boolean;
-    }): Promise<void>;
 }
 export type SetIssuerParams = MaybeSigner & {
     name: string;

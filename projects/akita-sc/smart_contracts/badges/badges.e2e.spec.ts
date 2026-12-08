@@ -144,7 +144,7 @@ describe('Badge vault and registry', () => {
       expect((await algorand.asset.getAccountInformation(vaultAddress, asset)).balance).toBe(1n)
 
       const badge = await vault.getBadge(holder.addr.toString(), asset)
-      expect(badge).toMatchObject({ issuer: issuer.addr.toString(), classId: 7n, permanent: false, hidden: false })
+      expect(badge).toMatchObject({ issuer: issuer.addr.toString(), classId: 7n, permanent: false })
       expect(await vault.listBadges(holder.addr.toString())).toEqual([badge])
       expect(await algorand.app.getBoxValue(vaultApp, badgeBoxName(holder.addr.toString(), asset))).toHaveLength(57)
     })
@@ -176,31 +176,17 @@ describe('Badge vault and registry', () => {
       await expect(vaultFor(issuer).revoke({ holder: holder.addr.toString(), asset })).rejects.toThrow(errNoBadge)
     })
 
-    test('a holder discards a revocable badge; the issuer gets the deposit', async () => {
-      const holder = await newAccount()
-      const asset = await vaultFor(issuer).grant(grantArgs(holder))
-      await expect(vaultFor(stranger).discard({ asset })).rejects.toThrow(errNoBadge)
-
-      const issuerBefore = (await algorand.account.getInformation(issuer.addr)).balance.microAlgo
-      expect(await vaultFor(holder).discard({ asset })).toBe(BADGE_MBR + ASSET_MBR)
-      expect((await algorand.account.getInformation(issuer.addr)).balance.microAlgo).toBe(issuerBefore + BADGE_MBR + ASSET_MBR)
-      await expect(algorand.asset.getById(asset)).rejects.toThrow()
-    })
-
-    test('a permanent badge cannot be revoked or discarded, only hidden', async () => {
+    test('a permanent badge cannot be removed, by its issuer or anyone', async () => {
       const holder = await newAccount()
       const asset = await vaultFor(issuer).grant(grantArgs(holder, true))
-
       await expect(vaultFor(issuer).revoke({ holder: holder.addr.toString(), asset })).rejects.toThrow(errPermanent)
-      await expect(vaultFor(holder).discard({ asset })).rejects.toThrow(errPermanent)
-
-      await vaultFor(holder).setHidden({ asset, hidden: true })
-      expect(await vault.getBadge(holder.addr.toString(), asset)).toMatchObject({ permanent: true, hidden: true })
-      await vaultFor(holder).setHidden({ asset, hidden: false })
-      expect(await vault.getBadge(holder.addr.toString(), asset)).toMatchObject({ permanent: true, hidden: false })
-      // only the holder hides its badges
-      await expect(vaultFor(issuer).setHidden({ asset, hidden: true })).rejects.toThrow(errNoBadge)
+      await expect(vaultFor(holder).revoke({ holder: holder.addr.toString(), asset })).rejects.toThrow(errNotIssuer)
       expect((await algorand.asset.getAccountInformation(vaultAddress, asset)).balance).toBe(1n)
+    })
+
+    test('holders have no methods: no opt-in, discard or hide', async () => {
+      const methods = rawVault(deployer).appClient.appSpec.methods.map(({ name }) => name).sort()
+      expect(methods).toEqual(['create', 'getBadge', 'grant', 'grantCost', 'makePermanent', 'revoke'])
     })
 
     test('makePermanent is one-way and only for the issuer', async () => {
@@ -213,7 +199,6 @@ describe('Badge vault and registry', () => {
       expect((await vault.getBadge(target.holder, asset))?.permanent).toBe(true)
       await expect(vaultFor(issuer).makePermanent(target)).rejects.toThrow(errPermanent)
       await expect(vaultFor(issuer).revoke(target)).rejects.toThrow(errPermanent)
-      await expect(vaultFor(holder).discard({ asset })).rejects.toThrow(errPermanent)
     })
 
     test('an issuer app grants and revokes through inner calls', async () => {

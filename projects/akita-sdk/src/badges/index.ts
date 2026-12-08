@@ -3,7 +3,7 @@ import { BaseSDK } from '../base';
 import { BadgeRegistryClient, BadgeRegistryFactory, IssuerInfo } from '../generated/BadgeRegistryClient';
 import { BadgeVaultClient, BadgeVaultFactory } from '../generated/BadgeVaultClient';
 import { MaybeSigner, NewContractSDKParams } from '../types';
-import { Badge, badgePrefix, BadgeHidden, BadgePermanent, decodeBadge } from './layout';
+import { Badge, badgePrefix, BadgePermanent, decodeBadge } from './layout';
 
 export * from './errors';
 export * from './layout';
@@ -27,11 +27,10 @@ export type GrantParams = MaybeSigner & {
 };
 
 export type HolderBadgeParams = MaybeSigner & { holder: string; asset: bigint };
-export type OwnBadgeParams = MaybeSigner & { asset: bigint };
 
 /**
- * Badge vault: anyone grants revocable or permanent badges to anyone; holders hide them or discard
- * revocable ones. Every deposit is paid by the SDK in front of the call.
+ * Badge vault: on-chain labels. Anyone grants revocable or permanent badges to anyone; only the
+ * issuer can revoke a revocable one, and nobody can remove a permanent one. Every deposit is paid by the SDK in front of the call.
  */
 export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
   constructor(params: NewContractSDKParams) {
@@ -52,7 +51,6 @@ export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
       issuer: view.issuer,
       classId: view.classId,
       permanent: (view.flags & BadgePermanent) !== 0,
-      hidden: (view.flags & BadgeHidden) !== 0,
       round: view.round,
       timestamp: view.timestamp,
     };
@@ -107,19 +105,6 @@ export class BadgeVaultSDK extends BaseSDK<BadgeVaultClient> {
     await this.client.send.makePermanent({ ...sendParams, args: { holder, asset } });
   }
 
-  async discard({ sender, signer, asset }: OwnBadgeParams): Promise<bigint> {
-    const sendParams = this.getRequiredSendParams({ sender, signer });
-    const { return: refund } = await this.client.send.discard({
-      ...sendParams,
-      args: { asset },
-    });
-    return refund ?? 0n;
-  }
-
-  async setHidden({ sender, signer, asset, hidden }: OwnBadgeParams & { hidden: boolean }): Promise<void> {
-    const sendParams = this.getRequiredSendParams({ sender, signer });
-    await this.client.send.setHidden({ ...sendParams, args: { asset, hidden } });
-  }
 }
 
 export type SetIssuerParams = MaybeSigner & {

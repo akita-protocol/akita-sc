@@ -92,8 +92,7 @@ describe('Badges plugin (LocalNet)', () => {
     else process.env.WALLET_MBR_APP_ID = previousMbrApp
   })
 
-  test('an issuer wallet grants and each side manages the badge', async () => {
-
+  test('an issuer wallet grants, makes permanent and revokes badges', async () => {
     const grant = (permanent: boolean) =>
       plugin.grant({
         holder,
@@ -108,24 +107,16 @@ describe('Badges plugin (LocalNet)', () => {
     const [revocable] = await vault.listBadges(holder)
     expect(revocable).toMatchObject({ issuer, classId: 3n, permanent: false })
 
-    await use(holderWallet, plugin.setHidden({ asset: revocable.asset, hidden: true }))
-    expect((await vault.getBadge(holder, revocable.asset))?.hidden).toBe(true)
-    await use(holderWallet, plugin.discard({ asset: revocable.asset }))
-    expect(await vault.getBadge(holder, revocable.asset)).toBeUndefined()
+    await use(issuerWallet, plugin.makePermanent({ holder, asset: revocable.asset }))
+    expect((await vault.getBadge(holder, revocable.asset))?.permanent).toBe(true)
+    await expect(use(issuerWallet, plugin.revoke({ holder, asset: revocable.asset }))).rejects.toThrow(errPermanent)
 
     await use(issuerWallet, grant(false))
-    const [second] = await vault.listBadges(holder)
-    await use(issuerWallet, plugin.makePermanent({ holder, asset: second.asset }))
-    expect((await vault.getBadge(holder, second.asset))?.permanent).toBe(true)
-    await expect(use(issuerWallet, plugin.revoke({ holder, asset: second.asset }))).rejects.toThrow(errPermanent)
-    await expect(use(holderWallet, plugin.discard({ asset: second.asset }))).rejects.toThrow(errPermanent)
+    const second = (await vault.listBadges(holder)).find(({ asset }) => asset !== revocable.asset)!
+    await use(issuerWallet, plugin.revoke({ holder, asset: second.asset }))
+    expect(await vault.getBadge(holder, second.asset)).toBeUndefined()
 
-    await use(issuerWallet, grant(false))
-    const third = (await vault.listBadges(holder)).find(({ asset }) => asset !== second.asset)!
-    await use(issuerWallet, plugin.revoke({ holder, asset: third.asset }))
-    expect(await vault.getBadge(holder, third.asset)).toBeUndefined()
-
-    expect((await vault.listBadges(holder)).map(({ asset }) => asset)).toEqual([second.asset])
+    expect((await vault.listBadges(holder)).map(({ asset }) => asset)).toEqual([revocable.asset])
   })
 
   test('an issuer wallet manages its registry profile', async () => {

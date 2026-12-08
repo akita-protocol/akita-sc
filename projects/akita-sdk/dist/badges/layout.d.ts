@@ -4,7 +4,6 @@
  */
 /** Badge flags. */
 export declare const BadgePermanent = 1;
-export declare const BadgeHidden = 2;
 export declare const BADGE_VALUE_BYTES = 57;
 /** `'b' || holder`, the prefix every badge box of `holder` shares. */
 export declare const badgePrefix: (holder: string) => Uint8Array<ArrayBuffer>;
@@ -18,7 +17,6 @@ export type Badge = {
     issuer: string;
     classId: bigint;
     permanent: boolean;
-    hidden: boolean;
     round: bigint;
     timestamp: bigint;
 };

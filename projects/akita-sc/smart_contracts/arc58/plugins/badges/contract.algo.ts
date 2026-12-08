@@ -11,14 +11,10 @@ const BadgesPluginGlobalStateKeyVault = 'vault'
 const BadgesPluginGlobalStateKeyRegistry = 'registry'
 
 /**
- * ARC-58 plugin for the badge vault and registry. The wallet's spending account is the holder or
- * the issuer, and it pays every deposit. Install the holder methods (discard,
- * setHidden) to manage a wallet's badges, and the issuer methods (grant, revoke,
- * makePermanent, setIssuer, removeIssuer) on a wallet that issues them. The DAO wallet lists
- * issuers through setListed.
- *
- * Badges are held for the spending account, so a wallet that wants its badges in a named escrow
- * installs this plugin on that escrow.
+ * ARC-58 plugin for the badge vault and registry, so an Akita wallet can issue badges (grant,
+ * revoke, makePermanent) and manage its issuer profile (setIssuer, removeIssuer). The wallet's
+ * spending account is the issuer and pays every deposit. The DAO wallet lists issuers through
+ * setListed. A wallet needs nothing installed to hold badges.
  */
 export class BadgesPluginContract extends AkitaBaseContract {
   vault = GlobalState<Application>({ key: BadgesPluginGlobalStateKeyVault })
@@ -32,28 +28,6 @@ export class BadgesPluginContract extends AkitaBaseContract {
     this.vault.value = Application(vault)
     this.registry.value = Application(registry)
     this.akitaDAO.value = Application(akitaDAO)
-  }
-
-  // HOLDER METHODS -------------------------------------------------------------------------------
-
-  discard(wallet: Application, rekeyBack: boolean, asset: uint64): void {
-    const sender = getControlledSpendingAccount(wallet)
-    abiCall<typeof BadgeVault.prototype.discard>({
-      sender,
-      appId: this.vault.value,
-      args: [asset],
-      rekeyTo: rekeyAddress(rekeyBack, wallet),
-    })
-  }
-
-  setHidden(wallet: Application, rekeyBack: boolean, asset: uint64, hidden: boolean): void {
-    const sender = getControlledSpendingAccount(wallet)
-    abiCall<typeof BadgeVault.prototype.setHidden>({
-      sender,
-      appId: this.vault.value,
-      args: [asset, hidden],
-      rekeyTo: rekeyAddress(rekeyBack, wallet),
-    })
   }
 
   // ISSUER METHODS -------------------------------------------------------------------------------

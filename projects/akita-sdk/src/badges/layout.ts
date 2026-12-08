@@ -7,7 +7,6 @@ import algosdk from 'algosdk';
 
 /** Badge flags. */
 export const BadgePermanent = 1;
-export const BadgeHidden = 2;
 
 export const BADGE_VALUE_BYTES = 57;
 
@@ -41,7 +40,6 @@ export type Badge = {
   issuer: string;
   classId: bigint;
   permanent: boolean;
-  hidden: boolean;
   round: bigint;
   timestamp: bigint;
 };
@@ -60,7 +58,6 @@ export function decodeBadge(name: Uint8Array, value: Uint8Array): Badge {
     issuer: algosdk.encodeAddress(value.slice(0, 32)),
     classId: values.getBigUint64(32),
     permanent: (flags & BadgePermanent) !== 0,
-    hidden: (flags & BadgeHidden) !== 0,
     round: values.getBigUint64(41),
     timestamp: values.getBigUint64(49),
   };

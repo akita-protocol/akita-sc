@@ -6,8 +6,6 @@ export const BadgeRegistryBoxPrefixIssuers = 'i'
 
 /** Badge flags. */
 export const BadgePermanent = 1
-export const BadgeHidden = 2
-export const BadgeAllFlags = 3
 
 /** Box sizes, for the MBR quotes. Keys include their one-byte prefix. */
 export const BadgeKeyBytes = 41 // 'b' + holder (32) + asset (8)

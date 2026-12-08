@@ -7,8 +7,6 @@ import { getTxns } from "../utils";
 type ContractArgs = BadgesPluginContractArgs["obj"];
 type Wrap<T> = Omit<T, 'wallet' | 'rekeyBack'> & MaybeSigner & { rekeyBack?: boolean };
 
-type DiscardArgs = Wrap<ContractArgs['discard(uint64,bool,uint64)void']>;
-type SetHiddenArgs = Wrap<ContractArgs['setHidden(uint64,bool,uint64,bool)void']>;
 type GrantArgs = Wrap<ContractArgs['grant(uint64,bool,address,uint64,bool,byte[],byte[],byte[],byte[32])uint64']>;
 type RevokeArgs = Wrap<ContractArgs['revoke(uint64,bool,address,uint64)void']>;
 type MakePermanentArgs = Wrap<ContractArgs['makePermanent(uint64,bool,address,uint64)void']>;
@@ -17,8 +15,6 @@ type RemoveIssuerArgs = Wrap<ContractArgs['removeIssuer(uint64,bool)void']>;
 type SetListedArgs = Wrap<ContractArgs['setListed(uint64,bool,address,bool)void']>;
 
 type Method =
-  | 'discard'
-  | 'setHidden'
   | 'grant'
   | 'revoke'
   | 'makePermanent'
@@ -29,7 +25,7 @@ type Method =
 /**
  * ARC-58 plugin for the badge vault and registry. Each method, called without arguments, returns the
  * permission entry for installing it; called with arguments, it returns the plugin call for
- * `wallet.usePlugin`. The wallet's spending account is the holder or issuer and pays every deposit.
+ * `wallet.usePlugin`. The wallet's spending account is the issuer and pays every deposit.
  */
 export class BadgesPluginSDK extends BaseSDK<BadgesPluginContractClient> {
 
@@ -56,8 +52,6 @@ export class BadgesPluginSDK extends BaseSDK<BadgesPluginContractClient> {
     });
   }
 
-  discard(args?: DiscardArgs): PluginSDKReturn { return this.plugin('discard', args); }
-  setHidden(args?: SetHiddenArgs): PluginSDKReturn { return this.plugin('setHidden', args); }
   grant(args?: GrantArgs): PluginSDKReturn { return this.plugin('grant', args); }
   revoke(args?: RevokeArgs): PluginSDKReturn { return this.plugin('revoke', args); }
   makePermanent(args?: MakePermanentArgs): PluginSDKReturn { return this.plugin('makePermanent', args); }

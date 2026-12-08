@@ -17,8 +17,6 @@ import {
 } from '@algorandfoundation/algorand-typescript'
 import { abimethod, Uint8 } from '@algorandfoundation/algorand-typescript/arc4'
 import {
-  BadgeAllFlags,
-  BadgeHidden,
   BadgeKeyBytes,
   BadgePermanent,
   BadgeValueBytes,
@@ -27,13 +25,11 @@ import {
   BoxFlatMbr,
 } from './constants'
 import { errBadArgument, errBadPayment, errNoBadge, errNotIssuer, errPermanent } from './errors'
-import { BadgeChanged, BadgeGranted, BadgeInfo, BadgeKey, BadgeRemoved, BadgeView } from './types'
-
-const RemovedByIssuer: uint64 = 1
-const RemovedByHolder: uint64 = 2
+import { BadgeChanged, BadgeGranted, BadgeInfo, BadgeKey, BadgeRevoked, BadgeView } from './types'
 
 /**
- * Badge vault: an escrow that holds badge NFTs for their holders.
+ * Badge vault: on-chain labels. Any account or app (the issuer) can label any account (the holder)
+ * with a badge NFT that this vault keeps on the holder's behalf.
  *
  * A badge is a 1-of-1 ASA that this app creates and keeps. Its creator and manager are this app,
  * its reserve is the holder (so the asset alone names who it belongs to), and it has no freeze or
@@ -41,13 +37,13 @@ const RemovedByHolder: uint64 = 2
  * a badge leaves only by being destroyed.
  *
  * Two modes, chosen per badge by the issuer:
- *  - Revocable ("semi soul-bound"): the issuer can revoke it and the holder can discard it.
- *  - Permanent (soul-bound): nobody can remove it, the holder included. The holder can hide it.
+ *  - Revocable ("semi soul-bound"): only the issuer that granted it can revoke it.
+ *  - Permanent (soul-bound): nobody can remove it, the issuer included.
  * An issuer can turn a revocable badge permanent, never the reverse.
  *
- * Open issuing: any account or app can grant any account a badge in either mode, with no opt-in.
- * The holder cannot remove a permanent badge, so the hidden flag is how a holder keeps an unwanted
- * one off their profile. Clients can also filter by issuer, such as the registry's listed issuers.
+ * A label is the issuer's statement about the holder, so the holder has no say: no opt-in, and no
+ * way to remove or hide a badge. Which issuers' labels to trust or show is up to clients, for
+ * example the registry's listed issuers.
  *
  * This app can never be updated or deleted: no method accepts UpdateApplication or
  * DeleteApplication, and it reads no other app. A permanent badge is only permanent because of
@@ -124,7 +120,7 @@ export class BadgeVault extends Contract {
     const info = this.badge(key)
     loggedAssert(info.issuer === Txn.sender, errNotIssuer)
     loggedAssert((info.flags.asUint64() & BadgePermanent) === 0, errPermanent)
-    return this.remove(key, info, RemovedByIssuer)
+    return this.remove(key, info)
   }
 
   /** Turn a revocable badge the sender issued into a permanent one. */
@@ -135,27 +131,6 @@ export class BadgeVault extends Contract {
     loggedAssert(info.issuer === Txn.sender, errNotIssuer)
     loggedAssert((info.flags.asUint64() & BadgePermanent) === 0, errPermanent)
     this.setFlags(key, info, info.flags.asUint64() | BadgePermanent)
-  }
-
-  // HOLDING (sender is the holder) --------------------------------------------------------------
-
-  /** Discard one of the sender's revocable badges. The deposit is refunded to its issuer. */
-  @abimethod()
-  discard(asset: uint64): uint64 {
-    const key: BadgeKey = { holder: Txn.sender, asset }
-    const info = this.badge(key)
-    loggedAssert((info.flags.asUint64() & BadgePermanent) === 0, errPermanent)
-    return this.remove(key, info, RemovedByHolder)
-  }
-
-  /** Hide or show one of the sender's badges. Clients should not show a hidden badge on the profile. */
-  @abimethod()
-  setHidden(asset: uint64, hidden: boolean): void {
-    const key: BadgeKey = { holder: Txn.sender, asset }
-    const info = this.badge(key)
-    const current = info.flags.asUint64()
-    const flags: uint64 = hidden ? current | BadgeHidden : current & (BadgeAllFlags - BadgeHidden)
-    if (flags !== current) this.setFlags(key, info, flags)
   }
 
   // READS ----------------------------------------------------------------------------------------
@@ -191,13 +166,13 @@ export class BadgeVault extends Contract {
   }
 
   /** Destroy the asset, delete its box and refund the issuer. */
-  private remove(key: BadgeKey, info: BadgeInfo, reason: uint64): uint64 {
+  private remove(key: BadgeKey, info: BadgeInfo): uint64 {
     const before = this.appMinBalance()
     itxn.assetConfig({ configAsset: Asset(key.asset), fee: 0 }).submit()
     this.badges(key).delete()
     const refund: uint64 = before - this.appMinBalance()
     this.refund(info.issuer, refund)
-    emit<BadgeRemoved>({ asset: key.asset, holder: key.holder, issuer: info.issuer, reason: new Uint8(reason) })
+    emit<BadgeRevoked>({ asset: key.asset, holder: key.holder, issuer: info.issuer })
     return refund
   }
 

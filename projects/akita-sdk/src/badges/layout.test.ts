@@ -1,6 +1,6 @@
 import algosdk from 'algosdk';
 import { describe, expect, test } from 'vitest';
-import { badgeBoxName, BadgeHidden, BadgePermanent, decodeBadge, issuerBoxName } from './layout';
+import { badgeBoxName, BadgePermanent, decodeBadge, issuerBoxName } from './layout';
 
 const a = algosdk.generateAccount().addr.toString();
 const b = algosdk.generateAccount().addr.toString();
@@ -18,7 +18,7 @@ describe('badge box layout', () => {
     value.set(algosdk.decodeAddress(b).publicKey, 0);
     const view = new DataView(value.buffer);
     view.setBigUint64(32, 7n);
-    value[40] = BadgePermanent | BadgeHidden;
+    value[40] = BadgePermanent;
     view.setBigUint64(41, 99n);
     view.setBigUint64(49, 1_700_000_000n);
     expect(decodeBadge(badgeBoxName(a, 1234n), value)).toEqual({
@@ -27,7 +27,6 @@ describe('badge box layout', () => {
       issuer: b,
       classId: 7n,
       permanent: true,
-      hidden: true,
       round: 99n,
       timestamp: 1_700_000_000n,
     });
