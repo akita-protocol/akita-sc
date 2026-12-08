@@ -1136,6 +1136,41 @@ export async function setDiscoveryFees(
   }
 }
 
+/**
+ * Run discovery with every app call in the same resource mode it is sent in.
+ *
+ * algod shares different things for the two modes (go-algorand
+ * data/transactions/logic/resources.go, fillApplicationCallForeign and
+ * fillApplicationCallAccess). A call without an Access list makes its app's
+ * address, and its foreign apps' addresses, available to the whole group. A
+ * call with an Access list shares only its sender, its app, the sender's
+ * locals and what it lists. Discovery of plain calls therefore never reports
+ * an app address that another call reads, because it was implicitly available,
+ * and once packing gives the calls Access lists the strict run fails with
+ * "unavailable Account <app address>". That cost a repair round: three more
+ * simulates for an ordinary wallet plugin call.
+ *
+ * Naming the sender in Access switches a call to Access mode without making
+ * anything new available (the sender always is), so discovery then reports
+ * every resource an Access-mode group needs. Calls that keep legacy indexed
+ * arrays (ARC-4 reference arguments, Haystack) stay legacy when sent, so they
+ * are left as they are here too. Returns false when no call was switched.
+ */
+export function useAccessModeForDiscovery(txns: readonly algosdk.TransactionWithSigner[]): boolean {
+  let switched = false;
+  for (const { txn } of txns) {
+    const appCall = (txn as Transaction).applicationCall;
+    if (txn.type !== TransactionType.appl || !appCall) continue;
+    if (hasLegacyIndexedReferences(txn as Transaction) || (appCall.boxes?.length ?? 0) > 0 || (appCall.access?.length ?? 0) > 0) continue;
+    appCall.access = [{ address: txn.sender }];
+    switched = true;
+  }
+  return switched;
+}
+
+/** algod refuses an Access list on a call to a program older than v9 (go-algorand logic/eval.go). */
+const PRE_SHARED_RESOURCES_ACCESS = /pre-sharedResources program cannot be invoked with tx\.Access/;
+
 /** Discover, pack Access references, cover fees, and strictly validate before signing. */
 export async function buildAccessListGroup(composer: TransactionComposer, options: SendParams = {},
   transform?: (transactions: algosdk.TransactionWithSigner[]) => void) {
@@ -1167,6 +1202,9 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
   const maxFees = new Map(context.txnMaxFees);
   const minFee = BigInt(suggestedParams.minFee);
   const repairs = {};
+  // A repair only adds references to the packing; the group discovered is unchanged, so its
+  // discovery is reused instead of simulated again. Adding carriers changes the group and clears it.
+  let reusableDiscovery: Awaited<ReturnType<typeof discoverGroup>> | undefined;
   for (let pass = 0; pass < 32; pass++) {
     const discoveryTxns = compose(original, methods).buildGroup();
     for (const [i, { txn }] of discoveryTxns.entries()) {
@@ -1194,9 +1232,18 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
         ...(extraBudget ? { extraOpcodeBudget: ACCESS_DISCOVERY_OPCODE_BUDGET } : {}),
       }));
     };
-    const { discovery, extraBudget } = await discoverGroup(
-      (budgeted) => simulate(discoveryTxns, false, budgeted),
-    );
+    let discovered = reusableDiscovery;
+    reusableDiscovery = undefined;
+    if (!discovered) {
+      const legacyTxns = populates ? compose(discoveryTxns, methods).buildGroup() : discoveryTxns;
+      const accessMode = populates && useAccessModeForDiscovery(discoveryTxns);
+      discovered = await discoverGroup((budgeted) => simulate(discoveryTxns, false, budgeted));
+      if (accessMode && PRE_SHARED_RESOURCES_ACCESS.test(discovered.discovery.txnGroups[0]?.failureMessage ?? '')) {
+        // A call to a pre-v9 program must stay legacy, so discover the group as it is.
+        discovered = await discoverGroup((budgeted) => simulate(legacyTxns, false, budgeted));
+      }
+    }
+    const { discovery, extraBudget } = discovered;
     const group = discovery.txnGroups[0];
     if (group.failureMessage) throw new Error(`Resource discovery failed: ${group.failureMessage}`);
     const normalized = normalizedGroup(group);
@@ -1254,7 +1301,10 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
         // Repair against the same execution path the strict run takes: an app
         // that ops itself up only touches its op-up resources at real budget.
         const { discovery: relaxed } = await discoverGroup((budgeted) => simulate(transactions, false, budgeted));
-        if (recordAccessListRepairs(repairs, normalizedGroup(relaxed.txnGroups[0]), transactions.map(({ txn }) => txn) as Transaction[], failure)) continue;
+        if (recordAccessListRepairs(repairs, normalizedGroup(relaxed.txnGroups[0]), transactions.map(({ txn }) => txn) as Transaction[], failure)) {
+          reusableDiscovery = { discovery, extraBudget };
+          continue;
+        }
         throw new Error(`Strict resource validation failed: ${failure}`);
       }
       return { atc, transactions, methodCalls: methods, simulateResponse: validation };

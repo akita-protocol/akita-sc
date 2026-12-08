@@ -160,6 +160,27 @@ export declare function requiredOpcodeCarriers(group: {
  * worked out from the simulation afterwards, so they do not change.
  */
 export declare function setDiscoveryFees(txns: algosdk.TransactionWithSigner[], maxFees: Map<number, AlgoAmount>, suggestedParams: algosdk.SuggestedParams): Promise<void>;
+/**
+ * Run discovery with every app call in the same resource mode it is sent in.
+ *
+ * algod shares different things for the two modes (go-algorand
+ * data/transactions/logic/resources.go, fillApplicationCallForeign and
+ * fillApplicationCallAccess). A call without an Access list makes its app's
+ * address, and its foreign apps' addresses, available to the whole group. A
+ * call with an Access list shares only its sender, its app, the sender's
+ * locals and what it lists. Discovery of plain calls therefore never reports
+ * an app address that another call reads, because it was implicitly available,
+ * and once packing gives the calls Access lists the strict run fails with
+ * "unavailable Account <app address>". That cost a repair round: three more
+ * simulates for an ordinary wallet plugin call.
+ *
+ * Naming the sender in Access switches a call to Access mode without making
+ * anything new available (the sender always is), so discovery then reports
+ * every resource an Access-mode group needs. Calls that keep legacy indexed
+ * arrays (ARC-4 reference arguments, Haystack) stay legacy when sent, so they
+ * are left as they are here too. Returns false when no call was switched.
+ */
+export declare function useAccessModeForDiscovery(txns: readonly algosdk.TransactionWithSigner[]): boolean;
 /** Discover, pack Access references, cover fees, and strictly validate before signing. */
 export declare function buildAccessListGroup(composer: TransactionComposer, options?: SendParams, transform?: (transactions: algosdk.TransactionWithSigner[]) => void): Promise<{
     atc: algosdk.AtomicTransactionComposer;
