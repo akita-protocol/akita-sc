@@ -5,11 +5,11 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { CallerType, newWallet, WalletSDK } from 'akita-sdk/wallet';
 import { buildAkitaUniverse } from '../../../tests/fixtures/dao';
 
-// Resource discovery used to simulate the wallet's app calls without Access lists. algod shares
-// a called app's address with the whole group only for such calls, so discovery never reported
-// the wallet's own address that the Pay plugin reads; once the calls were packed with Access
-// lists the strict check failed and a repair round ran 3 more simulates. Discovery now runs the
-// calls in Access mode, so a plugin call is one discovery simulate and one strict check.
+// A plugin call used to run 5 group simulates. Discovery simulated the wallet's app calls without
+// Access lists; algod shares a called app's address with the whole group only for such calls, so
+// discovery never reported the wallet address the Pay plugin reads, the strict check failed and a
+// repair round ran 3 more. Discovery now runs the calls in Access mode, and a send skips the strict
+// check when the packing is exact, so a plugin call is one simulate.
 algokit.Config.configure({ populateAppCallResources: true });
 const fixture = algorandFixture();
 let wallet: WalletSDK;
@@ -64,7 +64,7 @@ async function countGroupSimulates(run: () => Promise<unknown>): Promise<{ group
 
 describe('plugin call simulates', () => {
   for (const receiverCount of [1, 2, 4]) {
-    test(`a Pay plugin call to ${receiverCount} receiver(s) simulates its group twice`, async () => {
+    test(`a Pay plugin call to ${receiverCount} receiver(s) simulates its group once`, async () => {
       const receivers = await Promise.all(
         Array.from({ length: receiverCount }, () => fixture.context.generateAccount({ initialFunds: (1).algo() })),
       );
@@ -76,7 +76,7 @@ describe('plugin call simulates', () => {
           })],
         }),
       );
-      expect(counts).toEqual({ groups: 2, failed: 0 });
+      expect(counts).toEqual({ groups: 1, failed: 0 });
       for (const receiver of receivers) {
         const info = await algorand.account.getInformation(receiver.addr);
         expect(info.balance.microAlgo).toBe(1_100_000n);

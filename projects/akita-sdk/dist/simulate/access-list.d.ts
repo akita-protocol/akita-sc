@@ -81,7 +81,9 @@ export declare function unavailableResourceFromFailure(message: string): Simulat
  * the smallest incremental encoded size, which naturally prefers placing a
  * box on a call to its owning app and reusing composite dependencies.
  */
-export declare function populateAccessListResources(input: algosdk.Transaction[], groupAnalysis?: ComposerGroupAnalysis, seeds?: readonly ResourceReference[]): void;
+export declare function populateAccessListResources(input: algosdk.Transaction[], groupAnalysis?: ComposerGroupAnalysis, seeds?: readonly ResourceReference[]): {
+    complete: boolean;
+};
 /**
  * Seed Access-list resources that a group needs, before the preparer packs it (principal-resolution
  * spec §3.6). Typical seeds come from `akita-sdk/principal`: `principalResources(...)` gives `P(W)`,
@@ -176,17 +178,35 @@ export declare function setDiscoveryFees(txns: algosdk.TransactionWithSigner[], 
  *
  * Naming the sender in Access switches a call to Access mode without making
  * anything new available (the sender always is), so discovery then reports
- * every resource an Access-mode group needs. Calls that keep legacy indexed
+ * every resource an Access-mode group needs. A call's box references move
+ * into its Access list, as packing moves them. Calls that keep legacy indexed
  * arrays (ARC-4 reference arguments, Haystack) stay legacy when sent, so they
  * are left as they are here too. Returns false when no call was switched.
  */
 export declare function useAccessModeForDiscovery(txns: readonly algosdk.TransactionWithSigner[]): boolean;
-/** Discover, pack Access references, cover fees, and strictly validate before signing. */
-export declare function buildAccessListGroup(composer: TransactionComposer, options?: SendParams, transform?: (transactions: algosdk.TransactionWithSigner[]) => void): Promise<{
+/**
+ * A send the network refused for a reason the strict check would have caught: a reference the
+ * packing missed, too little opcode budget, or too low a fee. Nothing from a refused group reaches
+ * the chain, so it is safe to build again with the strict check and send.
+ */
+export declare const RETRYABLE_REJECTION: RegExp;
+/**
+ * Discover, pack Access references and cover fees.
+ *
+ * With `verify` (the default) the packed group is also simulated strictly, at its final fees and
+ * with no unnamed resources, before it is returned: 2 simulates. That proves it will run, and its
+ * result is what `simulateResponse` holds. Without `verify` the discovery simulate is the only one,
+ * unless discovery needed extra opcode budget, a repair or extra carrier calls, or an app address
+ * did not fit (see reportedAppAddresses); those groups are still checked, because their packing
+ * is an estimate. A caller that skips the check must be able
+ * to rebuild with it and send again if the network refuses the group (`RETRYABLE_REJECTION`).
+ */
+export declare function buildAccessListGroup(composer: TransactionComposer, options?: SendParams, transform?: (transactions: algosdk.TransactionWithSigner[]) => void, verify?: boolean): Promise<{
     atc: algosdk.AtomicTransactionComposer;
     transactions: algosdk.TransactionWithSigner[];
     methodCalls: Map<number, algosdk.ABIMethod>;
     simulateResponse: algosdk.modelsv2.SimulateResponse | undefined;
+    verified: boolean;
 }>;
 /** Apply Access planning to the Utils 9 composer send path. */
 export declare function installAccessListResourcePopulator(): void;

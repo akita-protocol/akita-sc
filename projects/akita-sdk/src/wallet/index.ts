@@ -13,6 +13,7 @@ import { encodeLease, microAlgo } from '@algorandfoundation/algokit-utils';
 import { AlgoAmount } from '@algorandfoundation/algokit-utils/types/amount';
 import { BoxIdentifier, BoxReference } from '@algorandfoundation/algokit-utils/types/app-manager';
 import { prepareGroup, PreparedGroup, sendPrepared } from '../simulate/prepare';
+import { RETRYABLE_REJECTION } from '../simulate/access-list';
 import { computeExpectedCost, ExpectedCost } from '../simulate/cost';
 import { WalletGroupComposer } from './group';
 import { algodPrincipalReader, predictWindowPrincipal, windowPrincipalResources, type Principal, type PrincipalResourceReference } from '../principal';
@@ -597,58 +598,67 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     let result: GroupReturn;
 
     if (consolidateFees || shouldInflate) {
-      // The shared planner discovers and strictly validates resources via
-      // `prepareGroup`, while distributing inner-txn fees; we then consolidate onto
-      // txn[0] and, when coverFees is on, deflate the fundsRequest from the
-      // simulate-only inflated value to the real fee. No extra simulate.
+      // The shared planner discovers resources via `prepareGroup` while
+      // distributing inner-txn fees; we then consolidate onto txn[0] and, when
+      // coverFees is on, deflate the fundsRequest from the simulate-only
+      // inflated value to the real fee. One simulate: the strict check is
+      // skipped, and only if the network refuses the group for something it
+      // would have caught is it prepared again with the check and resent.
       const composer = await group.composer();
       const internalTxns = (composer as unknown as {
         txns: Array<{ type: string; maxFee?: AlgoAmount }>
       }).txns;
       applyDefaultAppCallMaxFees(internalTxns, microAlgo(MAX_SIM_FEE));
 
-      // Sender/signer already match `preparedSendParams` on the composer
-      // calls, so no override is needed for the validated build.
-      const prepared = await prepareGroup(composer);
+      const prepareAndSend = async (verify: boolean) => {
+        // Sender/signer already match `preparedSendParams` on the composer
+        // calls, so no override is needed for the build.
+        const prepared = await prepareGroup(composer, { verify });
 
-      // Sum the fees AlgoKit just distributed — that's our totalFees cap.
-      const totalFees = prepared.transactions.reduce(
-        (acc, t) => acc + BigInt(t.fee ?? 0n),
-        0n
-      );
-
-      // Deflate the fundsRequest: simulate was built with amount + MAX_SIM_FEE,
-      // but the real fee is `totalFees`. Only needed when coverFees is on.
-      if (shouldInflate) {
-        const rekeyTxn = prepared.transactions[0] as unknown as {
-          applicationCall: { appArgs: Uint8Array[] }
-        };
-        const appArgs = rekeyTxn.applicationCall.appArgs;
-        const fundsRequestArgIndex = appArgs.length - 1;
-        appArgs[fundsRequestArgIndex] = this.adjustFundsRequestAmounts(
-          appArgs[fundsRequestArgIndex],
-          fundsRequest,
-          totalFees,
+        // Sum the fees AlgoKit just distributed — that's our totalFees cap.
+        const totalFees = prepared.transactions.reduce(
+          (acc, t) => acc + BigInt(t.fee ?? 0n),
+          0n
         );
-      }
 
-      // Consolidate: all fees onto txn[0], zero the rest.
-      (prepared.transactions[0] as unknown as { fee: bigint }).fee = totalFees;
-      for (let i = 1; i < prepared.transactions.length; i++) {
-        (prepared.transactions[i] as unknown as { fee: bigint }).fee = 0n;
-      }
+        // Deflate the fundsRequest: simulate was built with amount + MAX_SIM_FEE,
+        // but the real fee is `totalFees`. Only needed when coverFees is on.
+        if (shouldInflate) {
+          const rekeyTxn = prepared.transactions[0] as unknown as {
+            applicationCall: { appArgs: Uint8Array[] }
+          };
+          const appArgs = rekeyTxn.applicationCall.appArgs;
+          const fundsRequestArgIndex = appArgs.length - 1;
+          appArgs[fundsRequestArgIndex] = this.adjustFundsRequestAmounts(
+            appArgs[fundsRequestArgIndex],
+            fundsRequest,
+            totalFees,
+          );
+        }
 
-      // Reassign group ID since we mutated fields after the initial grouping.
-      for (const t of prepared.transactions) {
-        (t as unknown as { group: Uint8Array | undefined }).group = undefined;
-      }
-      algosdk.assignGroupID(prepared.transactions);
-      prepared.groupId = Buffer.from(prepared.transactions[0].group!).toString('base64');
+        // Consolidate: all fees onto txn[0], zero the rest.
+        (prepared.transactions[0] as unknown as { fee: bigint }).fee = totalFees;
+        for (let i = 1; i < prepared.transactions.length; i++) {
+          (prepared.transactions[i] as unknown as { fee: bigint }).fee = 0n;
+        }
 
-      result = await sendPrepared(
-        prepared,
-        this.client.algorand.client.algod,
-      ) as unknown as GroupReturn;
+        // Reassign group ID since we mutated fields after the initial grouping.
+        for (const t of prepared.transactions) {
+          (t as unknown as { group: Uint8Array | undefined }).group = undefined;
+        }
+        algosdk.assignGroupID(prepared.transactions);
+        prepared.groupId = Buffer.from(prepared.transactions[0].group!).toString('base64');
+
+        verified = prepared.verified !== false;
+        return await sendPrepared(prepared, this.client.algorand.client.algod) as unknown as GroupReturn;
+      };
+      let verified = false;
+      try {
+        result = await prepareAndSend(false);
+      } catch (error) {
+        if (verified || !RETRYABLE_REJECTION.test(error instanceof Error ? error.message : String(error))) throw error;
+        result = await prepareAndSend(true);
+      }
     } else {
       result = await group.send({ ...sendParams });
     }
