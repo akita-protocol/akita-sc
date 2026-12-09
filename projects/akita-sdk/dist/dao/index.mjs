@@ -26,7 +26,7 @@ import {
   usesLegacyEscrowActionShape,
   voteCost,
   voteReceiptBoxName
-} from "../chunk-NNQ5DDDW.mjs";
+} from "../chunk-5VXQDWHS.mjs";
 import "../chunk-JGTO3CDP.mjs";
 import "../chunk-J7AFEA36.mjs";
 import "../chunk-LHUPJJI4.mjs";

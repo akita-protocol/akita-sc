@@ -54,6 +54,31 @@ function allowed(result: unknown): boolean {
   return !!result && typeof result === 'object' && 'return' in result && (result as { return?: unknown }).return === true
 }
 
+const ADD_MOD_LEASE_PREFIX = 'add_mod_'
+
+/**
+ * Clear the pre-initialization keys this script left on the DAO (`add_mod_*`): a tracked key blocks the
+ * DAO's initialize(). Only the DAO creator may clear a key whose window is still open. A failure is
+ * reported, not thrown: the moderator is already in place by then.
+ */
+async function clearAddModeratorKeys(ctx: ScriptContext, dryRun: boolean): Promise<void> {
+  const prefix = Buffer.from(ADD_MOD_LEASE_PREFIX)
+  const leases = (await ctx.dao.getBootstrapKeys()).filter((lease) => Buffer.from(lease.slice(0, prefix.length)).equals(prefix))
+  if (leases.length === 0) return
+  const names = leases.map((lease) => Buffer.from(lease).toString('utf8').replace(/\0+$/, '')).join(', ')
+  if (dryRun) {
+    console.log(`DRY RUN: would clear ${leases.length} used bootstrap key(s): ${names}`)
+    return
+  }
+  try {
+    await ctx.dao.clearBootstrapKeys({ leases })
+    console.log(`Cleared ${leases.length} used bootstrap key(s): ${names}`)
+  } catch (error) {
+    console.warn(`WARNING: could not clear the bootstrap key(s) ${names}; re-run this script as the DAO creator to retry.`)
+    console.warn(String((error as Error)?.message ?? error).split('\n')[0])
+  }
+}
+
 async function readGrant(ctx: ScriptContext, plugin: bigint, caller: string) {
   const grants = await (await ctx.dao.getWallet()).client.state.box.plugins.getMap()
   for (const [key, info] of grants) {
@@ -124,6 +149,7 @@ Additional options:
   const before = await social.getModeratorMeta({ user: address })
   if (before.exists) {
     console.log(`${address} is already a moderator. Nothing to do.`)
+    if (sender === daoCreator) await clearAddModeratorKeys(ctx, dryRun)
     return
   }
 
@@ -203,7 +229,7 @@ Additional options:
     const execution = await daoWallet.build.usePlugin({
       sender,
       signer,
-      lease: `add_mod_${Date.now() % 1_000_000}`,
+      lease: `${ADD_MOD_LEASE_PREFIX}${Date.now() % 1_000_000}`,
       windowSize: 2000n,
       callerType: CallerType.Global,
       calls: [call],
@@ -224,16 +250,11 @@ Additional options:
     }])
     console.log(`Proposal ${proposalId} executed`)
     for (const window of execution.windows) await sendPrepared(window, algorand.client.algod)
-
-    // A used pre-initialization key left tracked would block the DAO's initialize().
-    const hex = (bytes: Uint8Array) => Buffer.from(bytes).toString('hex')
-    if ((await ctx.dao.getBootstrapKeys()).some((lease) => hex(lease) === hex(execution.lease))) {
-      await ctx.dao.clearBootstrapKeys({ leases: [execution.lease] })
-      console.log('Cleared the used bootstrap key')
-    }
   }
 
   const after = await social.getModeratorMeta({ user: address })
   if (!after.exists) throw new Error('addModerator was sent, but the account does not read as a moderator')
   console.log(`\n✅ ${address} is now a moderator on ${options.network}`)
+
+  if (route === 'proposal') await clearAddModeratorKeys(ctx, dryRun)
 })

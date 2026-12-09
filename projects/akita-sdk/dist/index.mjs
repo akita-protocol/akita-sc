@@ -88,7 +88,7 @@ import {
 } from "./chunk-LQXT3VAN.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-NNQ5DDDW.mjs";
+} from "./chunk-5VXQDWHS.mjs";
 import "./chunk-JGTO3CDP.mjs";
 import {
   WalletFactorySDK,
