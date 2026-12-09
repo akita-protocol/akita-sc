@@ -86,6 +86,7 @@
     "execute:dao-account-escrows": "ts-node --transpile-only scripts/execute-dao-account-escrows.ts --network mainnet --proposal-id 168",
     "install:dao-account-nfd-plugin": "ts-node --transpile-only scripts/install-dao-account-nfd-plugin.ts --network mainnet",
     "install:dao-social-caller": "ts-node --transpile-only scripts/install-dao-social-caller.ts",
+    "social:add-moderator": "ts-node --transpile-only scripts/add-moderator.ts",
     "fix:dao-social-caller": "ts-node --transpile-only scripts/fix-dao-social-caller.ts",
     "replace:dao-asa-manager-plugin": "ts-node --transpile-only scripts/replace-dao-asa-manager-plugin.ts",
     "update:dao": "ts-node --transpile-only scripts/update-dao.ts",
