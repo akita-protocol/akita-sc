@@ -1023,6 +1023,24 @@ export class AkitaSocialPlugin extends classes(BaseSocial, AkitaBaseContract) {
     })
   }
 
+  setModeratorContentFlags(
+    wallet: Application,
+    rekeyBack: boolean,
+    ref: bytes<32>,
+    flags: uint64
+  ): void {
+    const sender = getControlledSpendingAccount(wallet)
+
+    const { moderation } = getAkitaSocialAppList(this.akitaDAO.value)
+
+    abiCall<typeof AkitaSocialModeration.prototype.setModeratorContentFlags>({
+      sender,
+      appId: moderation,
+      args: [ref, flags],
+      rekeyTo: rekeyAddress(rekeyBack, wallet)
+    })
+  }
+
   unban(
     wallet: Application,
     rekeyBack: boolean,
