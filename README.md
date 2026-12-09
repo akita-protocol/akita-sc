@@ -288,7 +288,7 @@ new ID automatically and update this table; older entries are never replaced.
 | `rafflePlugin` | [`777358531`](https://lora.algokit.io/testnet/application/777358531) | [`3783368172`](https://lora.algokit.io/mainnet/application/3783368172) |
 | `revenueManagerPlugin` | [`777361196`](https://lora.algokit.io/testnet/application/777361196) | [`3783372465`](https://lora.algokit.io/mainnet/application/3783372465) |
 | `rewardsPlugin` | [`777358621`](https://lora.algokit.io/testnet/application/777358621) | [`3783368772`](https://lora.algokit.io/mainnet/application/3783368772) |
-| `socialPlugin` | [`777358481`](https://lora.algokit.io/testnet/application/777358481) | [`3783367682`](https://lora.algokit.io/mainnet/application/3783367682) |
+| `socialPlugin` | [`777358481`](https://lora.algokit.io/testnet/application/777358481) | [`3807321285`](https://lora.algokit.io/mainnet/application/3807321285) |
 | `stakingPlugin` | [`777358609`](https://lora.algokit.io/testnet/application/777358609) | [`3783368727`](https://lora.algokit.io/mainnet/application/3783368727) |
 | `stakingPoolPlugin` | [`777358499`](https://lora.algokit.io/testnet/application/777358499) | [`3783367889`](https://lora.algokit.io/mainnet/application/3783367889) |
 | `subscriptionsPlugin` | [`777358494`](https://lora.algokit.io/testnet/application/777358494) | [`3783367783`](https://lora.algokit.io/mainnet/application/3783367783) |
