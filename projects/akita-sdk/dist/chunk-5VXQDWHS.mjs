@@ -2253,7 +2253,12 @@ var AkitaDaoSDK = class extends BaseSDK {
     const sendParams = this.getRequiredSendParams({ sender, signer });
     const toClear = leases ?? await this.getBootstrapKeys();
     if (toClear.length === 0) return void 0;
-    return await this.client.send.clearBootstrapKeys({ ...sendParams, args: { leases: toClear } });
+    return await this.client.send.clearBootstrapKeys({
+      ...sendParams,
+      args: { leases: toClear },
+      coverAppCallInnerTransactionFees: true,
+      maxFee: microAlgo(1000n * (1n + 2n * BigInt(toClear.length)))
+    });
   }
   async getGlobalState() {
     return await this.client.state.global.getAll();
@@ -2459,4 +2464,4 @@ export {
   translateDaoError,
   AkitaDaoSDK
 };
-//# sourceMappingURL=chunk-NNQ5DDDW.mjs.map
+//# sourceMappingURL=chunk-5VXQDWHS.mjs.map
