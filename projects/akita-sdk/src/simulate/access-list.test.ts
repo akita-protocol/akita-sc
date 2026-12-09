@@ -268,10 +268,23 @@ describe("Access-list resource population", () => {
   test("fits 16 foreign apps without pre-allocating their account addresses", () => {
     const transaction = appCall({ appIndex: 100n });
     const apps = Array.from({ length: 16 }, (_, index) => BigInt(index + 200));
-    populateAccessListResources([transaction], analysis(1, { apps }));
+    const { complete } = populateAccessListResources([transaction], analysis(1, { apps }));
 
     expect(count(transaction)).toBe(16);
     expect(transaction.applicationCall?.access).toEqual(apps.map((appIndex) => ({ appIndex })));
+    // The addresses did not fit, so the packing reports that it may be missing one.
+    expect(complete).toBe(false);
+  });
+
+  test("names a reported app's address where there is room, since the simulator never reports it", () => {
+    const transaction = appCall({ appIndex: 100n });
+    const { complete } = populateAccessListResources([transaction], analysis(1, { apps: [200n] }));
+
+    expect(transaction.applicationCall?.access).toEqual([
+      { appIndex: 200n },
+      { address: algosdk.getApplicationAddress(200n) },
+    ]);
+    expect(complete).toBe(true);
   });
 
   test("preserves indexed legacy arrays and uses a separate Access carrier", () => {

@@ -515,6 +515,25 @@ function virtualCarrier(template: PlannedAccess): PlannedAccess {
   };
 }
 
+/**
+ * The addresses of the apps discovery reported.
+ *
+ * The simulator reports unnamed resources with legacy semantics, where naming an
+ * app also makes its address available (go-algorand ledger/simulation/resources.go:
+ * `hasAccount` accepts the address of any reported app, and `addApp` drops an
+ * address it had already recorded once that app is added). So when a program
+ * uses the address of an app it also reads, only the app is reported. An Access
+ * entry for an app does not make its address available, so if the program does
+ * use the address, the strict run fails with "unavailable Account <app address>".
+ * The report cannot say which addresses are used, so packing names them where
+ * there is room, after everything required, and never adds a carrier for them.
+ */
+function reportedAppAddresses(resources: SimulateUnnamedResourcesAccessed | undefined, createdAppIds: ReadonlySet<bigint>): ResourceReference[] {
+  return (resources?.apps ?? [])
+    .filter((appId) => !createdAppIds.has(appId))
+    .map((appId) => ({ address: getApplicationAddress(appId) }));
+}
+
 function transactionResources(
   resources?: SimulateUnnamedResourcesAccessed,
   createdAppIds: ReadonlySet<bigint> = new Set(),
@@ -802,13 +821,13 @@ export function populateAccessListResources(
   input: algosdk.Transaction[],
   groupAnalysis?: ComposerGroupAnalysis,
   seeds: readonly ResourceReference[] = [],
-): void {
+): { complete: boolean } {
   const transactions = input as Transaction[];
   const appTransactions = transactions
     .map((transaction, groupIndex) => ({ transaction, groupIndex }))
     .filter(({ transaction }) => transaction.type === TransactionType.appl && transaction.applicationCall !== undefined);
 
-  if (appTransactions.length === 0) return;
+  if (appTransactions.length === 0) return { complete: true };
   const createdAppIds = new Set(groupAnalysis?.createdAppIds ?? []);
   const needsLiteralZeroAddress = Boolean(
     groupAnalysis?.unnamedResourcesAccessed?.accounts?.some(isZeroAddress) ||
@@ -904,6 +923,18 @@ export function populateAccessListResources(
     addGroupReference({ box: { appIndex: 0n, name: new Uint8Array(0) } }, true);
   }
 
+  // Addresses of reported apps go where they fit; see reportedAppAddresses. `complete` is false
+  // when one did not fit, so the caller knows the packing may lack it and checks it strictly.
+  let complete = true;
+  for (const plan of plans) {
+    for (const reference of reportedAppAddresses(groupAnalysis?.transactions[plan.groupIndex]?.unnamedResourcesAccessed, createdAppIds)) {
+      if (!addToTransaction(plan, reference)) complete = false;
+    }
+  }
+  for (const reference of reportedAppAddresses(groupAnalysis?.unnamedResourcesAccessed, createdAppIds)) {
+    if (!addToBestTransaction(planningPlans, reference)) complete = false;
+  }
+
   const requiredCarrierCount = Math.max(requiredResourceCarriers, groupAnalysis?.requiredOpcodeCarriers ?? 0);
   if (requiredCarrierCount > 0) {
     const used = plans.map((plan) => accessListEntryCount(plan.transaction, plan.references)).join(", ") || "none";
@@ -926,6 +957,7 @@ export function populateAccessListResources(
     appCall.access = plan.references;
     appCall.boxes = [];
   }
+  return { complete };
 }
 
 
@@ -1094,9 +1126,107 @@ export function requiredOpcodeCarriers(
   return Math.max(0, Math.ceil(((group.appBudgetConsumed ?? 0) - available) / 700));
 }
 
-/** Discover, pack Access references, cover fees, and strictly validate before signing. */
+/** Most inner transactions one group can issue (AVM pooled limit). */
+const MAX_GROUP_INNER_TRANSACTIONS = 256n;
+
+/**
+ * Fees for the discovery simulation of a group whose inner fees are still unknown.
+ *
+ * The simulator debits each fee from its sender, so the old way (every app call at its maxFee)
+ * needed each signer to hold 272 × minFee for every app call it sent: up to 16 × 0.272 ALGO.
+ * Fees pool across the whole group, so the group only needs its worst case once: its own
+ * transactions' fees plus 256 inner transactions. This raises the app calls' fees in group order,
+ * each to at most its own maxFee, until that worst case is covered. Which transaction pays is
+ * fixed by the group's order, never by who holds ALGO, and no sender is asked for more than its
+ * app calls' maxFees, as before. Usually the first app call covers it all. The fees sent are
+ * worked out from the simulation afterwards, so they do not change.
+ */
+export async function setDiscoveryFees(
+  txns: algosdk.TransactionWithSigner[],
+  maxFees: Map<number, AlgoAmount>,
+  suggestedParams: algosdk.SuggestedParams,
+): Promise<void> {
+  const minFee = BigInt(suggestedParams.minFee);
+  const byteFee = (txn: algosdk.Transaction) => {
+    const required = BigInt(txn.toByte().length + 75) * BigInt(suggestedParams.fee);
+    return required > minFee ? required : minFee;
+  };
+  const paid = txns.reduce((sum, { txn }) => sum + txn.fee, 0n);
+  const worstCase = txns.reduce((sum, { txn }) => sum + (txn.fee > byteFee(txn) ? txn.fee : byteFee(txn)), 0n)
+    + MAX_GROUP_INNER_TRANSACTIONS * minFee
+    + (await postQuantumSurcharge(txns, minFee)).extra;
+
+  let missing = worstCase > paid ? worstCase - paid : 0n;
+  for (const [i, { txn }] of txns.entries()) {
+    if (missing === 0n) return;
+    if (txn.type !== TransactionType.appl) continue;
+    const max = maxFees.get(i)?.microAlgo ?? txn.fee;
+    const room = max > txn.fee ? max - txn.fee : 0n;
+    const add = room < missing ? room : missing;
+    txn.fee += add;
+    missing -= add;
+  }
+}
+
+/**
+ * Run discovery with every app call in the same resource mode it is sent in.
+ *
+ * algod shares different things for the two modes (go-algorand
+ * data/transactions/logic/resources.go, fillApplicationCallForeign and
+ * fillApplicationCallAccess). A call without an Access list makes its app's
+ * address, and its foreign apps' addresses, available to the whole group. A
+ * call with an Access list shares only its sender, its app, the sender's
+ * locals and what it lists. Discovery of plain calls therefore never reports
+ * an app address that another call reads, because it was implicitly available,
+ * and once packing gives the calls Access lists the strict run fails with
+ * "unavailable Account <app address>". That cost a repair round: three more
+ * simulates for an ordinary wallet plugin call.
+ *
+ * Naming the sender in Access switches a call to Access mode without making
+ * anything new available (the sender always is), so discovery then reports
+ * every resource an Access-mode group needs. A call's box references move
+ * into its Access list, as packing moves them. Calls that keep legacy indexed
+ * arrays (ARC-4 reference arguments, Haystack) stay legacy when sent, so they
+ * are left as they are here too. Returns false when no call was switched.
+ */
+export function useAccessModeForDiscovery(txns: readonly algosdk.TransactionWithSigner[]): boolean {
+  let switched = false;
+  for (const { txn } of txns) {
+    const appCall = (txn as Transaction).applicationCall;
+    if (txn.type !== TransactionType.appl || !appCall) continue;
+    if (hasLegacyIndexedReferences(txn as Transaction) || (appCall.access?.length ?? 0) > 0) continue;
+    // Box references move into Access too, as packing moves them.
+    const boxes = (appCall.boxes ?? []).map((box) => ({ box }));
+    appCall.access = [{ address: txn.sender }, ...boxes];
+    appCall.boxes = [];
+    switched = true;
+  }
+  return switched;
+}
+
+/** algod refuses an Access list on a call to a program older than v9 (go-algorand logic/eval.go). */
+const PRE_SHARED_RESOURCES_ACCESS = /pre-sharedResources program cannot be invoked with tx\.Access/;
+
+/**
+ * A send the network refused for a reason the strict check would have caught: a reference the
+ * packing missed, too little opcode budget, or too low a fee. Nothing from a refused group reaches
+ * the chain, so it is safe to build again with the strict check and send.
+ */
+export const RETRYABLE_REJECTION = /unavailable (?:Account|App|Asset|Local State|Holding)|invalid Box reference|budget exceeded|group fee .* too small|txgroup with .* fees is less than/i;
+
+/**
+ * Discover, pack Access references and cover fees.
+ *
+ * With `verify` (the default) the packed group is also simulated strictly, at its final fees and
+ * with no unnamed resources, before it is returned: 2 simulates. That proves it will run, and its
+ * result is what `simulateResponse` holds. Without `verify` the discovery simulate is the only one,
+ * unless discovery needed extra opcode budget, a repair or extra carrier calls, or an app address
+ * did not fit (see reportedAppAddresses); those groups are still checked, because their packing
+ * is an estimate. A caller that skips the check must be able
+ * to rebuild with it and send again if the network refuses the group (`RETRYABLE_REJECTION`).
+ */
 export async function buildAccessListGroup(composer: TransactionComposer, options: SendParams = {},
-  transform?: (transactions: algosdk.TransactionWithSigner[]) => void) {
+  transform?: (transactions: algosdk.TransactionWithSigner[]) => void, verify = true) {
   const context = composer as unknown as ComposerContext;
   const raw = await nativeBuild.call(composer);
   const methods = raw.methodCalls as Map<number, algosdk.ABIMethod>;
@@ -1119,19 +1249,23 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
       if (extra > 0n) original[index].txn.fee += extra;
     }
     const atc = compose(original, methods);
-    return { atc, transactions: atc.buildGroup(), methodCalls: methods, simulateResponse: undefined as algosdk.modelsv2.SimulateResponse | undefined };
+    return { atc, transactions: atc.buildGroup(), methodCalls: methods, simulateResponse: undefined as algosdk.modelsv2.SimulateResponse | undefined, verified: true };
   }
   const suggestedParams = await context.getSuggestedParams();
   const maxFees = new Map(context.txnMaxFees);
   const minFee = BigInt(suggestedParams.minFee);
   const repairs = {};
+  // A repair only adds references to the packing; the group discovered is unchanged, so its
+  // discovery is reused instead of simulated again. Adding carriers changes the group and clears it.
+  let reusableDiscovery: Awaited<ReturnType<typeof discoverGroup>> | undefined;
+  let addedCarriers = false;
   for (let pass = 0; pass < 32; pass++) {
     const discoveryTxns = compose(original, methods).buildGroup();
     for (const [i, { txn }] of discoveryTxns.entries()) {
       if (txn.type !== TransactionType.appl) continue;
       if (!maxFees.has(i)) maxFees.set(i, microAlgo(txn.fee));
-      if (coversFees) txn.fee = maxFees.get(i)!.microAlgo;
     }
+    if (coversFees) await setDiscoveryFees(discoveryTxns, maxFees, suggestedParams);
     if (postQuantum && !coversFees) {
       // Discovery must not fail the fee check the PQ signatures add.
       const { extra, index } = await postQuantumSurcharge(discoveryTxns, minFee);
@@ -1152,9 +1286,18 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
         ...(extraBudget ? { extraOpcodeBudget: ACCESS_DISCOVERY_OPCODE_BUDGET } : {}),
       }));
     };
-    const { discovery, extraBudget } = await discoverGroup(
-      (budgeted) => simulate(discoveryTxns, false, budgeted),
-    );
+    let discovered = reusableDiscovery;
+    reusableDiscovery = undefined;
+    if (!discovered) {
+      const legacyTxns = populates ? compose(discoveryTxns, methods).buildGroup() : discoveryTxns;
+      const accessMode = populates && useAccessModeForDiscovery(discoveryTxns);
+      discovered = await discoverGroup((budgeted) => simulate(discoveryTxns, false, budgeted));
+      if (accessMode && PRE_SHARED_RESOURCES_ACCESS.test(discovered.discovery.txnGroups[0]?.failureMessage ?? '')) {
+        // A call to a pre-v9 program must stay legacy, so discover the group as it is.
+        discovered = await discoverGroup((budgeted) => simulate(legacyTxns, false, budgeted));
+      }
+    }
+    const { discovery, extraBudget } = discovered;
     const group = discovery.txnGroups[0];
     if (group.failureMessage) throw new Error(`Resource discovery failed: ${group.failureMessage}`);
     const normalized = normalizedGroup(group);
@@ -1170,7 +1313,7 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
     try {
       const byteFee = (txn: algosdk.Transaction) => { const required = BigInt(txn.toByte().length + 75) * BigInt(suggestedParams.fee); return required > minFee ? required : minFee; };
       const beforeBytes = candidates.map(({ txn }) => byteFee(txn));
-      if (populates) populateAccessListResources(candidates.map(({ txn }) => txn), analysis, seededComposers.get(composer));
+      const packing = populates ? populateAccessListResources(candidates.map(({ txn }) => txn), analysis, seededComposers.get(composer)) : { complete: true };
       const grew = candidates.some(({ txn }, index) => byteFee(txn) > beforeBytes[index]);
       let atc = compose(candidates, methods);
       if (coversFees || grew) {
@@ -1203,6 +1346,9 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
         }
       }
       const transactions = atc.buildGroup();
+      if (!verify && packing.complete && !extraBudget && !addedCarriers && !accessListRepairs.has(repairs)) {
+        return { atc, transactions, methodCalls: methods, simulateResponse: undefined as algosdk.modelsv2.SimulateResponse | undefined, verified: false };
+      }
       const validation = await simulate(transactions, true);
       const failure = validation.txnGroups[0]?.failureMessage;
       if (failure) {
@@ -1212,10 +1358,13 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
         // Repair against the same execution path the strict run takes: an app
         // that ops itself up only touches its op-up resources at real budget.
         const { discovery: relaxed } = await discoverGroup((budgeted) => simulate(transactions, false, budgeted));
-        if (recordAccessListRepairs(repairs, normalizedGroup(relaxed.txnGroups[0]), transactions.map(({ txn }) => txn) as Transaction[], failure)) continue;
+        if (recordAccessListRepairs(repairs, normalizedGroup(relaxed.txnGroups[0]), transactions.map(({ txn }) => txn) as Transaction[], failure)) {
+          reusableDiscovery = { discovery, extraBudget };
+          continue;
+        }
         throw new Error(`Strict resource validation failed: ${failure}`);
       }
-      return { atc, transactions, methodCalls: methods, simulateResponse: validation };
+      return { atc, transactions, methodCalls: methods, simulateResponse: validation as algosdk.modelsv2.SimulateResponse | undefined, verified: true };
     } catch (error) {
       if (!(error instanceof AccessListCapacityError) || !populates) throw error;
       if (original.length + error.requiredCarrierCount > 16) throw error;
@@ -1225,6 +1374,7 @@ export async function buildAccessListGroup(composer: TransactionComposer, option
       const targetAppId = anchor?.txn.applicationCall && !deleted.has(anchor.txn.applicationCall.appIndex.toString()) && registry.has(anchor.txn.applicationCall.appIndex.toString()) ? anchor.txn.applicationCall.appIndex : [...registry.keys()].filter((id) => !deleted.has(id)).map(BigInt)[0];
       if (!anchor || targetAppId === undefined) throw new Error(error.message + ' None of its usable app IDs has a registered safe resource carrier.');
       const sender = [...original].reverse().find(({ txn }) => !isAutomaticCarrierTransaction(txn as Transaction)) ?? anchor;
+      addedCarriers = true;
       for (let i = 0; i < error.requiredCarrierCount; i++) {
         const index = original.length;
         const txn = algosdk.makeApplicationNoOpTxnFromObject({
@@ -1260,12 +1410,27 @@ export function installAccessListResourcePopulator(): void {
   };
   prototype.send = async function (params = {}) {
     const options = { ...params, populateAppCallResources: params.populateAppCallResources ?? Config.populateAppCallResources };
-    if (options.populateAppCallResources || options.coverAppCallInnerTransactionFees) {
-      const result = preparedComposers.get(this) ?? await buildAccessListGroup(this, options);
-      (this as unknown as ComposerContext).atc = result.atc;
-      preparedComposers.set(this, result);
+    const plain = { ...params, populateAppCallResources: false, coverAppCallInnerTransactionFees: false };
+    if (!options.populateAppCallResources && !options.coverAppCallInnerTransactionFees) return nativeSend.call(this, plain);
+    // One simulate: discovery. The strict check is skipped (see buildAccessListGroup); if the
+    // network refuses the group for something it would have caught, nothing was committed, so
+    // build again with the check and send that.
+    const context = this as unknown as ComposerContext;
+    const nativeAtc = context.atc;
+    const result = preparedComposers.get(this) ?? await buildAccessListGroup(this, options, undefined, false);
+    context.atc = result.atc;
+    preparedComposers.set(this, result);
+    try {
+      return await nativeSend.call(this, plain);
+    } catch (error) {
+      if (result.verified || !RETRYABLE_REJECTION.test(error instanceof Error ? error.message : String(error))) throw error;
+      // Plan again from the composer's own transactions, not the refused packed group.
+      context.atc = nativeAtc;
+      const verified = await buildAccessListGroup(this, options);
+      (this as unknown as ComposerContext).atc = verified.atc;
+      preparedComposers.set(this, verified);
+      return nativeSend.call(this, plain);
     }
-    return nativeSend.call(this, { ...params, populateAppCallResources: false, coverAppCallInnerTransactionFees: false });
   };
   const nativeRebuild = prototype.rebuild;
   prototype.rebuild = async function () {
