@@ -366,6 +366,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 3633295088n, version: '0.0.2', deployedAt: '2026-07-11T03:29:13.775Z' },
     { appId: 3643581007n, version: '0.0.3', deployedAt: '2026-07-20T05:28:54.584Z' },
     { appId: 3783367682n, version: '2.0.0', deployedAt: '2026-11-26T02:08:20.963Z' },
+    { appId: 3807321285n, version: '2.1.0', deployedAt: '2026-12-09T19:03:45.247Z' },
   ],
   stakingPlugin: [{ appId: 3368400044n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3569562153n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944799n }, { appId: 3642392585n, version: '0.0.3', deployedAt: '2026-07-19T02:57:54.499Z' }, { appId: 3783368727n, version: '2.0.0', deployedAt: '2026-11-26T02:10:20.981Z' }],
   stakingPoolPlugin: [
