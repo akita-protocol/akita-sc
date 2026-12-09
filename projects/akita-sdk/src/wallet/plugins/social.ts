@@ -157,6 +157,12 @@ type UnflagPostArgs = (
   & { rekeyBack?: boolean }
 );
 
+type SetModeratorContentFlagsArgs = (
+  Omit<ContractArgs['setModeratorContentFlags(uint64,bool,byte[32],uint64)void'], 'wallet' | 'rekeyBack'>
+  & MaybeSigner
+  & { rekeyBack?: boolean }
+);
+
 // ---- Action Methods ----
 type AddActionArgs = (
   Omit<ContractArgs['addAction(uint64,bool,uint64,byte[36])void'], 'wallet' | 'rekeyBack'>
@@ -1000,6 +1006,39 @@ export class SocialPluginSDK extends BaseSDK<AkitaSocialPluginClient> {
         const rekeyBack = args.rekeyBack ?? true;
 
         const params = await this.client.params.unflagPost({
+          ...sendParams,
+          args: { wallet, rekeyBack, ...args },
+        });
+
+        return [{
+          type: 'methodCall',
+          ...params
+        }];
+      }
+    });
+  }
+  setModeratorContentFlags(): PluginSDKReturn;
+  setModeratorContentFlags(args: SetModeratorContentFlagsArgs): PluginSDKReturn;
+  setModeratorContentFlags(args?: SetModeratorContentFlagsArgs): PluginSDKReturn {
+    const methodName = 'setModeratorContentFlags';
+    if (args === undefined) {
+      return (spendingAddress?: ReadableAddress) => ({
+        appId: this.client.appId,
+        selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
+        getTxns
+      });
+    }
+
+    const { sender, signer } = args;
+    const sendParams = this.getRequiredSendParams({ sender, signer });
+
+    return (spendingAddress?: ReadableAddress) => ({
+      appId: this.client.appId,
+      selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
+      getTxns: async ({ wallet }: PluginHookParams) => {
+        const rekeyBack = args.rekeyBack ?? true;
+
+        const params = await this.client.params.setModeratorContentFlags({
           ...sendParams,
           args: { wallet, rekeyBack, ...args },
         });
