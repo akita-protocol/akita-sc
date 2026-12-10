@@ -8,7 +8,6 @@ import {
   DAOPluginSDK,
   DeleteEscrowFeeAmount,
   DualStakePluginSDK,
-  EscrowNotFoundError,
   GUILD_EXECUTION_WINDOWS,
   GatePluginSDK,
   GuildPluginSDK,
@@ -126,7 +125,7 @@ import {
   verifyPayProof,
   voteOnGuildProposal,
   walletControlledAddress
-} from "../chunk-THM5WEOQ.mjs";
+} from "../chunk-B36CWZNN.mjs";
 import "../chunk-LHUPJJI4.mjs";
 import "../chunk-TWVKGIBP.mjs";
 import "../chunk-C5XM3R7G.mjs";
@@ -154,7 +153,6 @@ export {
   DAOPluginSDK,
   DeleteEscrowFeeAmount,
   DualStakePluginSDK,
-  EscrowNotFoundError,
   GUILD_EXECUTION_WINDOWS,
   GatePluginSDK,
   GuildPluginSDK,

@@ -53,21 +53,14 @@ export declare class PluginNotFoundError extends Error {
         name: string;
     });
 }
-/**
- * Thrown when a wallet has no escrow by that name.
- *
- * `arc58_getEscrows` answers a missing name with an all-zero entry rather than failing, so the SDK
- * checks `id` and throws this instead of handing back app 0 and the zero address.
- */
-export declare class EscrowNotFoundError extends Error {
-    readonly escrow: string;
-    constructor(escrow: string);
-}
 /** Whether an `arc58_getPlugins` / `arc58_getNamedPlugins` entry is a real grant (not the all-zero answer for a missing key). */
 export declare function pluginInfoExists(info: {
     start: bigint | number;
 } | undefined): boolean;
-/** Whether an `arc58_getEscrows` entry is a real escrow (not the all-zero answer for a missing name). */
+/**
+ * Whether an `arc58_getEscrows` entry is a real escrow, not the zero-address answer for a missing name.
+ * An escrow that adopts an existing account has app id 0, so the address is what tells them apart.
+ */
 export declare function escrowInfoExists(info: {
-    id: bigint | number;
+    address: string;
 } | undefined): boolean;

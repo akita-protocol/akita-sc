@@ -16,7 +16,7 @@ import { prepareGroup, PreparedGroup, sendPrepared } from '../simulate/prepare';
 import { RETRYABLE_REJECTION } from '../simulate/access-list';
 import { computeExpectedCost, ExpectedCost } from '../simulate/cost';
 import { WalletGroupComposer } from './group';
-import { EscrowNotFoundError, escrowInfoExists, PluginNotFoundError, pluginInfoExists } from './errors';
+import { PluginNotFoundError, pluginInfoExists } from './errors';
 import { algodPrincipalReader, predictWindowPrincipal, windowPrincipalResources, type Principal, type PrincipalResourceReference } from '../principal';
 import { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, seedAccessResources } from '../simulate/access-list';
 
@@ -1645,11 +1645,12 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     return this.escrows
   }
 
-  /** Read one escrow. Throws `EscrowNotFoundError` when the wallet has no escrow by that name. */
+  /**
+   * Read one escrow. A name the wallet doesn't hold reads as app 0 and the zero address: check it
+   * with `escrowInfoExists`.
+   */
   async getEscrow(escrow: string): Promise<EscrowInfo> {
-    const info = EscrowInfoFromTuple((await this.client.send.arc58GetEscrows({ args: { escrows: [escrow] } })).return![0])
-    if (!escrowInfoExists(info)) throw new EscrowNotFoundError(escrow)
-    return info
+    return EscrowInfoFromTuple((await this.client.send.arc58GetEscrows({ args: { escrows: [escrow] } })).return![0])
   }
 
   async getAllowances(): Promise<ValueMap<AllowanceKey, AllowanceInfo>> {

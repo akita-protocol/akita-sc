@@ -13,6 +13,8 @@
 
 import { withErrorCodeAliases } from '../errors'
 
+const ZERO_ADDRESS = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ'
+
 /**
  * Short code → human-readable message for every error the AbstractedAccount
  * contracts can emit. Ordered roughly the same way as the contract-side file.
@@ -203,25 +205,15 @@ export class PluginNotFoundError extends Error {
   }
 }
 
-/**
- * Thrown when a wallet has no escrow by that name.
- *
- * `arc58_getEscrows` answers a missing name with an all-zero entry rather than failing, so the SDK
- * checks `id` and throws this instead of handing back app 0 and the zero address.
- */
-export class EscrowNotFoundError extends Error {
-  constructor(readonly escrow: string) {
-    super(`Escrow '${escrow}' does not exist`)
-    this.name = 'EscrowNotFoundError'
-  }
-}
-
 /** Whether an `arc58_getPlugins` / `arc58_getNamedPlugins` entry is a real grant (not the all-zero answer for a missing key). */
 export function pluginInfoExists(info: { start: bigint | number } | undefined): boolean {
   return !!info && BigInt(info.start) !== 0n
 }
 
-/** Whether an `arc58_getEscrows` entry is a real escrow (not the all-zero answer for a missing name). */
-export function escrowInfoExists(info: { id: bigint | number } | undefined): boolean {
-  return !!info && BigInt(info.id) !== 0n
+/**
+ * Whether an `arc58_getEscrows` entry is a real escrow, not the zero-address answer for a missing name.
+ * An escrow that adopts an existing account has app id 0, so the address is what tells them apart.
+ */
+export function escrowInfoExists(info: { address: string } | undefined): boolean {
+  return !!info && info.address.toString() !== ZERO_ADDRESS
 }

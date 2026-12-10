@@ -4288,6 +4288,7 @@ var WalletGroupComposer = class {
 };
 
 // src/wallet/errors.ts
+var ZERO_ADDRESS = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ";
 var WALLET_ERROR_MESSAGES = withErrorCodeAliases({
   // --- Admin / authorization ---------------------------------------------
   ADMN: "Admin only",
@@ -4435,19 +4436,11 @@ var PluginNotFoundError = class extends Error {
   }
   key;
 };
-var EscrowNotFoundError = class extends Error {
-  constructor(escrow) {
-    super(`Escrow '${escrow}' does not exist`);
-    this.escrow = escrow;
-    this.name = "EscrowNotFoundError";
-  }
-  escrow;
-};
 function pluginInfoExists(info) {
   return !!info && BigInt(info.start) !== 0n;
 }
 function escrowInfoExists(info) {
-  return !!info && BigInt(info.id) !== 0n;
+  return !!info && info.address.toString() !== ZERO_ADDRESS;
 }
 
 // src/generated/AbstractedAccountFactoryClient.ts
@@ -36928,11 +36921,12 @@ var WalletSDK = class extends BaseSDK {
     this.escrows = await this.client.state.box.escrows.getMap();
     return this.escrows;
   }
-  /** Read one escrow. Throws `EscrowNotFoundError` when the wallet has no escrow by that name. */
+  /**
+   * Read one escrow. A name the wallet doesn't hold reads as app 0 and the zero address: check it
+   * with `escrowInfoExists`.
+   */
   async getEscrow(escrow) {
-    const info = EscrowInfoFromTuple((await this.client.send.arc58GetEscrows({ args: { escrows: [escrow] } })).return[0]);
-    if (!escrowInfoExists(info)) throw new EscrowNotFoundError(escrow);
-    return info;
+    return EscrowInfoFromTuple((await this.client.send.arc58GetEscrows({ args: { escrows: [escrow] } })).return[0]);
   }
   async getAllowances() {
     this.allowances = new ValueMap(
@@ -37007,7 +37001,6 @@ export {
   parseWalletErrorCode,
   translateWalletError,
   PluginNotFoundError,
-  EscrowNotFoundError,
   pluginInfoExists,
   escrowInfoExists,
   WalletFactorySDK,
@@ -37107,4 +37100,4 @@ export {
   SunsetPluginSDK,
   WalletSDK
 };
-//# sourceMappingURL=chunk-THM5WEOQ.mjs.map
+//# sourceMappingURL=chunk-B36CWZNN.mjs.map
