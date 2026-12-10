@@ -31,3 +31,43 @@ export declare function parseWalletErrorCode(input: string): string | undefined;
  * still sees *something* useful.
  */
 export declare function translateWalletError(input: string): string;
+/**
+ * Thrown when a wallet has no grant under a plugin key or name.
+ *
+ * `arc58_getPlugins` and `arc58_getNamedPlugins` answer a missing key with an all-zero entry rather
+ * than failing, so the SDK checks `start` and throws this instead of handing back an empty grant.
+ */
+export declare class PluginNotFoundError extends Error {
+    readonly key: {
+        plugin: bigint;
+        caller: string;
+        escrow: string;
+    } | {
+        name: string;
+    };
+    constructor(key: {
+        plugin: bigint;
+        caller: string;
+        escrow: string;
+    } | {
+        name: string;
+    });
+}
+/**
+ * Thrown when a wallet has no escrow by that name.
+ *
+ * `arc58_getEscrows` answers a missing name with an all-zero entry rather than failing, so the SDK
+ * checks `id` and throws this instead of handing back app 0 and the zero address.
+ */
+export declare class EscrowNotFoundError extends Error {
+    readonly escrow: string;
+    constructor(escrow: string);
+}
+/** Whether an `arc58_getPlugins` / `arc58_getNamedPlugins` entry is a real grant (not the all-zero answer for a missing key). */
+export declare function pluginInfoExists(info: {
+    start: bigint | number;
+} | undefined): boolean;
+/** Whether an `arc58_getEscrows` entry is a real escrow (not the all-zero answer for a missing name). */
+export declare function escrowInfoExists(info: {
+    id: bigint | number;
+} | undefined): boolean;

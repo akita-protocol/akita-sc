@@ -187,3 +187,41 @@ export function translateWalletError(input: string): string {
   if (code !== undefined) return WALLET_ERROR_MESSAGES[code]
   return input
 }
+
+/**
+ * Thrown when a wallet has no grant under a plugin key or name.
+ *
+ * `arc58_getPlugins` and `arc58_getNamedPlugins` answer a missing key with an all-zero entry rather
+ * than failing, so the SDK checks `start` and throws this instead of handing back an empty grant.
+ */
+export class PluginNotFoundError extends Error {
+  constructor(readonly key: { plugin: bigint, caller: string, escrow: string } | { name: string }) {
+    super('name' in key
+      ? `Plugin '${key.name}' is not installed on this wallet`
+      : `Plugin ${key.plugin} is not installed for caller ${key.caller}${key.escrow === '' ? '' : ` on escrow '${key.escrow}'`}`)
+    this.name = 'PluginNotFoundError'
+  }
+}
+
+/**
+ * Thrown when a wallet has no escrow by that name.
+ *
+ * `arc58_getEscrows` answers a missing name with an all-zero entry rather than failing, so the SDK
+ * checks `id` and throws this instead of handing back app 0 and the zero address.
+ */
+export class EscrowNotFoundError extends Error {
+  constructor(readonly escrow: string) {
+    super(`Escrow '${escrow}' does not exist`)
+    this.name = 'EscrowNotFoundError'
+  }
+}
+
+/** Whether an `arc58_getPlugins` / `arc58_getNamedPlugins` entry is a real grant (not the all-zero answer for a missing key). */
+export function pluginInfoExists(info: { start: bigint | number } | undefined): boolean {
+  return !!info && BigInt(info.start) !== 0n
+}
+
+/** Whether an `arc58_getEscrows` entry is a real escrow (not the all-zero answer for a missing name). */
+export function escrowInfoExists(info: { id: bigint | number } | undefined): boolean {
+  return !!info && BigInt(info.id) !== 0n
+}
