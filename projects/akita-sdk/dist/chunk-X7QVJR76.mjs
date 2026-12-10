@@ -6,7 +6,7 @@ import {
   WalletSDK,
   prepareGroup,
   sendPrepared
-} from "./chunk-IK3YRRY3.mjs";
+} from "./chunk-B36CWZNN.mjs";
 import {
   assertByteArrayLength,
   decodeABIValue,
@@ -2464,4 +2464,4 @@ export {
   translateDaoError,
   AkitaDaoSDK
 };
-//# sourceMappingURL=chunk-GLAQGVY5.mjs.map
+//# sourceMappingURL=chunk-X7QVJR76.mjs.map

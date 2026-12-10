@@ -125,6 +125,12 @@ A Hyperspace session installs a plugin grant for the P-256 LogicSig caller from 
 | Reads | `getGlobalState`, `getAdmin`, `getMbr` |
 | Advanced | `build.usePlugin`, `group()`, `group().optInEscrow(...)`, `group().addAllowances` |
 
+`getPluginByKey` and `getPluginByName` throw `PluginNotFoundError` when the wallet has no such
+grant. The contract answers a missing key with an all-zero entry instead of failing. `getEscrow`
+still returns that entry for a missing name (app 0 and the zero address), so check it with
+`escrowInfoExists`; an escrow that adopts an existing account also has app 0, so the address is
+what tells them apart. `pluginInfoExists` does the same for a grant read from the contract directly.
+
 `getMbr` talks to the wallet MBR app so you can fund boxes before `addPlugin`.
 
 `addExecutionKey` and `group().addExecutionKey(...)` accept `lease`, `groups`,

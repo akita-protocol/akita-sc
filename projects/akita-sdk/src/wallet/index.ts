@@ -16,6 +16,7 @@ import { prepareGroup, PreparedGroup, sendPrepared } from '../simulate/prepare';
 import { RETRYABLE_REJECTION } from '../simulate/access-list';
 import { computeExpectedCost, ExpectedCost } from '../simulate/cost';
 import { WalletGroupComposer } from './group';
+import { PluginNotFoundError, pluginInfoExists } from './errors';
 import { algodPrincipalReader, predictWindowPrincipal, windowPrincipalResources, type Principal, type PrincipalResourceReference } from '../principal';
 import { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, seedAccessResources } from '../simulate/access-list';
 
@@ -25,6 +26,12 @@ export * from './factory';
 export * from './group';
 export * from './plugins';
 export * from "./types";
+
+/** For a read that may meet a missing grant: answer `undefined` for one, and let any other failure through. */
+function missingAsUndefined(error: unknown): undefined {
+  if (error instanceof PluginNotFoundError) return undefined
+  throw error
+}
 
 type ContractArgs = AbstractedAccountArgs["obj"];
 
@@ -187,7 +194,9 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
         const installed = await this.getPluginByKey(key).catch(() => undefined)
         if (installed) ({ methods, useRounds, useExecutionKey } = installed)
       } else {
-        ({ methods, useRounds, useExecutionKey } = await this.getPluginByKey(key))
+        // a grant queued earlier in the same composer group isn't on chain yet: read it as unrestricted
+        const installed = await this.getPluginByKey(key).catch(missingAsUndefined)
+        if (installed) ({ methods, useRounds, useExecutionKey } = installed)
       }
       lastUseRounds = useRounds;
 
@@ -372,7 +381,8 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
   }): Promise<string> {
     if (escrow !== '') return spendingAddress
     const key: PluginKey = { plugin, caller, escrow }
-    const info = this.plugins.get(key) ?? await this.getPluginByKey(key)
+    const info = this.plugins.get(key) ?? await this.getPluginByKey(key).catch(missingAsUndefined)
+    if (!info) return spendingAddress
     return info.escrow !== 0n ? algosdk.getApplicationAddress(info.escrow).toString() : spendingAddress
   }
 
@@ -534,8 +544,8 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
       : BigInt(type) === CallerType.Admin
         ? algosdk.getApplicationAddress(this.appId).toString()
         : address
-    const info = await this.getPluginByKey({ plugin: BigInt(plugin), caller, escrow })
-    if (info.start === 0n) return false
+    const info = await this.getPluginByKey({ plugin: BigInt(plugin), caller, escrow }).catch(missingAsUndefined)
+    if (!info) return false
     const status = await this.client.algorand.client.algod.status().do()
     if (info.useRounds) {
       return BigInt(status.lastRound) > info.lastValid
@@ -1596,11 +1606,13 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     return this.plugins;
   }
 
+  /** Read one grant. Throws `PluginNotFoundError` when the wallet has none under that key. */
   async getPluginByKey(key: PluginKey): Promise<PluginInfo> {
     const orderedKey: PluginKey = { plugin: key.plugin, caller: key.caller, escrow: key.escrow };
     const info = PluginInfoFromTuple((await this.client.send.arc58GetPlugins({
       args: { keys: [[orderedKey.plugin, orderedKey.caller, orderedKey.escrow]] },
     })).return![0])
+    if (!pluginInfoExists(info)) throw new PluginNotFoundError(orderedKey)
     const methods = info.methods.map((method) => ({
       name: method[0],
       cooldown: method[1],
@@ -1615,9 +1627,11 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     return this.namedPlugins;
   }
 
+  /** Read the grant behind a plugin name. Throws `PluginNotFoundError` when no grant has that name. */
   async getPluginByName(name: string): Promise<PluginInfo> {
     const infos = (await this.client.send.arc58GetNamedPlugins({ args: { names: [name] } })).return!;
     const info = PluginInfoFromTuple(infos[0])
+    if (!pluginInfoExists(info)) throw new PluginNotFoundError({ name })
     const methods = info.methods.map((method) => ({
       name: method[0],
       cooldown: method[1],
@@ -1631,6 +1645,10 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     return this.escrows
   }
 
+  /**
+   * Read one escrow. A name the wallet doesn't hold reads as app 0 and the zero address: check it
+   * with `escrowInfoExists`.
+   */
   async getEscrow(escrow: string): Promise<EscrowInfo> {
     return EscrowInfoFromTuple((await this.client.send.arc58GetEscrows({ args: { escrows: [escrow] } })).return![0])
   }
