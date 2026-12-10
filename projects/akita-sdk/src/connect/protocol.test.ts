@@ -3,6 +3,7 @@ import {
   authenticateConnectMessage,
   createConnectSecret,
   createNonceTracker,
+  validateConnectPayload,
   validateWalletConnectRequest,
   verifyConnectMessage,
 } from './protocol'
@@ -107,5 +108,42 @@ describe('wallet connect validation', () => {
     const unknown = request()
     ;(unknown.passkey as { createdBy?: string }).createdBy = 'site'
     expect(() => validateWalletConnectRequest(unknown)).toThrow(/Unknown passkey creator/)
+  })
+})
+
+describe('wallet connect sub-accounts', () => {
+  test('accepts a suggested account with allowances, and rejects bad names or limits', () => {
+    const suggested = request()
+    suggested.newAccount = {
+      name: 'Akita Subscriptions',
+      allowances: [{ asset: '0', type: 'window', amount: '25000000', interval: '2592000' }],
+    }
+    expect(() => validateWalletConnectRequest(suggested)).not.toThrow()
+
+    const empty = request()
+    empty.newAccount = { name: '' }
+    expect(() => validateWalletConnectRequest(empty)).toThrow(/suggested account/)
+
+    const long = request()
+    long.newAccount = { name: 'x'.repeat(65) }
+    expect(() => validateWalletConnectRequest(long)).toThrow(/suggested account/)
+
+    const badLimit = request()
+    badLimit.newAccount = { name: 'Site', allowances: [{ asset: '0', type: 'flat', amount: '-1' }] }
+    expect(() => validateWalletConnectRequest(badLimit)).toThrow(/allowance amounts/)
+  })
+
+  test('an approved account may name a sub-account, but never an empty one', () => {
+    const approved = (escrow?: string) => ({
+      type: 'wallet-connect-approved' as const,
+      success: true as const,
+      sessionId: 'session-1',
+      account: { address: 'A'.repeat(58), walletAppId: '7', ...(escrow !== undefined && { escrow }) },
+      approvedPlugins: [],
+      transactionPreview: 'optional' as const,
+    })
+    expect(() => validateConnectPayload(approved())).not.toThrow()
+    expect(() => validateConnectPayload(approved('Akita Subscriptions'))).not.toThrow()
+    expect(() => validateConnectPayload(approved(''))).toThrow(/sub-account/)
   })
 })

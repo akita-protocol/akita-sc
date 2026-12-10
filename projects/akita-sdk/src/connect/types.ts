@@ -163,6 +163,21 @@ export interface WalletConnectPasskeyRequest {
   createdBy?: 'wallet'
 }
 
+/**
+ * A sub-account the dApp suggests the wallet create for it. The wallet offers
+ * it next to the owner's existing accounts; the owner may rename it, change
+ * the allowances, or pick another account instead.
+ */
+export interface WalletConnectNewAccountRequest {
+  /** Suggested account name, at most 64 characters. The wallet makes it unique. */
+  name: string
+  /**
+   * Suggested spending limits, keyed on-chain by `{escrow, asset}`. They cap
+   * what plugin calls may draw from the main account into the sub-account.
+   */
+  allowances?: SerializedAllowance[]
+}
+
 export interface WalletConnectRequest {
   type: 'wallet-connect'
   v: 3
@@ -170,6 +185,11 @@ export interface WalletConnectRequest {
   dapp: DappIdentity
   /** Optional address hint when repairing a previously configured session. */
   preferredAccount?: string
+  /**
+   * Suggests a new sub-account for this dApp. Without it the wallet still lets
+   * the owner pick the main account or one of their sub-accounts.
+   */
+  newAccount?: WalletConnectNewAccountRequest
   plugins: WalletConnectPluginRequest[]
   passkey: WalletConnectPasskeyRequest
   /** Requested session expiry as a unix timestamp. */
@@ -277,10 +297,20 @@ export interface AgentInstallResponse {
 }
 
 export interface WalletConnectAccount {
-  /** Controlled account exposed to use-wallet and used for subscription ownership. */
+  /**
+   * Controlled account exposed to use-wallet and used for subscription
+   * ownership: the sub-account's address when `escrow` is set, else the
+   * wallet's main address.
+   */
   address: string
   walletAppId: string
   name?: string
+  /**
+   * The sub-account's ARC-58 escrow name. The grants live in this escrow's
+   * scope, so every plugin call the dApp makes names it. Absent: the wallet's
+   * main account (escrow `''`).
+   */
+  escrow?: string
 }
 
 export interface WalletConnectApprovedResponse {

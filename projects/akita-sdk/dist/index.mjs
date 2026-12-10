@@ -85,7 +85,7 @@ import {
   validateWalletConnectSession,
   verifyConnectMessage,
   withSiteFalconFees
-} from "./chunk-LQXT3VAN.mjs";
+} from "./chunk-BFNWFYMA.mjs";
 import {
   AkitaDaoSDK
 } from "./chunk-GLAQGVY5.mjs";

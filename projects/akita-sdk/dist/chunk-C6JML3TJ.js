@@ -1,6 +1,6 @@
-import {
-  withPostQuantumSimulation
-} from "./chunk-7S25I4Y4.mjs";
+"use strict";Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; } function _nullishCoalesce(lhs, rhsFn) { if (lhs != null) { return lhs; } else { return rhsFn(); } }
+
+var _chunkZBQUQOUNjs = require('./chunk-ZBQUQOUN.js');
 
 // src/connect/uri.ts
 function encodeConnectUri({ origin, requestId, v, secret }) {
@@ -29,7 +29,7 @@ function decodeConnectUri(uri) {
   if (v !== void 0 && (!Number.isInteger(v) || v < 1)) {
     throw new Error(`Invalid connect URI: invalid protocol version in "${trimmed}"`);
   }
-  const secret = parsed.searchParams.get("secret") ?? void 0;
+  const secret = _nullishCoalesce(parsed.searchParams.get("secret"), () => ( void 0));
   if (v !== void 0 && v >= 3 && !secret) {
     throw new Error(`Invalid connect URI: v${v} requires an authentication secret`);
   }
@@ -37,14 +37,14 @@ function decodeConnectUri(uri) {
 }
 
 // src/connect/protocol.ts
-import { hmac } from "@noble/hashes/hmac.js";
-import { sha256 as sha2562 } from "@noble/hashes/sha2.js";
-import { randomBytes } from "@noble/hashes/utils.js";
+var _hmacjs = require('@noble/hashes/hmac.js');
+var _sha2js = require('@noble/hashes/sha2.js');
+var _utilsjs = require('@noble/hashes/utils.js');
 
 // src/connect/falcon.ts
-import { hkdf } from "@noble/hashes/hkdf.js";
-import { sha256 } from "@noble/hashes/sha2.js";
-import algosdk from "algosdk";
+var _hkdfjs = require('@noble/hashes/hkdf.js');
+
+var _algosdk = require('algosdk'); var _algosdk2 = _interopRequireDefault(_algosdk);
 var SITE_FALCON_SCHEME = "falcon-1024";
 var SITE_FALCON_PRF_SALT_LABEL = "akita/falcon-1024-site-prf-salt/v1";
 var SITE_FALCON_SEED_INFO = "akita/falcon-1024-site-seed/v1";
@@ -52,7 +52,7 @@ var FALCON_PRF_LENGTH = 32;
 var FALCON_SEED_LENGTH = 32;
 var FALCON_1024_PUBLIC_KEY_LENGTH = 1793;
 var encoder = new TextEncoder();
-var SITE_FALCON_PRF_SALT = sha256(encoder.encode(SITE_FALCON_PRF_SALT_LABEL));
+var SITE_FALCON_PRF_SALT = _sha2js.sha256.call(void 0, encoder.encode(SITE_FALCON_PRF_SALT_LABEL));
 function toBase64Url(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
@@ -78,13 +78,13 @@ function deriveSiteFalconSeed(sitePrf) {
   if (!(sitePrf instanceof Uint8Array) || sitePrf.length !== FALCON_PRF_LENGTH) {
     throw new Error(`Site PRF output must be ${FALCON_PRF_LENGTH} bytes`);
   }
-  return hkdf(sha256, sitePrf, new Uint8Array(0), encoder.encode(SITE_FALCON_SEED_INFO), FALCON_SEED_LENGTH);
+  return _hkdfjs.hkdf.call(void 0, _sha2js.sha256, sitePrf, new Uint8Array(0), encoder.encode(SITE_FALCON_SEED_INFO), FALCON_SEED_LENGTH);
 }
 function falconAddress(publicKey) {
   if (publicKey.length !== FALCON_1024_PUBLIC_KEY_LENGTH) {
     throw new Error(`Falcon-1024 public key must be ${FALCON_1024_PUBLIC_KEY_LENGTH} bytes`);
   }
-  return algosdk.addressFromPQKey(algosdk.FALCON_1024_SCHEME, publicKey).address.toString();
+  return _algosdk2.default.addressFromPQKey(_algosdk2.default.FALCON_1024_SCHEME, publicKey).address.toString();
 }
 function siteFalconAccountFromPublicKey(publicKey) {
   const key = new Uint8Array(publicKey);
@@ -111,14 +111,14 @@ async function signTransactionsWithSiteFalcon(params) {
     if (!bytesEqual(publicKey, expectedPublicKey)) {
       throw new Error("This passkey does not unlock this site connection");
     }
-    const signers = algosdk.addressWithSignersFromRawFalcon1024Signer({
+    const signers = _algosdk2.default.addressWithSignersFromRawFalcon1024Signer({
       falcon1024PublicKey: publicKey,
       falcon1024Signer: async (bytesToSign) => {
         const signature = falcon.signCompressed(privateKey, bytesToSign);
         let valid = false;
         try {
           valid = falcon.verifyCompressed(publicKey, signature, bytesToSign);
-        } catch {
+        } catch (e) {
           valid = false;
         }
         if (!valid) throw new Error("Falcon signature failed its own verification");
@@ -132,7 +132,7 @@ async function signTransactionsWithSiteFalcon(params) {
   }
 }
 function siteFalconEmptySigner(publicKey) {
-  return algosdk.addressWithSignersFromRawFalcon1024Signer({
+  return _algosdk2.default.addressWithSignersFromRawFalcon1024Signer({
     falcon1024PublicKey: publicKey,
     falcon1024Signer: () => Promise.reject(new Error("The empty Falcon signer never signs"))
   }).emptyTxnSigner;
@@ -149,19 +149,19 @@ function createSiteFalconSigner(params) {
       sitePrf.fill(0);
     }
   };
-  return withPostQuantumSimulation(signer, siteFalconEmptySigner(publicKey));
+  return _chunkZBQUQOUNjs.withPostQuantumSimulation.call(void 0, signer, siteFalconEmptySigner(publicKey));
 }
 function withSiteFalconFees(signer, publicKey) {
-  return withPostQuantumSimulation(signer, siteFalconEmptySigner(publicKey));
+  return _chunkZBQUQOUNjs.withPostQuantumSimulation.call(void 0, signer, siteFalconEmptySigner(publicKey));
 }
 
 // src/connect/session-key.ts
-import algosdk2 from "algosdk";
+
 function getSessionKeyMultisig(browserKey, serverKey) {
   if (browserKey === serverKey) throw new Error("The browser and server session keys must differ");
-  for (const key of [browserKey, serverKey]) algosdk2.Address.fromString(key);
+  for (const key of [browserKey, serverKey]) _algosdk2.default.Address.fromString(key);
   const params = { version: 1, threshold: 2, addrs: [browserKey, serverKey] };
-  return { params, address: algosdk2.multisigAddress(params).toString() };
+  return { params, address: _algosdk2.default.multisigAddress(params).toString() };
 }
 
 // src/connect/protocol.ts
@@ -194,22 +194,22 @@ function constantTimeEqual(left, right) {
   return difference === 0;
 }
 function createConnectSecret() {
-  return base64UrlEncode(randomBytes(32));
+  return base64UrlEncode(_utilsjs.randomBytes.call(void 0, 32));
 }
 function createConnectNonce() {
-  return base64UrlEncode(randomBytes(16));
+  return base64UrlEncode(_utilsjs.randomBytes.call(void 0, 16));
 }
 function authenticateConnectMessage(params) {
-  const issuedAt = params.issuedAt ?? Math.floor(Date.now() / 1e3);
+  const issuedAt = _nullishCoalesce(params.issuedAt, () => ( Math.floor(Date.now() / 1e3)));
   const unsigned = {
     v: 3,
     requestId: params.requestId,
-    nonce: params.nonce ?? createConnectNonce(),
+    nonce: _nullishCoalesce(params.nonce, () => ( createConnectNonce())),
     issuedAt,
-    expiresAt: params.expiresAt ?? issuedAt + 120,
+    expiresAt: _nullishCoalesce(params.expiresAt, () => ( issuedAt + 120)),
     payload: params.payload
   };
-  const mac = hmac(sha2562, base64UrlDecode(params.secret), envelopeSigningValue(unsigned));
+  const mac = _hmacjs.hmac.call(void 0, _sha2js.sha256, base64UrlDecode(params.secret), envelopeSigningValue(unsigned));
   return { ...unsigned, mac: base64UrlEncode(mac) };
 }
 function verifyConnectMessage(params) {
@@ -217,12 +217,12 @@ function verifyConnectMessage(params) {
   if (envelope.v !== 3 || envelope.requestId !== params.requestId) {
     throw new Error("Connect message does not match the scanned request");
   }
-  const now = params.now ?? Math.floor(Date.now() / 1e3);
+  const now = _nullishCoalesce(params.now, () => ( Math.floor(Date.now() / 1e3)));
   if (envelope.issuedAt > now + 30 || envelope.expiresAt < now || envelope.expiresAt <= envelope.issuedAt) {
     throw new Error("Connect message is expired or has an invalid validity window");
   }
   const { mac, ...unsigned } = envelope;
-  const expected = hmac(sha2562, base64UrlDecode(params.secret), envelopeSigningValue(unsigned));
+  const expected = _hmacjs.hmac.call(void 0, _sha2js.sha256, base64UrlDecode(params.secret), envelopeSigningValue(unsigned));
   if (!constantTimeEqual(base64UrlDecode(mac), expected)) {
     throw new Error("Connect message authentication failed");
   }
@@ -241,6 +241,7 @@ function validateConnectPayload(payload) {
   if (payload.type === "wallet-connect-revoke") {
     if (payload.v !== 3 || !payload.sessionId) throw new Error("Invalid wallet-connect revocation request");
   }
+  if (payload.type === "wallet-connect-approved") validateAccount(payload.account);
   if (payload.type === "wallet-connect-ready") validateWalletConnectSession(payload.session);
   if (payload.type === "wallet-connect-revoked" && !payload.sessionId) {
     throw new Error("Invalid wallet-connect revocation response");
@@ -258,7 +259,7 @@ function isBase64Url(value, minimumBytes = 1) {
   if (!/^[A-Za-z0-9_-]+$/.test(value)) return false;
   try {
     return base64UrlDecode(value).length >= minimumBytes;
-  } catch {
+  } catch (e2) {
     return false;
   }
 }
@@ -279,7 +280,7 @@ function validatePluginRequests(plugins) {
     if (identities.has(identity)) throw new Error(`Duplicate plugin request: ${identity}`);
     identities.add(identity);
     const selectors = /* @__PURE__ */ new Set();
-    for (const method of plugin.methods ?? []) {
+    for (const method of _nullishCoalesce(plugin.methods, () => ( []))) {
       const selector = method.name.toLowerCase();
       if (!/^[0-9a-f]{8}$/.test(selector) || !/^\d+$/.test(method.cooldown) || selectors.has(selector)) {
         throw new Error(`Invalid or duplicate plugin method for ${plugin.id}`);
@@ -316,6 +317,15 @@ function validateAllowances(allowances) {
   }
 }
 var ADDRESS_PATTERN = /^[A-Z2-7]{58}$/;
+var MAX_ESCROW_NAME = 64;
+function validateEscrowName(name, label) {
+  if (typeof name !== "string" || !name || name.length > MAX_ESCROW_NAME) {
+    throw new Error(`${label} needs a name of 1 to ${MAX_ESCROW_NAME} characters`);
+  }
+}
+function validateAccount(account) {
+  if (account.escrow !== void 0) validateEscrowName(account.escrow, "A sub-account");
+}
 function validateWalletConnectRequest(request) {
   if (request.v !== 3) throw new Error("Unsupported wallet-connect protocol version");
   const origin = dappOrigin(request.dapp);
@@ -336,6 +346,10 @@ function validateWalletConnectRequest(request) {
   if (request.expiresAt <= Math.floor(Date.now() / 1e3)) {
     throw new Error("Requested session has already expired");
   }
+  if (request.newAccount !== void 0) {
+    validateEscrowName(request.newAccount.name, "A suggested account");
+    validateAllowances(_nullishCoalesce(request.newAccount.allowances, () => ( [])));
+  }
   validatePluginRequests(request.plugins);
 }
 function validateSessionKeyConnectRequest(request) {
@@ -348,15 +362,15 @@ function validateSessionKeyConnectRequest(request) {
     throw new Error("The browser and server session keys must differ");
   }
   getSessionKeyMultisig(request.browserKey, request.serverKey);
-  if (!request.escrowName || request.escrowName.length > 64) {
-    throw new Error("Session keys need an escrow name of at most 64 characters");
+  if (!request.escrowName || request.escrowName.length > MAX_ESCROW_NAME) {
+    throw new Error(`Session keys need an escrow name of at most ${MAX_ESCROW_NAME} characters`);
   }
   if (request.expiresAt <= Math.floor(Date.now() / 1e3)) {
     throw new Error("Requested session has already expired");
   }
   if (request.plugins.length === 0) throw new Error("Session keys must request at least one plugin");
   validatePluginRequests(request.plugins);
-  validateAllowances(request.allowances ?? []);
+  validateAllowances(_nullishCoalesce(request.allowances, () => ( [])));
 }
 function validateSessionKeySession(session) {
   if (session.v !== 1 || session.kind !== "session-key" || !session.sessionId) {
@@ -411,6 +425,7 @@ function validateWalletConnectSession(session) {
   if (!/^[A-Z2-7]{58}$/.test(session.account.address) || !/^[A-Z2-7]{58}$/.test(session.credential.caller)) {
     throw new Error("Invalid Akita wallet session address");
   }
+  validateAccount(session.account);
   const origin = new URL(session.dapp.origin);
   const rpId = session.credential.rpId.toLowerCase();
   const host = origin.hostname.toLowerCase();
@@ -423,7 +438,7 @@ function validateWalletConnectSession(session) {
   if (isFalconCredential(session.credential)) {
     try {
       validateFalconCredential(session.credential);
-    } catch {
+    } catch (e3) {
       throw new Error("Invalid Akita wallet session credential");
     }
   } else {
@@ -435,7 +450,7 @@ function validateWalletConnectSession(session) {
     if (!plugin.id || !/^\d+$/.test(plugin.appId) || plugin.appId === "0" || pluginKeys.has(key)) {
       throw new Error("Invalid Akita wallet session plugin");
     }
-    if ((plugin.methods ?? []).some(
+    if ((_nullishCoalesce(plugin.methods, () => ( []))).some(
       (method) => !/^[0-9a-fA-F]{8}$/.test(method.name) || !/^\d+$/.test(method.cooldown)
     )) throw new Error("Invalid Akita wallet session plugin method");
     pluginKeys.add(key);
@@ -460,7 +475,7 @@ function createNonceTracker() {
 }
 
 // src/connect/passkey.ts
-import algosdk3 from "algosdk";
+
 var PASSKEY_TEAL_TEMPLATE = `#pragma version 11
 b route_logic
 route_logic:
@@ -561,7 +576,7 @@ function extractP256PublicKeyCoordinates(publicKey) {
 }
 async function compileP256PasskeyLogicSig(compiler, coordinates) {
   const result = await compiler.compile(getP256PasskeyTeal(coordinates)).do();
-  return new algosdk3.LogicSig(decodeBase64(result.result));
+  return new _algosdk2.default.LogicSig(decodeBase64(result.result));
 }
 function getP256PasskeyCaller(logicSig) {
   return logicSig.address().toString();
@@ -630,55 +645,55 @@ function signTransactionsWithP256Passkey(params) {
   if (params.indexesToSign.length === 0) return [];
   const grouped = params.transactions.length > 1;
   const challenge = getPasskeyTransactionChallenge(params.transactions[params.indexesToSign[0]], grouped);
-  const signedLogicSig = new algosdk3.LogicSig(
+  const signedLogicSig = new _algosdk2.default.LogicSig(
     params.logicSig.logic,
     createP256PasskeyLogicSigArgs(params.assertion, challenge)
   );
   return params.indexesToSign.map(
-    (index) => algosdk3.signLogicSigTransactionObject(params.transactions[index], signedLogicSig).blob
+    (index) => _algosdk2.default.signLogicSigTransactionObject(params.transactions[index], signedLogicSig).blob
   );
 }
 
-export {
-  encodeConnectUri,
-  decodeConnectUri,
-  SITE_FALCON_SCHEME,
-  SITE_FALCON_PRF_SALT_LABEL,
-  SITE_FALCON_SEED_INFO,
-  FALCON_PRF_LENGTH,
-  FALCON_SEED_LENGTH,
-  FALCON_1024_PUBLIC_KEY_LENGTH,
-  SITE_FALCON_PRF_SALT,
-  falconPublicKeyFromBase64Url,
-  deriveSiteFalconSeed,
-  falconAddress,
-  siteFalconAccountFromPublicKey,
-  deriveSiteFalconAccount,
-  signTransactionsWithSiteFalcon,
-  siteFalconEmptySigner,
-  createSiteFalconSigner,
-  withSiteFalconFees,
-  getSessionKeyMultisig,
-  createConnectSecret,
-  createConnectNonce,
-  authenticateConnectMessage,
-  verifyConnectMessage,
-  validateConnectPayload,
-  validateWalletConnectRequest,
-  validateSessionKeyConnectRequest,
-  validateSessionKeySession,
-  isFalconCredential,
-  validateFalconCredential,
-  validateWalletConnectFinalizeRequest,
-  validateWalletConnectSession,
-  createNonceTracker,
-  getP256PasskeyTeal,
-  extractP256PublicKeyCoordinates,
-  compileP256PasskeyLogicSig,
-  getP256PasskeyCaller,
-  parseP256DerSignature,
-  createP256PasskeyLogicSigArgs,
-  getPasskeyTransactionChallenge,
-  signTransactionsWithP256Passkey
-};
-//# sourceMappingURL=chunk-LQXT3VAN.mjs.map
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+exports.encodeConnectUri = encodeConnectUri; exports.decodeConnectUri = decodeConnectUri; exports.SITE_FALCON_SCHEME = SITE_FALCON_SCHEME; exports.SITE_FALCON_PRF_SALT_LABEL = SITE_FALCON_PRF_SALT_LABEL; exports.SITE_FALCON_SEED_INFO = SITE_FALCON_SEED_INFO; exports.FALCON_PRF_LENGTH = FALCON_PRF_LENGTH; exports.FALCON_SEED_LENGTH = FALCON_SEED_LENGTH; exports.FALCON_1024_PUBLIC_KEY_LENGTH = FALCON_1024_PUBLIC_KEY_LENGTH; exports.SITE_FALCON_PRF_SALT = SITE_FALCON_PRF_SALT; exports.falconPublicKeyFromBase64Url = falconPublicKeyFromBase64Url; exports.deriveSiteFalconSeed = deriveSiteFalconSeed; exports.falconAddress = falconAddress; exports.siteFalconAccountFromPublicKey = siteFalconAccountFromPublicKey; exports.deriveSiteFalconAccount = deriveSiteFalconAccount; exports.signTransactionsWithSiteFalcon = signTransactionsWithSiteFalcon; exports.siteFalconEmptySigner = siteFalconEmptySigner; exports.createSiteFalconSigner = createSiteFalconSigner; exports.withSiteFalconFees = withSiteFalconFees; exports.getSessionKeyMultisig = getSessionKeyMultisig; exports.createConnectSecret = createConnectSecret; exports.createConnectNonce = createConnectNonce; exports.authenticateConnectMessage = authenticateConnectMessage; exports.verifyConnectMessage = verifyConnectMessage; exports.validateConnectPayload = validateConnectPayload; exports.validateWalletConnectRequest = validateWalletConnectRequest; exports.validateSessionKeyConnectRequest = validateSessionKeyConnectRequest; exports.validateSessionKeySession = validateSessionKeySession; exports.isFalconCredential = isFalconCredential; exports.validateFalconCredential = validateFalconCredential; exports.validateWalletConnectFinalizeRequest = validateWalletConnectFinalizeRequest; exports.validateWalletConnectSession = validateWalletConnectSession; exports.createNonceTracker = createNonceTracker; exports.getP256PasskeyTeal = getP256PasskeyTeal; exports.extractP256PublicKeyCoordinates = extractP256PublicKeyCoordinates; exports.compileP256PasskeyLogicSig = compileP256PasskeyLogicSig; exports.getP256PasskeyCaller = getP256PasskeyCaller; exports.parseP256DerSignature = parseP256DerSignature; exports.createP256PasskeyLogicSigArgs = createP256PasskeyLogicSigArgs; exports.getPasskeyTransactionChallenge = getPasskeyTransactionChallenge; exports.signTransactionsWithP256Passkey = signTransactionsWithP256Passkey;
+//# sourceMappingURL=chunk-C6JML3TJ.js.map
