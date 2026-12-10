@@ -79,6 +79,12 @@ sequenceDiagram
 
 `transactionPreview`: `never` | `optional` | `required`. `required` means the dApp must publish the unsigned group before the passkey prompt.
 
+### Sub-accounts (`account.escrow`, `newAccount`)
+
+The owner may connect the dApp to a sub-account (an ARC-58 escrow) instead of the main account. The session's `account.escrow` then names it and `account.address` is the sub-account's address, which owns what the plugins do. The grants live in that escrow's scope, so every `arc58_rekeyToPlugin` the dApp sends must name it. Absent `escrow` means the main account (escrow `''`).
+
+A request may add `newAccount: { name, allowances }` to suggest a sub-account of the dApp's own. The wallet offers it next to the owner's accounts and may change the name and limits. The allowances cap what plugin calls draw from the main account into the sub-account (`fundsRequest`).
+
 ## Site Falcon caller
 
 New connections use a `WalletConnectFalconCredential` (`scheme: 'falcon-1024'`):
