@@ -1,0 +1,4478 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 1 8 32 1000000 384 365 30500 22100 50600
+    bytecblock 0x151f7c75 "akita_dao" "" "pending" "admin" "last_drop" "drops" "d" "schedule" "paused" "next_epoch" "r" "vrf_failures" "ERR:errBpay" "v" "windows" "weight_rule" "payouts" "salt" 0x00 "ERR:errBwgt" "aal" "version" 0x0000 0x000000000000000000000000000000000000000000000000 "ERR:errIpay" "ERR:errDcls" "ERR:errNrgs" "ERR:errDopn" "wallet" "ERR:errNdao" 0xd40162af
+    // smart_contracts/interval-airdrop/contract.algo.ts:99-100
+    // @contract({ stateTotals: { globalBytes: IntervalAirdropGlobalBytes, globalUints: IntervalAirdropGlobalUints } })
+    // export class IntervalAirdrop extends UpgradeableAkitaBaseContract {
+    pushbytes 0xea9180dd // method "update(string)void"
+    txna ApplicationArgs 0
+    match main_update_route@2
+
+main_switch_case_next@3:
+    // smart_contracts/interval-airdrop/contract.algo.ts:99-100
+    // @contract({ stateTotals: { globalBytes: IntervalAirdropGlobalBytes, globalUints: IntervalAirdropGlobalUints } })
+    // export class IntervalAirdrop extends UpgradeableAkitaBaseContract {
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@32
+    pushbytess 0x17866912 0xcb82cb60 0xab3db02c 0x3c8acd9c 0xbb4a3c68 0x4e37efbd 0xe3aeb25c 0x394eaeb2 0xcdfc509a 0x79203133 0x96dc61a2 0xba15f314 0xf9e7b17a 0xcedde4c4 0x66a46cbc 0x94cf111e 0xc98a2a83 0xbb480d50 0x4219fc0f 0xd6107918 0xda14b8c2 0xf10d0e5f 0xcb1e7b48 0x5c7e6bd8 0x33e92c94 0x854dede0 // method "setAdmin(address)void", method "setSchedule((uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64))void", method "setWindows((uint64,uint64))void", method "setWeightRule((uint64,uint64,uint64,bool,uint64,uint64,uint64,uint64))void", method "setPayouts((uint64,uint64,uint64)[])void", method "setPaused(bool)void", method "withdraw(uint64,uint64)void", method "optIn(pay,uint64)void", method "commitRoll()void", method "revealRoll()bool", method "register(pay,uint64,address,byte[][])uint64", method "claim(uint64,address)void", method "closeDrop(uint64)void", method "prune(uint64,address[])void", method "oddsAt(uint64)uint64", method "canCommit()bool", method "weightOf(uint64,address,byte[][])uint64", method "getDrop(uint64)(uint64,uint64,uint64,uint64,uint64,uint64,bool,uint64[],uint64[],uint64[])", method "getRegistration(uint64,address)uint64", method "getReserved(uint64)uint64", method "getFree(uint64)uint64", method "getState()(address,bool,uint64,uint64,uint64,(uint64,uint64,uint64),uint64)", method "dropMbr(uint64)uint64", method "registrationMbr()uint64", method "updateAkitaDAO(uint64)void", method "opUp()void"
+    txna ApplicationArgs 0
+    match setAdmin setSchedule setWindows setWeightRule setPayouts setPaused withdraw optIn commitRoll revealRoll register claim closeDrop prune oddsAt canCommit weightOf getDrop getRegistration getReserved getFree getState dropMbr main_registrationMbr_route@28 updateAkitaDAO main_opUp_route@30
+    err
+
+main_opUp_route@30:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:30
+    // opUp(): void { }
+    intc_1 // 1
+    return
+
+main_registrationMbr_route@28:
+    // smart_contracts/interval-airdrop/contract.algo.ts:656
+    // @abimethod({ readonly: true })
+    pushbytes 0x151f7c750000000000005654
+    log
+    intc_1 // 1
+    return
+
+main_create_NoOp@32:
+    // smart_contracts/interval-airdrop/contract.algo.ts:99-100
+    // @contract({ stateTotals: { globalBytes: IntervalAirdropGlobalBytes, globalUints: IntervalAirdropGlobalUints } })
+    // export class IntervalAirdrop extends UpgradeableAkitaBaseContract {
+    pushbytes 0xdfe978dc // method "create(string,uint64,address,(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64),(uint64,uint64,uint64,bool,uint64,uint64,uint64,uint64))void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_update_route@2:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    txn OnCompletion
+    pushint 4 // UpdateApplication
+    ==
+    txn ApplicationID
+    &&
+    assert
+    b update
+
+
+// smart_contracts/utils/functions.ts::assertPlainPayment(txn: uint64) -> void:
+assertPlainPayment:
+    // smart_contracts/utils/functions.ts:67
+    // export function assertPlainPayment(txn: gtxn.PaymentTxn): void {
+    proto 1 0
+    // smart_contracts/utils/functions.ts:68
+    // loggedAssert(txn.closeRemainderTo === Global.zeroAddress, errCloseForbidden)
+    frame_dig -1
+    gtxns CloseRemainderTo
+    global ZeroAddress
+    ==
+    bnz assertPlainPayment_after_assert@2
+    pushbytes "ERR:errNcls"
+    log
+    err // ERR:errNcls
+
+assertPlainPayment_after_assert@2:
+    // smart_contracts/utils/functions.ts:69
+    // loggedAssert(txn.rekeyTo === Global.zeroAddress, errRekeyForbidden)
+    frame_dig -1
+    gtxns RekeyTo
+    global ZeroAddress
+    ==
+    bnz assertPlainPayment_after_assert@4
+    pushbytes "ERR:errNrky"
+    log
+    err // ERR:errNrky
+
+assertPlainPayment_after_assert@4:
+    retsub
+
+
+// smart_contracts/utils/functions.ts::canReceiveAlgo(receiver: bytes, amount: uint64) -> uint64:
+canReceiveAlgo:
+    // smart_contracts/utils/functions.ts:129
+    // export function canReceiveAlgo(receiver: Account, amount: uint64): boolean {
+    proto 2 1
+    // smart_contracts/utils/functions.ts:130
+    // const [, funded] = op.AcctParams.acctBalance(receiver)
+    frame_dig -2
+    acct_params_get AcctBalance
+    bury 1
+    // smart_contracts/utils/functions.ts:131
+    // return funded || amount >= Global.minBalance
+    bnz canReceiveAlgo_bool_true@2
+    frame_dig -1
+    global MinBalance
+    >=
+    bz canReceiveAlgo_bool_false@3
+
+canReceiveAlgo_bool_true@2:
+    intc_1 // 1
+    // smart_contracts/utils/functions.ts:131
+    // return funded || amount >= Global.minBalance
+    retsub
+
+canReceiveAlgo_bool_false@3:
+    intc_0 // 0
+    // smart_contracts/utils/functions.ts:131
+    // return funded || amount >= Global.minBalance
+    retsub
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.create[routing]() -> void:
+create:
+    // smart_contracts/interval-airdrop/contract.algo.ts:357
+    // @abimethod({ onCreate: 'require' })
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 4
+    dup
+    len
+    pushint 64
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropSchedule
+    txna ApplicationArgs 5
+    dup
+    len
+    pushint 16
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropWindows
+    txna ApplicationArgs 6
+    dup
+    len
+    pushint 57
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropWeightRule
+    // smart_contracts/utils/base-contracts/upgradeable.ts:14
+    // version = GlobalState<string>({ key: GlobalStateKeyVersion })
+    bytec 22 // "version"
+    // smart_contracts/interval-airdrop/contract.algo.ts:366
+    // this.version.value = version
+    uncover 6
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/interval-airdrop/contract.algo.ts:367
+    // this.akitaDAO.value = Application(akitaDAO)
+    uncover 5
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:368
+    // this.assertSchedule(schedule)
+    uncover 2
+    callsub assertSchedule
+    // smart_contracts/interval-airdrop/contract.algo.ts:369
+    // this.assertWindows(windows)
+    uncover 2
+    callsub assertWindows
+    // smart_contracts/interval-airdrop/contract.algo.ts:370
+    // this.assertWeightRule(weightRule)
+    uncover 2
+    callsub assertWeightRule
+    // smart_contracts/interval-airdrop/contract.algo.ts:104
+    // admin = GlobalState<Account>({ key: IntervalAirdropGlobalStateKeyAdmin })
+    bytec 4 // "admin"
+    // smart_contracts/interval-airdrop/contract.algo.ts:371
+    // this.admin.value = admin
+    uncover 4
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:105
+    // schedule = GlobalState<AirdropSchedule>({ key: IntervalAirdropGlobalStateKeySchedule })
+    bytec 8 // "schedule"
+    // smart_contracts/interval-airdrop/contract.algo.ts:372
+    // this.schedule.value = clone(schedule)
+    dig 3
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:106
+    // windows = GlobalState<AirdropWindows>({ key: IntervalAirdropGlobalStateKeyWindows })
+    bytec 15 // "windows"
+    // smart_contracts/interval-airdrop/contract.algo.ts:373
+    // this.windows.value = clone(windows)
+    uncover 2
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:107
+    // weightRule = GlobalState<AirdropWeightRule>({ key: IntervalAirdropGlobalStateKeyWeightRule })
+    bytec 16 // "weight_rule"
+    // smart_contracts/interval-airdrop/contract.algo.ts:374
+    // this.weightRule.value = clone(weightRule)
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:108
+    // payouts = GlobalState<AirdropPayout[]>({ key: IntervalAirdropGlobalStateKeyPayouts })
+    bytec 17 // "payouts"
+    // smart_contracts/interval-airdrop/contract.algo.ts:375
+    // this.payouts.value = []
+    bytec 23 // 0x0000
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:109
+    // paused = GlobalState<boolean>({ key: IntervalAirdropGlobalStateKeyPaused })
+    bytec 9 // "paused"
+    // smart_contracts/interval-airdrop/contract.algo.ts:376
+    // this.paused.value = false
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:377
+    // this.lastDrop.value = schedule.start - schedule.minGap
+    dup
+    intc_0 // 0
+    extract_uint64
+    swap
+    pushint 16
+    extract_uint64
+    -
+    // smart_contracts/interval-airdrop/contract.algo.ts:111
+    // lastDrop = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyLastDrop })
+    bytec 5 // "last_drop"
+    // smart_contracts/interval-airdrop/contract.algo.ts:377
+    // this.lastDrop.value = schedule.start - schedule.minGap
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:113
+    // nextEpoch = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyNextEpoch })
+    bytec 10 // "next_epoch"
+    // smart_contracts/interval-airdrop/contract.algo.ts:378
+    // this.nextEpoch.value = 0
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:115
+    // drops = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyDrops })
+    bytec 6 // "drops"
+    // smart_contracts/interval-airdrop/contract.algo.ts:379
+    // this.drops.value = 0
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:116
+    // pending = GlobalState<PendingRoll>({ key: IntervalAirdropGlobalStateKeyPending })
+    bytec_3 // "pending"
+    // smart_contracts/interval-airdrop/contract.algo.ts:380
+    // this.pending.value = { round: 0, ts: 0, epoch: 0 }
+    bytec 24 // 0x000000000000000000000000000000000000000000000000
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:118
+    // salt = GlobalState<bytes>({ key: IntervalAirdropGlobalStateKeySalt })
+    bytec 18 // "salt"
+    // smart_contracts/interval-airdrop/contract.algo.ts:381
+    // this.salt.value = Txn.txId
+    txn TxID
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:119
+    // vrfFailures = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyVRFFailures })
+    bytec 12 // "vrf_failures"
+    // smart_contracts/interval-airdrop/contract.algo.ts:382
+    // this.vrfFailures.value = 0
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:357
+    // @abimethod({ onCreate: 'require' })
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.setAdmin[routing]() -> void:
+setAdmin:
+    // smart_contracts/interval-airdrop/contract.algo.ts:387
+    // setAdmin(admin: Account): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/interval-airdrop/contract.algo.ts:388
+    // this.assertAdmin()
+    callsub assertAdmin
+    // smart_contracts/interval-airdrop/contract.algo.ts:104
+    // admin = GlobalState<Account>({ key: IntervalAirdropGlobalStateKeyAdmin })
+    bytec 4 // "admin"
+    // smart_contracts/interval-airdrop/contract.algo.ts:389
+    // this.admin.value = admin
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:387
+    // setAdmin(admin: Account): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.setSchedule[routing]() -> void:
+setSchedule:
+    // smart_contracts/interval-airdrop/contract.algo.ts:393
+    // setSchedule(schedule: AirdropSchedule): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 64
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropSchedule
+    // smart_contracts/interval-airdrop/contract.algo.ts:394
+    // this.assertAdmin()
+    callsub assertAdmin
+    // smart_contracts/interval-airdrop/contract.algo.ts:395
+    // this.assertSchedule(schedule)
+    callsub assertSchedule
+    // smart_contracts/interval-airdrop/contract.algo.ts:105
+    // schedule = GlobalState<AirdropSchedule>({ key: IntervalAirdropGlobalStateKeySchedule })
+    bytec 8 // "schedule"
+    // smart_contracts/interval-airdrop/contract.algo.ts:396
+    // this.schedule.value = clone(schedule)
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:393
+    // setSchedule(schedule: AirdropSchedule): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.setWindows[routing]() -> void:
+setWindows:
+    // smart_contracts/interval-airdrop/contract.algo.ts:400
+    // setWindows(windows: AirdropWindows): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 16
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropWindows
+    // smart_contracts/interval-airdrop/contract.algo.ts:401
+    // this.assertAdmin()
+    callsub assertAdmin
+    // smart_contracts/interval-airdrop/contract.algo.ts:402
+    // this.assertWindows(windows)
+    callsub assertWindows
+    // smart_contracts/interval-airdrop/contract.algo.ts:106
+    // windows = GlobalState<AirdropWindows>({ key: IntervalAirdropGlobalStateKeyWindows })
+    bytec 15 // "windows"
+    // smart_contracts/interval-airdrop/contract.algo.ts:403
+    // this.windows.value = clone(windows)
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:400
+    // setWindows(windows: AirdropWindows): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.setWeightRule[routing]() -> void:
+setWeightRule:
+    // smart_contracts/interval-airdrop/contract.algo.ts:407
+    // setWeightRule(weightRule: AirdropWeightRule): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 57
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropWeightRule
+    // smart_contracts/interval-airdrop/contract.algo.ts:408
+    // this.assertAdmin()
+    callsub assertAdmin
+    // smart_contracts/interval-airdrop/contract.algo.ts:409
+    // this.assertWeightRule(weightRule)
+    callsub assertWeightRule
+    // smart_contracts/interval-airdrop/contract.algo.ts:107
+    // weightRule = GlobalState<AirdropWeightRule>({ key: IntervalAirdropGlobalStateKeyWeightRule })
+    bytec 16 // "weight_rule"
+    // smart_contracts/interval-airdrop/contract.algo.ts:410
+    // this.weightRule.value = clone(weightRule)
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:407
+    // setWeightRule(weightRule: AirdropWeightRule): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.setPayouts[routing]() -> void:
+setPayouts:
+    intc_0 // 0
+    bytec_2 // ""
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:414
+    // setPayouts(payouts: AirdropPayout[]): void {
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    pushint 24
+    *
+    pushint 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<smart_contracts/interval-airdrop/types.ts::AirdropPayout>
+    // smart_contracts/interval-airdrop/contract.algo.ts:415
+    // this.assertAdmin()
+    callsub assertAdmin
+    // smart_contracts/interval-airdrop/contract.algo.ts:160
+    // loggedAssert(rules.length > 0 && rules.length <= MaxPayouts, errBadPayouts)
+    bz setPayouts_bool_false@4
+    dup
+    pushint 4
+    <=
+    bz setPayouts_bool_false@4
+    intc_1 // 1
+
+setPayouts_bool_merge@5:
+    // smart_contracts/interval-airdrop/contract.algo.ts:160
+    // loggedAssert(rules.length > 0 && rules.length <= MaxPayouts, errBadPayouts)
+    bnz setPayouts_after_assert@7
+    bytec 13 // "ERR:errBpay"
+    log
+    err // ERR:errBpay
+
+setPayouts_after_assert@7:
+    // smart_contracts/interval-airdrop/contract.algo.ts:161
+    // for (let i: uint64 = 0; i < rules.length; i++) {
+    intc_0 // 0
+
+setPayouts_while_top@8:
+    // smart_contracts/interval-airdrop/contract.algo.ts:161
+    // for (let i: uint64 = 0; i < rules.length; i++) {
+    dup
+    dig 2
+    <
+    bz setPayouts_after_while@28
+    // smart_contracts/interval-airdrop/contract.algo.ts:162
+    // const { asset, mode, value } = rules[i]
+    dig 2
+    extract 2 0
+    dup
+    bury 7
+    dig 1
+    pushint 24
+    *
+    pushint 24
+    extract3 // on error: index access is out of bounds
+    dup
+    intc_0 // 0
+    extract_uint64
+    cover 4
+    dup
+    intc_2 // 8
+    extract_uint64
+    dup
+    cover 2
+    bury 8
+    pushint 16
+    extract_uint64
+    bury 6
+    // smart_contracts/interval-airdrop/contract.algo.ts:163
+    // loggedAssert(mode === PayoutModeFixed || (mode === PayoutModeBps && value <= BPS), errBadPayouts)
+    intc_1 // 1
+    ==
+    bnz setPayouts_bool_true@12
+    dig 5
+    pushint 2
+    ==
+    bz setPayouts_bool_false@13
+    dig 4
+    pushint 10000
+    <=
+    bz setPayouts_bool_false@13
+
+setPayouts_bool_true@12:
+    intc_1 // 1
+
+setPayouts_bool_merge@14:
+    // smart_contracts/interval-airdrop/contract.algo.ts:163
+    // loggedAssert(mode === PayoutModeFixed || (mode === PayoutModeBps && value <= BPS), errBadPayouts)
+    bnz setPayouts_after_assert@16
+    bytec 13 // "ERR:errBpay"
+    log
+    err // ERR:errBpay
+
+setPayouts_after_assert@16:
+    // smart_contracts/interval-airdrop/contract.algo.ts:164
+    // loggedAssert(asset === 0 || Global.currentApplicationAddress.isOptedIn(Asset(asset)), errBadPayouts)
+    dig 3
+    bz setPayouts_bool_true@18
+    global CurrentApplicationAddress
+    dig 4
+    asset_holding_get AssetBalance
+    bury 1
+    bz setPayouts_bool_false@19
+
+setPayouts_bool_true@18:
+    intc_1 // 1
+
+setPayouts_bool_merge@20:
+    // smart_contracts/interval-airdrop/contract.algo.ts:164
+    // loggedAssert(asset === 0 || Global.currentApplicationAddress.isOptedIn(Asset(asset)), errBadPayouts)
+    bnz setPayouts_after_assert@22
+    bytec 13 // "ERR:errBpay"
+    log
+    err // ERR:errBpay
+
+setPayouts_after_assert@22:
+    // smart_contracts/interval-airdrop/contract.algo.ts:165
+    // for (let j: uint64 = 0; j < i; j++) {
+    intc_0 // 0
+
+setPayouts_while_top@23:
+    // smart_contracts/interval-airdrop/contract.algo.ts:165
+    // for (let j: uint64 = 0; j < i; j++) {
+    dup
+    dig 2
+    <
+    bz setPayouts_after_while@27
+    // smart_contracts/interval-airdrop/contract.algo.ts:166
+    // loggedAssert(rules[j].asset !== asset, errBadPayouts)
+    dup
+    pushint 24
+    *
+    dig 8
+    swap
+    pushint 24
+    extract3 // on error: index access is out of bounds
+    intc_0 // 0
+    extract_uint64
+    dig 5
+    !=
+    bnz setPayouts_after_assert@26
+    bytec 13 // "ERR:errBpay"
+    log
+    err // ERR:errBpay
+
+setPayouts_after_assert@26:
+    // smart_contracts/interval-airdrop/contract.algo.ts:165
+    // for (let j: uint64 = 0; j < i; j++) {
+    intc_1 // 1
+    +
+    b setPayouts_while_top@23
+
+setPayouts_after_while@27:
+    pop
+    uncover 3
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:161
+    // for (let i: uint64 = 0; i < rules.length; i++) {
+    intc_1 // 1
+    +
+    b setPayouts_while_top@8
+
+setPayouts_bool_false@19:
+    intc_0 // 0
+    b setPayouts_bool_merge@20
+
+setPayouts_bool_false@13:
+    intc_0 // 0
+    b setPayouts_bool_merge@14
+
+setPayouts_after_while@28:
+    popn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:108
+    // payouts = GlobalState<AirdropPayout[]>({ key: IntervalAirdropGlobalStateKeyPayouts })
+    bytec 17 // "payouts"
+    // smart_contracts/interval-airdrop/contract.algo.ts:417
+    // this.payouts.value = clone(payouts)
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:414
+    // setPayouts(payouts: AirdropPayout[]): void {
+    intc_1 // 1
+    return
+
+setPayouts_bool_false@4:
+    intc_0 // 0
+    b setPayouts_bool_merge@5
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.setPaused[routing]() -> void:
+setPaused:
+    // smart_contracts/interval-airdrop/contract.algo.ts:421
+    // setPaused(paused: boolean): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    // smart_contracts/interval-airdrop/contract.algo.ts:422
+    // this.assertAdmin()
+    callsub assertAdmin
+    // smart_contracts/interval-airdrop/contract.algo.ts:109
+    // paused = GlobalState<boolean>({ key: IntervalAirdropGlobalStateKeyPaused })
+    bytec 9 // "paused"
+    // smart_contracts/interval-airdrop/contract.algo.ts:423
+    // this.paused.value = paused
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:421
+    // setPaused(paused: boolean): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.withdraw[routing]() -> void:
+withdraw:
+    // smart_contracts/interval-airdrop/contract.algo.ts:427
+    // withdraw(asset: uint64, amount: uint64): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    cover 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:428
+    // this.assertAdmin()
+    callsub assertAdmin
+    // smart_contracts/interval-airdrop/contract.algo.ts:429
+    // loggedAssert(amount <= this.freeBalance(asset, 0), errOverdraw)
+    swap
+    intc_0 // 0
+    callsub freeBalance
+    <=
+    bnz withdraw_after_assert@3
+    pushbytes "ERR:errOvdr"
+    log
+    err // ERR:errOvdr
+
+withdraw_after_assert@3:
+    // smart_contracts/interval-airdrop/contract.algo.ts:430
+    // if (asset === 0) {
+    dig 1
+    bnz withdraw_else_body@6
+    bury 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:431
+    // itxn.payment({ receiver: this.admin.value, amount, fee: 0 }).submit()
+    itxn_begin
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:104
+    // admin = GlobalState<Account>({ key: IntervalAirdropGlobalStateKeyAdmin })
+    bytec 4 // "admin"
+    // smart_contracts/interval-airdrop/contract.algo.ts:431
+    // itxn.payment({ receiver: this.admin.value, amount, fee: 0 }).submit()
+    app_global_get_ex
+    assert // check GlobalState exists
+    itxn_field Receiver
+    itxn_field Amount
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+withdraw_after_if_else@8:
+    // smart_contracts/interval-airdrop/contract.algo.ts:427
+    // withdraw(asset: uint64, amount: uint64): void {
+    intc_1 // 1
+    return
+
+withdraw_else_body@6:
+    // smart_contracts/interval-airdrop/contract.algo.ts:433
+    // itxn.assetTransfer({ assetReceiver: this.admin.value, xferAsset: asset, assetAmount: amount, fee: 0 }).submit()
+    itxn_begin
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:104
+    // admin = GlobalState<Account>({ key: IntervalAirdropGlobalStateKeyAdmin })
+    bytec 4 // "admin"
+    // smart_contracts/interval-airdrop/contract.algo.ts:433
+    // itxn.assetTransfer({ assetReceiver: this.admin.value, xferAsset: asset, assetAmount: amount, fee: 0 }).submit()
+    app_global_get_ex
+    assert // check GlobalState exists
+    itxn_field AssetReceiver
+    itxn_field AssetAmount
+    itxn_field XferAsset
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    b withdraw_after_if_else@8
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.optIn[routing]() -> void:
+optIn:
+    // smart_contracts/interval-airdrop/contract.algo.ts:438
+    // optIn(payment: gtxn.PaymentTxn, asset: uint64): void {
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dupn 2
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    // smart_contracts/interval-airdrop/contract.algo.ts:439
+    // assertPlainPayment(payment)
+    dup
+    callsub assertPlainPayment
+    // smart_contracts/interval-airdrop/contract.algo.ts:440
+    // loggedAssert(payment.receiver === Global.currentApplicationAddress && payment.amount === Global.assetOptInMinBalance, errInvalidPayment)
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    bz optIn_bool_false@4
+    dig 1
+    gtxns Amount
+    global AssetOptInMinBalance
+    ==
+    bz optIn_bool_false@4
+    intc_1 // 1
+
+optIn_bool_merge@5:
+    // smart_contracts/interval-airdrop/contract.algo.ts:440
+    // loggedAssert(payment.receiver === Global.currentApplicationAddress && payment.amount === Global.assetOptInMinBalance, errInvalidPayment)
+    bnz optIn_after_assert@7
+    bytec 25 // "ERR:errIpay"
+    log
+    err // ERR:errIpay
+
+optIn_after_assert@7:
+    // smart_contracts/interval-airdrop/contract.algo.ts:441
+    // itxn.assetTransfer({ assetReceiver: Global.currentApplicationAddress, xferAsset: asset, assetAmount: 0, fee: 0 }).submit()
+    itxn_begin
+    global CurrentApplicationAddress
+    intc_0 // 0
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    itxn_field XferAsset
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/interval-airdrop/contract.algo.ts:438
+    // optIn(payment: gtxn.PaymentTxn, asset: uint64): void {
+    intc_1 // 1
+    return
+
+optIn_bool_false@4:
+    intc_0 // 0
+    b optIn_bool_merge@5
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.commitRoll[routing]() -> void:
+commitRoll:
+    bytec_2 // ""
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:448
+    // loggedAssert(!this.paused.value, errPaused)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:109
+    // paused = GlobalState<boolean>({ key: IntervalAirdropGlobalStateKeyPaused })
+    bytec 9 // "paused"
+    // smart_contracts/interval-airdrop/contract.algo.ts:448
+    // loggedAssert(!this.paused.value, errPaused)
+    app_global_get_ex
+    assert // check GlobalState exists
+    bz commitRoll_after_assert@3
+    pushbytes "ERR:errPaus"
+    log
+    err // ERR:errPaus
+
+commitRoll_after_assert@3:
+    // smart_contracts/interval-airdrop/contract.algo.ts:449
+    // loggedAssert(this.pending.value.round === 0, errRollPending)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:116
+    // pending = GlobalState<PendingRoll>({ key: IntervalAirdropGlobalStateKeyPending })
+    bytec_3 // "pending"
+    // smart_contracts/interval-airdrop/contract.algo.ts:449
+    // loggedAssert(this.pending.value.round === 0, errRollPending)
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_0 // 0
+    extract_uint64
+    bz commitRoll_after_assert@5
+    pushbytes "ERR:errRpnd"
+    log
+    err // ERR:errRpnd
+
+commitRoll_after_assert@5:
+    // smart_contracts/interval-airdrop/contract.algo.ts:450
+    // const s = clone(this.schedule.value)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:105
+    // schedule = GlobalState<AirdropSchedule>({ key: IntervalAirdropGlobalStateKeySchedule })
+    bytec 8 // "schedule"
+    // smart_contracts/interval-airdrop/contract.algo.ts:450
+    // const s = clone(this.schedule.value)
+    app_global_get_ex
+    swap
+    dup
+    uncover 2
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:451
+    // const now = Global.latestTimestamp
+    global LatestTimestamp
+    dup
+    uncover 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:452
+    // loggedAssert(now >= s.start, errNotStarted)
+    intc_0 // 0
+    extract_uint64
+    dup
+    cover 3
+    >=
+    bnz commitRoll_after_assert@7
+    pushbytes "ERR:errNstr"
+    log
+    err // ERR:errNstr
+
+commitRoll_after_assert@7:
+    // smart_contracts/interval-airdrop/contract.algo.ts:453
+    // loggedAssert((s.end === 0 || now < s.end) && (s.maxDrops === 0 || this.drops.value < s.maxDrops), errEnded)
+    dig 2
+    pushint 48
+    extract_uint64
+    dup
+    bury 5
+    bz commitRoll_and_contd@9
+    dup
+    dig 4
+    <
+    bz commitRoll_bool_false@12
+
+commitRoll_and_contd@9:
+    // smart_contracts/interval-airdrop/contract.algo.ts:453
+    // loggedAssert((s.end === 0 || now < s.end) && (s.maxDrops === 0 || this.drops.value < s.maxDrops), errEnded)
+    dig 2
+    pushint 56
+    extract_uint64
+    dup
+    bury 6
+    bz commitRoll_bool_true@11
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:115
+    // drops = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyDrops })
+    bytec 6 // "drops"
+    // smart_contracts/interval-airdrop/contract.algo.ts:453
+    // loggedAssert((s.end === 0 || now < s.end) && (s.maxDrops === 0 || this.drops.value < s.maxDrops), errEnded)
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 5
+    <
+    bz commitRoll_bool_false@12
+
+commitRoll_bool_true@11:
+    intc_1 // 1
+
+commitRoll_bool_merge@13:
+    // smart_contracts/interval-airdrop/contract.algo.ts:453
+    // loggedAssert((s.end === 0 || now < s.end) && (s.maxDrops === 0 || this.drops.value < s.maxDrops), errEnded)
+    bnz commitRoll_after_assert@15
+    pushbytes "ERR:errEndd"
+    log
+    err // ERR:errEndd
+
+commitRoll_after_assert@15:
+    // smart_contracts/interval-airdrop/contract.algo.ts:454
+    // const epoch: uint64 = (now - s.start) / s.interval
+    dup
+    uncover 2
+    -
+    dig 2
+    intc_2 // 8
+    extract_uint64
+    /
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:455
+    // loggedAssert(epoch >= this.nextEpoch.value, errAlreadyRolled)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:113
+    // nextEpoch = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyNextEpoch })
+    bytec 10 // "next_epoch"
+    // smart_contracts/interval-airdrop/contract.algo.ts:455
+    // loggedAssert(epoch >= this.nextEpoch.value, errAlreadyRolled)
+    app_global_get_ex
+    assert // check GlobalState exists
+    >=
+    bnz commitRoll_after_assert@17
+    pushbytes "ERR:errRold"
+    log
+    err // ERR:errRold
+
+commitRoll_after_assert@17:
+    // smart_contracts/interval-airdrop/contract.algo.ts:456
+    // loggedAssert(now - this.lastDrop.value >= s.minGap, errTooEarly)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:111
+    // lastDrop = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyLastDrop })
+    bytec 5 // "last_drop"
+    // smart_contracts/interval-airdrop/contract.algo.ts:456
+    // loggedAssert(now - this.lastDrop.value >= s.minGap, errTooEarly)
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 2
+    swap
+    -
+    uncover 3
+    pushint 16
+    extract_uint64
+    >=
+    bnz commitRoll_after_assert@19
+    pushbytes "ERR:errTery"
+    log
+    err // ERR:errTery
+
+commitRoll_after_assert@19:
+    // smart_contracts/interval-airdrop/contract.algo.ts:458
+    // this.nextEpoch.value = epoch + 1
+    dup
+    intc_1 // 1
+    +
+    // smart_contracts/interval-airdrop/contract.algo.ts:113
+    // nextEpoch = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyNextEpoch })
+    bytec 10 // "next_epoch"
+    // smart_contracts/interval-airdrop/contract.algo.ts:458
+    // this.nextEpoch.value = epoch + 1
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:459
+    // this.pending.value = { round: this.commitRound(), ts: now, epoch }
+    callsub commitRound
+    itob
+    uncover 2
+    itob
+    concat
+    swap
+    itob
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:116
+    // pending = GlobalState<PendingRoll>({ key: IntervalAirdropGlobalStateKeyPending })
+    bytec_3 // "pending"
+    // smart_contracts/interval-airdrop/contract.algo.ts:459
+    // this.pending.value = { round: this.commitRound(), ts: now, epoch }
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:447
+    // commitRoll(): void {
+    intc_1 // 1
+    return
+
+commitRoll_bool_false@12:
+    intc_0 // 0
+    b commitRoll_bool_merge@13
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.revealRoll[routing]() -> void:
+revealRoll:
+    // smart_contracts/interval-airdrop/contract.algo.ts:468
+    // const roll = clone(this.pending.value)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:116
+    // pending = GlobalState<PendingRoll>({ key: IntervalAirdropGlobalStateKeyPending })
+    bytec_3 // "pending"
+    // smart_contracts/interval-airdrop/contract.algo.ts:468
+    // const roll = clone(this.pending.value)
+    app_global_get_ex
+    swap
+    dup
+    uncover 2
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:469
+    // loggedAssert(roll.round !== 0, errNoRoll)
+    dup
+    extract 0 8
+    swap
+    intc_0 // 0
+    extract_uint64
+    dup
+    bnz revealRoll_after_assert@3
+    pushbytes "ERR:errNrol"
+    log
+    err // ERR:errNrol
+
+revealRoll_after_assert@3:
+    // smart_contracts/interval-airdrop/contract.algo.ts:470
+    // loggedAssert(Global.round >= roll.round + BEACON_LAG_ROUNDS, errNotEnoughTime)
+    global Round
+    dig 1
+    pushint 4
+    +
+    >=
+    bnz revealRoll_after_assert@5
+    pushbytes "ERR:errNetm"
+    log
+    err // ERR:errNetm
+
+revealRoll_after_assert@5:
+    // smart_contracts/interval-airdrop/contract.algo.ts:472-475
+    // const seed = abiCall<typeof RandomnessBeacon.prototype.get>({
+    //   appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    //   args: [roll.round, this.salt.value],
+    // }).returnValue
+    itxn_begin
+    // smart_contracts/interval-airdrop/contract.algo.ts:474
+    // args: [roll.round, this.salt.value],
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:118
+    // salt = GlobalState<bytes>({ key: IntervalAirdropGlobalStateKeySalt })
+    bytec 18 // "salt"
+    // smart_contracts/interval-airdrop/contract.algo.ts:474
+    // args: [roll.round, this.salt.value],
+    app_global_get_ex
+    assert // check GlobalState exists
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:473
+    // appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/interval-airdrop/contract.algo.ts:473
+    // appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:221
+    // const [otherAppListBytes] = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysOtherAppList))
+    pushbytes "oal"
+    app_global_get_ex
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:473
+    // appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    intc_0 // 0
+    extract_uint64
+    itxn_field ApplicationID
+    // smart_contracts/interval-airdrop/contract.algo.ts:472-475
+    // const seed = abiCall<typeof RandomnessBeacon.prototype.get>({
+    //   appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    //   args: [roll.round, this.salt.value],
+    // }).returnValue
+    pushbytes 0x189392c5 // method "get(uint64,byte[])byte[]"
+    itxn_field ApplicationArgs
+    uncover 2
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 4 0
+    dig 1
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for bytes
+    extract 6 0
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:477
+    // if (seed.length === 0) {
+    len
+    bnz revealRoll_after_if_else@10
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:478
+    // loggedAssert(Global.round >= roll.round + BEACON_MAX_WAIT_ROUNDS, errBeaconNotReady)
+    global Round
+    swap
+    pushint 1000
+    +
+    >=
+    bnz revealRoll_after_assert@9
+    pushbytes "ERR:errBnrd"
+    log
+    err // ERR:errBnrd
+
+revealRoll_after_assert@9:
+    // smart_contracts/interval-airdrop/contract.algo.ts:479
+    // this.vrfFailures.value += 1
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:119
+    // vrfFailures = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyVRFFailures })
+    bytec 12 // "vrf_failures"
+    // smart_contracts/interval-airdrop/contract.algo.ts:479
+    // this.vrfFailures.value += 1
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_1 // 1
+    +
+    // smart_contracts/interval-airdrop/contract.algo.ts:119
+    // vrfFailures = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyVRFFailures })
+    bytec 12 // "vrf_failures"
+    // smart_contracts/interval-airdrop/contract.algo.ts:479
+    // this.vrfFailures.value += 1
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:480
+    // this.pending.value = { round: this.commitRound(), ts: roll.ts, epoch: roll.epoch }
+    callsub commitRound
+    swap
+    dup
+    extract 8 8
+    swap
+    extract 16 8
+    uncover 2
+    itob
+    uncover 2
+    concat
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:116
+    // pending = GlobalState<PendingRoll>({ key: IntervalAirdropGlobalStateKeyPending })
+    bytec_3 // "pending"
+    // smart_contracts/interval-airdrop/contract.algo.ts:480
+    // this.pending.value = { round: this.commitRound(), ts: roll.ts, epoch: roll.epoch }
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:481
+    // return false
+    intc_0 // 0
+
+revealRoll_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.revealRoll@13:
+    // smart_contracts/interval-airdrop/contract.algo.ts:467
+    // revealRoll(): boolean {
+    bytec 19 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+revealRoll_after_if_else@10:
+    bury 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:484
+    // const draw: uint64 = btoi(sha256(seed.concat(this.salt.value).concat(itob(roll.epoch))).slice(0, 8)) % PPM
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:118
+    // salt = GlobalState<bytes>({ key: IntervalAirdropGlobalStateKeySalt })
+    bytec 18 // "salt"
+    // smart_contracts/interval-airdrop/contract.algo.ts:484
+    // const draw: uint64 = btoi(sha256(seed.concat(this.salt.value).concat(itob(roll.epoch))).slice(0, 8)) % PPM
+    app_global_get_ex
+    assert // check GlobalState exists
+    concat
+    dig 1
+    extract 16 8
+    concat
+    sha256
+    substring 0 8
+    btoi
+    intc 4 // 1000000
+    %
+    // smart_contracts/interval-airdrop/contract.algo.ts:485
+    // const odds = this.oddsAt(roll.ts - this.lastDrop.value)
+    swap
+    intc_2 // 8
+    extract_uint64
+    dup
+    cover 2
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:111
+    // lastDrop = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyLastDrop })
+    bytec 5 // "last_drop"
+    // smart_contracts/interval-airdrop/contract.algo.ts:485
+    // const odds = this.oddsAt(roll.ts - this.lastDrop.value)
+    app_global_get_ex
+    assert // check GlobalState exists
+    -
+    callsub smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt
+    // smart_contracts/interval-airdrop/contract.algo.ts:486
+    // this.pending.value = { round: 0, ts: 0, epoch: 0 }
+    intc_0 // 0
+    itob
+    cover 3
+    // smart_contracts/interval-airdrop/contract.algo.ts:116
+    // pending = GlobalState<PendingRoll>({ key: IntervalAirdropGlobalStateKeyPending })
+    bytec_3 // "pending"
+    // smart_contracts/interval-airdrop/contract.algo.ts:486
+    // this.pending.value = { round: 0, ts: 0, epoch: 0 }
+    bytec 24 // 0x000000000000000000000000000000000000000000000000
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:488
+    // if (draw < odds) {
+    <
+    bz revealRoll_after_if_else@12
+    // smart_contracts/interval-airdrop/contract.algo.ts:199
+    // const id = this.drops.value
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:115
+    // drops = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyDrops })
+    bytec 6 // "drops"
+    // smart_contracts/interval-airdrop/contract.algo.ts:199
+    // const id = this.drops.value
+    app_global_get_ex
+    swap
+    dup
+    cover 2
+    cover 4
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:200
+    // this.drops.value = id + 1
+    intc_1 // 1
+    +
+    // smart_contracts/interval-airdrop/contract.algo.ts:115
+    // drops = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyDrops })
+    bytec 6 // "drops"
+    // smart_contracts/interval-airdrop/contract.algo.ts:200
+    // this.drops.value = id + 1
+    swap
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:111
+    // lastDrop = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyLastDrop })
+    bytec 5 // "last_drop"
+    // smart_contracts/interval-airdrop/contract.algo.ts:201
+    // this.lastDrop.value = roll.ts
+    dig 1
+    app_global_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:203
+    // const rules = clone(this.payouts.value)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:108
+    // payouts = GlobalState<AirdropPayout[]>({ key: IntervalAirdropGlobalStateKeyPayouts })
+    bytec 17 // "payouts"
+    // smart_contracts/interval-airdrop/contract.algo.ts:203
+    // const rules = clone(this.payouts.value)
+    app_global_get_ex
+    swap
+    dup
+    cover 2
+    cover 4
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:205
+    // const keep: uint64 = DropBaseMBR + DropPerAssetMBR * rules.length + ReservedMBR * rules.length
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 3
+    pushint 9600
+    dig 1
+    *
+    intc 7 // 30500
+    +
+    pushint 9300
+    uncover 2
+    *
+    +
+    cover 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:206
+    // const assets: uint64[] = []
+    bytec 23 // 0x0000
+    dup
+    cover 3
+    // smart_contracts/interval-airdrop/contract.algo.ts:209
+    // for (let i: uint64 = 0; i < rules.length; i++) {
+    intc_0 // 0
+    cover 2
+    dup
+    cover 4
+    cover 2
+
+revealRoll_while_top@15:
+    // smart_contracts/interval-airdrop/contract.algo.ts:209
+    // for (let i: uint64 = 0; i < rules.length; i++) {
+    dig 1
+    dig 8
+    <
+    bz revealRoll_after_while@20
+    // smart_contracts/interval-airdrop/contract.algo.ts:210
+    // const { asset, mode, value } = rules[i]
+    dig 8
+    extract 2 0
+    dig 2
+    pushint 24
+    *
+    pushint 24
+    extract3 // on error: index access is out of bounds
+    dup
+    intc_0 // 0
+    extract_uint64
+    dup
+    cover 2
+    cover 3
+    dup
+    intc_2 // 8
+    extract_uint64
+    swap
+    pushint 16
+    extract_uint64
+    cover 3
+    // smart_contracts/interval-airdrop/contract.algo.ts:211
+    // const free = this.freeBalance(asset, keep)
+    swap
+    dig 10
+    callsub freeBalance
+    swap
+    // smart_contracts/interval-airdrop/contract.algo.ts:213
+    // if (mode === PayoutModeFixed) {
+    intc_1 // 1
+    ==
+    bz revealRoll_else_body@18
+    // smart_contracts/interval-airdrop/contract.algo.ts:214
+    // amount = value < free ? value : free
+    uncover 2
+    dup
+    uncover 2
+    dup
+    cover 2
+    <
+    swap
+    cover 2
+    select
+
+revealRoll_after_if_else@19:
+    // smart_contracts/interval-airdrop/contract.algo.ts:218
+    // this.reserved(asset).value = this.reservedOf(asset) + amount
+    uncover 2
+    dup
+    callsub reservedOf
+    dig 2
+    +
+    swap
+    itob
+    // smart_contracts/interval-airdrop/contract.algo.ts:126
+    // reserved = BoxMap<uint64, uint64>({ keyPrefix: IntervalAirdropBoxPrefixReserved })
+    bytec 14 // "v"
+    dig 1
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:218
+    // this.reserved(asset).value = this.reservedOf(asset) + amount
+    uncover 2
+    itob
+    box_put
+    uncover 7
+    dup
+    intc_0 // 0
+    extract_uint16
+    // smart_contracts/interval-airdrop/contract.algo.ts:219
+    // assets.push(asset)
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    swap
+    concat
+    cover 6
+    // smart_contracts/interval-airdrop/contract.algo.ts:220
+    // amounts.push(amount)
+    itob
+    uncover 3
+    dup
+    intc_0 // 0
+    extract_uint16
+    // smart_contracts/interval-airdrop/contract.algo.ts:220
+    // amounts.push(amount)
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    swap
+    concat
+    cover 2
+    uncover 4
+    dup
+    intc_0 // 0
+    extract_uint16
+    // smart_contracts/interval-airdrop/contract.algo.ts:221
+    // paid.push(0)
+    intc_1 // 1
+    +
+    itob
+    extract 6 0
+    replace2 0
+    dig 4
+    concat
+    cover 4
+    // smart_contracts/interval-airdrop/contract.algo.ts:209
+    // for (let i: uint64 = 0; i < rules.length; i++) {
+    swap
+    intc_1 // 1
+    +
+    swap
+    b revealRoll_while_top@15
+
+revealRoll_else_body@18:
+    // smart_contracts/interval-airdrop/contract.algo.ts:216
+    // amount = op.divw(...op.mulw(free, value), BPS)
+    uncover 2
+    mulw
+    pushint 10000
+    divw
+    b revealRoll_after_if_else@19
+
+revealRoll_after_while@20:
+    bury 1
+    uncover 5
+    pop
+    uncover 5
+    pop
+    uncover 5
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:224
+    // const firedTs = Global.latestTimestamp
+    global LatestTimestamp
+    // smart_contracts/interval-airdrop/contract.algo.ts:225
+    // const { registration, claim } = this.windows.value
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:106
+    // windows = GlobalState<AirdropWindows>({ key: IntervalAirdropGlobalStateKeyWindows })
+    bytec 15 // "windows"
+    // smart_contracts/interval-airdrop/contract.algo.ts:225
+    // const { registration, claim } = this.windows.value
+    app_global_get_ex
+    assert // check GlobalState exists
+    dup
+    intc_0 // 0
+    extract_uint64
+    swap
+    intc_2 // 8
+    extract_uint64
+    // smart_contracts/interval-airdrop/contract.algo.ts:229
+    // registrationEnd: firedTs + registration,
+    dig 2
+    uncover 2
+    +
+    // smart_contracts/interval-airdrop/contract.algo.ts:230
+    // claimEnd: firedTs + registration + claim,
+    dup
+    uncover 2
+    +
+    // smart_contracts/interval-airdrop/contract.algo.ts:226-237
+    // this.dropBoxes(id).value = {
+    //   commitTs: roll.ts,
+    //   firedTs,
+    //   registrationEnd: firedTs + registration,
+    //   claimEnd: firedTs + registration + claim,
+    //   totalWeight: 0,
+    //   registrants: 0,
+    //   closed: false,
+    //   assets: clone(assets),
+    //   amounts: clone(amounts),
+    //   paid: clone(paid),
+    // }
+    uncover 3
+    itob
+    uncover 3
+    itob
+    concat
+    uncover 2
+    itob
+    concat
+    swap
+    itob
+    concat
+    uncover 2
+    dup
+    cover 2
+    concat
+    swap
+    concat
+    pushbytes 0x000037
+    concat
+    uncover 3
+    dup
+    cover 2
+    len
+    pushint 55
+    +
+    dup
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    uncover 3
+    dup
+    cover 3
+    len
+    uncover 2
+    +
+    itob
+    extract 6 2
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:226
+    // this.dropBoxes(id).value = {
+    swap
+    itob
+    // smart_contracts/interval-airdrop/contract.algo.ts:123
+    // dropBoxes = BoxMap<uint64, AirdropDrop>({ keyPrefix: IntervalAirdropBoxPrefixDrops })
+    bytec 7 // "d"
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:226-237
+    // this.dropBoxes(id).value = {
+    //   commitTs: roll.ts,
+    //   firedTs,
+    //   registrationEnd: firedTs + registration,
+    //   claimEnd: firedTs + registration + claim,
+    //   totalWeight: 0,
+    //   registrants: 0,
+    //   closed: false,
+    //   assets: clone(assets),
+    //   amounts: clone(amounts),
+    //   paid: clone(paid),
+    // }
+    dup
+    box_del
+    pop
+    swap
+    box_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:490
+    // return true
+    intc_1 // 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:467
+    // revealRoll(): boolean {
+    b revealRoll_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.revealRoll@13
+
+revealRoll_after_if_else@12:
+    popn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:492
+    // return false
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:467
+    // revealRoll(): boolean {
+    b revealRoll_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.revealRoll@13
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.register[routing]() -> void:
+register:
+    intc_0 // 0
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:501
+    // register(payment: gtxn.PaymentTxn, id: uint64, account: Account, gateArgs: GateArgs): uint64 {
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dup
+    cover 4
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 3
+    pushint 2
+    *
+    swap
+    dup
+    len
+    cover 2
+    extract 2 0
+    intc_0 // 0
+
+register_for_header@1:
+    // smart_contracts/interval-airdrop/contract.algo.ts:501
+    // register(payment: gtxn.PaymentTxn, id: uint64, account: Account, gateArgs: GateArgs): uint64 {
+    dup
+    dig 6
+    <
+    bz register_after_for@4
+    dup
+    pushint 2
+    *
+    dig 2
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 5
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(len+uint8[])[])
+    dig 1
+    len
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    +
+    cover 2
+    intc_1 // 1
+    +
+    b register_for_header@1
+
+register_after_for@4:
+    popn 2
+    uncover 3
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:501
+    // register(payment: gtxn.PaymentTxn, id: uint64, account: Account, gateArgs: GateArgs): uint64 {
+    pushint 2
+    +
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<bytes>
+    // smart_contracts/interval-airdrop/contract.algo.ts:502
+    // const drop = this.mustGetDrop(id)
+    dig 2
+    callsub mustGetDrop
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:503
+    // loggedAssert(!drop.closed, errDropClosed)
+    intc 5 // 384
+    getbit
+    bz register_after_assert@7
+    bytec 26 // "ERR:errDcls"
+    log
+    err // ERR:errDcls
+
+register_after_assert@7:
+    // smart_contracts/interval-airdrop/contract.algo.ts:504
+    // loggedAssert(Global.latestTimestamp <= drop.registrationEnd, errRegistrationClosed)
+    global LatestTimestamp
+    dig 1
+    pushint 16
+    extract_uint64
+    <=
+    bnz register_after_assert@9
+    pushbytes "ERR:errRgcl"
+    log
+    err // ERR:errRgcl
+
+register_after_assert@9:
+    // smart_contracts/interval-airdrop/contract.algo.ts:505
+    // const key: RegistrationKey = { drop: id, account }
+    uncover 3
+    itob
+    dup
+    cover 2
+    dig 3
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:124
+    // registrations = BoxMap<RegistrationKey, uint64>({ keyPrefix: IntervalAirdropBoxPrefixRegistrations })
+    bytec 11 // "r"
+    swap
+    concat
+    dup
+    bury 7
+    // smart_contracts/interval-airdrop/contract.algo.ts:506
+    // loggedAssert(!this.registrations(key).exists, errAlreadyRegistered)
+    box_len
+    bury 1
+    bz register_after_assert@11
+    pushbytes "ERR:errArgd"
+    log
+    err // ERR:errArgd
+
+register_after_assert@11:
+    // smart_contracts/interval-airdrop/contract.algo.ts:508
+    // assertPlainPayment(payment)
+    dig 3
+    dup
+    callsub assertPlainPayment
+    // smart_contracts/interval-airdrop/contract.algo.ts:510
+    // payment.receiver === Global.currentApplicationAddress &&
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    // smart_contracts/interval-airdrop/contract.algo.ts:510-511
+    // payment.receiver === Global.currentApplicationAddress &&
+    // payment.amount === RegistrationMBR + sponsorCost(payment.sender, account),
+    bz register_bool_false@14
+    // smart_contracts/interval-airdrop/contract.algo.ts:511
+    // payment.amount === RegistrationMBR + sponsorCost(payment.sender, account),
+    dig 3
+    dup
+    gtxns Amount
+    swap
+    gtxns Sender
+    // smart_contracts/utils/functions.ts:101
+    // return payer === owner ? 0 : PayerRecordMBR
+    dig 4
+    ==
+    pushint 28500
+    intc_0 // 0
+    uncover 2
+    select
+    // smart_contracts/interval-airdrop/contract.algo.ts:511
+    // payment.amount === RegistrationMBR + sponsorCost(payment.sender, account),
+    intc 8 // 22100
+    +
+    ==
+    // smart_contracts/interval-airdrop/contract.algo.ts:510-511
+    // payment.receiver === Global.currentApplicationAddress &&
+    // payment.amount === RegistrationMBR + sponsorCost(payment.sender, account),
+    bz register_bool_false@14
+    intc_1 // 1
+
+register_bool_merge@15:
+    // smart_contracts/interval-airdrop/contract.algo.ts:509-513
+    // loggedAssert(
+    //   payment.receiver === Global.currentApplicationAddress &&
+    //   payment.amount === RegistrationMBR + sponsorCost(payment.sender, account),
+    //   errInvalidPayment
+    // )
+    bnz register_after_assert@17
+    bytec 25 // "ERR:errIpay"
+    log
+    err // ERR:errIpay
+
+register_after_assert@17:
+    // smart_contracts/interval-airdrop/contract.algo.ts:515
+    // const weight = this.weightFor(account, drop, gateArgs)
+    dig 2
+    swap
+    uncover 5
+    callsub weightFor
+    pop
+    swap
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:516
+    // loggedAssert(weight > 0, errNotEligible)
+    bnz register_after_assert@19
+    pushbytes "ERR:errNelg"
+    log
+    err // ERR:errNelg
+
+register_after_assert@19:
+    // smart_contracts/interval-airdrop/contract.algo.ts:518
+    // this.registrations(key).value = weight
+    dup
+    itob
+    dup
+    cover 4
+    dig 7
+    swap
+    box_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:519
+    // recordPayer(this.registrations(key).key, payment.sender, account)
+    uncover 5
+    gtxns Sender
+    dup
+    bury 8
+    // smart_contracts/utils/functions.ts:106
+    // if (payer !== owner) {
+    uncover 5
+    !=
+    bz register_after_if_else@22
+    // smart_contracts/utils/functions.ts:96
+    // return Bytes(PayerBoxPrefix).concat(sha256(record))
+    dig 4
+    sha256
+    pushbytes "$"
+    swap
+    concat
+    // smart_contracts/utils/functions.ts:107
+    // op.Box.put(payerRecordKey(record), payer.bytes)
+    dig 6
+    box_put
+
+register_after_if_else@22:
+    // smart_contracts/interval-airdrop/contract.algo.ts:520
+    // this.dropBoxes(id).value.totalWeight = drop.totalWeight + weight
+    swap
+    dup
+    intc_3 // 32
+    extract_uint64
+    uncover 2
+    +
+    // smart_contracts/interval-airdrop/contract.algo.ts:123
+    // dropBoxes = BoxMap<uint64, AirdropDrop>({ keyPrefix: IntervalAirdropBoxPrefixDrops })
+    bytec 7 // "d"
+    uncover 3
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:520
+    // this.dropBoxes(id).value.totalWeight = drop.totalWeight + weight
+    swap
+    itob
+    dig 1
+    intc_3 // 32
+    uncover 2
+    box_replace // on error: index out of bounds
+    // smart_contracts/interval-airdrop/contract.algo.ts:521
+    // this.dropBoxes(id).value.registrants = drop.registrants + 1
+    swap
+    pushint 40
+    extract_uint64
+    intc_1 // 1
+    +
+    itob
+    pushint 40
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/interval-airdrop/contract.algo.ts:501
+    // register(payment: gtxn.PaymentTxn, id: uint64, account: Account, gateArgs: GateArgs): uint64 {
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+register_bool_false@14:
+    intc_0 // 0
+    b register_bool_merge@15
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.claim[routing]() -> void:
+claim:
+    intc_0 // 0
+    dupn 2
+    bytec_2 // ""
+    dupn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:530
+    // claim(id: uint64, account: Account): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/interval-airdrop/contract.algo.ts:531
+    // const drop = this.mustGetDrop(id)
+    callsub mustGetDrop
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:532
+    // loggedAssert(Global.latestTimestamp > drop.registrationEnd, errRegistrationOpen)
+    global LatestTimestamp
+    swap
+    pushint 16
+    extract_uint64
+    >
+    bnz claim_after_assert@3
+    pushbytes "ERR:errRgop"
+    log
+    err // ERR:errRgop
+
+claim_after_assert@3:
+    // smart_contracts/interval-airdrop/contract.algo.ts:533
+    // loggedAssert(Global.latestTimestamp <= drop.claimEnd && !drop.closed, errClaimClosed)
+    global LatestTimestamp
+    dig 1
+    pushint 24
+    extract_uint64
+    <=
+    bz claim_bool_false@6
+    dup
+    intc 5 // 384
+    getbit
+    bnz claim_bool_false@6
+    intc_1 // 1
+
+claim_bool_merge@7:
+    // smart_contracts/interval-airdrop/contract.algo.ts:533
+    // loggedAssert(Global.latestTimestamp <= drop.claimEnd && !drop.closed, errClaimClosed)
+    bnz claim_after_assert@9
+    pushbytes "ERR:errClcl"
+    log
+    err // ERR:errClcl
+
+claim_after_assert@9:
+    // smart_contracts/interval-airdrop/contract.algo.ts:534
+    // const key: RegistrationKey = { drop: id, account }
+    uncover 2
+    itob
+    dup
+    bury 8
+    dig 2
+    concat
+    dup
+    bury 7
+    // smart_contracts/interval-airdrop/contract.algo.ts:124
+    // registrations = BoxMap<RegistrationKey, uint64>({ keyPrefix: IntervalAirdropBoxPrefixRegistrations })
+    bytec 11 // "r"
+    swap
+    concat
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:535
+    // loggedAssert(this.registrations(key).exists, errNotRegistered)
+    box_len
+    bury 1
+    bnz claim_after_assert@11
+    bytec 27 // "ERR:errNrgs"
+    log
+    err // ERR:errNrgs
+
+claim_after_assert@11:
+    // smart_contracts/interval-airdrop/contract.algo.ts:536
+    // const weight = this.registrations(key).value
+    box_get
+    assert // Box must have value
+    btoi
+    cover 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:538
+    // const paid = clone(drop.paid)
+    dupn 2
+    pushint 53
+    extract_uint16
+    dup
+    cover 2
+    cover 4
+    dup
+    len
+    swap
+    cover 2
+    substring3
+    swap
+    // smart_contracts/interval-airdrop/contract.algo.ts:539
+    // for (let i: uint64 = 0; i < drop.assets.length; i++) {
+    intc_0 // 0
+    cover 2
+
+claim_while_top@12:
+    // smart_contracts/interval-airdrop/contract.algo.ts:539
+    // for (let i: uint64 = 0; i < drop.assets.length; i++) {
+    dupn 2
+    pushint 49
+    extract_uint16
+    dig 1
+    pushint 51
+    extract_uint16
+    dup
+    cover 7
+    substring3
+    dup
+    bury 14
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dig 3
+    >
+    bz claim_after_while@17
+    // smart_contracts/interval-airdrop/contract.algo.ts:540
+    // const share: uint64 = op.divw(...op.mulw(drop.amounts[i], weight), drop.totalWeight)
+    dupn 2
+    uncover 6
+    dig 7
+    substring3
+    extract 2 0
+    dig 4
+    intc_2 // 8
+    *
+    dup
+    bury 12
+    extract_uint64
+    dig 7
+    mulw
+    uncover 2
+    intc_3 // 32
+    extract_uint64
+    divw
+    dup
+    bury 8
+    // smart_contracts/interval-airdrop/contract.algo.ts:541
+    // if (share > 0 && this.pay(account, drop.assets[i], share)) {
+    bz claim_after_if_else@16
+    dig 11
+    extract 2 0
+    dig 9
+    extract_uint64
+    dup
+    bury 9
+    // smart_contracts/interval-airdrop/contract.algo.ts:333
+    // if (asset === 0) {
+    bnz claim_after_if_else@22
+    // smart_contracts/interval-airdrop/contract.algo.ts:334
+    // if (!canReceiveAlgo(account, amount)) {
+    dig 3
+    dig 7
+    callsub canReceiveAlgo
+    bnz claim_after_if_else@21
+    // smart_contracts/interval-airdrop/contract.algo.ts:335
+    // return false
+    intc_0 // 0
+
+claim_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.pay@25:
+    // smart_contracts/interval-airdrop/contract.algo.ts:541
+    // if (share > 0 && this.pay(account, drop.assets[i], share)) {
+    bz claim_after_if_else@16
+    // smart_contracts/interval-airdrop/contract.algo.ts:542
+    // paid[i] = paid[i] + share
+    swap
+    dup
+    extract 2 0
+    dig 9
+    dup
+    cover 2
+    extract_uint64
+    dig 8
+    dup
+    cover 4
+    +
+    itob
+    swap
+    pushint 2
+    +
+    swap
+    replace3 // on error: index access is out of bounds
+    cover 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:543
+    // this.reserved(drop.assets[i]).value = this.reservedOf(drop.assets[i]) - share
+    dig 8
+    dup
+    callsub reservedOf
+    uncover 2
+    -
+    swap
+    itob
+    // smart_contracts/interval-airdrop/contract.algo.ts:126
+    // reserved = BoxMap<uint64, uint64>({ keyPrefix: IntervalAirdropBoxPrefixReserved })
+    bytec 14 // "v"
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:543
+    // this.reserved(drop.assets[i]).value = this.reservedOf(drop.assets[i]) - share
+    swap
+    itob
+    box_put
+
+claim_after_if_else@16:
+    // smart_contracts/interval-airdrop/contract.algo.ts:539
+    // for (let i: uint64 = 0; i < drop.assets.length; i++) {
+    uncover 2
+    intc_1 // 1
+    +
+    cover 2
+    b claim_while_top@12
+
+claim_after_if_else@21:
+    // smart_contracts/interval-airdrop/contract.algo.ts:337
+    // itxn.payment({ receiver: account, amount, fee: 0 }).submit()
+    itxn_begin
+    dig 6
+    itxn_field Amount
+    dig 3
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/interval-airdrop/contract.algo.ts:338
+    // return true
+    intc_1 // 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:541
+    // if (share > 0 && this.pay(account, drop.assets[i], share)) {
+    b claim_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.pay@25
+
+claim_after_if_else@22:
+    // smart_contracts/interval-airdrop/contract.algo.ts:340
+    // if (!account.isOptedIn(Asset(asset))) {
+    dig 3
+    dig 8
+    asset_holding_get AssetBalance
+    bury 1
+    bnz claim_after_if_else@24
+    // smart_contracts/interval-airdrop/contract.algo.ts:341
+    // return false
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:541
+    // if (share > 0 && this.pay(account, drop.assets[i], share)) {
+    b claim_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.pay@25
+
+claim_after_if_else@24:
+    // smart_contracts/interval-airdrop/contract.algo.ts:343
+    // itxn.assetTransfer({ assetReceiver: account, xferAsset: asset, assetAmount: amount, fee: 0 }).submit()
+    itxn_begin
+    dig 6
+    itxn_field AssetAmount
+    dig 7
+    itxn_field XferAsset
+    dig 3
+    itxn_field AssetReceiver
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/interval-airdrop/contract.algo.ts:344
+    // return true
+    intc_1 // 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:541
+    // if (share > 0 && this.pay(account, drop.assets[i], share)) {
+    b claim_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.pay@25
+
+claim_after_while@17:
+    // smart_contracts/interval-airdrop/contract.algo.ts:123
+    // dropBoxes = BoxMap<uint64, AirdropDrop>({ keyPrefix: IntervalAirdropBoxPrefixDrops })
+    bytec 7 // "d"
+    dig 12
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:546
+    // this.dropBoxes(id).value.paid = clone(paid)
+    dup
+    box_get
+    assert // Box must have value
+    dup
+    pushint 53
+    extract_uint16
+    intc_0 // 0
+    swap
+    extract3
+    uncover 3
+    concat
+    dig 1
+    box_del
+    pop
+    dig 1
+    swap
+    box_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:547
+    // this.dropBoxes(id).value.registrants = drop.registrants - 1
+    swap
+    pushint 40
+    extract_uint64
+    intc_1 // 1
+    -
+    itob
+    pushint 40
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/interval-airdrop/contract.algo.ts:548
+    // this.releaseRegistration(key)
+    dig 8
+    callsub releaseRegistration
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:530
+    // claim(id: uint64, account: Account): void {
+    intc_1 // 1
+    return
+
+claim_bool_false@6:
+    intc_0 // 0
+    b claim_bool_merge@7
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.closeDrop[routing]() -> void:
+closeDrop:
+    bytec_2 // ""
+    // smart_contracts/interval-airdrop/contract.algo.ts:552
+    // closeDrop(id: uint64): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:553
+    // const drop = this.mustGetDrop(id)
+    callsub mustGetDrop
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:554
+    // loggedAssert(!drop.closed, errDropClosed)
+    intc 5 // 384
+    getbit
+    bz closeDrop_after_assert@3
+    bytec 26 // "ERR:errDcls"
+    log
+    err // ERR:errDcls
+
+closeDrop_after_assert@3:
+    // smart_contracts/interval-airdrop/contract.algo.ts:555
+    // const now = Global.latestTimestamp
+    global LatestTimestamp
+    dup
+    bury 4
+    // smart_contracts/interval-airdrop/contract.algo.ts:556
+    // loggedAssert(now > drop.claimEnd || (now > drop.registrationEnd && drop.totalWeight === 0), errDropOpen)
+    dig 1
+    pushint 24
+    extract_uint64
+    >
+    bnz closeDrop_bool_true@6
+    dup
+    pushint 16
+    extract_uint64
+    dig 3
+    <
+    bz closeDrop_bool_false@7
+    dup
+    intc_3 // 32
+    extract_uint64
+    bnz closeDrop_bool_false@7
+
+closeDrop_bool_true@6:
+    intc_1 // 1
+
+closeDrop_bool_merge@8:
+    // smart_contracts/interval-airdrop/contract.algo.ts:556
+    // loggedAssert(now > drop.claimEnd || (now > drop.registrationEnd && drop.totalWeight === 0), errDropOpen)
+    bnz closeDrop_after_assert@10
+    bytec 28 // "ERR:errDopn"
+    log
+    err // ERR:errDopn
+
+closeDrop_after_assert@10:
+    // smart_contracts/interval-airdrop/contract.algo.ts:557
+    // for (let i: uint64 = 0; i < drop.assets.length; i++) {
+    intc_0 // 0
+    swap
+
+closeDrop_while_top@11:
+    // smart_contracts/interval-airdrop/contract.algo.ts:557
+    // for (let i: uint64 = 0; i < drop.assets.length; i++) {
+    dupn 2
+    pushint 49
+    extract_uint16
+    dig 1
+    pushint 51
+    extract_uint16
+    dup
+    cover 5
+    substring3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dig 3
+    >
+    bz closeDrop_after_while@13
+    // smart_contracts/interval-airdrop/contract.algo.ts:558
+    // const left: uint64 = drop.amounts[i] - drop.paid[i]
+    dig 1
+    dup
+    pushint 53
+    extract_uint16
+    dig 1
+    uncover 6
+    dig 2
+    substring3
+    extract 2 0
+    uncover 5
+    dup
+    cover 4
+    intc_2 // 8
+    *
+    swap
+    dig 1
+    extract_uint64
+    dig 3
+    len
+    uncover 4
+    uncover 4
+    uncover 2
+    substring3
+    extract 2 0
+    dig 2
+    extract_uint64
+    -
+    // smart_contracts/interval-airdrop/contract.algo.ts:559
+    // this.reserved(drop.assets[i]).value = this.reservedOf(drop.assets[i]) - left
+    uncover 3
+    extract 2 0
+    uncover 2
+    extract_uint64
+    dup
+    callsub reservedOf
+    uncover 2
+    -
+    swap
+    itob
+    // smart_contracts/interval-airdrop/contract.algo.ts:126
+    // reserved = BoxMap<uint64, uint64>({ keyPrefix: IntervalAirdropBoxPrefixReserved })
+    bytec 14 // "v"
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:559
+    // this.reserved(drop.assets[i]).value = this.reservedOf(drop.assets[i]) - left
+    swap
+    itob
+    box_put
+    // smart_contracts/interval-airdrop/contract.algo.ts:557
+    // for (let i: uint64 = 0; i < drop.assets.length; i++) {
+    intc_1 // 1
+    +
+    swap
+    b closeDrop_while_top@11
+
+closeDrop_after_while@13:
+    // smart_contracts/interval-airdrop/contract.algo.ts:561
+    // this.dropBoxes(id).value.closed = true
+    dig 4
+    itob
+    // smart_contracts/interval-airdrop/contract.algo.ts:123
+    // dropBoxes = BoxMap<uint64, AirdropDrop>({ keyPrefix: IntervalAirdropBoxPrefixDrops })
+    bytec 7 // "d"
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:561
+    // this.dropBoxes(id).value.closed = true
+    dup
+    pushint 48
+    intc_1 // 1
+    box_extract
+    intc_0 // 0
+    intc_1 // 1
+    setbit
+    pushint 48
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/interval-airdrop/contract.algo.ts:552
+    // closeDrop(id: uint64): void {
+    intc_1 // 1
+    return
+
+closeDrop_bool_false@7:
+    intc_0 // 0
+    b closeDrop_bool_merge@8
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.prune[routing]() -> void:
+prune:
+    // smart_contracts/interval-airdrop/contract.algo.ts:565
+    // prune(id: uint64, accounts: Account[]): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    cover 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 3
+    intc_3 // 32
+    *
+    pushint 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<account>
+    // smart_contracts/interval-airdrop/contract.algo.ts:566
+    // const drop = this.mustGetDrop(id)
+    callsub mustGetDrop
+    dup
+    cover 3
+    // smart_contracts/interval-airdrop/contract.algo.ts:567
+    // loggedAssert(drop.closed, errDropOpen)
+    intc 5 // 384
+    getbit
+    bnz prune_after_assert@3
+    bytec 28 // "ERR:errDopn"
+    log
+    err // ERR:errDopn
+
+prune_after_assert@3:
+    // smart_contracts/interval-airdrop/contract.algo.ts:568
+    // for (let i: uint64 = 0; i < accounts.length; i++) {
+    intc_0 // 0
+
+prune_while_top@4:
+    // smart_contracts/interval-airdrop/contract.algo.ts:568
+    // for (let i: uint64 = 0; i < accounts.length; i++) {
+    dup
+    dig 2
+    <
+    bz prune_after_while@8
+    // smart_contracts/interval-airdrop/contract.algo.ts:569
+    // const key: RegistrationKey = { drop: id, account: accounts[i] }
+    dig 4
+    extract 2 0
+    dig 1
+    intc_3 // 32
+    *
+    intc_3 // 32
+    extract3 // on error: index access is out of bounds
+    dig 3
+    itob
+    swap
+    concat
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:124
+    // registrations = BoxMap<RegistrationKey, uint64>({ keyPrefix: IntervalAirdropBoxPrefixRegistrations })
+    bytec 11 // "r"
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:570
+    // loggedAssert(this.registrations(key).exists, errNotRegistered)
+    box_len
+    bury 1
+    bnz prune_after_assert@7
+    bytec 27 // "ERR:errNrgs"
+    log
+    err // ERR:errNrgs
+
+prune_after_assert@7:
+    // smart_contracts/interval-airdrop/contract.algo.ts:571
+    // this.releaseRegistration(key)
+    callsub releaseRegistration
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:568
+    // for (let i: uint64 = 0; i < accounts.length; i++) {
+    intc_1 // 1
+    +
+    b prune_while_top@4
+
+prune_after_while@8:
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:573
+    // this.dropBoxes(id).value.registrants = drop.registrants - accounts.length
+    dig 2
+    pushint 40
+    extract_uint64
+    swap
+    -
+    swap
+    itob
+    // smart_contracts/interval-airdrop/contract.algo.ts:123
+    // dropBoxes = BoxMap<uint64, AirdropDrop>({ keyPrefix: IntervalAirdropBoxPrefixDrops })
+    bytec 7 // "d"
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:573
+    // this.dropBoxes(id).value.registrants = drop.registrants - accounts.length
+    swap
+    itob
+    pushint 40
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/interval-airdrop/contract.algo.ts:565
+    // prune(id: uint64, accounts: Account[]): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt[routing]() -> void:
+oddsAt:
+    // smart_contracts/interval-airdrop/contract.algo.ts:579
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    callsub smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.canCommit[routing]() -> void:
+canCommit:
+    bytec_2 // ""
+    dupn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:600
+    // const s = clone(this.schedule.value)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:105
+    // schedule = GlobalState<AirdropSchedule>({ key: IntervalAirdropGlobalStateKeySchedule })
+    bytec 8 // "schedule"
+    // smart_contracts/interval-airdrop/contract.algo.ts:600
+    // const s = clone(this.schedule.value)
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:601
+    // const now = Global.latestTimestamp
+    global LatestTimestamp
+    // smart_contracts/interval-airdrop/contract.algo.ts:602
+    // if (this.paused.value || this.pending.value.round !== 0 || now < s.start) {
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:109
+    // paused = GlobalState<boolean>({ key: IntervalAirdropGlobalStateKeyPaused })
+    bytec 9 // "paused"
+    // smart_contracts/interval-airdrop/contract.algo.ts:602
+    // if (this.paused.value || this.pending.value.round !== 0 || now < s.start) {
+    app_global_get_ex
+    assert // check GlobalState exists
+    bnz canCommit_if_body@4
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:116
+    // pending = GlobalState<PendingRoll>({ key: IntervalAirdropGlobalStateKeyPending })
+    bytec_3 // "pending"
+    // smart_contracts/interval-airdrop/contract.algo.ts:602
+    // if (this.paused.value || this.pending.value.round !== 0 || now < s.start) {
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_0 // 0
+    extract_uint64
+    bnz canCommit_if_body@4
+    dig 1
+    intc_0 // 0
+    extract_uint64
+    dup
+    bury 6
+    dig 1
+    >
+    bz canCommit_after_if_else@5
+
+canCommit_if_body@4:
+    // smart_contracts/interval-airdrop/contract.algo.ts:603
+    // return false
+    intc_0 // 0
+
+canCommit_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.canCommit@15:
+    // smart_contracts/interval-airdrop/contract.algo.ts:598
+    // @abimethod({ readonly: true })
+    bytec 19 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+canCommit_after_if_else@5:
+    // smart_contracts/interval-airdrop/contract.algo.ts:605
+    // if ((s.end !== 0 && now >= s.end) || (s.maxDrops !== 0 && this.drops.value >= s.maxDrops)) {
+    dig 1
+    pushint 48
+    extract_uint64
+    dup
+    bury 5
+    bz canCommit_or_contd@7
+    dup
+    dig 4
+    >=
+    bnz canCommit_if_body@9
+
+canCommit_or_contd@7:
+    // smart_contracts/interval-airdrop/contract.algo.ts:605
+    // if ((s.end !== 0 && now >= s.end) || (s.maxDrops !== 0 && this.drops.value >= s.maxDrops)) {
+    dig 1
+    pushint 56
+    extract_uint64
+    dup
+    bury 4
+    bz canCommit_after_if_else@10
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:115
+    // drops = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyDrops })
+    bytec 6 // "drops"
+    // smart_contracts/interval-airdrop/contract.algo.ts:605
+    // if ((s.end !== 0 && now >= s.end) || (s.maxDrops !== 0 && this.drops.value >= s.maxDrops)) {
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 3
+    >=
+    bz canCommit_after_if_else@10
+
+canCommit_if_body@9:
+    // smart_contracts/interval-airdrop/contract.algo.ts:606
+    // return false
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:598
+    // @abimethod({ readonly: true })
+    b canCommit_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.canCommit@15
+
+canCommit_after_if_else@10:
+    // smart_contracts/interval-airdrop/contract.algo.ts:608
+    // return (now - s.start) / s.interval >= this.nextEpoch.value && now - this.lastDrop.value >= s.minGap
+    dup
+    dig 5
+    -
+    dig 2
+    intc_2 // 8
+    extract_uint64
+    /
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:113
+    // nextEpoch = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyNextEpoch })
+    bytec 10 // "next_epoch"
+    // smart_contracts/interval-airdrop/contract.algo.ts:608
+    // return (now - s.start) / s.interval >= this.nextEpoch.value && now - this.lastDrop.value >= s.minGap
+    app_global_get_ex
+    assert // check GlobalState exists
+    >=
+    bz canCommit_bool_false@13
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:111
+    // lastDrop = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyLastDrop })
+    bytec 5 // "last_drop"
+    // smart_contracts/interval-airdrop/contract.algo.ts:608
+    // return (now - s.start) / s.interval >= this.nextEpoch.value && now - this.lastDrop.value >= s.minGap
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 1
+    swap
+    -
+    dig 2
+    pushint 16
+    extract_uint64
+    >=
+    bz canCommit_bool_false@13
+    intc_1 // 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:598
+    // @abimethod({ readonly: true })
+    b canCommit_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.canCommit@15
+
+canCommit_bool_false@13:
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:598
+    // @abimethod({ readonly: true })
+    b canCommit_after_inlined_smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.canCommit@15
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.weightOf[routing]() -> void:
+weightOf:
+    // smart_contracts/interval-airdrop/contract.algo.ts:612
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 3
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    pushint 2
+    *
+    swap
+    dup
+    len
+    cover 2
+    extract 2 0
+    intc_0 // 0
+
+weightOf_for_header@1:
+    // smart_contracts/interval-airdrop/contract.algo.ts:612
+    // @abimethod({ readonly: true })
+    dup
+    dig 5
+    <
+    bz weightOf_after_for@4
+    dup
+    pushint 2
+    *
+    dig 2
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 5
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(len+uint8[])[])
+    dig 1
+    len
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    +
+    cover 2
+    intc_1 // 1
+    +
+    b weightOf_for_header@1
+
+weightOf_after_for@4:
+    popn 2
+    uncover 2
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:612
+    // @abimethod({ readonly: true })
+    pushint 2
+    +
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<bytes>
+    // smart_contracts/interval-airdrop/contract.algo.ts:614
+    // return this.weightFor(account, this.mustGetDrop(id), gateArgs)
+    uncover 2
+    callsub mustGetDrop
+    swap
+    callsub weightFor
+    popn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:612
+    // @abimethod({ readonly: true })
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.getDrop[routing]() -> void:
+getDrop:
+    // smart_contracts/interval-airdrop/contract.algo.ts:617
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/interval-airdrop/contract.algo.ts:619
+    // return this.mustGetDrop(id)
+    callsub mustGetDrop
+    // smart_contracts/interval-airdrop/contract.algo.ts:617
+    // @abimethod({ readonly: true })
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.getRegistration[routing]() -> void:
+getRegistration:
+    // smart_contracts/interval-airdrop/contract.algo.ts:622
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/interval-airdrop/contract.algo.ts:624
+    // return this.registrations({ drop: id, account }).get({ default: 0 })
+    swap
+    itob
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:124
+    // registrations = BoxMap<RegistrationKey, uint64>({ keyPrefix: IntervalAirdropBoxPrefixRegistrations })
+    bytec 11 // "r"
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:624
+    // return this.registrations({ drop: id, account }).get({ default: 0 })
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    // smart_contracts/interval-airdrop/contract.algo.ts:622
+    // @abimethod({ readonly: true })
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.getReserved[routing]() -> void:
+getReserved:
+    // smart_contracts/interval-airdrop/contract.algo.ts:627
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/interval-airdrop/contract.algo.ts:629
+    // return this.reservedOf(asset)
+    callsub reservedOf
+    // smart_contracts/interval-airdrop/contract.algo.ts:627
+    // @abimethod({ readonly: true })
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.getFree[routing]() -> void:
+getFree:
+    // smart_contracts/interval-airdrop/contract.algo.ts:632
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/interval-airdrop/contract.algo.ts:634
+    // return this.freeBalance(asset, 0)
+    intc_0 // 0
+    callsub freeBalance
+    // smart_contracts/interval-airdrop/contract.algo.ts:632
+    // @abimethod({ readonly: true })
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.getState[routing]() -> void:
+getState:
+    // smart_contracts/interval-airdrop/contract.algo.ts:640
+    // admin: this.admin.value,
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:104
+    // admin = GlobalState<Account>({ key: IntervalAirdropGlobalStateKeyAdmin })
+    bytec 4 // "admin"
+    // smart_contracts/interval-airdrop/contract.algo.ts:640
+    // admin: this.admin.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:641
+    // paused: this.paused.value,
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:109
+    // paused = GlobalState<boolean>({ key: IntervalAirdropGlobalStateKeyPaused })
+    bytec 9 // "paused"
+    // smart_contracts/interval-airdrop/contract.algo.ts:641
+    // paused: this.paused.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:642
+    // lastDrop: this.lastDrop.value,
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:111
+    // lastDrop = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyLastDrop })
+    bytec 5 // "last_drop"
+    // smart_contracts/interval-airdrop/contract.algo.ts:642
+    // lastDrop: this.lastDrop.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:643
+    // nextEpoch: this.nextEpoch.value,
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:113
+    // nextEpoch = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyNextEpoch })
+    bytec 10 // "next_epoch"
+    // smart_contracts/interval-airdrop/contract.algo.ts:643
+    // nextEpoch: this.nextEpoch.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:644
+    // drops: this.drops.value,
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:115
+    // drops = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyDrops })
+    bytec 6 // "drops"
+    // smart_contracts/interval-airdrop/contract.algo.ts:644
+    // drops: this.drops.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:645
+    // pending: clone(this.pending.value),
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:116
+    // pending = GlobalState<PendingRoll>({ key: IntervalAirdropGlobalStateKeyPending })
+    bytec_3 // "pending"
+    // smart_contracts/interval-airdrop/contract.algo.ts:645
+    // pending: clone(this.pending.value),
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:646
+    // vrfFailures: this.vrfFailures.value,
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:119
+    // vrfFailures = GlobalState<uint64>({ key: IntervalAirdropGlobalStateKeyVRFFailures })
+    bytec 12 // "vrf_failures"
+    // smart_contracts/interval-airdrop/contract.algo.ts:646
+    // vrfFailures: this.vrfFailures.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:639-647
+    // return {
+    //   admin: this.admin.value,
+    //   paused: this.paused.value,
+    //   lastDrop: this.lastDrop.value,
+    //   nextEpoch: this.nextEpoch.value,
+    //   drops: this.drops.value,
+    //   pending: clone(this.pending.value),
+    //   vrfFailures: this.vrfFailures.value,
+    // }
+    bytec 19 // 0x00
+    intc_0 // 0
+    uncover 7
+    setbit
+    uncover 6
+    swap
+    concat
+    uncover 5
+    itob
+    concat
+    uncover 4
+    itob
+    concat
+    uncover 3
+    itob
+    concat
+    uncover 2
+    concat
+    swap
+    itob
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:637
+    // @abimethod({ readonly: true })
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.dropMbr[routing]() -> void:
+dropMbr:
+    // smart_contracts/interval-airdrop/contract.algo.ts:651
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/interval-airdrop/contract.algo.ts:653
+    // return DropBaseMBR + DropPerAssetMBR * assets
+    pushint 9600
+    *
+    intc 7 // 30500
+    +
+    // smart_contracts/interval-airdrop/contract.algo.ts:651
+    // @abimethod({ readonly: true })
+    itob
+    bytec_0 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/utils/base-contracts/upgradeable.ts::UpgradeableAkitaBaseContract.update[routing]() -> void:
+update:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:37
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 29 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:37
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz update_after_assert@3
+    bytec 30 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+update_after_assert@3:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:38
+    // const [plugins] = op.AppGlobal.getExBytes(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysPluginAppList))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:38
+    // const [plugins] = op.AppGlobal.getExBytes(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysPluginAppList))
+    app_global_get_ex
+    assert // check GlobalState exists
+    pushbytes "pal"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:39
+    // const updatePlugin = decodeArc4<PluginAppList>(plugins).update
+    pushint 16
+    extract_uint64
+    // smart_contracts/utils/base-contracts/upgradeable.ts:40
+    // loggedAssert(Global.callerApplicationId === updatePlugin, errInvalidUpgrade)
+    global CallerApplicationID
+    ==
+    bnz update_after_assert@5
+    pushbytes "ERR:errIupg"
+    log
+    err // ERR:errIupg
+
+update_after_assert@5:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:14
+    // version = GlobalState<string>({ key: GlobalStateKeyVersion })
+    bytec 22 // "version"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:41
+    // this.version.value = newVersion
+    swap
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    intc_1 // 1
+    return
+
+
+// smart_contracts/utils/base-contracts/upgradeable.ts::AkitaBaseContract.updateAkitaDAO[routing]() -> void:
+updateAkitaDAO:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:25
+    // updateAkitaDAO(akitaDAO: Application): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/utils/base-contracts/upgradeable.ts:26
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 29 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:26
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz updateAkitaDAO_after_assert@3
+    bytec 30 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+updateAkitaDAO_after_assert@3:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:27
+    // this.akitaDAO.value = akitaDAO
+    swap
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:25
+    // updateAkitaDAO(akitaDAO: Application): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.assertAdmin() -> void:
+assertAdmin:
+    // smart_contracts/interval-airdrop/contract.algo.ts:131
+    // loggedAssert(Txn.sender === this.admin.value, errNotAdmin)
+    txn Sender
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:104
+    // admin = GlobalState<Account>({ key: IntervalAirdropGlobalStateKeyAdmin })
+    bytec 4 // "admin"
+    // smart_contracts/interval-airdrop/contract.algo.ts:131
+    // loggedAssert(Txn.sender === this.admin.value, errNotAdmin)
+    app_global_get_ex
+    assert // check GlobalState exists
+    ==
+    bnz assertAdmin_after_assert@2
+    pushbytes "ERR:errAdrp"
+    log
+    err // ERR:errAdrp
+
+assertAdmin_after_assert@2:
+    retsub
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.assertSchedule(s: bytes) -> bytes:
+assertSchedule:
+    // smart_contracts/interval-airdrop/contract.algo.ts:134
+    // private assertSchedule(s: AirdropSchedule): void {
+    proto 1 1
+    bytec_2 // ""
+    dupn 3
+    // smart_contracts/interval-airdrop/contract.algo.ts:136
+    // s.interval > 0 &&
+    frame_dig -1
+    intc_2 // 8
+    extract_uint64
+    // smart_contracts/interval-airdrop/contract.algo.ts:136-137
+    // s.interval > 0 &&
+    // s.oddsPpm <= PPM &&
+    bz assertSchedule_bool_false@10
+    // smart_contracts/interval-airdrop/contract.algo.ts:137
+    // s.oddsPpm <= PPM &&
+    frame_dig -1
+    intc_3 // 32
+    extract_uint64
+    dup
+    frame_bury 0
+    intc 4 // 1000000
+    <=
+    // smart_contracts/interval-airdrop/contract.algo.ts:136-137
+    // s.interval > 0 &&
+    // s.oddsPpm <= PPM &&
+    bz assertSchedule_bool_false@10
+    // smart_contracts/interval-airdrop/contract.algo.ts:138
+    // s.rampPpm <= PPM &&
+    frame_dig -1
+    pushint 40
+    extract_uint64
+    dup
+    frame_bury 1
+    intc 4 // 1000000
+    <=
+    // smart_contracts/interval-airdrop/contract.algo.ts:136-138
+    // s.interval > 0 &&
+    // s.oddsPpm <= PPM &&
+    // s.rampPpm <= PPM &&
+    bz assertSchedule_bool_false@10
+    // smart_contracts/interval-airdrop/contract.algo.ts:139
+    // s.start >= s.minGap &&
+    frame_dig -1
+    intc_0 // 0
+    extract_uint64
+    frame_dig -1
+    pushint 16
+    extract_uint64
+    dup
+    frame_bury 2
+    >=
+    // smart_contracts/interval-airdrop/contract.algo.ts:136-139
+    // s.interval > 0 &&
+    // s.oddsPpm <= PPM &&
+    // s.rampPpm <= PPM &&
+    // s.start >= s.minGap &&
+    bz assertSchedule_bool_false@10
+    // smart_contracts/interval-airdrop/contract.algo.ts:140
+    // (s.maxGap === 0 || s.maxGap >= s.minGap) &&
+    frame_dig -1
+    pushint 24
+    extract_uint64
+    dup
+    frame_bury 3
+    bz assertSchedule_and_contd@6
+    frame_dig 3
+    frame_dig 2
+    >=
+    bz assertSchedule_bool_false@10
+
+assertSchedule_and_contd@6:
+    // smart_contracts/interval-airdrop/contract.algo.ts:141
+    // (s.oddsPpm > 0 || s.rampPpm > 0 || s.maxGap > 0),
+    frame_dig 0
+    bnz assertSchedule_bool_true@9
+    frame_dig 1
+    bnz assertSchedule_bool_true@9
+    frame_dig 3
+    bz assertSchedule_bool_false@10
+
+assertSchedule_bool_true@9:
+    intc_1 // 1
+
+assertSchedule_bool_merge@11:
+    // smart_contracts/interval-airdrop/contract.algo.ts:135-143
+    // loggedAssert(
+    //   s.interval > 0 &&
+    //   s.oddsPpm <= PPM &&
+    //   s.rampPpm <= PPM &&
+    //   s.start >= s.minGap &&
+    //   (s.maxGap === 0 || s.maxGap >= s.minGap) &&
+    //   (s.oddsPpm > 0 || s.rampPpm > 0 || s.maxGap > 0),
+    //   errBadSchedule
+    // )
+    bnz assertSchedule_after_assert@13
+    pushbytes "ERR:errBsch"
+    log
+    err // ERR:errBsch
+
+assertSchedule_after_assert@13:
+    frame_dig -1
+    frame_bury 0
+    retsub
+
+assertSchedule_bool_false@10:
+    intc_0 // 0
+    b assertSchedule_bool_merge@11
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.assertWindows(w: bytes) -> bytes:
+assertWindows:
+    // smart_contracts/interval-airdrop/contract.algo.ts:146
+    // private assertWindows(w: AirdropWindows): void {
+    proto 1 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:147
+    // loggedAssert(w.registration > 0 && w.claim > 0, errBadWindows)
+    frame_dig -1
+    intc_0 // 0
+    extract_uint64
+    bz assertWindows_bool_false@3
+    frame_dig -1
+    intc_2 // 8
+    extract_uint64
+    bz assertWindows_bool_false@3
+    intc_1 // 1
+
+assertWindows_bool_merge@4:
+    // smart_contracts/interval-airdrop/contract.algo.ts:147
+    // loggedAssert(w.registration > 0 && w.claim > 0, errBadWindows)
+    bnz assertWindows_after_assert@6
+    pushbytes "ERR:errBwnd"
+    log
+    err // ERR:errBwnd
+
+assertWindows_after_assert@6:
+    frame_dig -1
+    retsub
+
+assertWindows_bool_false@3:
+    intc_0 // 0
+    b assertWindows_bool_merge@4
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.assertWeightRule(r: bytes) -> bytes:
+assertWeightRule:
+    // smart_contracts/interval-airdrop/contract.algo.ts:150
+    // private assertWeightRule(r: AirdropWeightRule): void {
+    proto 1 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:151
+    // const staked = r.mode === WeightModeLock || r.mode === WeightModeHeartbeat
+    frame_dig -1
+    intc_0 // 0
+    extract_uint64
+    dup
+    intc_1 // 1
+    ==
+    bnz assertWeightRule_bool_true@2
+    dup
+    pushint 2
+    ==
+    bz assertWeightRule_bool_false@3
+
+assertWeightRule_bool_true@2:
+    intc_1 // 1
+
+assertWeightRule_bool_merge@4:
+    // smart_contracts/interval-airdrop/contract.algo.ts:152
+    // loggedAssert(staked || r.mode === WeightModeOne, errBadWeightRule)
+    dup
+    bnz assertWeightRule_bool_true@6
+    dig 1
+    pushint 3
+    ==
+    bz assertWeightRule_bool_false@7
+
+assertWeightRule_bool_true@6:
+    intc_1 // 1
+
+assertWeightRule_bool_merge@8:
+    // smart_contracts/interval-airdrop/contract.algo.ts:152
+    // loggedAssert(staked || r.mode === WeightModeOne, errBadWeightRule)
+    bnz assertWeightRule_after_assert@10
+    bytec 20 // "ERR:errBwgt"
+    log
+    err // ERR:errBwgt
+
+assertWeightRule_after_assert@10:
+    // smart_contracts/interval-airdrop/contract.algo.ts:154
+    // loggedAssert(!staked || r.assetA !== 0 || r.mode === WeightModeHeartbeat, errBadWeightRule)
+    bz assertWeightRule_bool_true@13
+    frame_dig -1
+    intc_2 // 8
+    extract_uint64
+    bnz assertWeightRule_bool_true@13
+    dup
+    pushint 2
+    ==
+    bz assertWeightRule_bool_false@14
+
+assertWeightRule_bool_true@13:
+    intc_1 // 1
+
+assertWeightRule_bool_merge@15:
+    // smart_contracts/interval-airdrop/contract.algo.ts:154
+    // loggedAssert(!staked || r.assetA !== 0 || r.mode === WeightModeHeartbeat, errBadWeightRule)
+    bnz assertWeightRule_after_assert@17
+    bytec 20 // "ERR:errBwgt"
+    log
+    err // ERR:errBwgt
+
+assertWeightRule_after_assert@17:
+    // smart_contracts/interval-airdrop/contract.algo.ts:156
+    // loggedAssert(r.mode !== WeightModeOne || r.gate !== 0 || r.minVotes > 0, errBadWeightRule)
+    pushint 3
+    !=
+    bnz assertWeightRule_bool_true@20
+    frame_dig -1
+    pushint 33
+    extract_uint64
+    bnz assertWeightRule_bool_true@20
+    frame_dig -1
+    pushint 41
+    extract_uint64
+    bz assertWeightRule_bool_false@21
+
+assertWeightRule_bool_true@20:
+    intc_1 // 1
+
+assertWeightRule_bool_merge@22:
+    // smart_contracts/interval-airdrop/contract.algo.ts:156
+    // loggedAssert(r.mode !== WeightModeOne || r.gate !== 0 || r.minVotes > 0, errBadWeightRule)
+    bnz assertWeightRule_after_assert@24
+    bytec 20 // "ERR:errBwgt"
+    log
+    err // ERR:errBwgt
+
+assertWeightRule_after_assert@24:
+    frame_dig -1
+    retsub
+
+assertWeightRule_bool_false@21:
+    intc_0 // 0
+    b assertWeightRule_bool_merge@22
+
+assertWeightRule_bool_false@14:
+    intc_0 // 0
+    b assertWeightRule_bool_merge@15
+
+assertWeightRule_bool_false@7:
+    intc_0 // 0
+    b assertWeightRule_bool_merge@8
+
+assertWeightRule_bool_false@3:
+    intc_0 // 0
+    b assertWeightRule_bool_merge@4
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.reservedOf(asset: uint64) -> uint64:
+reservedOf:
+    // smart_contracts/interval-airdrop/contract.algo.ts:171
+    // private reservedOf(asset: uint64): uint64 {
+    proto 1 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:172
+    // return this.reserved(asset).get({ default: 0 })
+    frame_dig -1
+    itob
+    // smart_contracts/interval-airdrop/contract.algo.ts:126
+    // reserved = BoxMap<uint64, uint64>({ keyPrefix: IntervalAirdropBoxPrefixReserved })
+    bytec 14 // "v"
+    swap
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:172
+    // return this.reserved(asset).get({ default: 0 })
+    box_get
+    swap
+    btoi
+    intc_0 // 0
+    swap
+    uncover 2
+    select
+    retsub
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.freeBalance(asset: uint64, keep: uint64) -> uint64:
+freeBalance:
+    // smart_contracts/interval-airdrop/contract.algo.ts:176
+    // private freeBalance(asset: uint64, keep: uint64): uint64 {
+    proto 2 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:178
+    // let locked: uint64 = this.reservedOf(asset)
+    frame_dig -2
+    callsub reservedOf
+    // smart_contracts/interval-airdrop/contract.algo.ts:179
+    // if (asset === 0) {
+    frame_dig -2
+    bnz freeBalance_else_body@2
+    // smart_contracts/interval-airdrop/contract.algo.ts:180
+    // balance = Global.currentApplicationAddress.balance
+    global CurrentApplicationAddress
+    acct_params_get AcctBalance
+    assert // account funded
+    // smart_contracts/interval-airdrop/contract.algo.ts:181
+    // locked += Global.currentApplicationAddress.minBalance + keep
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    frame_dig -1
+    +
+    uncover 2
+    +
+    swap
+
+freeBalance_after_if_else@3:
+    // smart_contracts/interval-airdrop/contract.algo.ts:186
+    // return balance > locked ? balance - locked : 0
+    dup
+    dig 2
+    >
+    bz freeBalance_ternary_false@5
+    swap
+    -
+    retsub
+
+freeBalance_ternary_false@5:
+    popn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:186
+    // return balance > locked ? balance - locked : 0
+    intc_0 // 0
+    retsub
+
+freeBalance_else_body@2:
+    // smart_contracts/interval-airdrop/contract.algo.ts:183
+    // const [held] = op.AssetHolding.assetBalance(Global.currentApplicationAddress, asset)
+    global CurrentApplicationAddress
+    frame_dig -2
+    asset_holding_get AssetBalance
+    pop
+    b freeBalance_after_if_else@3
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.commitRound() -> uint64:
+commitRound:
+    // smart_contracts/interval-airdrop/contract.algo.ts:190
+    // return (Global.round + DRAW_DELAY_ROUNDS + BEACON_ROUND_INTERVAL - 1) / BEACON_ROUND_INTERVAL * BEACON_ROUND_INTERVAL
+    global Round
+    pushint 16
+    +
+    intc_1 // 1
+    -
+    intc_2 // 8
+    /
+    intc_2 // 8
+    *
+    retsub
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.mustGetDrop(id: uint64) -> bytes:
+mustGetDrop:
+    // smart_contracts/interval-airdrop/contract.algo.ts:193
+    // private mustGetDrop(id: uint64): AirdropDrop {
+    proto 1 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:194
+    // loggedAssert(this.dropBoxes(id).exists, errDropNotFound)
+    frame_dig -1
+    itob
+    // smart_contracts/interval-airdrop/contract.algo.ts:123
+    // dropBoxes = BoxMap<uint64, AirdropDrop>({ keyPrefix: IntervalAirdropBoxPrefixDrops })
+    bytec 7 // "d"
+    swap
+    concat
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:194
+    // loggedAssert(this.dropBoxes(id).exists, errDropNotFound)
+    box_len
+    bury 1
+    bnz mustGetDrop_after_assert@2
+    pushbytes "ERR:errDnfd"
+    log
+    err // ERR:errDnfd
+
+mustGetDrop_after_assert@2:
+    // smart_contracts/interval-airdrop/contract.algo.ts:195
+    // return clone(this.dropBoxes(id).value)
+    box_get
+    assert // Box must have value
+    retsub
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.assetWeight(account: bytes, asset: uint64, drop: bytes, rule: bytes) -> uint64, bytes, bytes:
+assetWeight:
+    // smart_contracts/interval-airdrop/contract.algo.ts:293
+    // private assetWeight(account: Account, asset: uint64, drop: AirdropDrop, rule: AirdropWeightRule): uint64 {
+    proto 4 3
+    intc_0 // 0
+    dup
+    bytec_2 // ""
+    dupn 8
+    // smart_contracts/interval-airdrop/contract.algo.ts:294
+    // return rule.mode === WeightModeLock
+    frame_dig -1
+    intc_0 // 0
+    extract_uint64
+    intc_1 // 1
+    ==
+    // smart_contracts/interval-airdrop/contract.algo.ts:294-296
+    // return rule.mode === WeightModeLock
+    //   ? this.lockWeight(account, asset, drop, rule)
+    //   : this.heartbeatWeight(account, asset, drop)
+    bz assetWeight_ternary_false@6
+    // smart_contracts/interval-airdrop/contract.algo.ts:243-246
+    // const info = abiCall<typeof Staking.prototype.getInfo>({
+    //   appId: getAkitaAppList(this.akitaDAO.value).staking,
+    //   args: [account, { asset, type: STAKING_TYPE_LOCK }],
+    // }).returnValue
+    itxn_begin
+    // smart_contracts/interval-airdrop/contract.algo.ts:245
+    // args: [account, { asset, type: STAKING_TYPE_LOCK }],
+    frame_dig -3
+    itob
+    pushbytes 0x28
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:244
+    // appId: getAkitaAppList(this.akitaDAO.value).staking,
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/interval-airdrop/contract.algo.ts:244
+    // appId: getAkitaAppList(this.akitaDAO.value).staking,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:206
+    // const [appListBytes] = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysAkitaAppList))
+    bytec 21 // "aal"
+    app_global_get_ex
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:244
+    // appId: getAkitaAppList(this.akitaDAO.value).staking,
+    intc_0 // 0
+    extract_uint64
+    itxn_field ApplicationID
+    // smart_contracts/interval-airdrop/contract.algo.ts:243-246
+    // const info = abiCall<typeof Staking.prototype.getInfo>({
+    //   appId: getAkitaAppList(this.akitaDAO.value).staking,
+    //   args: [account, { asset, type: STAKING_TYPE_LOCK }],
+    // }).returnValue
+    bytec 31 // method "getInfo(address,(uint64,uint8))(uint64,uint64,uint64,uint64)"
+    itxn_field ApplicationArgs
+    frame_dig -4
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    frame_bury 1
+    dup
+    extract 4 0
+    dig 1
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for smart_contracts/staking/types.ts::Stake
+    pushint 4
+    // smart_contracts/interval-airdrop/contract.algo.ts:248
+    // if (info.amount === 0 || info.lastUpdate > drop.commitTs || info.expiration < drop.firedTs + rule.minLockRemaining) {
+    extract_uint64
+    dup
+    frame_bury 9
+    bz assetWeight_if_body@28
+    frame_dig 1
+    pushint 12
+    extract_uint64
+    frame_dig -2
+    intc_0 // 0
+    extract_uint64
+    >
+    bnz assetWeight_if_body@28
+    frame_dig 1
+    pushint 20
+    extract_uint64
+    dup
+    frame_bury 7
+    frame_dig -2
+    intc_2 // 8
+    extract_uint64
+    dup
+    frame_bury 8
+    frame_dig -1
+    pushint 25
+    extract_uint64
+    +
+    <
+    bz assetWeight_after_if_else@29
+
+assetWeight_if_body@28:
+    // smart_contracts/interval-airdrop/contract.algo.ts:249
+    // return 0
+    intc_0 // 0
+
+assetWeight_ternary_merge@9:
+    // smart_contracts/interval-airdrop/contract.algo.ts:294-296
+    // return rule.mode === WeightModeLock
+    //   ? this.lockWeight(account, asset, drop, rule)
+    //   : this.heartbeatWeight(account, asset, drop)
+    frame_dig -2
+    frame_dig -1
+    frame_bury 2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+assetWeight_after_if_else@29:
+    // smart_contracts/interval-airdrop/contract.algo.ts:251
+    // if (!rule.timeWeighted) {
+    frame_dig -1
+    pushint 192
+    getbit
+    bnz assetWeight_after_if_else@31
+    frame_dig 9
+    b assetWeight_ternary_merge@9
+
+assetWeight_after_if_else@31:
+    // smart_contracts/interval-airdrop/contract.algo.ts:254
+    // let days: uint64 = (info.expiration - drop.firedTs) / ONE_DAY
+    frame_dig 7
+    frame_dig 8
+    -
+    pushint 86400
+    /
+    dup
+    frame_bury 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:255
+    // if (days > MaxLockDays) {
+    intc 6 // 365
+    >
+    bz assetWeight_after_if_else@33
+    // smart_contracts/interval-airdrop/contract.algo.ts:256
+    // days = MaxLockDays
+    intc 6 // 365
+    frame_bury 2
+
+assetWeight_after_if_else@33:
+    // smart_contracts/interval-airdrop/contract.algo.ts:258
+    // return op.divw(...op.mulw(info.amount, days), MaxLockDays)
+    frame_dig 9
+    frame_dig 2
+    mulw
+    intc 6 // 365
+    divw
+    b assetWeight_ternary_merge@9
+
+assetWeight_ternary_false@6:
+    // smart_contracts/interval-airdrop/contract.algo.ts:263
+    // const staking = getAkitaAppList(this.akitaDAO.value).staking
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/interval-airdrop/contract.algo.ts:263
+    // const staking = getAkitaAppList(this.akitaDAO.value).staking
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:206
+    // const [appListBytes] = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysAkitaAppList))
+    bytec 21 // "aal"
+    app_global_get_ex
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:263
+    // const staking = getAkitaAppList(this.akitaDAO.value).staking
+    intc_0 // 0
+    extract_uint64
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:264-267
+    // const info = abiCall<typeof Staking.prototype.getInfo>({
+    //   appId: staking,
+    //   args: [account, { asset, type: STAKING_TYPE_HEARTBEAT }],
+    // }).returnValue
+    itxn_begin
+    // smart_contracts/interval-airdrop/contract.algo.ts:266
+    // args: [account, { asset, type: STAKING_TYPE_HEARTBEAT }],
+    frame_dig -3
+    itob
+    dup
+    cover 2
+    pushbytes 0x0a
+    concat
+    swap
+    itxn_field ApplicationID
+    // smart_contracts/interval-airdrop/contract.algo.ts:264-267
+    // const info = abiCall<typeof Staking.prototype.getInfo>({
+    //   appId: staking,
+    //   args: [account, { asset, type: STAKING_TYPE_HEARTBEAT }],
+    // }).returnValue
+    bytec 31 // method "getInfo(address,(uint64,uint8))(uint64,uint64,uint64,uint64)"
+    itxn_field ApplicationArgs
+    frame_dig -4
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 4 0
+    dig 1
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    len
+    intc_3 // 32
+    ==
+    assert // invalid number of bytes for smart_contracts/staking/types.ts::Stake
+    pushint 12
+    // smart_contracts/interval-airdrop/contract.algo.ts:268
+    // if (info.lastUpdate === 0 || info.lastUpdate > drop.commitTs) {
+    extract_uint64
+    dup
+    frame_bury 9
+    bz assetWeight_if_body@12
+    frame_dig -2
+    intc_0 // 0
+    extract_uint64
+    dup
+    frame_bury 6
+    frame_dig 9
+    <
+    bz assetWeight_after_if_else@13
+
+assetWeight_if_body@12:
+    popn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:269
+    // return 0
+    intc_0 // 0
+    b assetWeight_ternary_merge@9
+
+assetWeight_after_if_else@13:
+    // smart_contracts/interval-airdrop/contract.algo.ts:272-275
+    // const beats = abiCall<typeof Staking.prototype.getHeartbeat>({
+    //   appId: staking,
+    //   args: [account, asset],
+    // }).returnValue
+    itxn_begin
+    swap
+    itxn_field ApplicationID
+    pushbytes 0xeae65f12 // method "getHeartbeat(address,uint64)(uint64,uint64,uint64,uint64)[4]"
+    itxn_field ApplicationArgs
+    frame_dig -4
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 4 0
+    dup
+    uncover 2
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    len
+    pushint 128
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4Heartbeat, 4>
+    // smart_contracts/interval-airdrop/contract.algo.ts:277
+    // let found = false
+    intc_0 // 0
+    frame_bury 3
+    // smart_contracts/interval-airdrop/contract.algo.ts:278
+    // let smallest: uint64 = 0
+    intc_0 // 0
+    frame_bury 5
+    // smart_contracts/interval-airdrop/contract.algo.ts:279
+    // for (let i: uint64 = 0; i < 4; i++) {
+    intc_0 // 0
+
+assetWeight_while_top@14:
+    // smart_contracts/interval-airdrop/contract.algo.ts:279
+    // for (let i: uint64 = 0; i < 4; i++) {
+    dup
+    pushint 4
+    <
+    bz assetWeight_after_while@23
+    // smart_contracts/interval-airdrop/contract.algo.ts:280
+    // const ts = beats[i].timestamp.asUint64()
+    dup
+    intc_3 // 32
+    *
+    dig 2
+    swap
+    intc_3 // 32
+    extract3 // on error: index access is out of bounds
+    dup
+    frame_bury 0
+    pushint 24
+    extract_uint64
+    dup
+    frame_bury 10
+    // smart_contracts/interval-airdrop/contract.algo.ts:281
+    // if (ts === 0 || ts > drop.commitTs) {
+    bz assetWeight_block@22
+    frame_dig 10
+    frame_dig 6
+    >
+    bnz assetWeight_block@22
+    // smart_contracts/interval-airdrop/contract.algo.ts:284
+    // const held: uint64 = beats[i].held.asUint64() + beats[i].hard.asUint64() + beats[i].lock.asUint64()
+    frame_dig 0
+    dup
+    intc_0 // 0
+    extract_uint64
+    dig 1
+    intc_2 // 8
+    extract_uint64
+    +
+    swap
+    pushint 16
+    extract_uint64
+    +
+    frame_bury 4
+    // smart_contracts/interval-airdrop/contract.algo.ts:285
+    // if (!found || held < smallest) {
+    frame_dig 3
+    bz assetWeight_if_body@20
+    frame_dig 4
+    frame_dig 5
+    <
+    bz assetWeight_block@22
+
+assetWeight_if_body@20:
+    // smart_contracts/interval-airdrop/contract.algo.ts:287
+    // found = true
+    intc_1 // 1
+    frame_bury 3
+    frame_dig 4
+    frame_bury 5
+
+assetWeight_block@22:
+    // smart_contracts/interval-airdrop/contract.algo.ts:279
+    // for (let i: uint64 = 0; i < 4; i++) {
+    intc_1 // 1
+    +
+    b assetWeight_while_top@14
+
+assetWeight_after_while@23:
+    popn 2
+    frame_dig 5
+    b assetWeight_ternary_merge@9
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.weightFor(account: bytes, drop: bytes, gateArgs: bytes) -> uint64, bytes, bytes:
+weightFor:
+    // smart_contracts/interval-airdrop/contract.algo.ts:299
+    // private weightFor(account: Account, drop: AirdropDrop, gateArgs: GateArgs): uint64 {
+    proto 3 3
+    intc_0 // 0
+    bytec_2 // ""
+    dup
+    // smart_contracts/interval-airdrop/contract.algo.ts:300
+    // const rule = clone(this.weightRule.value)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:107
+    // weightRule = GlobalState<AirdropWeightRule>({ key: IntervalAirdropGlobalStateKeyWeightRule })
+    bytec 16 // "weight_rule"
+    // smart_contracts/interval-airdrop/contract.algo.ts:300
+    // const rule = clone(this.weightRule.value)
+    app_global_get_ex
+    swap
+    dup
+    uncover 2
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:302
+    // if (rule.gate !== 0 && !gateCall(this.akitaDAO.value, account, rule.gate, gateArgs)) {
+    dup
+    extract 33 8
+    cover 2
+    pushint 33
+    extract_uint64
+    bz weightFor_after_if_else@5
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/interval-airdrop/contract.algo.ts:302
+    // if (rule.gate !== 0 && !gateCall(this.akitaDAO.value, account, rule.gate, gateArgs)) {
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:420-427
+    // return abiCall<typeof Gate.prototype.check>({
+    //   appId: getAkitaAppList(akitaDAO).gate,
+    //   args: [
+    //     caller,
+    //     id,
+    //     args,
+    //   ],
+    // }).returnValue
+    itxn_begin
+    // smart_contracts/utils/functions.ts:206
+    // const [appListBytes] = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysAkitaAppList))
+    bytec 21 // "aal"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/functions.ts:421
+    // appId: getAkitaAppList(akitaDAO).gate,
+    pushint 40
+    extract_uint64
+    itxn_field ApplicationID
+    // smart_contracts/utils/functions.ts:420-427
+    // return abiCall<typeof Gate.prototype.check>({
+    //   appId: getAkitaAppList(akitaDAO).gate,
+    //   args: [
+    //     caller,
+    //     id,
+    //     args,
+    //   ],
+    // }).returnValue
+    pushbytes 0x200f7421 // method "check(address,uint64,byte[][])bool"
+    itxn_field ApplicationArgs
+    frame_dig -3
+    itxn_field ApplicationArgs
+    frame_dig 3
+    itxn_field ApplicationArgs
+    frame_dig -1
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 4 0
+    swap
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for bool
+    intc_0 // 0
+    getbit
+    // smart_contracts/interval-airdrop/contract.algo.ts:302
+    // if (rule.gate !== 0 && !gateCall(this.akitaDAO.value, account, rule.gate, gateArgs)) {
+    bnz weightFor_after_if_else@5
+    // smart_contracts/interval-airdrop/contract.algo.ts:303
+    // return 0
+    intc_0 // 0
+    frame_dig -2
+    frame_dig -1
+    frame_bury 2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+weightFor_after_if_else@5:
+    // smart_contracts/interval-airdrop/contract.algo.ts:306
+    // if (rule.minVotes > 0) {
+    dup
+    pushint 41
+    extract_uint64
+    dup
+    frame_bury 2
+    bz weightFor_after_if_else@13
+    // smart_contracts/interval-airdrop/contract.algo.ts:307-310
+    // const record = abiCall<typeof AkitaDAO.prototype.getGovernanceParticipation>({
+    //   appId: this.akitaDAO.value,
+    //   args: [account],
+    // }).returnValue
+    itxn_begin
+    // smart_contracts/interval-airdrop/contract.algo.ts:308
+    // appId: this.akitaDAO.value,
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/interval-airdrop/contract.algo.ts:308
+    // appId: this.akitaDAO.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    itxn_field ApplicationID
+    // smart_contracts/interval-airdrop/contract.algo.ts:307-310
+    // const record = abiCall<typeof AkitaDAO.prototype.getGovernanceParticipation>({
+    //   appId: this.akitaDAO.value,
+    //   args: [account],
+    // }).returnValue
+    pushbytes 0x146fe00b // method "getGovernanceParticipation(address)(uint64,uint64,uint64)"
+    itxn_field ApplicationArgs
+    frame_dig -3
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    frame_bury 0
+    dup
+    extract 4 0
+    dig 1
+    extract 0 4
+    bytec_0 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    len
+    pushint 24
+    ==
+    assert // invalid number of bytes for smart_contracts/arc58/dao/types.ts::GovernanceParticipation
+    pushint 20
+    // smart_contracts/interval-airdrop/contract.algo.ts:311
+    // if (record.votes < rule.minVotes) {
+    extract_uint64
+    frame_dig 2
+    <
+    bz weightFor_after_if_else@9
+    // smart_contracts/interval-airdrop/contract.algo.ts:312
+    // return 0
+    intc_0 // 0
+    frame_dig -2
+    frame_dig -1
+    frame_bury 2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+weightFor_after_if_else@9:
+    // smart_contracts/interval-airdrop/contract.algo.ts:314
+    // if (rule.voteWithin > 0 && record.lastVotedTs + rule.voteWithin < drop.firedTs) {
+    dup
+    pushint 49
+    extract_uint64
+    dup
+    frame_bury 1
+    bz weightFor_after_if_else@13
+    frame_dig 0
+    pushint 4
+    extract_uint64
+    frame_dig 1
+    +
+    frame_dig -2
+    intc_2 // 8
+    extract_uint64
+    <
+    bz weightFor_after_if_else@13
+    // smart_contracts/interval-airdrop/contract.algo.ts:315
+    // return 0
+    intc_0 // 0
+    frame_dig -2
+    frame_dig -1
+    frame_bury 2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+weightFor_after_if_else@13:
+    // smart_contracts/interval-airdrop/contract.algo.ts:319
+    // if (rule.mode === WeightModeOne) {
+    dup
+    intc_0 // 0
+    extract_uint64
+    pushint 3
+    ==
+    bz weightFor_after_if_else@15
+    // smart_contracts/interval-airdrop/contract.algo.ts:320
+    // return 1
+    intc_1 // 1
+    frame_dig -2
+    frame_dig -1
+    frame_bury 2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+weightFor_after_if_else@15:
+    // smart_contracts/interval-airdrop/contract.algo.ts:323
+    // const a = this.assetWeight(account, rule.assetA, drop, rule)
+    dup
+    intc_2 // 8
+    extract_uint64
+    frame_dig -3
+    swap
+    frame_dig -2
+    uncover 3
+    callsub assetWeight
+    dup
+    cover 3
+    cover 3
+    frame_bury -2
+    cover 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:324
+    // if (rule.assetB === 0 || a === 0) {
+    pushint 16
+    extract_uint64
+    dup
+    bz weightFor_if_body@19
+    dig 2
+    bnz weightFor_after_if_else@20
+
+weightFor_if_body@19:
+    popn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:325
+    // return a
+    frame_dig -2
+    frame_dig -1
+    frame_bury 2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+weightFor_after_if_else@20:
+    // smart_contracts/interval-airdrop/contract.algo.ts:327
+    // const b = this.assetWeight(account, rule.assetB, drop, rule)
+    frame_dig -3
+    swap
+    frame_dig -2
+    uncover 3
+    callsub assetWeight
+    pop
+    frame_bury -2
+    // smart_contracts/interval-airdrop/contract.algo.ts:328
+    // return a < b ? a : b
+    dup2
+    <
+    swap
+    cover 2
+    select
+    frame_dig -2
+    frame_dig -1
+    frame_bury 2
+    frame_bury 1
+    frame_bury 0
+    retsub
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.releaseRegistration(key: bytes) -> bytes:
+releaseRegistration:
+    // smart_contracts/interval-airdrop/contract.algo.ts:347
+    // private releaseRegistration(key: RegistrationKey): void {
+    proto 1 1
+    intc_0 // 0
+    bytec_2 // ""
+    // smart_contracts/interval-airdrop/contract.algo.ts:124
+    // registrations = BoxMap<RegistrationKey, uint64>({ keyPrefix: IntervalAirdropBoxPrefixRegistrations })
+    bytec 11 // "r"
+    frame_dig -1
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:348
+    // this.registrations(key).delete()
+    dup
+    box_del
+    pop
+    // smart_contracts/interval-airdrop/contract.algo.ts:349
+    // const [receiver, amount] = releaseDeposit(this.registrations(key).key, key.account, RegistrationMBR)
+    frame_dig -1
+    extract 8 32
+    swap
+    // smart_contracts/utils/functions.ts:96
+    // return Bytes(PayerBoxPrefix).concat(sha256(record))
+    sha256
+    pushbytes "$"
+    swap
+    concat
+    dup
+    // smart_contracts/utils/functions.ts:142
+    // const [payer, sponsored] = op.Box.get(key)
+    box_get
+    // smart_contracts/utils/functions.ts:143
+    // if (!sponsored) {
+    bnz releaseRegistration_after_if_else@7
+    popn 2
+    // smart_contracts/interval-airdrop/contract.algo.ts:349
+    // const [receiver, amount] = releaseDeposit(this.registrations(key).key, key.account, RegistrationMBR)
+    intc 8 // 22100
+    // smart_contracts/utils/functions.ts:144
+    // return [owner, amount]
+    itob
+    concat
+
+releaseRegistration_after_inlined_smart_contracts/utils/functions.ts::releaseDeposit@11:
+    // smart_contracts/interval-airdrop/contract.algo.ts:349
+    // const [receiver, amount] = releaseDeposit(this.registrations(key).key, key.account, RegistrationMBR)
+    dup
+    extract 0 32
+    frame_bury 0
+    intc_3 // 32
+    extract_uint64
+    dup
+    frame_bury 1
+    // smart_contracts/interval-airdrop/contract.algo.ts:350
+    // if (amount > 0 && canReceiveAlgo(receiver, amount)) {
+    bz releaseRegistration_after_if_else@4
+    frame_dig 0
+    frame_dig 1
+    callsub canReceiveAlgo
+    bz releaseRegistration_after_if_else@4
+    // smart_contracts/interval-airdrop/contract.algo.ts:351
+    // itxn.payment({ receiver, amount, fee: 0 }).submit()
+    itxn_begin
+    frame_dig 1
+    itxn_field Amount
+    frame_dig 0
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+releaseRegistration_after_if_else@4:
+    frame_dig -1
+    frame_bury 0
+    retsub
+
+releaseRegistration_after_if_else@7:
+    // smart_contracts/utils/functions.ts:146
+    // op.Box.delete(key)
+    swap
+    box_del
+    pop
+    // smart_contracts/utils/functions.ts:148
+    // return [canReceiveAlgo(Account(payer), total) ? Account(payer) : owner, total]
+    dup
+    // smart_contracts/utils/functions.ts:147
+    // const total: uint64 = amount + PayerRecordMBR
+    intc 9 // 50600
+    // smart_contracts/utils/functions.ts:148
+    // return [canReceiveAlgo(Account(payer), total) ? Account(payer) : owner, total]
+    callsub canReceiveAlgo
+    bz releaseRegistration_ternary_false@9
+    bury 1
+
+releaseRegistration_ternary_merge@10:
+    // smart_contracts/utils/functions.ts:147
+    // const total: uint64 = amount + PayerRecordMBR
+    intc 9 // 50600
+    // smart_contracts/utils/functions.ts:148
+    // return [canReceiveAlgo(Account(payer), total) ? Account(payer) : owner, total]
+    itob
+    concat
+    // smart_contracts/interval-airdrop/contract.algo.ts:349
+    // const [receiver, amount] = releaseDeposit(this.registrations(key).key, key.account, RegistrationMBR)
+    b releaseRegistration_after_inlined_smart_contracts/utils/functions.ts::releaseDeposit@11
+
+releaseRegistration_ternary_false@9:
+    pop
+    b releaseRegistration_ternary_merge@10
+
+
+// smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt(gap: uint64) -> uint64:
+smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt:
+    // smart_contracts/interval-airdrop/contract.algo.ts:579-580
+    // @abimethod({ readonly: true })
+    // oddsAt(gap: uint64): uint64 {
+    proto 1 1
+    bytec_2 // ""
+    // smart_contracts/interval-airdrop/contract.algo.ts:581
+    // const s = clone(this.schedule.value)
+    intc_0 // 0
+    // smart_contracts/interval-airdrop/contract.algo.ts:105
+    // schedule = GlobalState<AirdropSchedule>({ key: IntervalAirdropGlobalStateKeySchedule })
+    bytec 8 // "schedule"
+    // smart_contracts/interval-airdrop/contract.algo.ts:581
+    // const s = clone(this.schedule.value)
+    app_global_get_ex
+    swap
+    dup
+    uncover 2
+    assert // check GlobalState exists
+    // smart_contracts/interval-airdrop/contract.algo.ts:582
+    // if (gap < s.minGap) {
+    pushint 16
+    extract_uint64
+    dup
+    frame_dig -1
+    >
+    bz smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt_after_if_else@2
+    // smart_contracts/interval-airdrop/contract.algo.ts:583
+    // return 0
+    intc_0 // 0
+    frame_bury 0
+    retsub
+
+smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt_after_if_else@2:
+    // smart_contracts/interval-airdrop/contract.algo.ts:585
+    // if (s.maxGap > 0 && gap >= s.maxGap) {
+    dig 1
+    pushint 24
+    extract_uint64
+    dup
+    frame_bury 0
+    bz smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt_after_if_else@5
+    frame_dig -1
+    frame_dig 0
+    >=
+    bz smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt_after_if_else@5
+    // smart_contracts/interval-airdrop/contract.algo.ts:586
+    // return PPM
+    intc 4 // 1000000
+    frame_bury 0
+    retsub
+
+smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt_after_if_else@5:
+    // smart_contracts/interval-airdrop/contract.algo.ts:588
+    // const steps: uint64 = (gap - s.minGap) / s.interval
+    frame_dig -1
+    swap
+    -
+    dig 1
+    dup
+    cover 2
+    intc_2 // 8
+    extract_uint64
+    /
+    // smart_contracts/interval-airdrop/contract.algo.ts:589
+    // const [high, low] = op.mulw(s.rampPpm, steps)
+    swap
+    pushint 40
+    extract_uint64
+    mulw
+    swap
+    // smart_contracts/interval-airdrop/contract.algo.ts:590
+    // if (high > 0) {
+    bz smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt_after_if_else@7
+    // smart_contracts/interval-airdrop/contract.algo.ts:591
+    // return PPM
+    intc 4 // 1000000
+    frame_bury 0
+    retsub
+
+smart_contracts/interval-airdrop/contract.algo.ts::IntervalAirdrop.oddsAt_after_if_else@7:
+    // smart_contracts/interval-airdrop/contract.algo.ts:593
+    // const odds: uint64 = s.oddsPpm + low
+    swap
+    intc_3 // 32
+    extract_uint64
+    +
+    // smart_contracts/interval-airdrop/contract.algo.ts:594
+    // return odds > PPM ? PPM : odds
+    dup
+    intc 4 // 1000000
+    >
+    intc 4 // 1000000
+    swap
+    select
+    swap
+    retsub
