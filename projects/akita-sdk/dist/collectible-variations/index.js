@@ -6,8 +6,8 @@ var _chunkJ43IZCZCjs = require('../chunk-J43IZCZC.js');
 var _chunkZGCVKZRLjs = require('../chunk-ZGCVKZRL.js');
 
 
-var _chunkXYQXKTO3js = require('../chunk-XYQXKTO3.js');
-require('../chunk-VU2HOS46.js');
+var _chunkLX2WCEEFjs = require('../chunk-LX2WCEEF.js');
+require('../chunk-NCWB25YQ.js');
 require('../chunk-WXNDITZI.js');
 require('../chunk-ZBQUQOUN.js');
 
@@ -1605,7 +1605,7 @@ var translateCollectibleVariationsError = _chunkZGCVKZRLjs.makeErrorTranslator.c
 
 // src/collectible-variations/index.ts
 var DISCOVERY_FEE = 60000n;
-var CollectibleVariationsSDK = class extends _chunkXYQXKTO3js.BaseSDK {
+var CollectibleVariationsSDK = class extends _chunkLX2WCEEFjs.BaseSDK {
   constructor(params) {
     super({ factory: CollectibleVariationsFactory, ...params }, "COLLECTIBLE_VARIATIONS_APP_ID");
   }
