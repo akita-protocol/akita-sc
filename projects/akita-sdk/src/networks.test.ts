@@ -57,4 +57,15 @@ describe("plugin deployment catalog", () => {
     expect(replaced?.latest.appId).toBe(3783369090n);
     expect(MAINNET_APP_IDS.nfdPlugin).toBe(3783369090n);
   });
+
+  test("records InferenceNetwork and InferencePlugin, which wallets install outside the catalog", () => {
+    // akita-sc release/manifest.json, arc58/plugins/inference/InferencePlugin and inference/InferenceNetwork.
+    expect(MAINNET_APP_IDS.inferenceNetwork).toBe(3784962089n);
+    expect(MAINNET_APP_IDS.inferencePlugin).toBe(3784962543n);
+    expect(TESTNET_APP_IDS.inferenceNetwork).toBe(777489805n);
+    expect(TESTNET_APP_IDS.inferencePlugin).toBe(777489958n);
+    // Like Guild, it is installed by its own flow (pay as you go), so it stays out of the catalog.
+    expect((PLUGIN_APP_ID_KEYS as readonly string[]).includes("inferencePlugin")).toBe(false);
+    expect(resolvePluginDeployment("mainnet", 3784962543n)).toBeUndefined();
+  });
 });
