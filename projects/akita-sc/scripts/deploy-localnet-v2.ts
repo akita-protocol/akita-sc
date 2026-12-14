@@ -8,8 +8,9 @@
  *     then named as Meta's grant policy writer (a rerun does this on a universe that lacks it)
  *   - the MOCK Haystack Router (deploy-mock-haystack.ts): Tinyman v2 pools and the mock router app
  *
- * The deployer is the KMD dispenser, the same account `deploy:universe` deploys from on LocalNet, so admin calls
- * are sent directly (on MainNet these are DAO actions). App IDs already present in the env file are reused, so a
+ * The deployer is the KMD dispenser, the account `deploy:universe` deploys from on LocalNet, so admin calls
+ * are sent directly (on MainNet these are DAO actions). The dispenser is whichever default-wallet account
+ * holds the most ALGO, so Meta's writer is set from Meta's own creator. App IDs already present in the env file are reused, so a
  * rerun only deploys what is missing. The new IDs are appended to `.env.localnet` here and in akita-rn.
  *
  * Usage: npm run deploy:localnet-v2
@@ -135,9 +136,20 @@ async function main() {
     const meta = algorand.client.getTypedAppClientById(MetaClient, { appId: id('META_APP_ID'), ...factoryParams })
     const writer = (await meta.state.global.policyWriter()) ?? 0n
     if (writer === 0n) {
-      await meta.send.setPolicyWriter({ args: { writer: id('META_PLUGIN_APP_ID') } })
-      policyWriterSet = true
-      console.log(`   Meta ${id('META_APP_ID')} now takes grant policies from MetaPlugin ${id('META_PLUGIN_APP_ID')}`)
+      // Only Meta's creator may name the first writer. The KMD dispenser is whichever default-wallet
+      // account holds the most ALGO right now, so it can differ from the account that deployed Meta.
+      const creator = (await algorand.app.getById(id('META_APP_ID'))).creator.toString()
+      const owner = creator === sender
+        ? deployer
+        : await algorand.account.fromKmd('unencrypted-default-wallet', (account) => account.address === creator).catch(() => undefined)
+      if (owner) {
+        await meta.send.setPolicyWriter({ sender: owner.addr, signer: owner.signer, args: { writer: id('META_PLUGIN_APP_ID') } })
+        policyWriterSet = true
+        console.log(`   Meta ${id('META_APP_ID')} now takes grant policies from MetaPlugin ${id('META_PLUGIN_APP_ID')}`)
+      } else {
+        // Keep going so the IDs deployed above still reach the env files.
+        console.warn(`   ⚠️  Meta ${id('META_APP_ID')} has no policy writer, and its creator ${creator} isn't in KMD's default wallet: grant policies stay off`)
+      }
     } else if (writer !== id('META_PLUGIN_APP_ID')) {
       console.warn(`   ⚠️  Meta ${id('META_APP_ID')} takes grant policies from app ${writer}, not from MetaPlugin ${id('META_PLUGIN_APP_ID')}`)
     }
