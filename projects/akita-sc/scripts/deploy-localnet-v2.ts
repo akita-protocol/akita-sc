@@ -121,6 +121,17 @@ async function main() {
     record('SOCIAL_CLAIM_APP_ID', appClient.appId)
     record('LOCALNET_SOCIAL_CLAIM_ATTESTOR_MNEMONIC', `"${algosdk.secretKeyToMnemonic(attestor.sk)}"`)
   }
+  // On LocalNet the attestor also relays the claims it signs (akita-backend's claim-attestor), so it
+  // needs ALGO for their fees. Topped up on every run so a reused key keeps working.
+  const attestorMnemonic = env.LOCALNET_SOCIAL_CLAIM_ATTESTOR_MNEMONIC?.replace(/^"(.*)"$/, '$1')
+  if (attestorMnemonic) {
+    const relay = algosdk.mnemonicToSecretKey(attestorMnemonic).addr.toString()
+    const { balance } = await algorand.account.getInformation(relay)
+    if (balance.microAlgo < 1_000_000n) {
+      await fund(relay, 10_000_000n)
+      console.log(`   Funded the claim relay ${relay} with 10 ALGO`)
+    }
+  }
   if (id('META_PLUGIN_APP_ID') === 0n) {
     const { appClient } = await new MetaPluginFactory({ algorand, ...factoryParams }).send.create.create({
       args: { registry: id('META_APP_ID') },
