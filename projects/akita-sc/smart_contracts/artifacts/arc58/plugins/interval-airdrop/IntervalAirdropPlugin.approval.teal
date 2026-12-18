@@ -1,0 +1,727 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 8 1 0 6
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:15
+    // export class IntervalAirdropPlugin extends Contract {
+    txn NumAppArgs
+    bz main___algots__.defaultCreate@16
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    assert
+    pushbytess 0x447c58a2 0xa65afae9 0x8d57e907 0x171010e3 0x111a926e 0x435bf543 0x57b9ce75 0x6f7e6114 0x0a5e9b1e // method "fund(uint64,bool,uint64,uint64,uint64)void", method "optIn(uint64,bool,uint64,uint64)void", method "setSchedule(uint64,bool,uint64,(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64))void", method "setWindows(uint64,bool,uint64,(uint64,uint64))void", method "setWeightRule(uint64,bool,uint64,(uint64,uint64,uint64,bool,uint64,uint64,uint64,uint64))void", method "setPayouts(uint64,bool,uint64,(uint64,uint64,uint64)[])void", method "setPaused(uint64,bool,uint64,bool)void", method "setAdmin(uint64,bool,uint64,address)void", method "withdraw(uint64,bool,uint64,uint64,uint64)void"
+    txna ApplicationArgs 0
+    match fund optIn setSchedule setWindows setWeightRule setPayouts setPaused setAdmin withdraw
+    err
+
+main___algots__.defaultCreate@16:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:15
+    // export class IntervalAirdropPlugin extends Contract {
+    txn OnCompletion
+    !
+    txn ApplicationID
+    !
+    &&
+    return
+
+
+// @akita-protocol/plugin/functions.ts::getControlledSpendingAccount(wallet: uint64) -> bytes:
+getControlledSpendingAccount:
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:37
+    // export function getControlledSpendingAccount(wallet: Application): Account {
+    proto 1 1
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:19-22
+    // const [spendingAddressBytes] = op.AppGlobal.getExBytes(
+    //   wallet,
+    //   Bytes(ARC58_SPENDING_ADDRESS_KEY)
+    // )
+    frame_dig -1
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:21
+    // Bytes(ARC58_SPENDING_ADDRESS_KEY)
+    pushbytes "spending_address"
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:19-22
+    // const [spendingAddressBytes] = op.AppGlobal.getExBytes(
+    //   wallet,
+    //   Bytes(ARC58_SPENDING_ADDRESS_KEY)
+    // )
+    app_global_get_ex
+    pop
+    dup
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:39
+    // loggedAssert(sender.authAddress === Global.currentApplicationAddress, ARC58_ERR_PLUGIN_NOT_AUTH_ADDR)
+    acct_params_get AcctAuthAddr
+    assert // account funded
+    global CurrentApplicationAddress
+    ==
+    bnz getControlledSpendingAccount_after_assert@2
+    pushbytes "ERR:errNath"
+    log
+    err // ERR:errNath
+
+getControlledSpendingAccount_after_assert@2:
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:40
+    // return sender
+    retsub
+
+
+// @akita-protocol/plugin/functions.ts::rekeyAddress(rekeyBack: uint64, wallet: uint64) -> bytes:
+rekeyAddress:
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:143
+    // export function rekeyAddress(rekeyBack: boolean, wallet: Application): Account {
+    proto 2 1
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:144
+    // if (!rekeyBack) {
+    frame_dig -2
+    bnz rekeyAddress_after_if_else@2
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:145
+    // return Global.zeroAddress
+    global ZeroAddress
+    retsub
+
+rekeyAddress_after_if_else@2:
+    // ../../node_modules/@akita-protocol/plugin/functions.ts:147
+    // return wallet.address
+    frame_dig -1
+    app_params_get AppAddress
+    assert // application exists
+    retsub
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.fund[routing]() -> void:
+fund:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:18
+    // fund(wallet: Application, rekeyBack: boolean, airdrop: uint64, asset: uint64, amount: uint64): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    swap
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    cover 5
+    txna ApplicationArgs 5
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    cover 4
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:19
+    // const sender = getControlledSpendingAccount(wallet)
+    uncover 2
+    callsub getControlledSpendingAccount
+    cover 6
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:20
+    // const receiver = Application(airdrop).address
+    swap
+    app_params_get AppAddress
+    swap
+    cover 2
+    assert // application exists
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:21
+    // if (asset === 0) {
+    bnz fund_after_if_else@4
+    uncover 4
+    pop
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:22
+    // itxn.payment({ sender, receiver, amount, rekeyTo: rekeyAddress(rekeyBack, wallet) }).submit()
+    itxn_begin
+    swap
+    uncover 3
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    itxn_field Receiver
+    itxn_field Amount
+    itxn_field Sender
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+
+fund_after_inlined_smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.fund@6:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:18
+    // fund(wallet: Application, rekeyBack: boolean, airdrop: uint64, asset: uint64, amount: uint64): void {
+    intc_1 // 1
+    return
+
+fund_after_if_else@4:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:25
+    // itxn.assetTransfer({ sender, assetReceiver: receiver, xferAsset: asset, assetAmount: amount, rekeyTo: rekeyAddress(rekeyBack, wallet) }).submit()
+    itxn_begin
+    swap
+    uncover 3
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    itxn_field AssetReceiver
+    itxn_field AssetAmount
+    itxn_field XferAsset
+    itxn_field Sender
+    pushint 4
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:18
+    // fund(wallet: Application, rekeyBack: boolean, airdrop: uint64, asset: uint64, amount: uint64): void {
+    b fund_after_inlined_smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.fund@6
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.optIn[routing]() -> void:
+optIn:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:29
+    // optIn(wallet: Application, rekeyBack: boolean, airdrop: uint64, asset: uint64): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:30
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 3
+    callsub getControlledSpendingAccount
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:31-36
+    // abiCall<typeof IntervalAirdrop.prototype.optIn>({
+    //   sender,
+    //   appId: airdrop,
+    //   args: [itxn.payment({ sender, receiver: Application(airdrop).address, amount: Global.assetOptInMinBalance }), asset],
+    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
+    // })
+    itxn_begin
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:34
+    // args: [itxn.payment({ sender, receiver: Application(airdrop).address, amount: Global.assetOptInMinBalance }), asset],
+    dig 2
+    app_params_get AppAddress
+    assert // application exists
+    global AssetOptInMinBalance
+    itxn_field Amount
+    itxn_field Receiver
+    dup
+    itxn_field Sender
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:31-36
+    // abiCall<typeof IntervalAirdrop.prototype.optIn>({
+    //   sender,
+    //   appId: airdrop,
+    //   args: [itxn.payment({ sender, receiver: Application(airdrop).address, amount: Global.assetOptInMinBalance }), asset],
+    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
+    // })
+    itxn_next
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:35
+    // rekeyTo: rekeyAddress(rekeyBack, wallet),
+    uncover 3
+    uncover 4
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    uncover 2
+    itxn_field ApplicationID
+    itxn_field Sender
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:31-36
+    // abiCall<typeof IntervalAirdrop.prototype.optIn>({
+    //   sender,
+    //   appId: airdrop,
+    //   args: [itxn.payment({ sender, receiver: Application(airdrop).address, amount: Global.assetOptInMinBalance }), asset],
+    //   rekeyTo: rekeyAddress(rekeyBack, wallet),
+    // })
+    pushbytes 0x394eaeb2 // method "optIn(pay,uint64)void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:29
+    // optIn(wallet: Application, rekeyBack: boolean, airdrop: uint64, asset: uint64): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.setSchedule[routing]() -> void:
+setSchedule:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:39
+    // setSchedule(wallet: Application, rekeyBack: boolean, airdrop: uint64, schedule: AirdropSchedule): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    pushint 64
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropSchedule
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:40
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 3
+    callsub getControlledSpendingAccount
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:41
+    // abiCall<typeof IntervalAirdrop.prototype.setSchedule>({ sender, appId: airdrop, args: [schedule], rekeyTo: rekeyAddress(rekeyBack, wallet) })
+    itxn_begin
+    uncover 3
+    uncover 4
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    uncover 2
+    itxn_field ApplicationID
+    itxn_field Sender
+    pushbytes 0xcb82cb60 // method "setSchedule((uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64))void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:39
+    // setSchedule(wallet: Application, rekeyBack: boolean, airdrop: uint64, schedule: AirdropSchedule): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.setWindows[routing]() -> void:
+setWindows:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:44
+    // setWindows(wallet: Application, rekeyBack: boolean, airdrop: uint64, windows: AirdropWindows): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    pushint 16
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropWindows
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:45
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 3
+    callsub getControlledSpendingAccount
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:46
+    // abiCall<typeof IntervalAirdrop.prototype.setWindows>({ sender, appId: airdrop, args: [windows], rekeyTo: rekeyAddress(rekeyBack, wallet) })
+    itxn_begin
+    uncover 3
+    uncover 4
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    uncover 2
+    itxn_field ApplicationID
+    itxn_field Sender
+    pushbytes 0xab3db02c // method "setWindows((uint64,uint64))void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:44
+    // setWindows(wallet: Application, rekeyBack: boolean, airdrop: uint64, windows: AirdropWindows): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.setWeightRule[routing]() -> void:
+setWeightRule:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:49
+    // setWeightRule(wallet: Application, rekeyBack: boolean, airdrop: uint64, weightRule: AirdropWeightRule): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    pushint 57
+    ==
+    assert // invalid number of bytes for smart_contracts/interval-airdrop/types.ts::AirdropWeightRule
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:50
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 3
+    callsub getControlledSpendingAccount
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:51
+    // abiCall<typeof IntervalAirdrop.prototype.setWeightRule>({ sender, appId: airdrop, args: [weightRule], rekeyTo: rekeyAddress(rekeyBack, wallet) })
+    itxn_begin
+    uncover 3
+    uncover 4
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    uncover 2
+    itxn_field ApplicationID
+    itxn_field Sender
+    pushbytes 0x3c8acd9c // method "setWeightRule((uint64,uint64,uint64,bool,uint64,uint64,uint64,uint64))void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:49
+    // setWeightRule(wallet: Application, rekeyBack: boolean, airdrop: uint64, weightRule: AirdropWeightRule): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.setPayouts[routing]() -> void:
+setPayouts:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:54
+    // setPayouts(wallet: Application, rekeyBack: boolean, airdrop: uint64, payouts: AirdropPayout[]): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    intc_2 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 24
+    *
+    pushint 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<smart_contracts/interval-airdrop/types.ts::AirdropPayout>
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:55
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 3
+    callsub getControlledSpendingAccount
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:56
+    // abiCall<typeof IntervalAirdrop.prototype.setPayouts>({ sender, appId: airdrop, args: [payouts], rekeyTo: rekeyAddress(rekeyBack, wallet) })
+    itxn_begin
+    uncover 3
+    uncover 4
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    uncover 2
+    itxn_field ApplicationID
+    itxn_field Sender
+    pushbytes 0xbb4a3c68 // method "setPayouts((uint64,uint64,uint64)[])void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:54
+    // setPayouts(wallet: Application, rekeyBack: boolean, airdrop: uint64, payouts: AirdropPayout[]): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.setPaused[routing]() -> void:
+setPaused:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:59
+    // setPaused(wallet: Application, rekeyBack: boolean, airdrop: uint64, paused: boolean): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:60
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 3
+    callsub getControlledSpendingAccount
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:61
+    // abiCall<typeof IntervalAirdrop.prototype.setPaused>({ sender, appId: airdrop, args: [paused], rekeyTo: rekeyAddress(rekeyBack, wallet) })
+    itxn_begin
+    uncover 3
+    uncover 4
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    uncover 2
+    itxn_field ApplicationID
+    itxn_field Sender
+    pushbytes 0x4e37efbd // method "setPaused(bool)void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:59
+    // setPaused(wallet: Application, rekeyBack: boolean, airdrop: uint64, paused: boolean): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.setAdmin[routing]() -> void:
+setAdmin:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:64
+    // setAdmin(wallet: Application, rekeyBack: boolean, airdrop: uint64, admin: Account): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:65
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 3
+    callsub getControlledSpendingAccount
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:66
+    // abiCall<typeof IntervalAirdrop.prototype.setAdmin>({ sender, appId: airdrop, args: [admin], rekeyTo: rekeyAddress(rekeyBack, wallet) })
+    itxn_begin
+    uncover 3
+    uncover 4
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    uncover 2
+    itxn_field ApplicationID
+    itxn_field Sender
+    pushbytes 0x17866912 // method "setAdmin(address)void"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:64
+    // setAdmin(wallet: Application, rekeyBack: boolean, airdrop: uint64, admin: Account): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts::IntervalAirdropPlugin.withdraw[routing]() -> void:
+withdraw:
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:70
+    // withdraw(wallet: Application, rekeyBack: boolean, airdrop: uint64, asset: uint64, amount: uint64): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_2 // 0
+    getbit
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    txna ApplicationArgs 5
+    dup
+    len
+    intc_0 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:71
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 4
+    callsub getControlledSpendingAccount
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:72
+    // abiCall<typeof IntervalAirdrop.prototype.withdraw>({ sender, appId: airdrop, args: [asset, amount], rekeyTo: rekeyAddress(rekeyBack, wallet) })
+    itxn_begin
+    uncover 4
+    uncover 5
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    uncover 3
+    itxn_field ApplicationID
+    itxn_field Sender
+    pushbytes 0xe3aeb25c // method "withdraw(uint64,uint64)void"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    intc_2 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/interval-airdrop/contract.algo.ts:70
+    // withdraw(wallet: Application, rekeyBack: boolean, airdrop: uint64, asset: uint64, amount: uint64): void {
+    intc_1 // 1
+    return

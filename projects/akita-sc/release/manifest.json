@@ -374,6 +374,18 @@
       },
       "extraPages": 0
     },
+    "arc58/plugins/interval-airdrop/IntervalAirdropPlugin": {
+      "name": "IntervalAirdropPlugin",
+      "approval": {
+        "bytes": 944,
+        "sha256": "1c911be55ef049fbd87502e5612abbc026b1f0b5af10e45fe43c9ff57a534b24"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
     "arc58/plugins/marketplace/MarketplacePlugin": {
       "name": "MarketplacePlugin",
       "approval": {
@@ -955,6 +967,18 @@
       },
       "extraPages": 1
     },
+    "interval-airdrop/IntervalAirdrop": {
+      "name": "IntervalAirdrop",
+      "approval": {
+        "bytes": 5050,
+        "sha256": "00b6b1c423e657fa421082dfce2781b5295edb23b1db33446a1d9398eb378b8a"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 2
+    },
     "marketplace/Listing": {
       "name": "Listing",
       "approval": {
@@ -997,6 +1021,19 @@
       "approval": {
         "bytes": 158,
         "sha256": "a60fa945b40008c1baa1397d0b157d306132f94147c21e5557b53e0e8639cd01"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
+    "mocks/airdrop-staking/MockAirdropStaking": {
+      "name": "MockAirdropStaking",
+      "testOnly": true,
+      "approval": {
+        "bytes": 414,
+        "sha256": "add50073cd366fdb1314c5e83205403c9d7ec5679cc4ca8b6b696e0405f80b56"
       },
       "clear": {
         "bytes": 4,
