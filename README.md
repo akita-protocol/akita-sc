@@ -256,7 +256,7 @@ A dash means not deployed on that network yet. Each deployment script's receipt
 | `guildConsensusFactory` | [`777361808`](https://lora.algokit.io/testnet/application/777361808) | [`3783380842`](https://lora.algokit.io/mainnet/application/3783380842) |
 | `guildPlugin` | [`777361866`](https://lora.algokit.io/testnet/application/777361866) | [`3783381241`](https://lora.algokit.io/mainnet/application/3783381241) |
 | `welcomePlugin` | [`777358536`](https://lora.algokit.io/testnet/application/777358536) | [`3783368260`](https://lora.algokit.io/mainnet/application/3783368260) |
-| `socialClaim` | — | — |
+| `socialClaim` | [`781846717`](https://lora.algokit.io/testnet/application/781846717) | [`3820963724`](https://lora.algokit.io/mainnet/application/3820963724) |
 | `assetInboxPlugin` | — | — |
 | `walletBalanceReader` | [`777361926`](https://lora.algokit.io/testnet/application/777361926) | [`3783381916`](https://lora.algokit.io/mainnet/application/3783381916) |
 | `governanceParticipationGate` | [`777357149`](https://lora.algokit.io/testnet/application/777357149) | [`3783318970`](https://lora.algokit.io/mainnet/application/3783318970) |

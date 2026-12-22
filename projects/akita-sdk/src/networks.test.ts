@@ -68,4 +68,10 @@ describe("plugin deployment catalog", () => {
     expect((PLUGIN_APP_ID_KEYS as readonly string[]).includes("inferencePlugin")).toBe(false);
     expect(resolvePluginDeployment("mainnet", 3784962543n)).toBeUndefined();
   });
+
+  test("records SocialClaim, the admin of claim-link gift wallets", () => {
+    // akita-sc receipts/social-claim.json and receipts-testnet/social-claim.json (2026-12-22).
+    expect(MAINNET_APP_IDS.socialClaim).toBe(3820963724n);
+    expect(TESTNET_APP_IDS.socialClaim).toBe(781846717n);
+  });
 });
