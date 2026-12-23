@@ -348,7 +348,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 3569561455n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
     { appId: 3783368085n, version: '2.0.0', deployedAt: '2026-11-26T02:09:04.254Z' },
   ],
-  nfdPlugin: [{ appId: 3368399559n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3570637728n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944055n }, { appId: 3783369090n, deployedAt: '2026-11-26T02:10:57.170Z' }],
+  nfdPlugin: [{ appId: 3368399559n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3570637728n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944055n }, { appId: 3783369090n, deployedAt: '2026-11-26T02:10:57.170Z' }, { appId: 3821509019n, deployedAt: '2026-12-23T05:10:45.000Z' }],
   pollPlugin: [
     { appId: 3368399770n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
     { appId: 3569561749n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
