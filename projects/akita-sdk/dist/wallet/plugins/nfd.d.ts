@@ -60,6 +60,12 @@ type RenewArgs = (Omit<ContractArgs['renew(uint64,bool,uint64,uint64,uint64)void
 type AutoRenewArgs = (Omit<ContractArgs['autoRenew(uint64,bool,uint64,uint64)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
     rekeyBack?: boolean;
 });
+type EnableAutoRenewArgs = (Omit<ContractArgs['enableAutoRenew(uint64,bool,uint64,uint64)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
+    rekeyBack?: boolean;
+});
+type DisableAutoRenewArgs = (Omit<ContractArgs['disableAutoRenew(uint64,bool,uint64)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
+    rekeyBack?: boolean;
+});
 type SetPrimaryAddressArgs = (Omit<ContractArgs['setPrimaryAddress(uint64,bool,uint64,string,address)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
     rekeyBack?: boolean;
 });
@@ -105,6 +111,15 @@ export declare class NFDPluginSDK extends BaseSDK<NfdPluginClient> {
     renew(args: RenewArgs): PluginSDKReturn;
     autoRenew(): PluginSDKReturn;
     autoRenew(args: AutoRenewArgs): PluginSDKReturn;
+    /**
+     * Enrolls an NFD the account owns for `autoRenew`, with the most one renewal may cost. Use a grant
+     * that names its caller: a grant anyone may call is refused.
+     */
+    enableAutoRenew(): PluginSDKReturn;
+    enableAutoRenew(args: EnableAutoRenewArgs): PluginSDKReturn;
+    /** Stops `autoRenew` for an NFD and returns the enrollment's storage to the account that paid it. */
+    disableAutoRenew(): PluginSDKReturn;
+    disableAutoRenew(args: DisableAutoRenewArgs): PluginSDKReturn;
     setPrimaryAddress(): PluginSDKReturn;
     setPrimaryAddress(args: SetPrimaryAddressArgs): PluginSDKReturn;
 }

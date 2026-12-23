@@ -13,3 +13,9 @@ export const NFDPluginMaxForeignLinkMbr = 100_000
 
 export const NFDFieldCandidateAlgoAddress = 'u.cav.algo.a'
 export const NFDFieldVerifiedAlgoAddresses = 'v.caAlgo.0.as'
+
+export const NFDPluginBoxPrefixAutoRenewals = 'r'
+/**
+ * Storage for one `autoRenewals` box: 2,500 + 400 × (1-byte prefix + 16-byte key + 40-byte value).
+ */
+export const NFDPluginAutoRenewMbr = 2_500 + 400 * (1 + 16 + 40)

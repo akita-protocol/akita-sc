@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { microAlgo } from '@algorandfoundation/algokit-utils'
 import { NfdPluginFactory } from '../smart_contracts/artifacts/arc58/plugins/nfd/NFDPluginClient'
 import { createAlgorandClient, describeNode, recordPluginDeployment } from './script-base'
 
@@ -84,6 +85,10 @@ async function main() {
       registry: options.registry,
     },
   })
+
+  // autoRenew enrollments pay their box storage into the plugin's account, which first needs its own
+  // minimum balance; disableAutoRenew pays that storage back out of it.
+  await appClient.appClient.fundAppAccount({ amount: microAlgo(100_000) })
 
   const deployedRegistry = await appClient.state.global.registry()
   const result = {

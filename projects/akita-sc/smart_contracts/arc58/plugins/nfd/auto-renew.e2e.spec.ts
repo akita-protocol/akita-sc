@@ -32,7 +32,7 @@ import {
   errPluginOnCooldown,
 } from '../../account/errors'
 import { NFDPluginAutoRenewWindow } from './constants'
-import { errCannotAutoRenew, errNotAnNfd, errNotNfdOwner, errPriceAboveMax } from './errors'
+import { errCannotAutoRenew, errNotAnNfd, errNotEnrolled, errNotNfdOwner, errPriceAboveMax } from './errors'
 
 const MAX_UINT64 = 18_446_744_073_709_551_615n
 const AGENT_DELEGATION_TYPE = 2n
@@ -65,6 +65,8 @@ type GrantOptions = {
   useExecutionKey?: boolean
   allowance?: bigint
   bindOwner?: boolean
+  /** the owner enrolls the context's NFD for autoRenew from the grant's account (default: when bound) */
+  enroll?: boolean
   method?: 'autoRenew' | 'purchase' | 'renew'
 }
 
@@ -119,6 +121,7 @@ async function installAutoRenewGrant(context: NfdAuditContext, options: GrantOpt
     useExecutionKey = false,
     allowance,
     bindOwner = true,
+    enroll = bindOwner,
     method = 'autoRenew',
   } = options
 
@@ -152,7 +155,34 @@ async function installAutoRenewGrant(context: NfdAuditContext, options: GrantOpt
   if (bindOwner) {
     await context.nfd.send.setOwner({ args: { owner: spendingAddress } })
   }
+  if (enroll) {
+    await enrollAutoRenew(context, escrow)
+  }
   return spendingAddress
+}
+
+/**
+ * The owner's own grant on `escrow` enrolls the context's NFD for autoRenew, capped at `maxPrice`.
+ * autoRenew refuses an NFD its owner did not enroll, however it came to hold it.
+ */
+async function enrollAutoRenew(context: NfdAuditContext, escrow = '', maxPrice = RENEW_PRICE): Promise<void> {
+  const { wallet, owner } = context.scenario
+  await wallet.addPlugin({
+    client: deployment.nfdPlugin,
+    sender: owner.addr,
+    signer: owner.signer,
+    callerType: CallerType.Other,
+    caller: addressOf(owner),
+    escrow,
+    methods: [{ name: deployment.nfdPlugin.enableAutoRenew(), cooldown: 0n }],
+  })
+  await wallet.usePlugin({
+    sender: owner.addr,
+    signer: owner.signer,
+    callerType: CallerType.Other,
+    escrow,
+    calls: [deployment.nfdPlugin.enableAutoRenew({ sender: owner.addr, signer: owner.signer, appId: context.nfd.appId, maxPrice })],
+  })
 }
 
 type InvokeOptions = {
@@ -374,6 +404,8 @@ beforeAll(async () => {
       defaultSigner: base.deployer.signer,
     },
   })
+  // the plugin's own minimum balance, before enrollments add box storage to it
+  await pluginClient.appClient.fundAppAccount({ amount: microAlgo(100_000) })
   deployment = { ...base, registry, nfdFactory, nfdPlugin }
 }, 300_000)
 
@@ -436,10 +468,11 @@ describe('NFD auto-renew target, method, and amount scope', () => {
       await deployment.registry.send.configure({
         args: { slot: 1n, name: foreignName, appId: foreign.appId, enabled: true },
       })
+      // registry-valid but never enrolled: the owner could not have enrolled an NFD it does not hold
       await expectRejectedWithoutMutation(
         context,
         () => invokeAutoRenew(context, { appId: foreign.appId }),
-        errNotNfdOwner,
+        errNotEnrolled,
       )
       expect((await foreign.state.global.getAll()).renewCount).toBe(0n)
     },
@@ -757,14 +790,27 @@ describe('NFD plugin caller price bounds (MISC-1, MISC-S1)', () => {
   )
 
   test(
-    'autoRenew rejects an NFD renewal quote raised above maxPrice',
+    'autoRenew rejects an NFD renewal quote raised above maxPrice or the owner\'s stored cap',
     async () => {
       const context = await newContext()
       await installAutoRenewGrant(context)
       await context.nfd.send.setPrice({ args: { price: RENEW_PRICE + 1n } })
       await expectRejectedWithoutMutation(context, () => invokeAutoRenew(context), errPriceAboveMax)
+      // the caller cannot raise the bound past what the owner enrolled the NFD for
+      await expectRejectedWithoutMutation(context, () => invokeAutoRenew(context, { maxPrice: MAX_UINT64 }), errPriceAboveMax)
       expect((await context.nfd.state.global.getAll()).renewCount).toBe(0n)
 
+      await context.scenario.wallet.usePlugin({
+        sender: context.scenario.owner.addr,
+        signer: context.scenario.owner.signer,
+        callerType: CallerType.Other,
+        calls: [deployment.nfdPlugin.enableAutoRenew({
+          sender: context.scenario.owner.addr,
+          signer: context.scenario.owner.signer,
+          appId: context.nfd.appId,
+          maxPrice: RENEW_PRICE + 1n,
+        })],
+      })
       await invokeAutoRenew(context, { maxPrice: RENEW_PRICE + 1n })
       expect((await context.nfd.state.global.getAll()).lastPayment).toBe(RENEW_PRICE + 1n)
     },

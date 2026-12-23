@@ -3,22 +3,22 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 0 8 1 6
-    bytecblock "ERR:errNnfd" "nfd_registry" 0x151f7c75 "ERR:errNpmx" "ERR:errNarn" 0x50f490c2 0x77fd5b74 "ERR:errNnow"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:13
+    intcblock 0 1 8 6 25300
+    bytecblock "ERR:errNnfd" "nfd_registry" 0x151f7c75 "ERR:errNpmx" "ERR:errNarn" "r" "ERR:errNenr" 0x50f490c2 0x77fd5b74 "ERR:errNnow" "ERR:errGctx"
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:18
     // export class NFDPlugin extends Contract {
     txn OnCompletion
     !
     assert
     txn ApplicationID
-    bz main_create_NoOp@23
-    pushbytess 0xc889b1d3 0x0d84e7a4 0xafcaf73d 0xbc7600a4 0x9dae6a0b 0xd2c9dfd1 0x7b7032a0 0xfacae035 0x1f856ed2 0xb9b3676c 0xa38f8ca8 0x3f1b7ae9 0xd1b98243 0x44fcae5f 0x7886dc2a 0x5375f243 0x89a5c786 0x47dca16d 0x44613f58 // method "mint(uint64,bool,string,uint64,address,bool)uint64", method "deleteFields(uint64,bool,uint64,byte[][])void", method "updateFields(uint64,bool,uint64,byte[][],uint64)void", method "linkNfdAddress(uint64,bool,uint64,string,uint64,uint64)void", method "unlinkNfdAddress(uint64,bool,uint64,string,address)void", method "setAddressPrimaryNfd(uint64,bool,uint64,string,address)void", method "offerForSale(uint64,bool,uint64,uint64,address)void", method "cancelSale(uint64,bool,uint64)void", method "postOffer(uint64,bool,uint64,uint64,string)void", method "purchase(uint64,bool,uint64,uint64)void", method "updateHash(uint64,bool,uint64,byte[])void", method "contractLock(uint64,bool,uint64,bool)void", method "segmentLock(uint64,bool,uint64,bool,uint64)void", method "vaultOptInLock(uint64,bool,uint64,bool)void", method "vaultOptIn(uint64,bool,uint64,uint64[])void", method "vaultSend(uint64,bool,uint64,uint64,address,string,uint64,uint64[])void", method "renew(uint64,bool,uint64,uint64,uint64)void", method "autoRenew(uint64,bool,uint64,uint64)void", method "setPrimaryAddress(uint64,bool,uint64,string,address)void"
+    bz main_create_NoOp@25
+    pushbytess 0xc889b1d3 0x0d84e7a4 0xafcaf73d 0xbc7600a4 0x9dae6a0b 0xd2c9dfd1 0x7b7032a0 0xfacae035 0x1f856ed2 0xb9b3676c 0xa38f8ca8 0x3f1b7ae9 0xd1b98243 0x44fcae5f 0x7886dc2a 0x5375f243 0x89a5c786 0xc90eceb9 0x8b161ce0 0x47dca16d 0x44613f58 // method "mint(uint64,bool,string,uint64,address,bool)uint64", method "deleteFields(uint64,bool,uint64,byte[][])void", method "updateFields(uint64,bool,uint64,byte[][],uint64)void", method "linkNfdAddress(uint64,bool,uint64,string,uint64,uint64)void", method "unlinkNfdAddress(uint64,bool,uint64,string,address)void", method "setAddressPrimaryNfd(uint64,bool,uint64,string,address)void", method "offerForSale(uint64,bool,uint64,uint64,address)void", method "cancelSale(uint64,bool,uint64)void", method "postOffer(uint64,bool,uint64,uint64,string)void", method "purchase(uint64,bool,uint64,uint64)void", method "updateHash(uint64,bool,uint64,byte[])void", method "contractLock(uint64,bool,uint64,bool)void", method "segmentLock(uint64,bool,uint64,bool,uint64)void", method "vaultOptInLock(uint64,bool,uint64,bool)void", method "vaultOptIn(uint64,bool,uint64,uint64[])void", method "vaultSend(uint64,bool,uint64,uint64,address,string,uint64,uint64[])void", method "renew(uint64,bool,uint64,uint64,uint64)void", method "enableAutoRenew(uint64,bool,uint64,uint64)void", method "disableAutoRenew(uint64,bool,uint64)void", method "autoRenew(uint64,bool,uint64,uint64)void", method "setPrimaryAddress(uint64,bool,uint64,string,address)void"
     txna ApplicationArgs 0
-    match mint deleteFields updateFields linkNfdAddress unlinkNfdAddress setAddressPrimaryNfd offerForSale cancelSale postOffer purchase updateHash contractLock segmentLock vaultOptInLock vaultOptIn vaultSend renew autoRenew setPrimaryAddress
+    match mint deleteFields updateFields linkNfdAddress unlinkNfdAddress setAddressPrimaryNfd offerForSale cancelSale postOffer purchase updateHash contractLock segmentLock vaultOptInLock vaultOptIn vaultSend renew enableAutoRenew disableAutoRenew autoRenew setPrimaryAddress
     err
 
-main_create_NoOp@23:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:13
+main_create_NoOp@25:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:18
     // export class NFDPlugin extends Contract {
     pushbytes 0x240d2f67 // method "create(uint64)void"
     txna ApplicationArgs 0
@@ -90,31 +90,31 @@ rekeyAddress_after_if_else@2:
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.create[routing]() -> void:
 create:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:48
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:87
     // @abimethod({ onCreate: 'require' })
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:17
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
     // registry = GlobalState<Application>({ key: NFDPluginGlobalStateKeyRegistry })
     bytec_1 // "nfd_registry"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:50
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:89
     // this.registry.value = Application(registry)
     swap
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:48
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:87
     // @abimethod({ onCreate: 'require' })
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.mint[routing]() -> void:
 mint:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:55-62
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:94-101
     // mint(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -126,14 +126,14 @@ mint:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -151,7 +151,7 @@ mint:
     txna ApplicationArgs 4
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -164,24 +164,28 @@ mint:
     txna ApplicationArgs 6
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:63
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:102
     // const sender = getControlledSpendingAccount(wallet)
     dig 5
     callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:64
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:103
+    // this.requireScopedGrant(wallet)
+    dig 6
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:104
     // const appId = this.registry.value
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:17
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
     // registry = GlobalState<Application>({ key: NFDPluginGlobalStateKeyRegistry })
     bytec_1 // "nfd_registry"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:64
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:104
     // const appId = this.registry.value
     app_global_get_ex
     assert // check GlobalState exists
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:66-79
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:106-119
     // const minted = abiCall<typeof NFDRegistry.prototype.mintNfd>({
     //   sender,
     //   appId,
@@ -197,7 +201,7 @@ mint:
     //   ],
     // }).returnValue
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:72
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:112
     // receiver: appId.address,
     dup
     app_params_get AppAddress
@@ -207,17 +211,17 @@ mint:
     itxn_field Receiver
     dig 1
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:70-74
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:110-114
     // itxn.payment({
     //   sender,
     //   receiver: appId.address,
     //   amount
     // }),
-    intc_2 // 1
+    intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:66-79
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:106-119
     // const minted = abiCall<typeof NFDRegistry.prototype.mintNfd>({
     //   sender,
     //   appId,
@@ -259,16 +263,16 @@ mint:
     assert // Bytes has valid prefix
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for uint64
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:80
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:120
     // this.handBack(sender, rekeyBack, wallet)
     swap
     uncover 2
     uncover 3
     callsub handBack
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:55-62
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:94-101
     // mint(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -281,13 +285,13 @@ mint:
     swap
     concat
     log
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.deleteFields[routing]() -> void:
 deleteFields:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:84-89
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:124-129
     // deleteFields(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -297,14 +301,14 @@ deleteFields:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -312,7 +316,7 @@ deleteFields:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -335,7 +339,7 @@ deleteFields:
     intc_0 // 0
 
 deleteFields_for_header@1:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:84-89
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:124-129
     // deleteFields(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -368,7 +372,7 @@ deleteFields_for_header@1:
     +
     +
     cover 2
-    intc_2 // 1
+    intc_1 // 1
     +
     b deleteFields_for_header@1
 
@@ -376,7 +380,7 @@ deleteFields_after_for@4:
     popn 2
     uncover 2
     pop
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:84-89
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:124-129
     // deleteFields(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -387,11 +391,16 @@ deleteFields_after_for@4:
     +
     ==
     assert // invalid number of bytes for arc4.dynamic_array<bytes>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:90
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:130
     // const sender = getControlledSpendingAccount(wallet)
     dig 2
+    dup
     callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:92
+    swap
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:131
+    // this.requireScopedGrant(wallet)
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:133
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     dig 2
     callsub isNFD
@@ -401,7 +410,7 @@ deleteFields_after_for@4:
     err // ERR:errNnfd
 
 deleteFields_after_assert@7:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:94-99
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:135-140
     // abiCall<typeof NFD.prototype.deleteFields>({
     //   sender,
     //   appId,
@@ -409,7 +418,7 @@ deleteFields_after_assert@7:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:98
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:139
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 3
@@ -417,7 +426,7 @@ deleteFields_after_assert@7:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:94-99
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:135-140
     // abiCall<typeof NFD.prototype.deleteFields>({
     //   sender,
     //   appId,
@@ -432,21 +441,21 @@ deleteFields_after_assert@7:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:84-89
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:124-129
     // deleteFields(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   appId: Application,
     //   fieldNames: bytes[]
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.updateFields[routing]() -> void:
 updateFields:
     pushbytes ""
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:102-108
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:143-149
     // updateFields(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -457,14 +466,14 @@ updateFields:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -472,7 +481,7 @@ updateFields:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -494,7 +503,7 @@ updateFields:
     intc_0 // 0
 
 updateFields_for_header@1:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:102-108
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:143-149
     // updateFields(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -528,7 +537,7 @@ updateFields_for_header@1:
     +
     +
     cover 2
-    intc_2 // 1
+    intc_1 // 1
     +
     b updateFields_for_header@1
 
@@ -536,7 +545,7 @@ updateFields_after_for@4:
     popn 2
     uncover 2
     pop
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:102-108
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:143-149
     // updateFields(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -551,16 +560,21 @@ updateFields_after_for@4:
     txna ApplicationArgs 5
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     bury 5
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:110
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:151
     // const sender = getControlledSpendingAccount(wallet)
     dig 2
+    dup
     callsub getControlledSpendingAccount
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:112
+    swap
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:152
+    // this.requireScopedGrant(wallet)
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:154
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     dig 1
     callsub isNFD
@@ -570,18 +584,18 @@ updateFields_after_for@4:
     err // ERR:errNnfd
 
 updateFields_after_assert@7:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:114
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:156
     // if (mbrCost > 0) {
     dig 5
     bz updateFields_after_if_else@10
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:115-119
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:157-161
     // itxn.payment({
     //   sender,
     //   receiver: appId.address,
     //   amount: mbrCost,
     // }).submit()
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:117
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:159
     // receiver: appId.address,
     dig 1
     app_params_get AppAddress
@@ -591,20 +605,20 @@ updateFields_after_assert@7:
     itxn_field Receiver
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:115-119
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:157-161
     // itxn.payment({
     //   sender,
     //   receiver: appId.address,
     //   amount: mbrCost,
     // }).submit()
-    intc_2 // 1
+    intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
     itxn_submit
 
 updateFields_after_if_else@10:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:122-127
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:164-169
     // abiCall<typeof NFD.prototype.updateFields>({
     //   sender,
     //   appId,
@@ -612,7 +626,7 @@ updateFields_after_if_else@10:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:126
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:168
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     uncover 2
     uncover 3
@@ -620,7 +634,7 @@ updateFields_after_if_else@10:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:122-127
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:164-169
     // abiCall<typeof NFD.prototype.updateFields>({
     //   sender,
     //   appId,
@@ -635,7 +649,7 @@ updateFields_after_if_else@10:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:102-108
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:143-149
     // updateFields(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -643,13 +657,13 @@ updateFields_after_if_else@10:
     //   fieldAndVals: bytes[],
     //   mbrCost: uint64
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.linkNfdAddress[routing]() -> void:
 linkNfdAddress:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:130-137
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:172-179
     // linkNfdAddress(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -661,7 +675,7 @@ linkNfdAddress:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -669,7 +683,7 @@ linkNfdAddress:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -680,7 +694,7 @@ linkNfdAddress:
     cover 2
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -701,7 +715,7 @@ linkNfdAddress:
     txna ApplicationArgs 5
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -709,17 +723,21 @@ linkNfdAddress:
     txna ApplicationArgs 6
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     cover 7
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:138
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:180
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:181
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:140
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:183
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz linkNfdAddress_after_assert@3
@@ -728,26 +746,26 @@ linkNfdAddress:
     err // ERR:errNnfd
 
 linkNfdAddress_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:145
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:188
     // if (nfdMbrCost > NFDPluginMaxForeignLinkMbr) {
     dig 7
     pushint 100000
     >
     bz linkNfdAddress_after_if_else@5
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:146
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:189
     // this.assertOwnedBy(appId, sender)
     dup2
     callsub assertOwnedBy
 
 linkNfdAddress_after_if_else@5:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:149
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:192
     // registryMbrCost <= abiCall<typeof NFDRegistry.prototype.costToAddToAddress>({ appId: this.registry.value, args: [sender] }).returnValue,
     itxn_begin
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:17
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
     // registry = GlobalState<Application>({ key: NFDPluginGlobalStateKeyRegistry })
     bytec_1 // "nfd_registry"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:149
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:192
     // registryMbrCost <= abiCall<typeof NFDRegistry.prototype.costToAddToAddress>({ appId: this.registry.value, args: [sender] }).returnValue,
     app_global_get_ex
     assert // check GlobalState exists
@@ -771,13 +789,13 @@ linkNfdAddress_after_if_else@5:
     assert // Bytes has valid prefix
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for uint64
     btoi
     dig 7
     >=
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:148-151
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:191-194
     // loggedAssert(
     //   registryMbrCost <= abiCall<typeof NFDRegistry.prototype.costToAddToAddress>({ appId: this.registry.value, args: [sender] }).returnValue,
     //   errPriceAboveMax,
@@ -788,18 +806,18 @@ linkNfdAddress_after_if_else@5:
     err // ERR:errNpmx
 
 linkNfdAddress_after_assert@8:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:153
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:196
     // if (nfdMbrCost > 0) {
     dig 7
     bz linkNfdAddress_after_if_else@11
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:154-158
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:197-201
     // itxn.payment({
     //   sender,
     //   receiver: appId.address,
     //   amount: nfdMbrCost,
     // }).submit()
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:156
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:199
     // receiver: appId.address,
     dig 1
     app_params_get AppAddress
@@ -809,37 +827,37 @@ linkNfdAddress_after_assert@8:
     itxn_field Receiver
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:154-158
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:197-201
     // itxn.payment({
     //   sender,
     //   receiver: appId.address,
     //   amount: nfdMbrCost,
     // }).submit()
-    intc_2 // 1
+    intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
     itxn_submit
 
 linkNfdAddress_after_if_else@11:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:161
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:204
     // if (registryMbrCost > 0) {
     dig 6
     bz linkNfdAddress_after_if_else@14
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:162-166
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:205-209
     // itxn.payment({
     //   sender,
     //   receiver: this.registry.value.address,
     //   amount: registryMbrCost,
     // }).submit()
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:164
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:207
     // receiver: this.registry.value.address,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:17
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
     // registry = GlobalState<Application>({ key: NFDPluginGlobalStateKeyRegistry })
     bytec_1 // "nfd_registry"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:164
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:207
     // receiver: this.registry.value.address,
     app_global_get_ex
     assert // check GlobalState exists
@@ -850,20 +868,20 @@ linkNfdAddress_after_if_else@11:
     itxn_field Receiver
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:162-166
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:205-209
     // itxn.payment({
     //   sender,
     //   receiver: this.registry.value.address,
     //   amount: registryMbrCost,
     // }).submit()
-    intc_2 // 1
+    intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
     itxn_submit
 
 linkNfdAddress_after_if_else@14:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:169-174
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:212-217
     // abiCall<typeof NFDRegistry.prototype.linkNfdAddress>({
     //   sender,
     //   appId: this.registry.value,
@@ -871,13 +889,13 @@ linkNfdAddress_after_if_else@14:
     //   apps: [appId],
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:171
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:214
     // appId: this.registry.value,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:17
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
     // registry = GlobalState<Application>({ key: NFDPluginGlobalStateKeyRegistry })
     bytec_1 // "nfd_registry"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:171
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:214
     // appId: this.registry.value,
     app_global_get_ex
     assert // check GlobalState exists
@@ -886,7 +904,7 @@ linkNfdAddress_after_if_else@14:
     itxn_field ApplicationID
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:169-174
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:212-217
     // abiCall<typeof NFDRegistry.prototype.linkNfdAddress>({
     //   sender,
     //   appId: this.registry.value,
@@ -906,12 +924,12 @@ linkNfdAddress_after_if_else@14:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:175
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:218
     // this.handBack(sender, rekeyBack, wallet)
     swap
     uncover 2
     callsub handBack
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:130-137
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:172-179
     // linkNfdAddress(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -920,13 +938,13 @@ linkNfdAddress_after_if_else@14:
     //   nfdMbrCost: uint64,
     //   registryMbrCost: uint64
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.unlinkNfdAddress[routing]() -> void:
 unlinkNfdAddress:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:178-184
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:221-227
     // unlinkNfdAddress(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -937,7 +955,7 @@ unlinkNfdAddress:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -945,7 +963,7 @@ unlinkNfdAddress:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -956,7 +974,7 @@ unlinkNfdAddress:
     cover 2
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -981,12 +999,16 @@ unlinkNfdAddress:
     pushint 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:185
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:228
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:229
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:187
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:231
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz unlinkNfdAddress_after_assert@3
@@ -995,7 +1017,7 @@ unlinkNfdAddress:
     err // ERR:errNnfd
 
 unlinkNfdAddress_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:189-194
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:233-238
     // abiCall<typeof NFDRegistry.prototype.unlinkNfdAddress>({
     //   sender,
     //   appId: this.registry.value,
@@ -1003,13 +1025,13 @@ unlinkNfdAddress_after_assert@3:
     //   apps: [appId],
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:191
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:235
     // appId: this.registry.value,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:17
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
     // registry = GlobalState<Application>({ key: NFDPluginGlobalStateKeyRegistry })
     bytec_1 // "nfd_registry"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:191
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:235
     // appId: this.registry.value,
     app_global_get_ex
     assert // check GlobalState exists
@@ -1018,7 +1040,7 @@ unlinkNfdAddress_after_assert@3:
     itxn_field ApplicationID
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:189-194
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:233-238
     // abiCall<typeof NFDRegistry.prototype.unlinkNfdAddress>({
     //   sender,
     //   appId: this.registry.value,
@@ -1038,12 +1060,12 @@ unlinkNfdAddress_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:195
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:239
     // this.handBack(sender, rekeyBack, wallet)
     swap
     uncover 2
     callsub handBack
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:178-184
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:221-227
     // unlinkNfdAddress(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1051,13 +1073,13 @@ unlinkNfdAddress_after_assert@3:
     //   nfdName: string,
     //   address: Account
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.setAddressPrimaryNfd[routing]() -> void:
 setAddressPrimaryNfd:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:198-204
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:242-248
     // setAddressPrimaryNfd(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1068,7 +1090,7 @@ setAddressPrimaryNfd:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1076,7 +1098,7 @@ setAddressPrimaryNfd:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -1087,7 +1109,7 @@ setAddressPrimaryNfd:
     cover 2
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1112,12 +1134,16 @@ setAddressPrimaryNfd:
     pushint 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:205
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:249
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:250
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:207
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:252
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz setAddressPrimaryNfd_after_assert@3
@@ -1126,7 +1152,7 @@ setAddressPrimaryNfd:
     err // ERR:errNnfd
 
 setAddressPrimaryNfd_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:209-214
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:254-259
     // abiCall<typeof NFDRegistry.prototype.setAddressPrimaryNfd>({
     //   sender,
     //   appId: this.registry.value,
@@ -1134,13 +1160,13 @@ setAddressPrimaryNfd_after_assert@3:
     //   apps: [appId],
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:211
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:256
     // appId: this.registry.value,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:17
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
     // registry = GlobalState<Application>({ key: NFDPluginGlobalStateKeyRegistry })
     bytec_1 // "nfd_registry"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:211
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:256
     // appId: this.registry.value,
     app_global_get_ex
     assert // check GlobalState exists
@@ -1149,7 +1175,7 @@ setAddressPrimaryNfd_after_assert@3:
     itxn_field ApplicationID
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:209-214
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:254-259
     // abiCall<typeof NFDRegistry.prototype.setAddressPrimaryNfd>({
     //   sender,
     //   appId: this.registry.value,
@@ -1169,12 +1195,12 @@ setAddressPrimaryNfd_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:215
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:260
     // this.handBack(sender, rekeyBack, wallet)
     swap
     uncover 2
     callsub handBack
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:198-204
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:242-248
     // setAddressPrimaryNfd(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1182,13 +1208,13 @@ setAddressPrimaryNfd_after_assert@3:
     //   nfdName: string,
     //   address: Account
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.offerForSale[routing]() -> void:
 offerForSale:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:218-224
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:263-269
     // offerForSale(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1199,7 +1225,7 @@ offerForSale:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1207,7 +1233,7 @@ offerForSale:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -1216,7 +1242,7 @@ offerForSale:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1226,7 +1252,7 @@ offerForSale:
     dup
     cover 5
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     txna ApplicationArgs 5
@@ -1236,12 +1262,16 @@ offerForSale:
     pushint 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:226
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:271
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:272
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:228
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:274
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz offerForSale_after_assert@3
@@ -1250,7 +1280,7 @@ offerForSale:
     err // ERR:errNnfd
 
 offerForSale_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:230-235
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:276-281
     // abiCall<typeof NFD.prototype.offerForSale>({
     //   sender,
     //   appId,
@@ -1258,7 +1288,7 @@ offerForSale_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:234
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:280
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 5
@@ -1266,7 +1296,7 @@ offerForSale_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:230-235
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:276-281
     // abiCall<typeof NFD.prototype.offerForSale>({
     //   sender,
     //   appId,
@@ -1283,7 +1313,7 @@ offerForSale_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:218-224
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:263-269
     // offerForSale(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1291,13 +1321,13 @@ offerForSale_after_assert@3:
     //   sellAmount: uint64,
     //   reservedFor: Account
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.cancelSale[routing]() -> void:
 cancelSale:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:238-242
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:284-288
     // cancelSale(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1306,7 +1336,7 @@ cancelSale:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1314,7 +1344,7 @@ cancelSale:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -1323,18 +1353,22 @@ cancelSale:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     dup
     cover 3
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:244
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:290
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:291
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:246
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:293
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz cancelSale_after_assert@3
@@ -1343,7 +1377,7 @@ cancelSale:
     err // ERR:errNnfd
 
 cancelSale_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:248-253
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:295-300
     // abiCall<typeof NFD.prototype.cancelSale>({
     //   sender,
     //   appId,
@@ -1351,7 +1385,7 @@ cancelSale_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:252
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:299
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 3
@@ -1359,7 +1393,7 @@ cancelSale_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:248-253
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:295-300
     // abiCall<typeof NFD.prototype.cancelSale>({
     //   sender,
     //   appId,
@@ -1373,19 +1407,19 @@ cancelSale_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:238-242
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:284-288
     // cancelSale(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   appId: Application
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.postOffer[routing]() -> void:
 postOffer:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:256-262
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:303-309
     // postOffer(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1396,7 +1430,7 @@ postOffer:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1404,7 +1438,7 @@ postOffer:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -1413,7 +1447,7 @@ postOffer:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1423,7 +1457,7 @@ postOffer:
     dup
     cover 5
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     txna ApplicationArgs 5
@@ -1438,12 +1472,16 @@ postOffer:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:264
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:311
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:312
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:266
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:314
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz postOffer_after_assert@3
@@ -1452,7 +1490,7 @@ postOffer:
     err // ERR:errNnfd
 
 postOffer_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:268-273
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:316-321
     // abiCall<typeof NFD.prototype.postOffer>({
     //   sender,
     //   appId,
@@ -1460,7 +1498,7 @@ postOffer_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:272
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:320
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 5
@@ -1468,7 +1506,7 @@ postOffer_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:268-273
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:316-321
     // abiCall<typeof NFD.prototype.postOffer>({
     //   sender,
     //   appId,
@@ -1485,7 +1523,7 @@ postOffer_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:256-262
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:303-309
     // postOffer(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1493,13 +1531,13 @@ postOffer_after_assert@3:
     //   offer: uint64,
     //   note: string
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.purchase[routing]() -> void:
 purchase:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:276-281
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:324-329
     // purchase(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1509,7 +1547,7 @@ purchase:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1517,7 +1555,7 @@ purchase:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -1526,7 +1564,7 @@ purchase:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1535,17 +1573,21 @@ purchase:
     txna ApplicationArgs 4
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     cover 3
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:283
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:331
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
-    cover 2
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:285
+    cover 3
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:332
+    // this.requireScopedGrant(wallet)
+    swap
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:334
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz purchase_after_assert@3
@@ -1554,12 +1596,12 @@ purchase:
     err // ERR:errNnfd
 
 purchase_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:287
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:336
     // const [saleAmountBytes, saleAmountBytesExists] = op.AppGlobal.getExBytes(appId.id, Bytes(NFDGlobalStateKeySaleAmountKey))
     dup
     pushbytes "i.sellamt"
     app_global_get_ex
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:288
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:337
     // loggedAssert(saleAmountBytesExists, errNoSaleAmount)
     bnz purchase_after_assert@5
     pushbytes "ERR:errNsla"
@@ -1567,11 +1609,11 @@ purchase_after_assert@3:
     err // ERR:errNsla
 
 purchase_after_assert@5:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:289
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:338
     // const saleAmount = btoi(saleAmountBytes)
     btoi
     dup
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:290
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:339
     // loggedAssert(saleAmount <= maxPrice, errPriceAboveMax)
     uncover 4
     <=
@@ -1581,7 +1623,7 @@ purchase_after_assert@5:
     err // ERR:errNpmx
 
 purchase_after_assert@7:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:292-303
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:341-352
     // abiCall<typeof NFD.prototype.purchase>({
     //   sender,
     //   appId,
@@ -1595,7 +1637,7 @@ purchase_after_assert@7:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:298
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:347
     // receiver: appId.address,
     swap
     dup
@@ -1607,17 +1649,17 @@ purchase_after_assert@7:
     swap
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:296-300
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:345-349
     // itxn.payment({
     //   sender,
     //   receiver: appId.address,
     //   amount: saleAmount
     // }),
-    intc_2 // 1
+    intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:292-303
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:341-352
     // abiCall<typeof NFD.prototype.purchase>({
     //   sender,
     //   appId,
@@ -1631,7 +1673,7 @@ purchase_after_assert@7:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_next
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:302
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:351
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     uncover 2
     uncover 3
@@ -1639,7 +1681,7 @@ purchase_after_assert@7:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:292-303
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:341-352
     // abiCall<typeof NFD.prototype.purchase>({
     //   sender,
     //   appId,
@@ -1659,20 +1701,20 @@ purchase_after_assert@7:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:276-281
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:324-329
     // purchase(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   appId: Application,
     //   maxPrice: uint64,
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.updateHash[routing]() -> void:
 updateHash:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:306-311
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:355-360
     // updateHash(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1682,7 +1724,7 @@ updateHash:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1690,7 +1732,7 @@ updateHash:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -1699,7 +1741,7 @@ updateHash:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1717,12 +1759,16 @@ updateHash:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:313
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:362
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:363
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:315
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:365
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz updateHash_after_assert@3
@@ -1731,7 +1777,7 @@ updateHash:
     err // ERR:errNnfd
 
 updateHash_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:317-322
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:367-372
     // abiCall<typeof NFD.prototype.updateHash>({
     //   sender,
     //   appId,
@@ -1739,7 +1785,7 @@ updateHash_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:321
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:371
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 4
@@ -1747,7 +1793,7 @@ updateHash_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:317-322
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:367-372
     // abiCall<typeof NFD.prototype.updateHash>({
     //   sender,
     //   appId,
@@ -1762,20 +1808,20 @@ updateHash_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:306-311
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:355-360
     // updateHash(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   appId: Application,
     //   hash: bytes
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.contractLock[routing]() -> void:
 contractLock:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:325-330
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:375-380
     // contractLock(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1785,7 +1831,7 @@ contractLock:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1793,7 +1839,7 @@ contractLock:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -1802,7 +1848,7 @@ contractLock:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1812,15 +1858,19 @@ contractLock:
     dup
     cover 5
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:332
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:382
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:383
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:334
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:385
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz contractLock_after_assert@3
@@ -1829,7 +1879,7 @@ contractLock:
     err // ERR:errNnfd
 
 contractLock_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:336-341
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:387-392
     // abiCall<typeof NFD.prototype.contractLock>({
     //   sender,
     //   appId,
@@ -1837,7 +1887,7 @@ contractLock_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:340
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:391
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 4
@@ -1845,7 +1895,7 @@ contractLock_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:336-341
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:387-392
     // abiCall<typeof NFD.prototype.contractLock>({
     //   sender,
     //   appId,
@@ -1860,20 +1910,20 @@ contractLock_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:325-330
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:375-380
     // contractLock(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   appId: Application,
     //   lock: boolean
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.segmentLock[routing]() -> void:
 segmentLock:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:344-350
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:395-401
     // segmentLock(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1884,7 +1934,7 @@ segmentLock:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1892,7 +1942,7 @@ segmentLock:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -1901,7 +1951,7 @@ segmentLock:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -1911,22 +1961,26 @@ segmentLock:
     dup
     cover 5
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     txna ApplicationArgs 5
     dup
     cover 5
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:352
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:403
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:404
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:354
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:406
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz segmentLock_after_assert@3
@@ -1935,7 +1989,7 @@ segmentLock:
     err // ERR:errNnfd
 
 segmentLock_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:356-361
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:408-413
     // abiCall<typeof NFD.prototype.segmentLock>({
     //   sender,
     //   appId,
@@ -1943,7 +1997,7 @@ segmentLock_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:360
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:412
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 5
@@ -1951,7 +2005,7 @@ segmentLock_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:356-361
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:408-413
     // abiCall<typeof NFD.prototype.segmentLock>({
     //   sender,
     //   appId,
@@ -1968,7 +2022,7 @@ segmentLock_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:344-350
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:395-401
     // segmentLock(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1976,13 +2030,13 @@ segmentLock_after_assert@3:
     //   lock: boolean,
     //   usdPrice: uint64
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.vaultOptInLock[routing]() -> void:
 vaultOptInLock:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:364-369
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:416-421
     // vaultOptInLock(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -1992,7 +2046,7 @@ vaultOptInLock:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2000,7 +2054,7 @@ vaultOptInLock:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -2009,7 +2063,7 @@ vaultOptInLock:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2019,15 +2073,19 @@ vaultOptInLock:
     dup
     cover 5
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:371
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:423
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:424
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:373
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:426
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz vaultOptInLock_after_assert@3
@@ -2036,7 +2094,7 @@ vaultOptInLock:
     err // ERR:errNnfd
 
 vaultOptInLock_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:375-380
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:428-433
     // abiCall<typeof NFD.prototype.vaultOptInLock>({
     //   sender,
     //   appId,
@@ -2044,7 +2102,7 @@ vaultOptInLock_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:379
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:432
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 4
@@ -2052,7 +2110,7 @@ vaultOptInLock_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:375-380
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:428-433
     // abiCall<typeof NFD.prototype.vaultOptInLock>({
     //   sender,
     //   appId,
@@ -2067,20 +2125,20 @@ vaultOptInLock_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:364-369
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:416-421
     // vaultOptInLock(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   appId: Application,
     //   lock: boolean
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.vaultOptIn[routing]() -> void:
 vaultOptIn:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:383-388
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:436-441
     // vaultOptIn(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -2090,7 +2148,7 @@ vaultOptIn:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2098,7 +2156,7 @@ vaultOptIn:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -2107,7 +2165,7 @@ vaultOptIn:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2119,7 +2177,7 @@ vaultOptIn:
     dup
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
-    intc_1 // 8
+    intc_2 // 8
     *
     pushint 2
     +
@@ -2127,12 +2185,16 @@ vaultOptIn:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<uint64>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:390
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:443
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:444
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:392
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:446
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz vaultOptIn_after_assert@3
@@ -2141,7 +2203,7 @@ vaultOptIn:
     err // ERR:errNnfd
 
 vaultOptIn_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:394-399
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:448-453
     // abiCall<typeof NFD.prototype.vaultOptIn>({
     //   sender,
     //   appId,
@@ -2149,7 +2211,7 @@ vaultOptIn_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:398
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:452
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 4
@@ -2157,7 +2219,7 @@ vaultOptIn_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:394-399
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:448-453
     // abiCall<typeof NFD.prototype.vaultOptIn>({
     //   sender,
     //   appId,
@@ -2172,20 +2234,20 @@ vaultOptIn_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:383-388
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:436-441
     // vaultOptIn(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   appId: Application,
     //   assets: uint64[]
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.vaultSend[routing]() -> void:
 vaultSend:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:402-411
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:456-465
     // vaultSend(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -2199,7 +2261,7 @@ vaultSend:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2207,7 +2269,7 @@ vaultSend:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -2216,7 +2278,7 @@ vaultSend:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2226,7 +2288,7 @@ vaultSend:
     dup
     cover 5
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     txna ApplicationArgs 5
@@ -2252,7 +2314,7 @@ vaultSend:
     dup
     cover 5
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     txna ApplicationArgs 8
@@ -2261,7 +2323,7 @@ vaultSend:
     dup
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
-    intc_1 // 8
+    intc_2 // 8
     *
     pushint 2
     +
@@ -2269,12 +2331,16 @@ vaultSend:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<uint64>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:413
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:467
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:468
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:415
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:470
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz vaultSend_after_assert@3
@@ -2283,7 +2349,7 @@ vaultSend:
     err // ERR:errNnfd
 
 vaultSend_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:417-422
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:472-477
     // abiCall<typeof NFD.prototype.vaultSend>({
     //   sender,
     //   appId,
@@ -2291,7 +2357,7 @@ vaultSend_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:421
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:476
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 8
@@ -2299,7 +2365,7 @@ vaultSend_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:417-422
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:472-477
     // abiCall<typeof NFD.prototype.vaultSend>({
     //   sender,
     //   appId,
@@ -2322,7 +2388,7 @@ vaultSend_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:402-411
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:456-465
     // vaultSend(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -2333,13 +2399,13 @@ vaultSend_after_assert@3:
     //   asset: uint64,
     //   otherAssets: uint64[]
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.renew[routing]() -> void:
 renew:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:425-431
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:480-486
     // renew(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -2350,7 +2416,7 @@ renew:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2358,7 +2424,7 @@ renew:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -2367,7 +2433,7 @@ renew:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2376,7 +2442,7 @@ renew:
     txna ApplicationArgs 4
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2384,17 +2450,21 @@ renew:
     txna ApplicationArgs 5
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     cover 3
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:433
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:488
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:489
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:435
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:491
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz renew_after_assert@3
@@ -2403,7 +2473,7 @@ renew:
     err // ERR:errNnfd
 
 renew_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:437-441
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:493-497
     // const price = abiCall<typeof NFD.prototype.getRenewPrice>({
     //   sender,
     //   appId,
@@ -2414,7 +2484,7 @@ renew_after_assert@3:
     itxn_field ApplicationID
     dup
     itxn_field Sender
-    bytec 5 // method "getRenewPrice()uint64"
+    bytec 7 // method "getRenewPrice()uint64"
     itxn_field ApplicationArgs
     intc_3 // appl
     itxn_field TypeEnum
@@ -2431,16 +2501,16 @@ renew_after_assert@3:
     assert // Bytes has valid prefix
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for uint64
     btoi
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:442
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:498
     // const total: uint64 = price * years
     uncover 4
     *
     dup
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:443
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:499
     // loggedAssert(total <= maxPrice, errPriceAboveMax)
     uncover 4
     <=
@@ -2450,7 +2520,7 @@ renew_after_assert@3:
     err // ERR:errNpmx
 
 renew_after_assert@6:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:445-456
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:501-512
     // abiCall<typeof NFD.prototype.renew>({
     //   sender,
     //   appId,
@@ -2464,7 +2534,7 @@ renew_after_assert@6:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:451
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:507
     // receiver: appId.address,
     uncover 2
     dup
@@ -2476,17 +2546,17 @@ renew_after_assert@6:
     swap
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:449-453
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:505-509
     // itxn.payment({
     //   sender,
     //   receiver: appId.address,
     //   amount: total
     // })
-    intc_2 // 1
+    intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:445-456
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:501-512
     // abiCall<typeof NFD.prototype.renew>({
     //   sender,
     //   appId,
@@ -2500,7 +2570,7 @@ renew_after_assert@6:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_next
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:455
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:511
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     uncover 2
     uncover 3
@@ -2508,7 +2578,7 @@ renew_after_assert@6:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:445-456
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:501-512
     // abiCall<typeof NFD.prototype.renew>({
     //   sender,
     //   appId,
@@ -2521,14 +2591,14 @@ renew_after_assert@6:
     //   ],
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
-    bytec 6 // method "renew(pay)void"
+    bytec 8 // method "renew(pay)void"
     itxn_field ApplicationArgs
     intc_3 // appl
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:425-431
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:480-486
     // renew(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -2536,13 +2606,261 @@ renew_after_assert@6:
     //   years: uint64,
     //   maxPrice: uint64
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.enableAutoRenew[routing]() -> void:
+enableAutoRenew:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:521-526
+    // enableAutoRenew(
+    //   wallet: Application,
+    //   rekeyBack: boolean,
+    //   appId: Application,
+    //   maxPrice: uint64
+    // ): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    swap
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    cover 2
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:527
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 1
+    callsub getControlledSpendingAccount
+    cover 3
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:528
+    // this.requireScopedGrant(wallet)
+    swap
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:530
+    // loggedAssert(this.isNFD(appId), errNotAnNfd)
+    callsub isNFD
+    bnz enableAutoRenew_after_assert@3
+    bytec_0 // "ERR:errNnfd"
+    log
+    err // ERR:errNnfd
+
+enableAutoRenew_after_assert@3:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:531
+    // this.assertOwnedBy(appId, sender)
+    uncover 2
+    dup
+    dig 3
+    callsub assertOwnedBy
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:533
+    // const key: AutoRenewalKey = { wallet: wallet.id, nfd: appId.id }
+    dig 4
+    itob
+    swap
+    itob
+    concat
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:32
+    // autoRenewals = BoxMap<AutoRenewalKey, AutoRenewal>({ keyPrefix: NFDPluginBoxPrefixAutoRenewals })
+    bytec 5 // "r"
+    swap
+    concat
+    dup
+    cover 3
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:534
+    // if (!this.autoRenewals(key).exists) {
+    box_len
+    bury 1
+    bnz enableAutoRenew_else_body@6
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:535-540
+    // itxn.payment({
+    //   sender,
+    //   receiver: Global.currentApplicationAddress,
+    //   amount: NFDPluginAutoRenewMbr,
+    //   rekeyTo: rekeyAddress(rekeyBack, wallet)
+    // }).submit()
+    itxn_begin
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:537
+    // receiver: Global.currentApplicationAddress,
+    global CurrentApplicationAddress
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:539
+    // rekeyTo: rekeyAddress(rekeyBack, wallet)
+    uncover 4
+    uncover 5
+    callsub rekeyAddress
+    itxn_field RekeyTo
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:538
+    // amount: NFDPluginAutoRenewMbr,
+    intc 4 // 25300
+    itxn_field Amount
+    itxn_field Receiver
+    dig 1
+    itxn_field Sender
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:535-540
+    // itxn.payment({
+    //   sender,
+    //   receiver: Global.currentApplicationAddress,
+    //   amount: NFDPluginAutoRenewMbr,
+    //   rekeyTo: rekeyAddress(rekeyBack, wallet)
+    // }).submit()
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+enableAutoRenew_after_if_else@7:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:545
+    // this.autoRenewals(key).value = { maxPrice, account: sender }
+    itob
+    swap
+    concat
+    box_put
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:521-526
+    // enableAutoRenew(
+    //   wallet: Application,
+    //   rekeyBack: boolean,
+    //   appId: Application,
+    //   maxPrice: uint64
+    // ): void {
+    intc_1 // 1
+    return
+
+enableAutoRenew_else_body@6:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:542
+    // this.handBack(sender, rekeyBack, wallet)
+    dig 1
+    uncover 4
+    uncover 5
+    callsub handBack
+    b enableAutoRenew_after_if_else@7
+
+
+// smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.disableAutoRenew[routing]() -> void:
+disableAutoRenew:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:552-556
+    // disableAutoRenew(
+    //   wallet: Application,
+    //   rekeyBack: boolean,
+    //   appId: uint64
+    // ): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    swap
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:557
+    // const sender = getControlledSpendingAccount(wallet)
+    dig 1
+    callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:559
+    // const key: AutoRenewalKey = { wallet: wallet.id, nfd: appId }
+    swap
+    itob
+    swap
+    itob
+    concat
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:32
+    // autoRenewals = BoxMap<AutoRenewalKey, AutoRenewal>({ keyPrefix: NFDPluginBoxPrefixAutoRenewals })
+    bytec 5 // "r"
+    swap
+    concat
+    dup
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:560
+    // loggedAssert(this.autoRenewals(key).exists, errNotEnrolled)
+    box_len
+    bury 1
+    bnz disableAutoRenew_after_assert@3
+    bytec 6 // "ERR:errNenr"
+    log
+    err // ERR:errNenr
+
+disableAutoRenew_after_assert@3:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:561
+    // const payer = this.autoRenewals(key).value.account
+    dup
+    box_get
+    assert // Box must have value
+    extract 8 32
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:562
+    // this.autoRenewals(key).delete()
+    swap
+    box_del
+    pop
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:564
+    // itxn.payment({ receiver: payer, amount: NFDPluginAutoRenewMbr }).submit()
+    itxn_begin
+    intc 4 // 25300
+    itxn_field Amount
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:565
+    // this.handBack(sender, rekeyBack, wallet)
+    swap
+    uncover 2
+    callsub handBack
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:552-556
+    // disableAutoRenew(
+    //   wallet: Application,
+    //   rekeyBack: boolean,
+    //   appId: uint64
+    // ): void {
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.autoRenew[routing]() -> void:
 autoRenew:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:459-464
+    intc_0 // 0
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:568-573
     // autoRenew(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -2552,7 +2870,7 @@ autoRenew:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2560,16 +2878,16 @@ autoRenew:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
     getbit
-    swap
+    cover 2
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2578,17 +2896,17 @@ autoRenew:
     txna ApplicationArgs 4
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
     cover 3
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:466
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:575
     // const sender = getControlledSpendingAccount(wallet)
     swap
     callsub getControlledSpendingAccount
     cover 2
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:468
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:577
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz autoRenew_after_assert@3
@@ -2597,59 +2915,101 @@ autoRenew:
     err // ERR:errNnfd
 
 autoRenew_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:472
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:581
+    // const key: AutoRenewalKey = { wallet: wallet.id, nfd: appId.id }
+    dig 3
+    itob
+    dig 1
+    itob
+    concat
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:32
+    // autoRenewals = BoxMap<AutoRenewalKey, AutoRenewal>({ keyPrefix: NFDPluginBoxPrefixAutoRenewals })
+    bytec 5 // "r"
+    swap
+    concat
+    dup
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:582
+    // loggedAssert(this.autoRenewals(key).exists, errNotEnrolled)
+    box_len
+    bury 1
+    bnz autoRenew_after_assert@5
+    bytec 6 // "ERR:errNenr"
+    log
+    err // ERR:errNenr
+
+autoRenew_after_assert@5:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:583
+    // const enrolled = clone(this.autoRenewals(key).value)
+    box_get
+    swap
+    dup
+    cover 2
+    bury 8
+    assert // Box must have value
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:584
+    // loggedAssert(enrolled.account === sender, errNotEnrolled)
+    extract 8 32
+    dig 2
+    ==
+    bnz autoRenew_after_assert@7
+    bytec 6 // "ERR:errNenr"
+    log
+    err // ERR:errNenr
+
+autoRenew_after_assert@7:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:585
     // this.assertOwnedBy(appId, sender)
     dupn 2
     dig 3
     callsub assertOwnedBy
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:474
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:587
     // const [expirationBytes, expirationExists] = op.AppGlobal.getExBytes(appId.id, Bytes(NFDGlobalStateKeyExpirationTime))
     pushbytes "i.expirationTime"
     app_global_get_ex
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:475
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:588
     // loggedAssert(expirationExists, errCannotAutoRenew)
-    bnz autoRenew_after_assert@5
-    bytec 4 // "ERR:errNarn"
-    log
-    err // ERR:errNarn
-
-autoRenew_after_assert@5:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:477
-    // const expiration = btoi(expirationBytes)
-    btoi
-    dup
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:478
-    // loggedAssert(expiration > 0, errCannotAutoRenew)
-    bnz autoRenew_after_assert@7
-    bytec 4 // "ERR:errNarn"
-    log
-    err // ERR:errNarn
-
-autoRenew_after_assert@7:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:480
-    // loggedAssert(expiration >= Global.latestTimestamp, errCannotAutoRenew)
-    dup
-    global LatestTimestamp
-    >=
     bnz autoRenew_after_assert@9
     bytec 4 // "ERR:errNarn"
     log
     err // ERR:errNarn
 
 autoRenew_after_assert@9:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:481
-    // loggedAssert(expiration <= Global.latestTimestamp + NFDPluginAutoRenewWindow, errCannotAutoRenew)
-    global LatestTimestamp
-    pushint 2592000
-    +
-    <=
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:590
+    // const expiration = btoi(expirationBytes)
+    btoi
+    dup
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:591
+    // loggedAssert(expiration > 0, errCannotAutoRenew)
     bnz autoRenew_after_assert@11
     bytec 4 // "ERR:errNarn"
     log
     err // ERR:errNarn
 
 autoRenew_after_assert@11:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:483-487
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:593
+    // loggedAssert(expiration >= Global.latestTimestamp, errCannotAutoRenew)
+    dup
+    global LatestTimestamp
+    >=
+    bnz autoRenew_after_assert@13
+    bytec 4 // "ERR:errNarn"
+    log
+    err // ERR:errNarn
+
+autoRenew_after_assert@13:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:594
+    // loggedAssert(expiration <= Global.latestTimestamp + NFDPluginAutoRenewWindow, errCannotAutoRenew)
+    global LatestTimestamp
+    pushint 2592000
+    +
+    <=
+    bnz autoRenew_after_assert@15
+    bytec 4 // "ERR:errNarn"
+    log
+    err // ERR:errNarn
+
+autoRenew_after_assert@15:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:596-600
     // const price = abiCall<typeof NFD.prototype.getRenewPrice>({
     //   sender,
     //   appId,
@@ -2660,7 +3020,7 @@ autoRenew_after_assert@11:
     itxn_field ApplicationID
     dig 1
     itxn_field Sender
-    bytec 5 // method "getRenewPrice()uint64"
+    bytec 7 // method "getRenewPrice()uint64"
     itxn_field ApplicationArgs
     intc_3 // appl
     itxn_field TypeEnum
@@ -2677,22 +3037,35 @@ autoRenew_after_assert@11:
     assert // Bytes has valid prefix
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for uint64
     btoi
     dup
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:490
-    // loggedAssert(price <= maxPrice, errPriceAboveMax)
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:603
+    // loggedAssert(price <= maxPrice && price <= enrolled.maxPrice, errPriceAboveMax)
     uncover 4
     <=
-    bnz autoRenew_after_assert@14
+    bz autoRenew_bool_false@19
+    dig 5
+    intc_0 // 0
+    extract_uint64
+    dig 2
+    >=
+    bz autoRenew_bool_false@19
+    intc_1 // 1
+
+autoRenew_bool_merge@20:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:603
+    // loggedAssert(price <= maxPrice && price <= enrolled.maxPrice, errPriceAboveMax)
+    bnz autoRenew_after_assert@22
     bytec_3 // "ERR:errNpmx"
     log
     err // ERR:errNpmx
 
-autoRenew_after_assert@14:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:492-503
+autoRenew_after_assert@22:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:605-616
     // abiCall<typeof NFD.prototype.renew>({
     //   sender,
     //   appId,
@@ -2706,9 +3079,8 @@ autoRenew_after_assert@14:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:498
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:611
     // receiver: appId.address,
-    swap
     dup
     app_params_get AppAddress
     assert // application exists
@@ -2718,17 +3090,17 @@ autoRenew_after_assert@14:
     swap
     dup
     itxn_field Sender
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:496-500
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:609-613
     // itxn.payment({
     //   sender,
     //   receiver: appId.address,
     //   amount: price
     // })
-    intc_2 // 1
+    intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:492-503
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:605-616
     // abiCall<typeof NFD.prototype.renew>({
     //   sender,
     //   appId,
@@ -2742,15 +3114,15 @@ autoRenew_after_assert@14:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_next
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:502
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:615
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
-    uncover 2
+    uncover 3
     uncover 3
     callsub rekeyAddress
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:492-503
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:605-616
     // abiCall<typeof NFD.prototype.renew>({
     //   sender,
     //   appId,
@@ -2763,27 +3135,31 @@ autoRenew_after_assert@14:
     //   ],
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
-    bytec 6 // method "renew(pay)void"
+    bytec 8 // method "renew(pay)void"
     itxn_field ApplicationArgs
     intc_3 // appl
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:459-464
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:568-573
     // autoRenew(
     //   wallet: Application,
     //   rekeyBack: boolean,
     //   appId: Application,
     //   maxPrice: uint64
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
+
+autoRenew_bool_false@19:
+    intc_0 // 0
+    b autoRenew_bool_merge@20
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.setPrimaryAddress[routing]() -> void:
 setPrimaryAddress:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:506-512
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:619-625
     // setPrimaryAddress(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -2794,7 +3170,7 @@ setPrimaryAddress:
     txna ApplicationArgs 1
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2802,7 +3178,7 @@ setPrimaryAddress:
     txna ApplicationArgs 2
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for arc4.bool
     intc_0 // 0
@@ -2811,7 +3187,7 @@ setPrimaryAddress:
     txna ApplicationArgs 3
     dup
     len
-    intc_1 // 8
+    intc_2 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
@@ -2836,12 +3212,16 @@ setPrimaryAddress:
     pushint 32
     ==
     assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:513
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:626
     // const sender = getControlledSpendingAccount(wallet)
-    swap
+    dig 1
     callsub getControlledSpendingAccount
+    cover 2
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:627
+    // this.requireScopedGrant(wallet)
     swap
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:515
+    callsub requireScopedGrant
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:629
     // loggedAssert(this.isNFD(appId), errNotAnNfd)
     callsub isNFD
     bnz setPrimaryAddress_after_assert@3
@@ -2850,7 +3230,7 @@ setPrimaryAddress:
     err // ERR:errNnfd
 
 setPrimaryAddress_after_assert@3:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:517-522
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:631-636
     // abiCall<typeof NFD.prototype.setPrimaryAddress>({
     //   sender,
     //   appId,
@@ -2858,7 +3238,7 @@ setPrimaryAddress_after_assert@3:
     //   rekeyTo: rekeyAddress(rekeyBack, wallet)
     // })
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:521
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:635
     // rekeyTo: rekeyAddress(rekeyBack, wallet)
     swap
     uncover 5
@@ -2866,7 +3246,7 @@ setPrimaryAddress_after_assert@3:
     itxn_field RekeyTo
     itxn_field Sender
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:517-522
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:631-636
     // abiCall<typeof NFD.prototype.setPrimaryAddress>({
     //   sender,
     //   appId,
@@ -2883,7 +3263,7 @@ setPrimaryAddress_after_assert@3:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:506-512
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:619-625
     // setPrimaryAddress(
     //   wallet: Application,
     //   rekeyBack: boolean,
@@ -2891,28 +3271,28 @@ setPrimaryAddress_after_assert@3:
     //   fieldName: string,
     //   address: Account
     // ): void {
-    intc_2 // 1
+    intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.isNFD(NFDApp: uint64) -> uint64:
 isNFD:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:21
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:36
     // private isNFD(NFDApp: Application): boolean {
     proto 1 1
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:37
     // const nfdNameBytes = op.AppGlobal.getExBytes(NFDApp, Bytes(NFDGlobalStateKeysName))[0]
     frame_dig -1
     pushbytes "i.name"
     app_global_get_ex
     pop
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:24-27
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:39-42
     // return abiCall<typeof NFDRegistry.prototype.isValidNfdAppId>({
     //   appId: this.registry.value,
     //   args: [String(nfdNameBytes), NFDApp.id]
     // }).returnValue
     itxn_begin
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:26
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:41
     // args: [String(nfdNameBytes), NFDApp.id]
     dup
     len
@@ -2922,18 +3302,18 @@ isNFD:
     concat
     frame_dig -1
     itob
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:25
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:40
     // appId: this.registry.value,
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:17
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:22
     // registry = GlobalState<Application>({ key: NFDPluginGlobalStateKeyRegistry })
     bytec_1 // "nfd_registry"
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:25
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:40
     // appId: this.registry.value,
     app_global_get_ex
     assert // check GlobalState exists
     itxn_field ApplicationID
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:24-27
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:39-42
     // return abiCall<typeof NFDRegistry.prototype.isValidNfdAppId>({
     //   appId: this.registry.value,
     //   args: [String(nfdNameBytes), NFDApp.id]
@@ -2958,7 +3338,7 @@ isNFD:
     assert // Bytes has valid prefix
     dup
     len
-    intc_2 // 1
+    intc_1 // 1
     ==
     assert // invalid number of bytes for bool
     intc_0 // 0
@@ -2968,17 +3348,17 @@ isNFD:
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.handBack(sender: bytes, rekeyBack: uint64, wallet: uint64) -> void:
 handBack:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:34
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:49
     // private handBack(sender: Account, rekeyBack: boolean, wallet: Application): void {
     proto 3 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:35
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:50
     // if (rekeyBack) {
     frame_dig -2
     bz handBack_after_if_else@3
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:36
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:51
     // itxn.payment({ sender, receiver: sender, amount: 0, rekeyTo: rekeyAddress(true, wallet) }).submit()
     itxn_begin
-    intc_2 // 1
+    intc_1 // 1
     frame_dig -1
     callsub rekeyAddress
     itxn_field RekeyTo
@@ -2988,7 +3368,7 @@ handBack:
     itxn_field Receiver
     frame_dig -3
     itxn_field Sender
-    intc_2 // 1
+    intc_1 // 1
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
@@ -3000,15 +3380,15 @@ handBack_after_if_else@3:
 
 // smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.assertOwnedBy(appId: uint64, sender: bytes) -> void:
 assertOwnedBy:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:40
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:55
     // private assertOwnedBy(appId: Application, sender: Account): void {
     proto 2 0
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:41
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:56
     // const [ownerBytes, ownerExists] = op.AppGlobal.getExBytes(appId.id, Bytes(NFDGlobalStateKeyOwner))
     frame_dig -2
     pushbytes "i.owner.a"
     app_global_get_ex
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:42
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:57
     // loggedAssert(ownerExists && ownerBytes.length === 32, errNotNfdOwner)
     bz assertOwnedBy_bool_false@3
     dup
@@ -3016,23 +3396,23 @@ assertOwnedBy:
     pushint 32
     ==
     bz assertOwnedBy_bool_false@3
-    intc_2 // 1
+    intc_1 // 1
 
 assertOwnedBy_bool_merge@4:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:42
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:57
     // loggedAssert(ownerExists && ownerBytes.length === 32, errNotNfdOwner)
     bnz assertOwnedBy_after_assert@6
-    bytec 7 // "ERR:errNnow"
+    bytec 9 // "ERR:errNnow"
     log
     err // ERR:errNnow
 
 assertOwnedBy_after_assert@6:
-    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:43
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:58
     // loggedAssert(Account(ownerBytes) === sender, errNotNfdOwner)
     frame_dig -1
     ==
     bnz assertOwnedBy_after_assert@8
-    bytec 7 // "ERR:errNnow"
+    bytec 9 // "ERR:errNnow"
     log
     err // ERR:errNnow
 
@@ -3042,3 +3422,219 @@ assertOwnedBy_after_assert@8:
 assertOwnedBy_bool_false@3:
     intc_0 // 0
     b assertOwnedBy_bool_merge@4
+
+
+// smart_contracts/arc58/plugins/nfd/contract.algo.ts::NFDPlugin.requireScopedGrant(wallet: uint64) -> void:
+requireScopedGrant:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:79
+    // private requireScopedGrant(wallet: Application): void {
+    proto 1 0
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:66
+    // const [value, exists] = op.AppGlobal.getExBytes(wallet, Bytes(AbstractAccountGlobalStateKeysCurrentPlugin))
+    frame_dig -1
+    pushbytes "current_plugin"
+    app_global_get_ex
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:67
+    // loggedAssert(exists, errGrantContext)
+    bnz requireScopedGrant_after_assert@12
+    bytec 10 // "ERR:errGctx"
+    log
+    err // ERR:errGctx
+
+requireScopedGrant_after_assert@12:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:69
+    // loggedAssert(key.plugin === Global.currentApplicationId.id, errGrantContext)
+    dup
+    intc_0 // 0
+    extract_uint64
+    dup
+    cover 2
+    global CurrentApplicationID
+    ==
+    bnz requireScopedGrant_after_assert@14
+    bytec 10 // "ERR:errGctx"
+    log
+    err // ERR:errGctx
+
+requireScopedGrant_after_assert@14:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:81
+    // if (key.caller !== Global.zeroAddress) return
+    dup
+    extract 8 32
+    dup
+    global ZeroAddress
+    !=
+    bz requireScopedGrant_after_if_else@2
+    retsub
+
+requireScopedGrant_after_if_else@2:
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:82
+    // loggedAssert(grantInfo(wallet, key.plugin, key.caller, key.escrow).useExecutionKey, errOpenGrant)
+    swap
+    dup
+    pushint 40
+    extract_uint16
+    dig 1
+    len
+    substring3
+    extract 2 0
+    // smart_contracts/utils/base-contracts/grant-policy.ts:41-45
+    // const infos = abiCall<typeof AbstractedAccount.prototype.arc58_getPlugins>({
+    //   appId: wallet,
+    //   args: [[{ plugin, caller, escrow }]],
+    //   fee: 0,
+    // }).returnValue
+    itxn_begin
+    // smart_contracts/utils/base-contracts/grant-policy.ts:43
+    // args: [[{ plugin, caller, escrow }]],
+    uncover 2
+    itob
+    uncover 2
+    concat
+    dig 1
+    len
+    itob
+    extract 6 2
+    uncover 2
+    concat
+    swap
+    pushbytes 0x002a
+    concat
+    swap
+    concat
+    pushbytes 0x00010002
+    swap
+    concat
+    frame_dig -1
+    itxn_field ApplicationID
+    // smart_contracts/utils/base-contracts/grant-policy.ts:41-45
+    // const infos = abiCall<typeof AbstractedAccount.prototype.arc58_getPlugins>({
+    //   appId: wallet,
+    //   args: [[{ plugin, caller, escrow }]],
+    //   fee: 0,
+    // }).returnValue
+    pushbytes 0x89a76826 // method "arc58_getPlugins((uint64,address,string)[])(uint64,uint8,uint64,uint64,(byte[4],uint64,uint64)[],bool,bool,bool,bool,bool,uint64,uint64)[]"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    intc_3 // appl
+    itxn_field TypeEnum
+    // smart_contracts/utils/base-contracts/grant-policy.ts:44
+    // fee: 0,
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/utils/base-contracts/grant-policy.ts:41-45
+    // const infos = abiCall<typeof AbstractedAccount.prototype.arc58_getPlugins>({
+    //   appId: wallet,
+    //   args: [[{ plugin, caller, escrow }]],
+    //   fee: 0,
+    // }).returnValue
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 4 0
+    dig 1
+    extract 0 4
+    bytec_2 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 3
+    pushint 2
+    *
+    cover 2
+    len
+    cover 2
+    extract 6 0
+    intc_0 // 0
+
+requireScopedGrant_for_header@6:
+    // smart_contracts/utils/base-contracts/grant-policy.ts:41-45
+    // const infos = abiCall<typeof AbstractedAccount.prototype.arc58_getPlugins>({
+    //   appId: wallet,
+    //   args: [[{ plugin, caller, escrow }]],
+    //   fee: 0,
+    // }).returnValue
+    dup
+    dig 5
+    <
+    bz requireScopedGrant_after_for@8
+    dup
+    pushint 2
+    *
+    dig 2
+    dup
+    uncover 2
+    extract_uint16 // on error: invalid array encoding
+    dup
+    uncover 5
+    dup
+    cover 4
+    ==
+    assert // invalid tail pointer for (len+(uint64,uint8,uint64,uint64,(len+(uint8[4],uint64,uint64)[]),bool1,bool1,bool1,bool1,bool1,uint64,uint64)[])
+    dig 1
+    len
+    substring3
+    dup
+    len
+    dig 1
+    pushint 25
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    pushint 44
+    ==
+    assert // invalid tail pointer at index 4 of (uint64,uint8,uint64,uint64,(len+(uint8[4],uint64,uint64)[]),bool1,bool1,bool1,bool1,bool1,uint64,uint64)
+    swap
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 20
+    *
+    pushint 46
+    +
+    +
+    cover 2
+    intc_1 // 1
+    +
+    b requireScopedGrant_for_header@6
+
+requireScopedGrant_after_for@8:
+    pop
+    // smart_contracts/utils/base-contracts/grant-policy.ts:41-45
+    // const infos = abiCall<typeof AbstractedAccount.prototype.arc58_getPlugins>({
+    //   appId: wallet,
+    //   args: [[{ plugin, caller, escrow }]],
+    //   fee: 0,
+    // }).returnValue
+    swap
+    pushint 2
+    +
+    uncover 2
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<smart_contracts/arc58/account/types.ts::PluginInfo>
+    dup
+    intc_0 // 0
+    extract_uint16
+    dig 1
+    len
+    dig 2
+    pushint 2
+    extract_uint16
+    uncover 4
+    intc_1 // 1
+    -
+    select
+    substring3
+    // smart_contracts/arc58/plugins/nfd/contract.algo.ts:82
+    // loggedAssert(grantInfo(wallet, key.plugin, key.caller, key.escrow).useExecutionKey, errOpenGrant)
+    pushint 218
+    getbit
+    bnz requireScopedGrant_after_assert@4
+    pushbytes "ERR:errNopg"
+    log
+    err // ERR:errNopg
+
+requireScopedGrant_after_assert@4:
+    retsub
