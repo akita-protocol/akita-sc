@@ -54,8 +54,13 @@ describe("plugin deployment catalog", () => {
     // The deployment that release 2.0.0 replaced on 2026-11-26 stays resolvable, with the new one as its update.
     const replaced = resolvePluginDeployment("mainnet", 3572944055n);
     expect(replaced).toMatchObject({ key: "nfdPlugin", revision: 3, isLatest: false });
-    expect(replaced?.latest.appId).toBe(3783369090n);
-    expect(MAINNET_APP_IDS.nfdPlugin).toBe(3783369090n);
+    expect(replaced?.latest.appId).toBe(3821509019n);
+
+    // Release 2.0.0's deployment, replaced on 2026-12-23 by the owner-enrolled auto-renew plugin.
+    const release2 = resolvePluginDeployment("mainnet", 3783369090n);
+    expect(release2).toMatchObject({ key: "nfdPlugin", revision: 4, isLatest: false });
+    expect(release2?.latest.appId).toBe(3821509019n);
+    expect(MAINNET_APP_IDS.nfdPlugin).toBe(3821509019n);
   });
 
   test("records InferenceNetwork and InferencePlugin, which wallets install outside the catalog", () => {

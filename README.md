@@ -283,7 +283,7 @@ new ID automatically and update this table; older entries are never replaced.
 | `haystackRouterPlugin` | [`763128851`](https://lora.algokit.io/testnet/application/763128851) | [`3783369023`](https://lora.algokit.io/mainnet/application/3783369023) |
 | `hyperSwapPlugin` | [`777358238`](https://lora.algokit.io/testnet/application/777358238) | [`3783361853`](https://lora.algokit.io/mainnet/application/3783361853) |
 | `marketplacePlugin` | [`777358517`](https://lora.algokit.io/testnet/application/777358517) | [`3783368085`](https://lora.algokit.io/mainnet/application/3783368085) |
-| `nfdPlugin` | [`777358660`](https://lora.algokit.io/testnet/application/777358660) | [`3783369090`](https://lora.algokit.io/mainnet/application/3783369090) |
+| `nfdPlugin` | [`777358660`](https://lora.algokit.io/testnet/application/777358660) | [`3821509019`](https://lora.algokit.io/mainnet/application/3821509019) |
 | `pollPlugin` | [`777358184`](https://lora.algokit.io/testnet/application/777358184) | [`3783361614`](https://lora.algokit.io/mainnet/application/3783361614) |
 | `rafflePlugin` | [`777358531`](https://lora.algokit.io/testnet/application/777358531) | [`3783368172`](https://lora.algokit.io/mainnet/application/3783368172) |
 | `revenueManagerPlugin` | [`777361196`](https://lora.algokit.io/testnet/application/777361196) | [`3783372465`](https://lora.algokit.io/mainnet/application/3783372465) |
