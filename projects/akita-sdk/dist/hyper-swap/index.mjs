@@ -5,7 +5,7 @@ import {
   hyperSwapRootBoxName,
   hyperSwapRootName,
   translateHyperSwapError
-} from "../chunk-5YVAB7HW.mjs";
+} from "../chunk-FR5OX3ED.mjs";
 import {
   HYPER_SWAP_MAX_OFFER_DURATION,
   HYPER_SWAP_PARTICIPANT_SCHEMA,

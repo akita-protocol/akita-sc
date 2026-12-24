@@ -10,7 +10,7 @@
 
 
 
-var _chunkZ36OH4U7js = require('../chunk-Z36OH4U7.js');
+var _chunkP2GK2Y45js = require('../chunk-P2GK2Y45.js');
 
 
 
@@ -39,5 +39,5 @@ require('../chunk-PZ5AY32C.js');
 
 
 
-exports.FEATURED_SERVICE_MBR = _chunkZ36OH4U7js.FEATURED_SERVICE_MBR; exports.HighlightMessage = _chunkZ36OH4U7js.HighlightMessage; exports.MAX_DESCRIPTION_CHUNK_SIZE = _chunkZ36OH4U7js.MAX_DESCRIPTION_CHUNK_SIZE; exports.MAX_DESCRIPTION_LENGTH = _chunkZ36OH4U7js.MAX_DESCRIPTION_LENGTH; exports.MAX_LOAD_DESCRIPTION_CHUNK_SIZE = _chunkZ36OH4U7js.MAX_LOAD_DESCRIPTION_CHUNK_SIZE; exports.SUBSCRIPTIONS_ERROR_MESSAGES = _chunkZ36OH4U7js.SUBSCRIPTIONS_ERROR_MESSAGES; exports.SUBSCRIPTION_PRINCIPAL_MBR = _chunkZ36OH4U7js.SUBSCRIPTION_PRINCIPAL_MBR; exports.ServiceStatus = _chunkZ36OH4U7js.ServiceStatus; exports.SubscriptionsSDK = _chunkZ36OH4U7js.SubscriptionsSDK; exports.bytesToHexColor = _chunk6PXDU6U7js.bytesToHexColor; exports.directGateCtx = _chunkZ36OH4U7js.directGateCtx; exports.hexColorToBytes = _chunk6PXDU6U7js.hexColorToBytes; exports.translateSubscriptionsError = _chunkZ36OH4U7js.translateSubscriptionsError; exports.validateHexColor = _chunk6PXDU6U7js.validateHexColor;
+exports.FEATURED_SERVICE_MBR = _chunkP2GK2Y45js.FEATURED_SERVICE_MBR; exports.HighlightMessage = _chunkP2GK2Y45js.HighlightMessage; exports.MAX_DESCRIPTION_CHUNK_SIZE = _chunkP2GK2Y45js.MAX_DESCRIPTION_CHUNK_SIZE; exports.MAX_DESCRIPTION_LENGTH = _chunkP2GK2Y45js.MAX_DESCRIPTION_LENGTH; exports.MAX_LOAD_DESCRIPTION_CHUNK_SIZE = _chunkP2GK2Y45js.MAX_LOAD_DESCRIPTION_CHUNK_SIZE; exports.SUBSCRIPTIONS_ERROR_MESSAGES = _chunkP2GK2Y45js.SUBSCRIPTIONS_ERROR_MESSAGES; exports.SUBSCRIPTION_PRINCIPAL_MBR = _chunkP2GK2Y45js.SUBSCRIPTION_PRINCIPAL_MBR; exports.ServiceStatus = _chunkP2GK2Y45js.ServiceStatus; exports.SubscriptionsSDK = _chunkP2GK2Y45js.SubscriptionsSDK; exports.bytesToHexColor = _chunk6PXDU6U7js.bytesToHexColor; exports.directGateCtx = _chunkP2GK2Y45js.directGateCtx; exports.hexColorToBytes = _chunk6PXDU6U7js.hexColorToBytes; exports.translateSubscriptionsError = _chunkP2GK2Y45js.translateSubscriptionsError; exports.validateHexColor = _chunk6PXDU6U7js.validateHexColor;
 //# sourceMappingURL=index.js.map

@@ -10,7 +10,7 @@ import {
   SubscriptionsSDK,
   directGateCtx,
   translateSubscriptionsError
-} from "../chunk-NCZXXDQU.mjs";
+} from "../chunk-IVW42GET.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes,

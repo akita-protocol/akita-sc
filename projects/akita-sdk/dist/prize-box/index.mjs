@@ -4,7 +4,7 @@ import {
   PrizeBoxSDK,
   newPrizeBox,
   translatePrizeBoxError
-} from "../chunk-ZC4X5K5C.mjs";
+} from "../chunk-NQDKF6LT.mjs";
 import "../chunk-GOQ4H3PG.mjs";
 import "../chunk-75E3GGSX.mjs";
 import "../chunk-SW7KO6HM.mjs";

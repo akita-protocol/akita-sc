@@ -21,7 +21,7 @@ import {
   newStakingPool,
   stakingPoolEntryMbr,
   translateStakingPoolError
-} from "../chunk-QFUU7ZGU.mjs";
+} from "../chunk-4XROJP2Z.mjs";
 import "../chunk-GOQ4H3PG.mjs";
 import "../chunk-75E3GGSX.mjs";
 import "../chunk-SW7KO6HM.mjs";

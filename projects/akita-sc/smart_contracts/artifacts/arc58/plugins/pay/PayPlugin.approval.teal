@@ -1692,16 +1692,16 @@ send_bool_false@77:
 
 send_after_if_else@81:
     pop
-    // smart_contracts/utils/functions.ts:543-546
+    // smart_contracts/utils/functions.ts:550-553
     // const [rekeyIndexBytes] = op.AppGlobal.getExUint64(
     //   wallet,
     //   Bytes(AbstractAccountGlobalStateKeysRekeyIndex)
     // )
     frame_dig -4
-    // smart_contracts/utils/functions.ts:545
+    // smart_contracts/utils/functions.ts:552
     // Bytes(AbstractAccountGlobalStateKeysRekeyIndex)
     bytec 15 // "rekey_index"
-    // smart_contracts/utils/functions.ts:543-546
+    // smart_contracts/utils/functions.ts:550-553
     // const [rekeyIndexBytes] = op.AppGlobal.getExUint64(
     //   wallet,
     //   Bytes(AbstractAccountGlobalStateKeysRekeyIndex)
@@ -2036,16 +2036,16 @@ send_after_if_else@67:
     b send_after_inlined_smart_contracts/meta/functions.ts::readMetaRecordInfo@68
 
 send_after_if_else@54:
-    // smart_contracts/utils/functions.ts:543-546
+    // smart_contracts/utils/functions.ts:550-553
     // const [rekeyIndexBytes] = op.AppGlobal.getExUint64(
     //   wallet,
     //   Bytes(AbstractAccountGlobalStateKeysRekeyIndex)
     // )
     frame_dig -4
-    // smart_contracts/utils/functions.ts:545
+    // smart_contracts/utils/functions.ts:552
     // Bytes(AbstractAccountGlobalStateKeysRekeyIndex)
     bytec 15 // "rekey_index"
-    // smart_contracts/utils/functions.ts:543-546
+    // smart_contracts/utils/functions.ts:550-553
     // const [rekeyIndexBytes] = op.AppGlobal.getExUint64(
     //   wallet,
     //   Bytes(AbstractAccountGlobalStateKeysRekeyIndex)
