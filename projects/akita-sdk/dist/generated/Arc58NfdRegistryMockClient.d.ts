@@ -32,6 +32,19 @@ export interface BinaryState {
 export type Expand<T> = T extends (...args: infer A) => infer R ? (...args: Expand<A>) => Expand<R> : T extends infer O ? {
     [K in keyof O]: O[K];
 } : never;
+export type Constraints = {
+    segmentPlatformCostInUsd: bigint;
+    segmentPlatformCostInAlgo: bigint;
+    maxYearsAllowed: bigint;
+    treasuryAddress: string;
+    expiredAuctionDuration: bigint;
+    expiredStartingPrice: bigint;
+    maxMintCarryCost: bigint;
+};
+/**
+ * Converts the ABI tuple representation of a Constraints to the struct representation
+ */
+export declare function ConstraintsFromTuple(abiTuple: [bigint, bigint, bigint, string, bigint, bigint, bigint]): Constraints;
 /**
  * The argument types for the Arc58NfdRegistryMock contract
  */
@@ -41,6 +54,14 @@ export type Arc58NfdRegistryMockArgs = {
      */
     obj: {
         'create()void': Record<string, never>;
+        'setPricing(uint64,uint64)void': {
+            microAlgoPerCent: bigint | number;
+            leastCents: bigint | number;
+        };
+        'usdInMicroAlgo(uint64)uint64': {
+            usdCost: bigint | number;
+        };
+        'getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)': Record<string, never>;
         'configure(uint64,string,uint64,bool)void': {
             slot: bigint | number;
             name: string;
@@ -57,6 +78,9 @@ export type Arc58NfdRegistryMockArgs = {
      */
     tuple: {
         'create()void': [];
+        'setPricing(uint64,uint64)void': [microAlgoPerCent: bigint | number, leastCents: bigint | number];
+        'usdInMicroAlgo(uint64)uint64': [usdCost: bigint | number];
+        'getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)': [];
         'configure(uint64,string,uint64,bool)void': [slot: bigint | number, name: string, appId: bigint | number, enabled: boolean];
         'isValidNfdAppId(string,uint64)bool': [nfdName: string, nfdAppId: bigint | number];
     };
@@ -66,6 +90,9 @@ export type Arc58NfdRegistryMockArgs = {
  */
 export type Arc58NfdRegistryMockReturns = {
     'create()void': void;
+    'setPricing(uint64,uint64)void': void;
+    'usdInMicroAlgo(uint64)uint64': bigint;
+    'getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)': Constraints;
     'configure(uint64,string,uint64,bool)void': void;
     'isValidNfdAppId(string,uint64)bool': boolean;
 };
@@ -80,6 +107,18 @@ export type Arc58NfdRegistryMockTypes = {
         argsObj: Arc58NfdRegistryMockArgs['obj']['create()void'];
         argsTuple: Arc58NfdRegistryMockArgs['tuple']['create()void'];
         returns: Arc58NfdRegistryMockReturns['create()void'];
+    }> & Record<'setPricing(uint64,uint64)void' | 'setPricing', {
+        argsObj: Arc58NfdRegistryMockArgs['obj']['setPricing(uint64,uint64)void'];
+        argsTuple: Arc58NfdRegistryMockArgs['tuple']['setPricing(uint64,uint64)void'];
+        returns: Arc58NfdRegistryMockReturns['setPricing(uint64,uint64)void'];
+    }> & Record<'usdInMicroAlgo(uint64)uint64' | 'usdInMicroAlgo', {
+        argsObj: Arc58NfdRegistryMockArgs['obj']['usdInMicroAlgo(uint64)uint64'];
+        argsTuple: Arc58NfdRegistryMockArgs['tuple']['usdInMicroAlgo(uint64)uint64'];
+        returns: Arc58NfdRegistryMockReturns['usdInMicroAlgo(uint64)uint64'];
+    }> & Record<'getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)' | 'getConstraints', {
+        argsObj: Arc58NfdRegistryMockArgs['obj']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'];
+        argsTuple: Arc58NfdRegistryMockArgs['tuple']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'];
+        returns: Arc58NfdRegistryMockReturns['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'];
     }> & Record<'configure(uint64,string,uint64,bool)void' | 'configure', {
         argsObj: Arc58NfdRegistryMockArgs['obj']['configure(uint64,string,uint64,bool)void'];
         argsTuple: Arc58NfdRegistryMockArgs['tuple']['configure(uint64,string,uint64,bool)void'];
@@ -101,6 +140,8 @@ export type Arc58NfdRegistryMockTypes = {
                 secondName: string;
                 secondApp: bigint;
                 secondEnabled: bigint;
+                microAlgoPerCent: bigint;
+                leastCents: bigint;
             };
             maps: {};
         };
@@ -200,6 +241,29 @@ export declare abstract class Arc58NfdRegistryMockParamsFactory {
             onComplete?: OnApplicationComplete.NoOpOC;
         };
     };
+    /**
+     * Constructs a no op call for the setPricing(uint64,uint64)void ABI method
+     *
+     * Sets the ALGO price and the least a segment may cost.
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static setPricing(params: CallParams<Arc58NfdRegistryMockArgs['obj']['setPricing(uint64,uint64)void'] | Arc58NfdRegistryMockArgs['tuple']['setPricing(uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the usdInMicroAlgo(uint64)uint64 ABI method
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static usdInMicroAlgo(params: CallParams<Arc58NfdRegistryMockArgs['obj']['usdInMicroAlgo(uint64)uint64'] | Arc58NfdRegistryMockArgs['tuple']['usdInMicroAlgo(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64) ABI method
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static getConstraints(params: CallParams<Arc58NfdRegistryMockArgs['obj']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'] | Arc58NfdRegistryMockArgs['tuple']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the configure(uint64,string,uint64,bool)void ABI method
      *
@@ -580,6 +644,35 @@ export declare class Arc58NfdRegistryMockClient {
          */
         clearState: (params?: Expand<AppClientBareCallParams>) => any;
         /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `setPricing(uint64,uint64)void` ABI method.
+         *
+         * Sets the ALGO price and the least a segment may cost.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        setPricing: (params: CallParams<Arc58NfdRegistryMockArgs["obj"]["setPricing(uint64,uint64)void"] | Arc58NfdRegistryMockArgs["tuple"]["setPricing(uint64,uint64)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `usdInMicroAlgo(uint64)uint64` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        usdInMicroAlgo: (params: CallParams<Arc58NfdRegistryMockArgs["obj"]["usdInMicroAlgo(uint64)uint64"] | Arc58NfdRegistryMockArgs["tuple"]["usdInMicroAlgo(uint64)uint64"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        getConstraints: (params?: CallParams<Arc58NfdRegistryMockArgs["obj"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"] | Arc58NfdRegistryMockArgs["tuple"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
          * Makes a call to the Arc58NfdRegistryMock smart contract using the `configure(uint64,string,uint64,bool)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -609,6 +702,47 @@ export declare class Arc58NfdRegistryMockClient {
          * @returns The clearState result
          */
         clearState: (params?: Expand<AppClientBareCallParams>) => any;
+        /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `setPricing(uint64,uint64)void` ABI method.
+         *
+         * Sets the ALGO price and the least a segment may cost.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        setPricing: (params: CallParams<Arc58NfdRegistryMockArgs["obj"]["setPricing(uint64,uint64)void"] | Arc58NfdRegistryMockArgs["tuple"]["setPricing(uint64,uint64)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `usdInMicroAlgo(uint64)uint64` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        usdInMicroAlgo: (params: CallParams<Arc58NfdRegistryMockArgs["obj"]["usdInMicroAlgo(uint64)uint64"] | Arc58NfdRegistryMockArgs["tuple"]["usdInMicroAlgo(uint64)uint64"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        getConstraints: (params?: CallParams<Arc58NfdRegistryMockArgs["obj"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"] | Arc58NfdRegistryMockArgs["tuple"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
         /**
          * Makes a call to the Arc58NfdRegistryMock smart contract using the `configure(uint64,string,uint64,bool)void` ABI method.
          *
@@ -647,6 +781,62 @@ export declare class Arc58NfdRegistryMockClient {
          * @returns The clearState result
          */
         clearState: (params?: Expand<AppClientBareCallParams & SendParams>) => any;
+        /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `setPricing(uint64,uint64)void` ABI method.
+         *
+         * Sets the ALGO price and the least a segment may cost.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        setPricing: (params: CallParams<Arc58NfdRegistryMockArgs["obj"]["setPricing(uint64,uint64)void"] | Arc58NfdRegistryMockArgs["tuple"]["setPricing(uint64,uint64)void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | Arc58NfdRegistryMockReturns["setPricing(uint64,uint64)void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `usdInMicroAlgo(uint64)uint64` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        usdInMicroAlgo: (params: CallParams<Arc58NfdRegistryMockArgs["obj"]["usdInMicroAlgo(uint64)uint64"] | Arc58NfdRegistryMockArgs["tuple"]["usdInMicroAlgo(uint64)uint64"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | Arc58NfdRegistryMockReturns["usdInMicroAlgo(uint64)uint64"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the Arc58NfdRegistryMock smart contract using the `getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        getConstraints: (params?: CallParams<Arc58NfdRegistryMockArgs["obj"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"] | Arc58NfdRegistryMockArgs["tuple"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | Arc58NfdRegistryMockReturns["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
         /**
          * Makes a call to the Arc58NfdRegistryMock smart contract using the `configure(uint64,string,uint64,bool)void` ABI method.
          *
@@ -727,11 +917,45 @@ export declare class Arc58NfdRegistryMockClient {
              * Get the current value of the secondEnabled key in global state
              */
             secondEnabled: () => Promise<bigint | undefined>;
+            /**
+             * Get the current value of the microAlgoPerCent key in global state
+             */
+            microAlgoPerCent: () => Promise<bigint | undefined>;
+            /**
+             * Get the current value of the leastCents key in global state
+             */
+            leastCents: () => Promise<bigint | undefined>;
         };
     };
     newGroup(): Arc58NfdRegistryMockComposer;
 }
 export type Arc58NfdRegistryMockComposer<TReturns extends [...any[]] = []> = {
+    /**
+     * Calls the setPricing(uint64,uint64)void ABI method.
+     *
+     * Sets the ALGO price and the least a segment may cost.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    setPricing(params?: CallParams<Arc58NfdRegistryMockArgs['obj']['setPricing(uint64,uint64)void'] | Arc58NfdRegistryMockArgs['tuple']['setPricing(uint64,uint64)void']>): Arc58NfdRegistryMockComposer<[...TReturns, Arc58NfdRegistryMockReturns['setPricing(uint64,uint64)void'] | undefined]>;
+    /**
+     * Calls the usdInMicroAlgo(uint64)uint64 ABI method.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    usdInMicroAlgo(params?: CallParams<Arc58NfdRegistryMockArgs['obj']['usdInMicroAlgo(uint64)uint64'] | Arc58NfdRegistryMockArgs['tuple']['usdInMicroAlgo(uint64)uint64']>): Arc58NfdRegistryMockComposer<[...TReturns, Arc58NfdRegistryMockReturns['usdInMicroAlgo(uint64)uint64'] | undefined]>;
+    /**
+     * Calls the getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64) ABI method.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    getConstraints(params?: CallParams<Arc58NfdRegistryMockArgs['obj']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'] | Arc58NfdRegistryMockArgs['tuple']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)']>): Arc58NfdRegistryMockComposer<[...TReturns, Arc58NfdRegistryMockReturns['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'] | undefined]>;
     /**
      * Calls the configure(uint64,string,uint64,bool)void ABI method.
      *

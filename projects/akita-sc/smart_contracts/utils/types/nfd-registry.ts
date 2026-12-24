@@ -1,4 +1,4 @@
-import { Account, Contract, gtxn, uint64 } from '@algorandfoundation/algorand-typescript'
+import { Account, Contract, Global, gtxn, uint64 } from '@algorandfoundation/algorand-typescript'
 
 export type PriceInfo = {
     oneYearPrice: uint64
@@ -13,6 +13,18 @@ export type LinkOnMintExtraMbrCosts = {
     linkingRegistryMbrCost: uint64
 }
 
+export type Constraints = {
+    /** the least a segment can cost, in US cents */
+    segmentPlatformCostInUsd: uint64
+    /** the same price in microAlgo, now */
+    segmentPlatformCostInAlgo: uint64
+    maxYearsAllowed: uint64
+    treasuryAddress: Account
+    expiredAuctionDuration: uint64
+    expiredStartingPrice: uint64
+    maxMintCarryCost: uint64
+}
+
 export class NFDRegistry extends Contract {
     getPrice(nfdName: string, caller: Account): PriceInfo {
         return {
@@ -22,6 +34,23 @@ export class NFDRegistry extends Contract {
             isExpired: false,
             inAuction: false
         }
+    }
+
+    getConstraints(): Constraints {
+        return {
+            segmentPlatformCostInUsd: 0,
+            segmentPlatformCostInAlgo: 0,
+            maxYearsAllowed: 0,
+            treasuryAddress: Global.zeroAddress,
+            expiredAuctionDuration: 0,
+            expiredStartingPrice: 0,
+            maxMintCarryCost: 0
+        }
+    }
+
+    /** Converts US cents to microAlgo at NFD's current rate, the way it prices a renewal. */
+    usdInMicroAlgo(usdCost: uint64): uint64 {
+        return 0
     }
 
     getNfdLinkOnMintExtraMbrCost(address: Account): LinkOnMintExtraMbrCosts {
