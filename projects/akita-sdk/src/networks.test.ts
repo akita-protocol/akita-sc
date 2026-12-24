@@ -54,7 +54,29 @@ describe("plugin deployment catalog", () => {
     // The deployment that release 2.0.0 replaced on 2026-11-26 stays resolvable, with the new one as its update.
     const replaced = resolvePluginDeployment("mainnet", 3572944055n);
     expect(replaced).toMatchObject({ key: "nfdPlugin", revision: 3, isLatest: false });
-    expect(replaced?.latest.appId).toBe(3783369090n);
-    expect(MAINNET_APP_IDS.nfdPlugin).toBe(3783369090n);
+    expect(replaced?.latest.appId).toBe(3821509019n);
+
+    // Release 2.0.0's deployment, replaced on 2026-12-23 by the owner-enrolled auto-renew plugin.
+    const release2 = resolvePluginDeployment("mainnet", 3783369090n);
+    expect(release2).toMatchObject({ key: "nfdPlugin", revision: 4, isLatest: false });
+    expect(release2?.latest.appId).toBe(3821509019n);
+    expect(MAINNET_APP_IDS.nfdPlugin).toBe(3821509019n);
+  });
+
+  test("records InferenceNetwork and InferencePlugin, which wallets install outside the catalog", () => {
+    // akita-sc release/manifest.json, arc58/plugins/inference/InferencePlugin and inference/InferenceNetwork.
+    expect(MAINNET_APP_IDS.inferenceNetwork).toBe(3784962089n);
+    expect(MAINNET_APP_IDS.inferencePlugin).toBe(3784962543n);
+    expect(TESTNET_APP_IDS.inferenceNetwork).toBe(777489805n);
+    expect(TESTNET_APP_IDS.inferencePlugin).toBe(777489958n);
+    // Like Guild, it is installed by its own flow (pay as you go), so it stays out of the catalog.
+    expect((PLUGIN_APP_ID_KEYS as readonly string[]).includes("inferencePlugin")).toBe(false);
+    expect(resolvePluginDeployment("mainnet", 3784962543n)).toBeUndefined();
+  });
+
+  test("records SocialClaim, the admin of claim-link gift wallets", () => {
+    // akita-sc receipts/social-claim.json and receipts-testnet/social-claim.json (2026-12-22).
+    expect(MAINNET_APP_IDS.socialClaim).toBe(3820963724n);
+    expect(TESTNET_APP_IDS.socialClaim).toBe(781846717n);
   });
 });

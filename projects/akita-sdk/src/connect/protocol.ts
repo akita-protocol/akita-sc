@@ -1,6 +1,7 @@
 import { hmac } from '@noble/hashes/hmac.js'
 import { sha256 } from '@noble/hashes/sha2.js'
 import { randomBytes } from '@noble/hashes/utils.js'
+import { falconAddress, falconPublicKeyFromBase64Url } from './falcon'
 import { getSessionKeyMultisig } from './session-key'
 import type {
   AuthenticatedConnectEnvelope,
@@ -10,7 +11,11 @@ import type {
   SerializedAllowance,
   SessionKeyConnectRequest,
   SessionKeySession,
+  WalletConnectAccount,
+  WalletConnectCredential,
+  WalletConnectFalconCredential,
   WalletConnectFinalizeRequest,
+  WalletConnectP256Credential,
   WalletConnectPluginRequest,
   WalletConnectRequest,
   WalletConnectSession,
@@ -115,6 +120,7 @@ export function validateConnectPayload(payload: ConnectRequest | ConnectResponse
   if (payload.type === 'wallet-connect-revoke') {
     if (payload.v !== 3 || !payload.sessionId) throw new Error('Invalid wallet-connect revocation request')
   }
+  if (payload.type === 'wallet-connect-approved') validateAccount(payload.account)
   if (payload.type === 'wallet-connect-ready') validateWalletConnectSession(payload.session)
   if (payload.type === 'wallet-connect-revoked' && !payload.sessionId) {
     throw new Error('Invalid wallet-connect revocation response')
@@ -191,6 +197,17 @@ function validateAllowances(allowances: SerializedAllowance[]): void {
 }
 
 const ADDRESS_PATTERN = /^[A-Z2-7]{58}$/
+const MAX_ESCROW_NAME = 64
+
+function validateEscrowName(name: string, label: string): void {
+  if (typeof name !== 'string' || !name || name.length > MAX_ESCROW_NAME) {
+    throw new Error(`${label} needs a name of 1 to ${MAX_ESCROW_NAME} characters`)
+  }
+}
+
+function validateAccount(account: WalletConnectAccount): void {
+  if (account.escrow !== undefined) validateEscrowName(account.escrow, 'A sub-account')
+}
 
 export function validateWalletConnectRequest(request: WalletConnectRequest): void {
   if (request.v !== 3) throw new Error('Unsupported wallet-connect protocol version')
@@ -206,8 +223,15 @@ export function validateWalletConnectRequest(request: WalletConnectRequest): voi
   if (!isBase64Url(request.passkey.userHandle, 16) || !isBase64Url(request.passkey.challenge, 16)) {
     throw new Error('Passkey user handle and challenge must be strong base64url values')
   }
+  if (request.passkey.createdBy !== undefined && request.passkey.createdBy !== 'wallet') {
+    throw new Error('Unknown passkey creator')
+  }
   if (request.expiresAt <= Math.floor(Date.now() / 1000)) {
     throw new Error('Requested session has already expired')
+  }
+  if (request.newAccount !== undefined) {
+    validateEscrowName(request.newAccount.name, 'A suggested account')
+    validateAllowances(request.newAccount.allowances ?? [])
   }
   validatePluginRequests(request.plugins)
 }
@@ -222,8 +246,8 @@ export function validateSessionKeyConnectRequest(request: SessionKeyConnectReque
     throw new Error('The browser and server session keys must differ')
   }
   getSessionKeyMultisig(request.browserKey, request.serverKey)
-  if (!request.escrowName || request.escrowName.length > 64) {
-    throw new Error('Session keys need an escrow name of at most 64 characters')
+  if (!request.escrowName || request.escrowName.length > MAX_ESCROW_NAME) {
+    throw new Error(`Session keys need an escrow name of at most ${MAX_ESCROW_NAME} characters`)
   }
   if (request.expiresAt <= Math.floor(Date.now() / 1000)) {
     throw new Error('Requested session has already expired')
@@ -253,18 +277,36 @@ export function validateSessionKeySession(session: SessionKeySession): void {
   validateAllowances(session.allowances)
 }
 
+export function isFalconCredential(credential: WalletConnectCredential): credential is WalletConnectFalconCredential {
+  return credential.scheme === 'falcon-1024'
+}
+
+/** Checks a Falcon site credential's encoding and that its caller is its key's address. */
+export function validateFalconCredential(credential: WalletConnectFalconCredential): void {
+  if (credential.scheme !== 'falcon-1024') throw new Error('Site credential is not a Falcon-1024 credential')
+  if (credential.provider !== 'akita-hyperspace') throw new Error('Credential was not created by Akita Hyperspace')
+  if (!credential.rpId) throw new Error('Passkey rpId is required')
+  if (!isBase64Url(credential.id, 16)) throw new Error('Invalid passkey credential ID')
+  if (!ADDRESS_PATTERN.test(credential.caller)) throw new Error('Invalid Falcon caller address')
+  if (falconAddress(falconPublicKeyFromBase64Url(credential.falconPublicKey)) !== credential.caller) {
+    throw new Error('Falcon caller is not the address of its public key')
+  }
+}
+
+function validateP256Credential(credential: WalletConnectP256Credential): void {
+  if (credential.provider !== 'akita-hyperspace' ||
+      !isBase64Url(credential.id, 16) ||
+      !/^[0-9a-fA-F]{64}$/.test(credential.publicKeyX) ||
+      !/^[0-9a-fA-F]{64}$/.test(credential.publicKeyY)) {
+    throw new Error('Invalid Akita wallet session credential')
+  }
+}
+
 export function validateWalletConnectFinalizeRequest(request: WalletConnectFinalizeRequest): void {
   if (request.v !== 3 || !request.sessionId || !request.account) {
     throw new Error('Invalid wallet-connect finalization request')
   }
-  if (request.credential.provider !== 'akita-hyperspace') {
-    throw new Error('Credential was not created by Akita Hyperspace')
-  }
-  if (!request.credential.rpId) throw new Error('Passkey rpId is required')
-  if (!isBase64Url(request.credential.id, 16)) throw new Error('Invalid passkey credential ID')
-  if (!/^[0-9a-fA-F]{64}$/.test(request.credential.publicKeyX) || !/^[0-9a-fA-F]{64}$/.test(request.credential.publicKeyY)) {
-    throw new Error('Invalid P-256 public key coordinates')
-  }
+  validateFalconCredential(request.credential)
 }
 
 export function validateWalletConnectSession(session: WalletConnectSession): void {
@@ -277,6 +319,7 @@ export function validateWalletConnectSession(session: WalletConnectSession): voi
   if (!/^[A-Z2-7]{58}$/.test(session.account.address) || !/^[A-Z2-7]{58}$/.test(session.credential.caller)) {
     throw new Error('Invalid Akita wallet session address')
   }
+  validateAccount(session.account)
   const origin = new URL(session.dapp.origin)
   const rpId = session.credential.rpId.toLowerCase()
   const host = origin.hostname.toLowerCase()
@@ -287,11 +330,14 @@ export function validateWalletConnectSession(session: WalletConnectSession): voi
   if (session.expiresAt <= session.createdAt || session.expiresAt <= Math.floor(Date.now() / 1000)) {
     throw new Error('Akita wallet session is expired')
   }
-  if (session.credential.provider !== 'akita-hyperspace' ||
-      !isBase64Url(session.credential.id, 16) ||
-      !/^[0-9a-fA-F]{64}$/.test(session.credential.publicKeyX) ||
-      !/^[0-9a-fA-F]{64}$/.test(session.credential.publicKeyY)) {
-    throw new Error('Invalid Akita wallet session credential')
+  if (isFalconCredential(session.credential)) {
+    try {
+      validateFalconCredential(session.credential)
+    } catch {
+      throw new Error('Invalid Akita wallet session credential')
+    }
+  } else {
+    validateP256Credential(session.credential)
   }
   const pluginKeys = new Set<string>()
   for (const plugin of session.plugins) {

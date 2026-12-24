@@ -1276,7 +1276,9 @@ export class AbstractedAccount extends Contract {
     )
     // ACC-02: a grant anyone can call may not reimburse fees. The caller sets its own fee, so an open
     // grant would let anyone drain the spending account (and grants never change caller or coverFees).
-    loggedAssert(!(coverFees && caller === Global.zeroAddress), errCoverFeesRequiresCaller)
+    // A grant used through execution keys is the exception: each use runs only a group the admin
+    // approved, whose ID fixes every fee in it, and only once, so the caller picks no fee of its own.
+    loggedAssert(!(coverFees && caller === Global.zeroAddress && !useExecutionKey), errCoverFeesRequiresCaller)
 
     let escrowKey: string = escrow
     if (defaultToEscrow) {

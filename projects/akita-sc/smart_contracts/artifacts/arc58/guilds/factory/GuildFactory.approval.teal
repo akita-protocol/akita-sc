@@ -4,9 +4,9 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 0 1 2 8 2000 4096 2342000
-    bytecblock "guild" "akita_dao" 0x151f7c75 "" "p" "ERR:errIcor" "wallet" "ERR:errNdao" "ERR:errGfcf" "version" "child_contract_version" "akita_escrow" "consensus_factory" 0xea9180dd 0x03644ecf 0x487c4d4e 0x71096d25 "ERR:errGfty" "ERR:errGfpy" base64(DYEBQw==)
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:30-31
+    intcblock 0 1 2 8 2000 2032 4096 2342000
+    bytecblock "guild" "akita_dao" "ERR:errIcor" "" 0x151f7c75 "p" "wallet" "ERR:errNdao" "ERR:errGfcf" "child_contract_version" "version" "akita_escrow" "consensus_factory" 0xea9180dd 0x03644ecf 0xc53b32cc 0xdca2d862 0x487c4d4e 0x71096d25 "ERR:errGfty" "ERR:errGfpy" "ERR:errGfvr" "pguild" base64(DYEBQw==)
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:31-32
     // @contract({ avmVersion: 13, stateTotals: { globalBytes: FactoryGlobalStateMaxBytes, globalUints: FactoryGlobalStateMaxUints } })
     // export class GuildFactory extends GuildProgramRegistry {
     bytec 13 // method "update(string)void"
@@ -14,31 +14,34 @@ main:
     match main_update_route@2
 
 main_switch_case_next@3:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:30-31
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:31-32
     // @contract({ avmVersion: 13, stateTotals: { globalBytes: FactoryGlobalStateMaxBytes, globalUints: FactoryGlobalStateMaxUints } })
     // export class GuildFactory extends GuildProgramRegistry {
     txn OnCompletion
     !
     assert
     txn ApplicationID
-    bz main_create_NoOp@17
+    bz main_create_NoOp@19
     bytec 14 // method "initProgram(pay,string,uint64)void"
-    pushbytess 0xae84cbd8 0xaa08be1a 0xed2b3fba 0x3dc61a03 // method "updateAkitaDAOEscrow((string,uint64))void", method "updateGuild(uint64)void", method "newGuild(pay,string,(uint64,((uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64))),byte[])(uint64,uint64)", method "guildCreateFee()uint64"
-    bytec 15 // method "cost(string)uint64"
-    bytec 16 // method "loadProgram(uint64,byte[])void"
+    pushbytes 0xae84cbd8 // method "updateAkitaDAOEscrow((string,uint64))void"
+    bytec 15 // method "initBoxedContract(string,uint64)void"
+    bytec 16 // method "loadBoxedContract(uint64,byte[])void"
+    pushbytess 0xaa08be1a 0xed2b3fba 0x3dc61a03 // method "updateGuild(uint64)void", method "newGuild(pay,string,(uint64,((uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64))),byte[])(uint64,uint64)", method "guildCreateFee()uint64"
+    bytec 17 // method "cost(string)uint64"
+    bytec 18 // method "loadProgram(uint64,byte[])void"
     pushbytess 0x3ba24b01 0x2dd24eb3 0x33e92c94 0x854dede0 // method "programMbr(string,uint64)uint64", method "programFunding(string,uint64)uint64", method "updateAkitaDAO(uint64)void", method "opUp()void"
     txna ApplicationArgs 0
-    match initProgram updateAkitaDAOEscrow updateGuild newGuild guildCreateFee cost loadProgram programMbr programFunding updateAkitaDAO main_opUp_route@15
+    match initProgram updateAkitaDAOEscrow initBoxedContract loadBoxedContract updateGuild newGuild guildCreateFee cost loadProgram programMbr programFunding updateAkitaDAO main_opUp_route@17
     err
 
-main_opUp_route@15:
+main_opUp_route@17:
     // smart_contracts/utils/base-contracts/upgradeable.ts:30
     // opUp(): void { }
     intc_1 // 1
     return
 
-main_create_NoOp@17:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:30-31
+main_create_NoOp@19:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:31-32
     // @contract({ avmVersion: 13, stateTotals: { globalBytes: FactoryGlobalStateMaxBytes, globalUints: FactoryGlobalStateMaxUints } })
     // export class GuildFactory extends GuildProgramRegistry {
     pushbytes 0x9d5f533c // method "create(string,uint64,(string,uint64),uint64)void"
@@ -62,7 +65,7 @@ main_update_route@2:
 initProgram:
     bytec_3 // ""
     dupn 3
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:40
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:41
     // initProgram(mbrPayment: gtxn.PaymentTxn, programName: string, size: uint64): void {
     txn GroupIndex
     intc_1 // 1
@@ -92,30 +95,30 @@ initProgram:
     assert // invalid number of bytes for arc4.uint64
     btoi
     cover 2
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:42
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:43
     // this.validateProgramName(name)
     dup
     callsub validateProgramName
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:43
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:44
     // loggedAssert(name === GuildFactoryGuildProgramKey, errGuildFactoryInvalidType)
     bytec_0 // "guild"
     ==
     bnz initProgram_after_assert@3
-    bytec 17 // "ERR:errGfty"
+    bytec 19 // "ERR:errGfty"
     log
     err // ERR:errGfty
 
 initProgram_after_assert@3:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:45
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:46
     // Txn.sender === (this.programs(name).exists ? this.getAkitaDAOWallet().address : Global.creatorAddress),
     txn Sender
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:22
     // programs = BoxMap<string, bytes>({ keyPrefix: GuildFactoryBoxPrefixPrograms })
-    bytec 4 // "p"
+    bytec 5 // "p"
     dig 2
     concat
     dup
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:45
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:46
     // Txn.sender === (this.programs(name).exists ? this.getAkitaDAOWallet().address : Global.creatorAddress),
     box_len
     bury 1
@@ -133,17 +136,17 @@ initProgram_after_assert@3:
     bytec 6 // "wallet"
     app_global_get_ex
     pop
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:45
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:46
     // Txn.sender === (this.programs(name).exists ? this.getAkitaDAOWallet().address : Global.creatorAddress),
     app_params_get AppAddress
     assert // application exists
 
 initProgram_ternary_merge@6:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:45
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:46
     // Txn.sender === (this.programs(name).exists ? this.getAkitaDAOWallet().address : Global.creatorAddress),
     uncover 2
     ==
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:44-47
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:45-48
     // loggedAssert(
     //   Txn.sender === (this.programs(name).exists ? this.getAkitaDAOWallet().address : Global.creatorAddress),
     //   errNotAkitaDao,
@@ -154,20 +157,20 @@ initProgram_ternary_merge@6:
     err // ERR:errNdao
 
 initProgram_after_assert@8:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:48
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:49
     // this.childContractVersion.value = this.version.value
     intc_0 // 0
     // smart_contracts/utils/base-contracts/upgradeable.ts:14
     // version = GlobalState<string>({ key: GlobalStateKeyVersion })
-    bytec 9 // "version"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:48
+    bytec 10 // "version"
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:49
     // this.childContractVersion.value = this.version.value
     app_global_get_ex
     assert // check GlobalState exists
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:34
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:35
     // childContractVersion = GlobalState<string>({ key: BaseFactoryGlobalStateKeyChildContractVersion })
-    bytec 10 // "child_contract_version"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:48
+    bytec 9 // "child_contract_version"
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:49
     // this.childContractVersion.value = this.version.value
     swap
     app_global_put
@@ -226,7 +229,7 @@ initProgram_after_assert@15:
     ==
     &&
     bnz initProgram_after_assert@17
-    bytec 18 // "ERR:errGfpy"
+    bytec 20 // "ERR:errGfpy"
     log
     err // ERR:errGfpy
 
@@ -249,7 +252,7 @@ initProgram_after_assert@17:
     global GroupSize
     <
     bnz initProgram_after_assert@19
-    bytec 5 // "ERR:errIcor"
+    bytec_2 // "ERR:errIcor"
     log
     err // ERR:errIcor
 
@@ -338,7 +341,7 @@ initProgram_while_top@20:
     // txn.appArgs(0) === methodSelector(this.loadProgram) && op.btoi(txn.appArgs(1)) === i * PROGRAM_UPLOAD_CHUNK_SIZE &&
     dig 3
     gtxnsa ApplicationArgs 0
-    bytec 16 // method "loadProgram(uint64,byte[])void"
+    bytec 18 // method "loadProgram(uint64,byte[])void"
     ==
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:67-69
     // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
@@ -384,7 +387,7 @@ initProgram_bool_merge@31:
     //   errInvalidCallOrder,
     // )
     bnz initProgram_after_assert@33
-    bytec 5 // "ERR:errIcor"
+    bytec_2 // "ERR:errIcor"
     log
     err // ERR:errIcor
 
@@ -413,7 +416,7 @@ initProgram_after_while@34:
     box_resize
 
 initProgram_after_if_else@37:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:40
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:41
     // initProgram(mbrPayment: gtxn.PaymentTxn, programName: string, size: uint64): void {
     intc_1 // 1
     return
@@ -431,7 +434,7 @@ initProgram_bool_false@12:
     b initProgram_bool_merge@13
 
 initProgram_ternary_false@5:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:45
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:46
     // Txn.sender === (this.programs(name).exists ? this.getAkitaDAOWallet().address : Global.creatorAddress),
     global CreatorAddress
     b initProgram_ternary_merge@6
@@ -439,7 +442,7 @@ initProgram_ternary_false@5:
 
 // smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.create[routing]() -> void:
 create:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:69
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:70
     // @abimethod({ onCreate: 'require' })
     txna ApplicationArgs 1
     dup
@@ -493,17 +496,17 @@ create:
     assert // invalid number of bytes for arc4.uint64
     btoi
     swap
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:71
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:72
     // loggedAssert(version !== '', errGuildFactoryInvalidVersion)
     bytec_3 // ""
     !=
     bnz create_after_assert@3
-    pushbytes "ERR:errGfvr"
+    bytec 21 // "ERR:errGfvr"
     log
     err // ERR:errGfvr
 
 create_after_assert@3:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:73
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:74
     // akitaDAO.id > 0 && akitaDAOEscrow.app.id > 0 && akitaDAOEscrow.name !== '' && consensusFactory.id > 0,
     dig 2
     bz create_bool_false@8
@@ -521,7 +524,7 @@ create_after_assert@3:
     intc_1 // 1
 
 create_bool_merge@9:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:72-75
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:73-76
     // loggedAssert(
     //   akitaDAO.id > 0 && akitaDAOEscrow.app.id > 0 && akitaDAOEscrow.name !== '' && consensusFactory.id > 0,
     //   errGuildFactoryInvalidConfig,
@@ -534,33 +537,33 @@ create_bool_merge@9:
 create_after_assert@11:
     // smart_contracts/utils/base-contracts/upgradeable.ts:14
     // version = GlobalState<string>({ key: GlobalStateKeyVersion })
-    bytec 9 // "version"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:76
+    bytec 10 // "version"
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:77
     // this.version.value = version
     uncover 4
     app_global_put
     // smart_contracts/utils/base-contracts/upgradeable.ts:16
     // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
     bytec_1 // "akita_dao"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:77
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:78
     // this.akitaDAO.value = akitaDAO
     uncover 3
     app_global_put
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:36
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:37
     // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
     bytec 11 // "akita_escrow"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:78
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:79
     // this.akitaDAOEscrow.value = clone(akitaDAOEscrow)
     uncover 2
     app_global_put
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:35
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:36
     // consensusFactory = GlobalState<Application>({ key: 'consensus_factory' })
     bytec 12 // "consensus_factory"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:79
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:80
     // this.consensusFactory.value = consensusFactory
     swap
     app_global_put
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:69
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:70
     // @abimethod({ onCreate: 'require' })
     intc_1 // 1
     return
@@ -572,7 +575,7 @@ create_bool_false@8:
 
 // smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.updateAkitaDAOEscrow[routing]() -> void:
 updateAkitaDAOEscrow:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:82
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:83
     // updateAkitaDAOEscrow(config: EscrowConfig): void {
     txna ApplicationArgs 1
     dupn 2
@@ -594,7 +597,7 @@ updateAkitaDAOEscrow:
     +
     ==
     assert // invalid number of bytes for smart_contracts/utils/base-contracts/base.ts::EscrowConfig
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:83
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:84
     // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
     txn Sender
     // smart_contracts/utils/base-contracts/upgradeable.ts:19
@@ -610,7 +613,7 @@ updateAkitaDAOEscrow:
     bytec 6 // "wallet"
     app_global_get_ex
     pop
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:83
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:84
     // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
     app_params_get AppAddress
     assert // application exists
@@ -621,22 +624,446 @@ updateAkitaDAOEscrow:
     err // ERR:errNdao
 
 updateAkitaDAOEscrow_after_assert@3:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:36
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:37
     // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
     bytec 11 // "akita_escrow"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:84
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:85
     // this.akitaDAOEscrow.value = clone(config)
     swap
     app_global_put
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:82
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:83
     // updateAkitaDAOEscrow(config: EscrowConfig): void {
     intc_1 // 1
     return
 
 
+// smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.initBoxedContract[routing]() -> void:
+initBoxedContract:
+    bytec_3 // ""
+    dupn 3
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:96
+    // initBoxedContract(version: string, size: uint64): void {
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:97
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 6 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:97
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz initBoxedContract_after_assert@3
+    bytec 7 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+initBoxedContract_after_assert@3:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:98
+    // loggedAssert(version !== '', errGuildFactoryInvalidVersion)
+    dig 1
+    bytec_3 // ""
+    !=
+    bnz initBoxedContract_after_assert@5
+    bytec 21 // "ERR:errGfvr"
+    log
+    err // ERR:errGfvr
+
+initBoxedContract_after_assert@5:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:99
+    // loggedAssert(size > 0 && size <= MAX_GUILD_APPROVAL_PROGRAM_SIZE, errGuildFactoryInvalidConfig)
+    dup
+    bz initBoxedContract_bool_false@8
+    dup
+    pushint 16372
+    <=
+    bz initBoxedContract_bool_false@8
+    intc_1 // 1
+
+initBoxedContract_bool_merge@9:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:99
+    // loggedAssert(size > 0 && size <= MAX_GUILD_APPROVAL_PROGRAM_SIZE, errGuildFactoryInvalidConfig)
+    bnz initBoxedContract_after_assert@11
+    bytec 8 // "ERR:errGfcf"
+    log
+    err // ERR:errGfcf
+
+initBoxedContract_after_assert@11:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:100
+    // this.requireProgram(GuildFactoryGuildProgramKey)
+    bytec_0 // "guild"
+    callsub requireProgram
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:102
+    // const chunks: uint64 = (size + GuildFactoryPushChunkSize - 1) / GuildFactoryPushChunkSize
+    dup
+    intc 5 // 2032
+    +
+    intc_1 // 1
+    -
+    intc 5 // 2032
+    /
+    dup
+    bury 6
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:103
+    // loggedAssert(Txn.groupIndex + chunks < Global.groupSize, errInvalidCallOrder)
+    txn GroupIndex
+    +
+    global GroupSize
+    <
+    bnz initBoxedContract_after_assert@13
+    bytec_2 // "ERR:errIcor"
+    log
+    err // ERR:errIcor
+
+initBoxedContract_after_assert@13:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:104
+    // for (let i: uint64 = 0; i < chunks; i += 1) {
+    intc_0 // 0
+
+initBoxedContract_while_top@14:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:104
+    // for (let i: uint64 = 0; i < chunks; i += 1) {
+    dup
+    dig 6
+    <
+    bz initBoxedContract_after_while@28
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:105
+    // const txn = gtxn.Transaction(Txn.groupIndex + i + 1)
+    txn GroupIndex
+    dig 1
+    dup
+    cover 2
+    +
+    intc_1 // 1
+    +
+    dup
+    cover 2
+    bury 6
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:106
+    // const remaining: uint64 = size - i * GuildFactoryPushChunkSize
+    intc 5 // 2032
+    *
+    dup
+    bury 7
+    dig 3
+    swap
+    -
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:107
+    // const chunkSize: uint64 = remaining > GuildFactoryPushChunkSize ? GuildFactoryPushChunkSize : remaining
+    dup
+    intc 5 // 2032
+    >
+    intc 5 // 2032
+    swap
+    select
+    bury 8
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:109
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    gtxns TypeEnum
+    pushint 6
+    ==
+    bz initBoxedContract_bool_false@24
+    dig 3
+    gtxns ApplicationID
+    global CurrentApplicationID
+    ==
+    bz initBoxedContract_bool_false@24
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:110
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    dig 3
+    gtxns OnCompletion
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:109-110
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    bnz initBoxedContract_bool_false@24
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:110
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    dig 3
+    gtxns Sender
+    txn Sender
+    ==
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:109-110
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    bz initBoxedContract_bool_false@24
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:110
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    dig 3
+    gtxns NumAppArgs
+    pushint 3
+    ==
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:109-110
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    bz initBoxedContract_bool_false@24
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:111
+    // txn.appArgs(0) === methodSelector(this.loadBoxedContract) &&
+    dig 3
+    gtxnsa ApplicationArgs 0
+    bytec 16 // method "loadBoxedContract(uint64,byte[])void"
+    ==
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:109-111
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    // txn.appArgs(0) === methodSelector(this.loadBoxedContract) &&
+    bz initBoxedContract_bool_false@24
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:112
+    // op.btoi(txn.appArgs(1)) === i * GuildFactoryPushChunkSize && txn.appArgs(2).length === chunkSize + 2,
+    dig 3
+    gtxnsa ApplicationArgs 1
+    btoi
+    dig 5
+    ==
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:109-112
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    // txn.appArgs(0) === methodSelector(this.loadBoxedContract) &&
+    // op.btoi(txn.appArgs(1)) === i * GuildFactoryPushChunkSize && txn.appArgs(2).length === chunkSize + 2,
+    bz initBoxedContract_bool_false@24
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:112
+    // op.btoi(txn.appArgs(1)) === i * GuildFactoryPushChunkSize && txn.appArgs(2).length === chunkSize + 2,
+    dig 3
+    gtxnsa ApplicationArgs 2
+    len
+    dig 7
+    intc_2 // 2
+    +
+    ==
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:109-112
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    // txn.appArgs(0) === methodSelector(this.loadBoxedContract) &&
+    // op.btoi(txn.appArgs(1)) === i * GuildFactoryPushChunkSize && txn.appArgs(2).length === chunkSize + 2,
+    bz initBoxedContract_bool_false@24
+    intc_1 // 1
+
+initBoxedContract_bool_merge@25:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:108-114
+    // loggedAssert(
+    //   txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    //   txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    //   txn.appArgs(0) === methodSelector(this.loadBoxedContract) &&
+    //   op.btoi(txn.appArgs(1)) === i * GuildFactoryPushChunkSize && txn.appArgs(2).length === chunkSize + 2,
+    //   errInvalidCallOrder,
+    // )
+    bnz initBoxedContract_after_assert@27
+    bytec_2 // "ERR:errIcor"
+    log
+    err // ERR:errIcor
+
+initBoxedContract_after_assert@27:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:104
+    // for (let i: uint64 = 0; i < chunks; i += 1) {
+    intc_1 // 1
+    +
+    b initBoxedContract_while_top@14
+
+initBoxedContract_bool_false@24:
+    intc_0 // 0
+    b initBoxedContract_bool_merge@25
+
+initBoxedContract_after_while@28:
+    pop
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:35
+    // childContractVersion = GlobalState<string>({ key: BaseFactoryGlobalStateKeyChildContractVersion })
+    bytec 9 // "child_contract_version"
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:117
+    // this.childContractVersion.value = version
+    uncover 2
+    app_global_put
+    // smart_contracts/arc58/guilds/factory/registry.algo.ts:22
+    // programs = BoxMap<string, bytes>({ keyPrefix: GuildFactoryBoxPrefixPrograms })
+    bytec 22 // "pguild"
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:118
+    // this.programs(GuildFactoryGuildProgramKey).resize(size)
+    swap
+    box_resize
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:96
+    // initBoxedContract(version: string, size: uint64): void {
+    intc_1 // 1
+    return
+
+initBoxedContract_bool_false@8:
+    intc_0 // 0
+    b initBoxedContract_bool_merge@9
+
+
+// smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.loadBoxedContract[routing]() -> void:
+loadBoxedContract:
+    bytec_3 // ""
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:122
+    // loadBoxedContract(offset: uint64, data: bytes): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    cover 2
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:123
+    // loggedAssert(offset % GuildFactoryPushChunkSize === 0, errInvalidCallOrder)
+    intc 5 // 2032
+    %
+    bz loadBoxedContract_after_assert@3
+    bytec_2 // "ERR:errIcor"
+    log
+    err // ERR:errIcor
+
+loadBoxedContract_after_assert@3:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:124
+    // const previousCalls: uint64 = offset / GuildFactoryPushChunkSize + 1
+    dup
+    intc 5 // 2032
+    /
+    intc_1 // 1
+    +
+    dup
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:125
+    // loggedAssert(Txn.groupIndex >= previousCalls, errInvalidCallOrder)
+    txn GroupIndex
+    <=
+    bnz loadBoxedContract_after_assert@5
+    bytec_2 // "ERR:errIcor"
+    log
+    err // ERR:errIcor
+
+loadBoxedContract_after_assert@5:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:126
+    // const txn = gtxn.Transaction(Txn.groupIndex - previousCalls)
+    txn GroupIndex
+    swap
+    -
+    dup
+    bury 4
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:128
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    gtxns TypeEnum
+    pushint 6
+    ==
+    bz loadBoxedContract_bool_false@12
+    dig 2
+    gtxns ApplicationID
+    global CurrentApplicationID
+    ==
+    bz loadBoxedContract_bool_false@12
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:129
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    dig 2
+    gtxns OnCompletion
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:128-129
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    bnz loadBoxedContract_bool_false@12
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:129
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    dig 2
+    gtxns Sender
+    txn Sender
+    ==
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:128-129
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    bz loadBoxedContract_bool_false@12
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:129
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    dig 2
+    gtxns NumAppArgs
+    pushint 3
+    ==
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:128-129
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    bz loadBoxedContract_bool_false@12
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:130
+    // txn.appArgs(0) === methodSelector(this.initBoxedContract),
+    dig 2
+    gtxnsa ApplicationArgs 0
+    bytec 15 // method "initBoxedContract(string,uint64)void"
+    ==
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:128-130
+    // txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    // txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    // txn.appArgs(0) === methodSelector(this.initBoxedContract),
+    bz loadBoxedContract_bool_false@12
+    intc_1 // 1
+
+loadBoxedContract_bool_merge@13:
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:127-132
+    // loggedAssert(
+    //   txn.type === TransactionType.ApplicationCall && txn.appId === Global.currentApplicationId &&
+    //   txn.onCompletion === OnCompleteAction.NoOp && txn.sender === Txn.sender && txn.numAppArgs === 3 &&
+    //   txn.appArgs(0) === methodSelector(this.initBoxedContract),
+    //   errInvalidCallOrder,
+    // )
+    bnz loadBoxedContract_after_assert@15
+    bytec_2 // "ERR:errIcor"
+    log
+    err // ERR:errIcor
+
+loadBoxedContract_after_assert@15:
+    // smart_contracts/arc58/guilds/factory/registry.algo.ts:22
+    // programs = BoxMap<string, bytes>({ keyPrefix: GuildFactoryBoxPrefixPrograms })
+    bytec 22 // "pguild"
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:133
+    // this.programs(GuildFactoryGuildProgramKey).replace(offset, data)
+    swap
+    uncover 2
+    box_replace
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:122
+    // loadBoxedContract(offset: uint64, data: bytes): void {
+    intc_1 // 1
+    return
+
+loadBoxedContract_bool_false@12:
+    intc_0 // 0
+    b loadBoxedContract_bool_merge@13
+
+
 // smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.updateGuild[routing]() -> void:
 updateGuild:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:90
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:139
     // updateGuild(guild: Application): void {
     txna ApplicationArgs 1
     dup
@@ -646,17 +1073,17 @@ updateGuild:
     assert // invalid number of bytes for arc4.uint64
     btoi
     dup
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:91
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:140
     // this.requireProgram(GuildFactoryGuildProgramKey)
     bytec_0 // "guild"
     callsub requireProgram
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:92
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:141
     // const [creator, exists] = op.AppGlobal.getExBytes(guild, Bytes(GuildGlobalStateKeyCreator))
     pushbytes "creator"
     app_global_get_ex
     swap
     cover 2
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:93
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:142
     // loggedAssert(exists && Txn.sender === Account(creator), errGuildCreatorOnly)
     bz updateGuild_bool_false@4
     txn Sender
@@ -666,7 +1093,7 @@ updateGuild:
     intc_1 // 1
 
 updateGuild_bool_merge@5:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:93
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:142
     // loggedAssert(exists && Txn.sender === Account(creator), errGuildCreatorOnly)
     bnz updateGuild_after_assert@7
     pushbytes "ERR:errGcrt"
@@ -674,7 +1101,7 @@ updateGuild_bool_merge@5:
     err // ERR:errGcrt
 
 updateGuild_after_assert@7:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:95-106
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:144-155
     // abiCall<typeof GuildCreateStub.prototype.update>({
     //   appId: guild,
     //   args: [this.childContractVersion.value],
@@ -688,13 +1115,13 @@ updateGuild_after_assert@7:
     //   clearStateProgram: template.clearStateProgram,
     // })
     itxn_begin
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:97
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:146
     // args: [this.childContractVersion.value],
     intc_0 // 0
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:34
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:35
     // childContractVersion = GlobalState<string>({ key: BaseFactoryGlobalStateKeyChildContractVersion })
-    bytec 10 // "child_contract_version"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:97
+    bytec 9 // "child_contract_version"
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:146
     // args: [this.childContractVersion.value],
     app_global_get_ex
     assert // check GlobalState exists
@@ -704,29 +1131,29 @@ updateGuild_after_assert@7:
     extract 6 2
     swap
     concat
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:100
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:149
     // this.programChunk(GuildFactoryGuildProgramKey, 0),
     bytec_0 // "guild"
     intc_0 // 0
     callsub programChunk
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:101
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:150
     // this.programChunk(GuildFactoryGuildProgramKey, MAX_AVM_BYTE_ARRAY_LENGTH),
     bytec_0 // "guild"
-    intc 5 // 4096
+    intc 6 // 4096
     callsub programChunk
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:102
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:151
     // this.programChunk(GuildFactoryGuildProgramKey, MAX_AVM_BYTE_ARRAY_LENGTH * 2),
     bytec_0 // "guild"
     pushint 8192
     callsub programChunk
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:103
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:152
     // this.programChunk(GuildFactoryGuildProgramKey, MAX_AVM_BYTE_ARRAY_LENGTH * 3),
     bytec_0 // "guild"
     pushint 12288
     callsub programChunk
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:94
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:143
     // const template = compileArc4(GuildCreateStub)
-    bytec 19 // base64(DYEBQw==)
+    bytec 23 // base64(DYEBQw==)
     itxn_field ClearStateProgramPages
     uncover 3
     itxn_field ApprovalProgramPages
@@ -735,13 +1162,13 @@ updateGuild_after_assert@7:
     swap
     itxn_field ApprovalProgramPages
     itxn_field ApprovalProgramPages
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:98
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:147
     // onCompletion: OnCompleteAction.UpdateApplication,
     pushint 4
     itxn_field OnCompletion
     swap
     itxn_field ApplicationID
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:95-106
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:144-155
     // abiCall<typeof GuildCreateStub.prototype.update>({
     //   appId: guild,
     //   args: [this.childContractVersion.value],
@@ -762,7 +1189,7 @@ updateGuild_after_assert@7:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:90
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:139
     // updateGuild(guild: Application): void {
     intc_1 // 1
     return
@@ -774,7 +1201,7 @@ updateGuild_bool_false@4:
 
 // smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.newGuild[routing]() -> void:
 newGuild:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:115-120
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:164-169
     // newGuild(
     //   payment: gtxn.PaymentTxn,
     //   consensusName: string,
@@ -819,24 +1246,24 @@ newGuild:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:121
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:170
     // this.requireProgram(GuildFactoryGuildProgramKey)
     bytec_0 // "guild"
     callsub requireProgram
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:122
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:171
     // const consensusCost = this.consensusCost(consensusName)
     callsub consensusCost
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:123
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:172
     // const createFee = this.getGuildCreateFee()
     callsub getGuildCreateFee
     cover 5
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:124
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:173
     // const walletFactory = Application(getAkitaAppList(this.akitaDAO.value).wallet)
     intc_0 // 0
     // smart_contracts/utils/base-contracts/upgradeable.ts:16
     // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
     bytec_1 // "akita_dao"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:124
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:173
     // const walletFactory = Application(getAkitaAppList(this.akitaDAO.value).wallet)
     app_global_get_ex
     assert // check GlobalState exists
@@ -845,14 +1272,14 @@ newGuild:
     pushbytes "aal"
     app_global_get_ex
     pop
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:124
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:173
     // const walletFactory = Application(getAkitaAppList(this.akitaDAO.value).wallet)
     dup
     extract 88 8
     cover 2
     pushint 88
     extract_uint64
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:125
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:174
     // loggedAssert(walletFactory.id > 0, errGuildFactoryInvalidConfig)
     bnz newGuild_after_assert@3
     bytec 8 // "ERR:errGfcf"
@@ -860,7 +1287,7 @@ newGuild:
     err // ERR:errGfcf
 
 newGuild_after_assert@3:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:126-129
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:175-178
     // loggedAssert(match(payment, {
     //   receiver: Global.currentApplicationAddress,
     //   amount: this.guildMbr() + consensusCost + createFee,
@@ -868,10 +1295,10 @@ newGuild_after_assert@3:
     uncover 4
     dup
     gtxns Receiver
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:127
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:176
     // receiver: Global.currentApplicationAddress,
     global CurrentApplicationAddress
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:126-129
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:175-178
     // loggedAssert(match(payment, {
     //   receiver: Global.currentApplicationAddress,
     //   amount: this.guildMbr() + consensusCost + createFee,
@@ -879,24 +1306,24 @@ newGuild_after_assert@3:
     ==
     swap
     gtxns Amount
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:63-64
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:64-65
     // return 8 * MIN_PROGRAM_PAGES + GLOBAL_STATE_KEY_UINT_COST * GuildNumGlobalUints +
     //   GLOBAL_STATE_KEY_BYTES_COST * GuildNumGlobalBytes + Global.minBalance
-    intc 6 // 2342000
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:64
+    intc 7 // 2342000
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:65
     // GLOBAL_STATE_KEY_BYTES_COST * GuildNumGlobalBytes + Global.minBalance
     global MinBalance
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:63-64
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:64-65
     // return 8 * MIN_PROGRAM_PAGES + GLOBAL_STATE_KEY_UINT_COST * GuildNumGlobalUints +
     //   GLOBAL_STATE_KEY_BYTES_COST * GuildNumGlobalBytes + Global.minBalance
     +
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:128
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:177
     // amount: this.guildMbr() + consensusCost + createFee,
     dig 3
     +
     dig 8
     +
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:126-129
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:175-178
     // loggedAssert(match(payment, {
     //   receiver: Global.currentApplicationAddress,
     //   amount: this.guildMbr() + consensusCost + createFee,
@@ -904,24 +1331,24 @@ newGuild_after_assert@3:
     ==
     &&
     bnz newGuild_after_assert@5
-    bytec 18 // "ERR:errGfpy"
+    bytec 20 // "ERR:errGfpy"
     log
     err // ERR:errGfpy
 
 newGuild_after_assert@5:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:130-133
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:179-182
     // const consensus = abiCall<typeof GuildConsensusFactory.prototype.newConsensus>({
     //   appId: this.consensusFactory.value,
     //   args: [itxn.payment({ receiver: this.consensusFactory.value.address, amount: consensusCost, fee: 0 }), consensusName, governanceConfig],
     // }).returnValue
     itxn_begin
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:132
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:181
     // args: [itxn.payment({ receiver: this.consensusFactory.value.address, amount: consensusCost, fee: 0 }), consensusName, governanceConfig],
     intc_0 // 0
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:35
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:36
     // consensusFactory = GlobalState<Application>({ key: 'consensus_factory' })
     bytec 12 // "consensus_factory"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:132
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:181
     // args: [itxn.payment({ receiver: this.consensusFactory.value.address, amount: consensusCost, fee: 0 }), consensusName, governanceConfig],
     app_global_get_ex
     assert // check GlobalState exists
@@ -935,7 +1362,7 @@ newGuild_after_assert@5:
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:130-133
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:179-182
     // const consensus = abiCall<typeof GuildConsensusFactory.prototype.newConsensus>({
     //   appId: this.consensusFactory.value,
     //   args: [itxn.payment({ receiver: this.consensusFactory.value.address, amount: consensusCost, fee: 0 }), consensusName, governanceConfig],
@@ -958,7 +1385,7 @@ newGuild_after_assert@5:
     extract 4 0
     swap
     extract 0 4
-    bytec_2 // 0x151f7c75
+    bytec 4 // 0x151f7c75
     ==
     assert // Bytes has valid prefix
     dup
@@ -970,7 +1397,7 @@ newGuild_after_assert@5:
     btoi
     dup
     uncover 2
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:135-146
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:184-195
     // const guild = template.call.create({
     //   args: [this.childContractVersion.value, Txn.sender, walletFactory, consensus, baseConfig],
     //   approvalProgram: [
@@ -984,13 +1411,13 @@ newGuild_after_assert@5:
     //   extraProgramPages: 7,
     // }).itxn.createdApp
     itxn_begin
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:136
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:185
     // args: [this.childContractVersion.value, Txn.sender, walletFactory, consensus, baseConfig],
     intc_0 // 0
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:34
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:35
     // childContractVersion = GlobalState<string>({ key: BaseFactoryGlobalStateKeyChildContractVersion })
-    bytec 10 // "child_contract_version"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:136
+    bytec 9 // "child_contract_version"
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:185
     // args: [this.childContractVersion.value, Txn.sender, walletFactory, consensus, baseConfig],
     app_global_get_ex
     assert // check GlobalState exists
@@ -1001,33 +1428,33 @@ newGuild_after_assert@5:
     swap
     concat
     txn Sender
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:138
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:187
     // this.programChunk(GuildFactoryGuildProgramKey, 0),
     bytec_0 // "guild"
     intc_0 // 0
     callsub programChunk
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:139
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:188
     // this.programChunk(GuildFactoryGuildProgramKey, MAX_AVM_BYTE_ARRAY_LENGTH),
     bytec_0 // "guild"
-    intc 5 // 4096
+    intc 6 // 4096
     callsub programChunk
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:140
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:189
     // this.programChunk(GuildFactoryGuildProgramKey, MAX_AVM_BYTE_ARRAY_LENGTH * 2),
     bytec_0 // "guild"
     pushint 8192
     callsub programChunk
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:141
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:190
     // this.programChunk(GuildFactoryGuildProgramKey, MAX_AVM_BYTE_ARRAY_LENGTH * 3),
     bytec_0 // "guild"
     pushint 12288
     callsub programChunk
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:134
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:183
     // const template = compileArc4(GuildCreateStub)
     pushint 24
     itxn_field GlobalNumByteSlice
     pushint 12
     itxn_field GlobalNumUint
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:135-146
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:184-195
     // const guild = template.call.create({
     //   args: [this.childContractVersion.value, Txn.sender, walletFactory, consensus, baseConfig],
     //   approvalProgram: [
@@ -1042,13 +1469,13 @@ newGuild_after_assert@5:
     // }).itxn.createdApp
     intc_0 // 0
     itxn_field OnCompletion
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:145
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:194
     // extraProgramPages: 7,
     pushint 7
     itxn_field ExtraProgramPages
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:134
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:183
     // const template = compileArc4(GuildCreateStub)
-    bytec 19 // base64(DYEBQw==)
+    bytec 23 // base64(DYEBQw==)
     itxn_field ClearStateProgramPages
     uncover 3
     itxn_field ApprovalProgramPages
@@ -1057,7 +1484,7 @@ newGuild_after_assert@5:
     swap
     itxn_field ApprovalProgramPages
     itxn_field ApprovalProgramPages
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:135-146
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:184-195
     // const guild = template.call.create({
     //   args: [this.childContractVersion.value, Txn.sender, walletFactory, consensus, baseConfig],
     //   approvalProgram: [
@@ -1086,7 +1513,7 @@ newGuild_after_assert@5:
     itxn_field Fee
     itxn_submit
     gitxn 0 CreatedApplicationID
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:147
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:196
     // itxn.payment({ receiver: guild.address, amount: Global.minBalance, fee: 0 }).submit()
     itxn_begin
     dup
@@ -1100,7 +1527,7 @@ newGuild_after_assert@5:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:148
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:197
     // abiCall<typeof GuildConsensusCreateStub.prototype.bindGuild>({ appId: consensus, args: [guild] })
     itxn_begin
     itob
@@ -1115,18 +1542,18 @@ newGuild_after_assert@5:
     intc_0 // 0
     itxn_field Fee
     itxn_submit
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:149
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:198
     // if (createFee > 0) {
     dig 2
     bz newGuild_after_if_else@13
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:150
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:199
     // itxn.payment({ receiver: this.akitaDAOEscrow.value.app.address, amount: createFee, fee: 0 }).submit()
     itxn_begin
     intc_0 // 0
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:36
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:37
     // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
     bytec 11 // "akita_escrow"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:150
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:199
     // itxn.payment({ receiver: this.akitaDAOEscrow.value.app.address, amount: createFee, fee: 0 }).submit()
     app_global_get_ex
     assert // check GlobalState exists
@@ -1144,19 +1571,19 @@ newGuild_after_assert@5:
     itxn_submit
 
 newGuild_after_if_else@13:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:152
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:201
     // return { guild, consensus }
     swap
     itob
     concat
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:115-120
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:164-169
     // newGuild(
     //   payment: gtxn.PaymentTxn,
     //   consensusName: string,
     //   baseConfig: GuildBaseConfig,
     //   governanceConfig: bytes,
     // ): GuildDeployment {
-    bytec_2 // 0x151f7c75
+    bytec 4 // 0x151f7c75
     swap
     concat
     log
@@ -1166,13 +1593,13 @@ newGuild_after_if_else@13:
 
 // smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.guildCreateFee[routing]() -> void:
 guildCreateFee:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:159
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:208
     // return this.getGuildCreateFee()
     callsub getGuildCreateFee
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:157
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:206
     // @abimethod({ readonly: true })
     itob
-    bytec_2 // 0x151f7c75
+    bytec 4 // 0x151f7c75
     swap
     concat
     log
@@ -1182,7 +1609,7 @@ guildCreateFee:
 
 // smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.cost[routing]() -> void:
 cost:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:162
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:211
     // @abimethod({ readonly: true })
     txna ApplicationArgs 1
     dup
@@ -1195,32 +1622,32 @@ cost:
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
     extract 2 0
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:164
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:213
     // this.requireProgram(GuildFactoryGuildProgramKey)
     bytec_0 // "guild"
     callsub requireProgram
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:63-64
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:64-65
     // return 8 * MIN_PROGRAM_PAGES + GLOBAL_STATE_KEY_UINT_COST * GuildNumGlobalUints +
     //   GLOBAL_STATE_KEY_BYTES_COST * GuildNumGlobalBytes + Global.minBalance
-    intc 6 // 2342000
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:64
+    intc 7 // 2342000
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:65
     // GLOBAL_STATE_KEY_BYTES_COST * GuildNumGlobalBytes + Global.minBalance
     global MinBalance
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:63-64
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:64-65
     // return 8 * MIN_PROGRAM_PAGES + GLOBAL_STATE_KEY_UINT_COST * GuildNumGlobalUints +
     //   GLOBAL_STATE_KEY_BYTES_COST * GuildNumGlobalBytes + Global.minBalance
     +
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:165
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:214
     // return this.guildMbr() + this.consensusCost(consensusName) + this.getGuildCreateFee()
     swap
     callsub consensusCost
     +
     callsub getGuildCreateFee
     +
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:162
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:211
     // @abimethod({ readonly: true })
     itob
-    bytec_2 // 0x151f7c75
+    bytec 4 // 0x151f7c75
     swap
     concat
     log
@@ -1257,7 +1684,7 @@ loadProgram:
     intc 4 // 2000
     %
     bz loadProgram_after_assert@3
-    bytec 5 // "ERR:errIcor"
+    bytec_2 // "ERR:errIcor"
     log
     err // ERR:errIcor
 
@@ -1275,7 +1702,7 @@ loadProgram_after_assert@3:
     txn GroupIndex
     <=
     bnz loadProgram_after_assert@5
-    bytec 5 // "ERR:errIcor"
+    bytec_2 // "ERR:errIcor"
     log
     err // ERR:errIcor
 
@@ -1347,7 +1774,7 @@ loadProgram_bool_merge@13:
     //   errInvalidCallOrder,
     // )
     bnz loadProgram_after_assert@15
-    bytec 5 // "ERR:errIcor"
+    bytec_2 // "ERR:errIcor"
     log
     err // ERR:errIcor
 
@@ -1363,7 +1790,7 @@ loadProgram_after_assert@15:
     callsub requireProgram
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:22
     // programs = BoxMap<string, bytes>({ keyPrefix: GuildFactoryBoxPrefixPrograms })
-    bytec 4 // "p"
+    bytec 5 // "p"
     swap
     concat
     dup
@@ -1421,7 +1848,7 @@ programMbr:
     btoi
     callsub smart_contracts/arc58/guilds/factory/registry.algo.ts::GuildProgramRegistry.programMbr
     itob
-    bytec_2 // 0x151f7c75
+    bytec 4 // 0x151f7c75
     swap
     concat
     log
@@ -1453,7 +1880,7 @@ programFunding:
     btoi
     callsub smart_contracts/arc58/guilds/factory/registry.algo.ts::GuildProgramRegistry.programFunding
     itob
-    bytec_2 // 0x151f7c75
+    bytec 4 // 0x151f7c75
     swap
     concat
     log
@@ -1532,7 +1959,7 @@ update_after_assert@3:
 update_after_assert@5:
     // smart_contracts/utils/base-contracts/upgradeable.ts:14
     // version = GlobalState<string>({ key: GlobalStateKeyVersion })
-    bytec 9 // "version"
+    bytec 10 // "version"
     // smart_contracts/utils/base-contracts/upgradeable.ts:41
     // this.version.value = newVersion
     swap
@@ -1596,19 +2023,19 @@ updateAkitaDAO_after_assert@3:
 
 // smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.getGuildCreateFee() -> uint64:
 getGuildCreateFee:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:53
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:54
     // const [fees, exists] = op.AppGlobal.getExBytes(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysGuildFees))
     intc_0 // 0
     // smart_contracts/utils/base-contracts/upgradeable.ts:16
     // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
     bytec_1 // "akita_dao"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:53
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:54
     // const [fees, exists] = op.AppGlobal.getExBytes(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysGuildFees))
     app_global_get_ex
     assert // check GlobalState exists
     pushbytes "guild_fees"
     app_global_get_ex
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:54
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:55
     // loggedAssert(exists, errGuildFactoryGuildFeesUnset)
     bnz getGuildCreateFee_after_assert@2
     pushbytes "ERR:errGfgf"
@@ -1616,7 +2043,7 @@ getGuildCreateFee:
     err // ERR:errGfgf
 
 getGuildCreateFee_after_assert@2:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:55
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:56
     // return decodeArc4<GuildFees>(fees).createFee
     intc_0 // 0
     extract_uint64
@@ -1625,10 +2052,10 @@ getGuildCreateFee_after_assert@2:
 
 // smart_contracts/arc58/guilds/factory/contract.algo.ts::GuildFactory.consensusCost(name: bytes) -> uint64:
 consensusCost:
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:58
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:59
     // private consensusCost(name: string): uint64 {
     proto 1 1
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:59
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:60
     // return abiCall<typeof GuildConsensusFactory.prototype.cost>({ appId: this.consensusFactory.value, args: [name] }).returnValue
     itxn_begin
     frame_dig -1
@@ -1638,15 +2065,15 @@ consensusCost:
     frame_dig -1
     concat
     intc_0 // 0
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:35
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:36
     // consensusFactory = GlobalState<Application>({ key: 'consensus_factory' })
     bytec 12 // "consensus_factory"
-    // smart_contracts/arc58/guilds/factory/contract.algo.ts:59
+    // smart_contracts/arc58/guilds/factory/contract.algo.ts:60
     // return abiCall<typeof GuildConsensusFactory.prototype.cost>({ appId: this.consensusFactory.value, args: [name] }).returnValue
     app_global_get_ex
     assert // check GlobalState exists
     itxn_field ApplicationID
-    bytec 15 // method "cost(string)uint64"
+    bytec 17 // method "cost(string)uint64"
     itxn_field ApplicationArgs
     itxn_field ApplicationArgs
     pushint 6 // appl
@@ -1659,7 +2086,7 @@ consensusCost:
     extract 4 0
     swap
     extract 0 4
-    bytec_2 // 0x151f7c75
+    bytec 4 // 0x151f7c75
     ==
     assert // Bytes has valid prefix
     dup
@@ -1693,7 +2120,7 @@ validateProgramName_bool_merge@4:
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:27
     // loggedAssert(name !== '' && Bytes(name).length <= MAX_GUILD_PROGRAM_NAME_BYTES, errGuildFactoryInvalidType)
     bnz validateProgramName_after_assert@6
-    bytec 17 // "ERR:errGfty"
+    bytec 19 // "ERR:errGfty"
     log
     err // ERR:errGfty
 
@@ -1716,7 +2143,7 @@ requireProgram:
     callsub validateProgramName
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:22
     // programs = BoxMap<string, bytes>({ keyPrefix: GuildFactoryBoxPrefixPrograms })
-    bytec 4 // "p"
+    bytec 5 // "p"
     frame_dig -1
     concat
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:32
@@ -1743,7 +2170,7 @@ programChunk:
     callsub requireProgram
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:22
     // programs = BoxMap<string, bytes>({ keyPrefix: GuildFactoryBoxPrefixPrograms })
-    bytec 4 // "p"
+    bytec 5 // "p"
     frame_dig -2
     concat
     dup
@@ -1771,9 +2198,9 @@ programChunk_after_if_else@2:
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:42
     // return program.extract(offset, remaining > MAX_AVM_BYTE_ARRAY_LENGTH ? MAX_AVM_BYTE_ARRAY_LENGTH : remaining)
     dup
-    intc 5 // 4096
+    intc 6 // 4096
     >
-    intc 5 // 4096
+    intc 6 // 4096
     swap
     select
     frame_dig -1
@@ -1820,7 +2247,7 @@ smart_contracts/arc58/guilds/factory/registry.algo.ts::GuildProgramRegistry.prog
     callsub smart_contracts/arc58/guilds/factory/registry.algo.ts::GuildProgramRegistry.programMbr
     // smart_contracts/arc58/guilds/factory/registry.algo.ts:22
     // programs = BoxMap<string, bytes>({ keyPrefix: GuildFactoryBoxPrefixPrograms })
-    bytec 4 // "p"
+    bytec 5 // "p"
     frame_dig -2
     concat
     dup

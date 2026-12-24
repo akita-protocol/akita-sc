@@ -9,6 +9,7 @@ import { algorandFixture } from '@algorandfoundation/algokit-utils/testing'
 import { TransactionSignerAccount } from '@algorandfoundation/algokit-utils/types/account'
 import { CallerType, isDripAllowance, NewEscrowFeeAmount, newWallet, PayPluginSDK, WalletFactorySDK, WalletSDK } from 'akita-sdk/wallet'
 import { ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
+import { sendPrepared } from 'akita-sdk'
 import { beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import { AkitaUniverse, buildAkitaUniverse } from '../../../tests/fixtures/dao'
 import { deployTestPayPlugin as deployPayPlugin } from '../../../tests/fixtures/plugins/pay'
@@ -113,6 +114,41 @@ describe('Account fixes (ACC-02/03/05/06/08/10a)', () => {
       // a specific caller may have fee cover, and an open grant may exist without it
       await wallet.client.send.arc58AddPlugin({ args: rawAddPluginArgs({ coverFees: true }) })
       await wallet.client.send.arc58AddPlugin({ args: rawAddPluginArgs({ caller: ZERO }) })
+    })
+
+    test('an open grant used through execution keys may cover fees', async () => {
+      const mbr = await wallet.getMbr({ escrow: '', methodCount: 0n, plugin: '', groups: 0n })
+      await wallet.client.appClient.fundAppAccount({ amount: microAlgo(mbr.plugins * 2n) })
+      // Each use runs only a group the admin approved, whose ID fixes its fees, and only once.
+      await wallet.client.send.arc58AddPlugin({
+        args: rawAddPluginArgs({ caller: ZERO, useExecutionKey: true, coverFees: true }),
+      })
+    })
+
+    test('an approved use of such a grant reimburses the fees its group fixed, once', async () => {
+      const { algorand } = localnet
+      const submitter = algorand.account.random()
+      const dispenser = await algorand.account.dispenserFromEnvironment()
+      await algorand.account.ensureFunded(submitter, dispenser.addr, (4).algos())
+      const mbr = await wallet.getMbr({ escrow: '', methodCount: 0n, plugin: '', groups: 1n })
+      await wallet.client.appClient.fundAppAccount({ amount: microAlgo(mbr.plugins + mbr.executions + 2_000_000n) })
+      await wallet.addPlugin({
+        client: payPluginSdk, callerType: CallerType.Global, useExecutionKey: true, coverFees: true, useRounds: true,
+      })
+      const execution = await wallet.build.usePlugin({
+        sender: submitter.toString(), signer: submitter.signer, lease: 'voted_fees', windowSize: 1000n,
+        callerType: CallerType.Global, consolidateFees: true,
+        calls: [payPluginSdk.pay({ payments: [{ receiver: submitter.toString(), amount: 1_000n, asset: 0 }] })],
+      })
+      const { lease, ids: groups, firstValid, lastValid } = execution
+      await wallet.addExecutionKey({ lease, groups, firstValid, lastValid })
+
+      const submitterBefore = await balance(submitter.toString())
+      await sendPrepared(execution.windows[0], algorand.client.algod)
+      // The approved group fixed every fee, all on the rekey call, and the wallet paid them back.
+      expect(await balance(submitter.toString()) - submitterBefore).toBe(1_000n)
+      // The approval is spent: the same group can't run, or be reimbursed, again.
+      await expect(sendPrepared(execution.windows[0], algorand.client.algod)).rejects.toThrow()
     })
 
     test('a direct call on a caller-specific grant is reimbursed', async () => {

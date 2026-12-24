@@ -1301,7 +1301,14 @@ async function deploy() {
     await setupSubscriptionServices({ algorand, universe, sender, signer, network: options.network })
 
     // ─── Register social extensions (ref types) ─────────────────────────
-    await registerSocialExtensions({ algorand, universe, sender, signer, network: options.network })
+    await registerSocialExtensions({
+      algorand,
+      universe,
+      socialAppId: universe.social.socialClient.appId,
+      sender,
+      signer,
+      network: options.network,
+    })
 
     // Update SDK networks.ts with deployed app IDs
     await updateNetworksFile(universe, options.network, walletMbr, options.apps)

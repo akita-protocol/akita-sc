@@ -78,6 +78,10 @@ export declare const RemoveAllowancesPerCall: number;
 export declare const ReclaimsPerCall: number;
 /** The most transactions one group holds. */
 export declare const MaxGroupSize: number;
+/** How many assets one opt-in call of a plugin covers when an escrow is deleted: each is an asset reference and an inner transfer. */
+export declare const OptInsPerCall: number;
+/** What the network holds back from an account for each asset it is opted in to. */
+export declare const AssetOptInMinBalance: bigint;
 /**
  * Extra fee for `arc58_deleteEscrow`. An escrow the factory made (`mintedEscrow`) costs
  * `DeleteEscrowFeeAmount`, `RegisterEscrowFeeAmount` more when the factory has no record of it

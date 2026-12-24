@@ -1,26 +1,44 @@
 import * as algokit from '@algorandfoundation/algokit-utils';
 import { algorandFixture } from '@algorandfoundation/algokit-utils/testing';
 import { SigningAccount, TransactionSignerAccount } from '@algorandfoundation/algokit-utils/types/account';
-import { Address } from 'algosdk';
 import { beforeAll, beforeEach, describe, expect, test } from 'vitest';
-import { AsaManagerPluginSDK, DualStakePluginSDK, newWallet, WalletSDK, CallerType } from 'akita-sdk/wallet';
-import algosdk from 'algosdk';
+import { DualStakePluginSDK, newWallet, OptInPluginSDK, WalletSDK, CallerType } from 'akita-sdk/wallet';
 import { AkitaUniverse, buildAkitaUniverse } from '../../../../tests/fixtures/dao';
-import { errNotADualstakeApp } from './errors';
+import { deployDualStakePlugin } from '../../../../tests/fixtures/plugins/dual-stake';
+import { MockDualStakeClient, MockDualStakeFactory } from '../../../artifacts/mocks/dual-stake/MockDualStakeClient';
+import { errNotADualstakeApp, errNotEnoughOfAsa } from './errors';
 
 algokit.Config.configure({ populateAppCallResources: true });
 
 const fixture = algorandFixture();
 
+const RATE_PRECISION = 10_000_000_000n;
+
 describe('DualStake plugin contract', () => {
   let deployer: TransactionSignerAccount;
   let user: TransactionSignerAccount;
   let akitaUniverse: AkitaUniverse;
-  let dispenser: import('@algorandfoundation/algokit-utils/types/account').TransactionSignerAccount & { account: SigningAccount };
-  let algorand: import('@algorandfoundation/algokit-utils').AlgorandClient;
+  let dispenser: TransactionSignerAccount & { account: SigningAccount };
+  let algorand: algokit.AlgorandClient;
   let wallet: WalletSDK;
-  let asaMintSdk: AsaManagerPluginSDK;
+  let optInPluginSdk: OptInPluginSDK;
   let dualStakePluginSdk: DualStakePluginSDK;
+  let pool: MockDualStakeClient;
+  let pairedAsset: bigint;
+  let dualStakeAsset: bigint;
+
+  const holding = async (address: string, asset: bigint) =>
+    (await algorand.asset.getAccountInformation(address, asset)).balance;
+
+  /** A dualSTAKE pool with Myth's group rules, created by `creator`, paired with `asset`. */
+  const newPool = async (creator: TransactionSignerAccount, asset: bigint) => {
+    const { appClient } = await algorand.client
+      .getTypedAppFactory(MockDualStakeFactory, { defaultSender: creator.addr, defaultSigner: creator.signer })
+      .send.create.bare();
+    await appClient.appClient.fundAppAccount({ amount: algokit.microAlgos(1_000_000) });
+    await appClient.send.bootstrap({ args: { asa: asset }, extraFee: algokit.microAlgos(2_000) });
+    return appClient;
+  };
 
   beforeAll(async () => {
     await fixture.newScope();
@@ -34,7 +52,6 @@ describe('DualStake plugin contract', () => {
     await algorand.account.ensureFunded(deployer.addr, dispenser.addr, (2000).algo());
     await algorand.account.ensureFunded(user.addr, dispenser.addr, (500).algo());
 
-    // Build the full Akita DAO universe
     akitaUniverse = await buildAkitaUniverse({
       fixture,
       sender: deployer.addr,
@@ -42,7 +59,6 @@ describe('DualStake plugin contract', () => {
       apps: {},
     });
 
-    // Create a user wallet for testing
     wallet = await newWallet({
       algorand,
       factoryParams: {
@@ -55,49 +71,95 @@ describe('DualStake plugin contract', () => {
       nickname: 'Test Wallet',
     });
 
-    // Get plugin SDKs from universe
-    asaMintSdk = akitaUniverse.asaManagerPlugin;
-    dualStakePluginSdk = akitaUniverse.dualStakePlugin;
+    // Myth's registry and its pools share a creator, so any app the deployer creates stands in for the registry.
+    const { assetId } = await algorand.send.assetCreate({ sender: deployer.addr, signer: deployer.signer, total: 10n ** 15n, decimals: 6, assetName: 'Paired' });
+    pairedAsset = assetId;
+    const registry = await newPool(deployer, pairedAsset);
+    pool = await newPool(deployer, pairedAsset);
+    dualStakeAsset = (await pool.state.global.lstId())!;
 
-    // Fund wallet and add both plugins once
+    dualStakePluginSdk = await deployDualStakePlugin({
+      fixture,
+      sender: deployer.addr,
+      signer: deployer.signer,
+      args: { registry: registry.appId },
+    });
+    optInPluginSdk = akitaUniverse.optInPlugin;
+
     const mbr = await wallet.getMbr({ escrow: '', methodCount: 0n, plugin: '', groups: 0n });
-    await wallet.client.appClient.fundAppAccount({ amount: algokit.microAlgo(mbr.plugins * 2n) });
-    await wallet.addPlugin({ client: asaMintSdk, callerType: CallerType.Global });
+    await wallet.client.appClient.fundAppAccount({ amount: algokit.microAlgo(mbr.plugins * 2n + 100_000_000n) });
+    await wallet.addPlugin({ client: optInPluginSdk, callerType: CallerType.Global });
     await wallet.addPlugin({ client: dualStakePluginSdk, callerType: CallerType.Global });
+    await wallet.usePlugin({ callerType: CallerType.Global, calls: [optInPluginSdk.optIn({ assets: [pairedAsset, dualStakeAsset] })] });
   });
 
   beforeEach(fixture.newScope);
 
-  describe('DualStakePlugin SDK', () => {
-    test('plugins can be added to wallet', async () => {
-      // Verify the plugins were successfully added
-      const plugins = await wallet.getPlugins();
-      expect(plugins.size).toBe(2);
-      expect(dualStakePluginSdk.appId).toBeGreaterThan(0n);
+  test('mint at rate 0 sends only ALGO, in the order the pool reads it', async () => {
+    expect((await pool.send.getRate()).return).toBe(0n);
+    const walletAddress = wallet.client.appAddress.toString();
+
+    await wallet.usePlugin({
+      callerType: CallerType.Global,
+      calls: [dualStakePluginSdk.mint({ appId: pool.appId, amount: 2_000_000n })],
     });
 
-    test('mint rejects apps that were not created by the configured dual-stake registry', async () => {
-      await expect(wallet.usePlugin({
-        callerType: CallerType.Global,
-        calls: [
-          dualStakePluginSdk.mint({
-            appId: wallet.client.appId,
-            amount: 1_000_000n,
-          }),
-        ],
-      })).rejects.toThrow(errNotADualstakeApp);
+    expect(await holding(walletAddress, dualStakeAsset)).toBe(2_000_000n);
+    expect(await pool.state.global.staked()).toBe(2_000_000n);
+  });
+
+  test('mint at a rate above 0 also sends the paired ASA the rate asks for', async () => {
+    const walletAddress = wallet.client.appAddress.toString();
+    await algorand.send.assetTransfer({ sender: deployer.addr, signer: deployer.signer, receiver: pool.appAddress, assetId: pairedAsset, amount: 80_000_000n });
+    await algorand.send.assetTransfer({ sender: deployer.addr, signer: deployer.signer, receiver: walletAddress, assetId: pairedAsset, amount: 100_000_000n });
+
+    const rate = (await pool.send.getRate()).return;
+    expect(rate).toBe(RATE_PRECISION * 40n);
+    const before = await holding(walletAddress, pairedAsset);
+
+    await wallet.usePlugin({
+      callerType: CallerType.Global,
+      calls: [dualStakePluginSdk.mint({ appId: pool.appId, amount: 1_000_000n })],
     });
 
-    test('redeem rejects apps that were not created by the configured dual-stake registry', async () => {
-      await expect(wallet.usePlugin({
-        callerType: CallerType.Global,
-        calls: [
-          dualStakePluginSdk.redeem({
-            appId: wallet.client.appId,
-            amount: 1_000_000n,
-          }),
-        ],
-      })).rejects.toThrow(errNotADualstakeApp);
+    expect(before - (await holding(walletAddress, pairedAsset))).toBe((1_000_000n * rate) / RATE_PRECISION + 1n);
+    expect(await holding(walletAddress, dualStakeAsset)).toBe(3_000_000n);
+  });
+
+  test('mint refuses when the wallet holds too little of the paired ASA', async () => {
+    await expect(wallet.usePlugin({
+      callerType: CallerType.Global,
+      calls: [dualStakePluginSdk.mint({ appId: pool.appId, amount: 10_000_000n })],
+    })).rejects.toThrow(errNotEnoughOfAsa);
+  });
+
+  test('redeem sends the dualSTAKE token right before the redeem call', async () => {
+    const walletAddress = wallet.client.appAddress.toString();
+    const tokensBefore = await holding(walletAddress, dualStakeAsset);
+
+    await wallet.usePlugin({
+      callerType: CallerType.Global,
+      calls: [dualStakePluginSdk.redeem({ appId: pool.appId, amount: 1_000_000n })],
     });
+
+    expect(tokensBefore - (await holding(walletAddress, dualStakeAsset))).toBe(1_000_000n);
+    expect(await pool.state.global.staked()).toBe(2_000_000n);
+  });
+
+  test('mint and redeem reject a pool another account created', async () => {
+    const stranger = await newPool(user, pairedAsset);
+    for (const call of [
+      dualStakePluginSdk.mint({ appId: stranger.appId, amount: 1_000_000n }),
+      dualStakePluginSdk.redeem({ appId: stranger.appId, amount: 1_000_000n }),
+    ]) {
+      await expect(wallet.usePlugin({ callerType: CallerType.Global, calls: [call] })).rejects.toThrow(errNotADualstakeApp);
+    }
+  });
+
+  test('mint rejects apps that are not dualSTAKE pools', async () => {
+    await expect(wallet.usePlugin({
+      callerType: CallerType.Global,
+      calls: [dualStakePluginSdk.mint({ appId: wallet.client.appId, amount: 1_000_000n })],
+    })).rejects.toThrow(errNotADualstakeApp);
   });
 });

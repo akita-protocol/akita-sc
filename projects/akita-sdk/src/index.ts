@@ -84,6 +84,7 @@ export { MetaSDK, MetaFactory } from './meta';
 export type { SetMetadataArgs, RemoveMetadataArgs } from './meta';
 export * from './meta/records';
 export * from './meta/schemas';
+export * from './meta/preferences';
 export { PollSDK, PollFactorySDK } from './poll';
 export { PrizeBoxSDK, PrizeBoxFactorySDK } from './prize-box';
 export { RaffleSDK, RaffleFactorySDK } from './raffle';
@@ -101,7 +102,7 @@ export * from './connect';
 // returns `{ windows }` — pre-populated, pre-grouped `PreparedGroup`s that
 // can be submitted later by a different actor via `sendPrepared(window, algod)`.
 export { sendPrepared, prepareGroup, type PreparedGroup, type SendGroupResult, type ForceOptions } from './simulate/prepare';
-export { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, installAccessListResourcePopulator, registerAccessListResourceCarrier, seedAccessResources, seededAccessResources } from './simulate/access-list';
+export { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, installAccessListResourcePopulator, RETRYABLE_REJECTION, registerAccessListResourceCarrier, seedAccessResources, seededAccessResources } from './simulate/access-list';
 
 // Off-chain mirror of the principal-resolution standard (also importable as `@akta/sdk/principal`).
 export * as principal from './principal';

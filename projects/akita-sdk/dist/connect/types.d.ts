@@ -115,6 +115,33 @@ export interface WalletConnectPasskeyRequest {
     challenge: string;
     /** The dApp's supported/default preview behavior; the wallet owner chooses the final policy. */
     transactionPreview: TransactionPreviewPolicy;
+    /**
+     * Who registers the site passkey. Absent: the dApp creates it after the
+     * wallet's `wallet-connect-approved` and sends `wallet-connect-finalize`.
+     * `'wallet'`: the wallet saves the passkey itself for the account the owner
+     * picks (so it always derives from that account's root and is held by Akita
+     * Hyperspace), grants its caller, and answers the request with
+     * `wallet-connect-ready` directly. The dApp then only asks for the passkey
+     * (WebAuthn `get` with its credential id) when it signs. `userHandle` becomes
+     * the passkey's user.id and `challenge` is unused. A wallet that predates this
+     * field answers `wallet-connect-approved` as before, so a dApp sending it
+     * should handle both.
+     */
+    createdBy?: 'wallet';
+}
+/**
+ * A sub-account the dApp suggests the wallet create for it. The wallet offers
+ * it next to the owner's existing accounts; the owner may rename it, change
+ * the allowances, or pick another account instead.
+ */
+export interface WalletConnectNewAccountRequest {
+    /** Suggested account name, at most 64 characters. The wallet makes it unique. */
+    name: string;
+    /**
+     * Suggested spending limits, keyed on-chain by `{escrow, asset}`. They cap
+     * what plugin calls may draw from the main account into the sub-account.
+     */
+    allowances?: SerializedAllowance[];
 }
 export interface WalletConnectRequest {
     type: 'wallet-connect';
@@ -123,6 +150,11 @@ export interface WalletConnectRequest {
     dapp: DappIdentity;
     /** Optional address hint when repairing a previously configured session. */
     preferredAccount?: string;
+    /**
+     * Suggests a new sub-account for this dApp. Without it the wallet still lets
+     * the owner pick the main account or one of their sub-accounts.
+     */
+    newAccount?: WalletConnectNewAccountRequest;
     plugins: WalletConnectPluginRequest[];
     passkey: WalletConnectPasskeyRequest;
     /** Requested session expiry as a unix timestamp. */
@@ -133,17 +165,40 @@ export interface WalletConnectFinalizeRequest {
     v: 3;
     sessionId: string;
     account: string;
-    credential: {
-        id: string;
-        rpId: string;
-        publicKeyX: string;
-        publicKeyY: string;
-        /** Address of the canonical Akita P-256 LogicSig for this public key. */
-        caller: string;
-        provider: 'akita-hyperspace';
-    };
+    credential: WalletConnectFalconCredential;
     transactionPreview: TransactionPreviewPolicy;
 }
+/**
+ * A site passkey whose PRF output unlocks a Falcon-1024 key (see `./falcon`).
+ * The caller is that key's native Algorand address.
+ */
+export interface WalletConnectFalconCredential {
+    scheme: 'falcon-1024';
+    /** base64url WebAuthn credential ID. */
+    id: string;
+    rpId: string;
+    /** Unpadded base64url Falcon-1024 public key (1793 bytes). */
+    falconPublicKey: string;
+    /** Native Falcon-1024 address of {@link falconPublicKey}. */
+    caller: string;
+    provider: 'akita-hyperspace';
+}
+/**
+ * A site passkey whose own P-256 key signs through the canonical Akita LogicSig.
+ * New connections use {@link WalletConnectFalconCredential}; this shape remains
+ * so wallets can read, show and revoke sessions created before.
+ */
+export interface WalletConnectP256Credential {
+    scheme?: 'secp256r1-lsig';
+    id: string;
+    rpId: string;
+    publicKeyX: string;
+    publicKeyY: string;
+    /** Address of the canonical Akita P-256 LogicSig for this public key. */
+    caller: string;
+    provider: 'akita-hyperspace';
+}
+export type WalletConnectCredential = WalletConnectFalconCredential | WalletConnectP256Credential;
 export interface WalletConnectRevokeRequest {
     type: 'wallet-connect-revoke';
     v: 3;
@@ -187,10 +242,20 @@ export interface AgentInstallResponse {
     network: string;
 }
 export interface WalletConnectAccount {
-    /** Controlled account exposed to use-wallet and used for subscription ownership. */
+    /**
+     * Controlled account exposed to use-wallet and used for subscription
+     * ownership: the sub-account's address when `escrow` is set, else the
+     * wallet's main address.
+     */
     address: string;
     walletAppId: string;
     name?: string;
+    /**
+     * The sub-account's ARC-58 escrow name. The grants live in this escrow's
+     * scope, so every plugin call the dApp makes names it. Absent: the wallet's
+     * main account (escrow `''`).
+     */
+    escrow?: string;
 }
 export interface WalletConnectApprovedResponse {
     type: 'wallet-connect-approved';
@@ -216,7 +281,7 @@ export interface WalletConnectSession {
     network: AkitaConnectNetwork;
     dapp: DappIdentity;
     account: WalletConnectAccount;
-    credential: WalletConnectFinalizeRequest['credential'];
+    credential: WalletConnectCredential;
     plugins: WalletConnectPluginRequest[];
     transactionPreview: TransactionPreviewPolicy;
     /** Bearer-scoped handoff used by the Akita AutoFill extension. */

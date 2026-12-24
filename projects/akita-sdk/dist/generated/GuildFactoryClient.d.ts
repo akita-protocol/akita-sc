@@ -105,6 +105,14 @@ export type GuildFactoryArgs = {
         'updateAkitaDAOEscrow((string,uint64))void': {
             config: EscrowConfig;
         };
+        'initBoxedContract(string,uint64)void': {
+            version: string;
+            size: bigint | number;
+        };
+        'loadBoxedContract(uint64,byte[])void': {
+            offset: bigint | number;
+            data: Uint8Array;
+        };
         'updateGuild(uint64)void': {
             guild: bigint | number;
         };
@@ -145,6 +153,8 @@ export type GuildFactoryArgs = {
         'initProgram(pay,string,uint64)void': [mbrPayment: AppMethodCallTransactionArgument, programName: string, size: bigint | number];
         'create(string,uint64,(string,uint64),uint64)void': [version: string, akitaDao: bigint | number, akitaDaoEscrow: EscrowConfig, consensusFactory: bigint | number];
         'updateAkitaDAOEscrow((string,uint64))void': [config: EscrowConfig];
+        'initBoxedContract(string,uint64)void': [version: string, size: bigint | number];
+        'loadBoxedContract(uint64,byte[])void': [offset: bigint | number, data: Uint8Array];
         'updateGuild(uint64)void': [guild: bigint | number];
         'newGuild(pay,string,(uint64,((uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64))),byte[])(uint64,uint64)': [payment: AppMethodCallTransactionArgument, consensusName: string, baseConfig: GuildBaseConfig, governanceConfig: Uint8Array];
         'guildCreateFee()uint64': [];
@@ -164,6 +174,8 @@ export type GuildFactoryReturns = {
     'initProgram(pay,string,uint64)void': void;
     'create(string,uint64,(string,uint64),uint64)void': void;
     'updateAkitaDAOEscrow((string,uint64))void': void;
+    'initBoxedContract(string,uint64)void': void;
+    'loadBoxedContract(uint64,byte[])void': void;
     'updateGuild(uint64)void': void;
     'newGuild(pay,string,(uint64,((uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64),(uint64,uint64,uint64,uint64,uint64,uint64))),byte[])(uint64,uint64)': GuildDeployment;
     'guildCreateFee()uint64': bigint;
@@ -194,6 +206,14 @@ export type GuildFactoryTypes = {
         argsObj: GuildFactoryArgs['obj']['updateAkitaDAOEscrow((string,uint64))void'];
         argsTuple: GuildFactoryArgs['tuple']['updateAkitaDAOEscrow((string,uint64))void'];
         returns: GuildFactoryReturns['updateAkitaDAOEscrow((string,uint64))void'];
+    }> & Record<'initBoxedContract(string,uint64)void' | 'initBoxedContract', {
+        argsObj: GuildFactoryArgs['obj']['initBoxedContract(string,uint64)void'];
+        argsTuple: GuildFactoryArgs['tuple']['initBoxedContract(string,uint64)void'];
+        returns: GuildFactoryReturns['initBoxedContract(string,uint64)void'];
+    }> & Record<'loadBoxedContract(uint64,byte[])void' | 'loadBoxedContract', {
+        argsObj: GuildFactoryArgs['obj']['loadBoxedContract(uint64,byte[])void'];
+        argsTuple: GuildFactoryArgs['tuple']['loadBoxedContract(uint64,byte[])void'];
+        returns: GuildFactoryReturns['loadBoxedContract(uint64,byte[])void'];
     }> & Record<'updateGuild(uint64)void' | 'updateGuild', {
         argsObj: GuildFactoryArgs['obj']['updateGuild(uint64)void'];
         argsTuple: GuildFactoryArgs['tuple']['updateGuild(uint64)void'];
@@ -423,6 +443,28 @@ export declare abstract class GuildFactoryParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static updateAkitaDaoEscrow(params: CallParams<GuildFactoryArgs['obj']['updateAkitaDAOEscrow((string,uint64))void'] | GuildFactoryArgs['tuple']['updateAkitaDAOEscrow((string,uint64))void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the initBoxedContract(string,uint64)void ABI method
+     *
+    * The Update plugin's child push (`updateFactoryChildContract`), which the DAO uses for every factory:
+    the DAO wallet restages the registered Guild program. It only replaces a program that is already
+    registered, and every chunk must follow in the same group, so the program is never left half written.
+    The factory pays any growth of the box from its own balance.
+  
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static initBoxedContract(params: CallParams<GuildFactoryArgs['obj']['initBoxedContract(string,uint64)void'] | GuildFactoryArgs['tuple']['initBoxedContract(string,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the loadBoxedContract(uint64,byte[])void ABI method
+     *
+     * One chunk of the push that the preceding `initBoxedContract` in this group authorized.
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static loadBoxedContract(params: CallParams<GuildFactoryArgs['obj']['loadBoxedContract(uint64,byte[])void'] | GuildFactoryArgs['tuple']['loadBoxedContract(uint64,byte[])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the updateGuild(uint64)void ABI method
      *
@@ -1070,6 +1112,32 @@ export declare class GuildFactoryClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
+         * Makes a call to the GuildFactory smart contract using the `initBoxedContract(string,uint64)void` ABI method.
+         *
+        * The Update plugin's child push (`updateFactoryChildContract`), which the DAO uses for every factory:
+        the DAO wallet restages the registered Guild program. It only replaces a program that is already
+        registered, and every chunk must follow in the same group, so the program is never left half written.
+        The factory pays any growth of the box from its own balance.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        initBoxedContract: (params: CallParams<GuildFactoryArgs["obj"]["initBoxedContract(string,uint64)void"] | GuildFactoryArgs["tuple"]["initBoxedContract(string,uint64)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
+         * Makes a call to the GuildFactory smart contract using the `loadBoxedContract(uint64,byte[])void` ABI method.
+         *
+         * One chunk of the push that the preceding `initBoxedContract` in this group authorized.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        loadBoxedContract: (params: CallParams<GuildFactoryArgs["obj"]["loadBoxedContract(uint64,byte[])void"] | GuildFactoryArgs["tuple"]["loadBoxedContract(uint64,byte[])void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
          * Makes a call to the GuildFactory smart contract using the `updateGuild(uint64)void` ABI method.
          *
          * Push the registered kernel onto a draft Guild; only that Guild's creator may trigger it.
@@ -1216,6 +1284,40 @@ export declare class GuildFactoryClient {
          * @returns The call transaction
          */
         updateAkitaDaoEscrow: (params: CallParams<GuildFactoryArgs["obj"]["updateAkitaDAOEscrow((string,uint64))void"] | GuildFactoryArgs["tuple"]["updateAkitaDAOEscrow((string,uint64))void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the GuildFactory smart contract using the `initBoxedContract(string,uint64)void` ABI method.
+         *
+        * The Update plugin's child push (`updateFactoryChildContract`), which the DAO uses for every factory:
+        the DAO wallet restages the registered Guild program. It only replaces a program that is already
+        registered, and every chunk must follow in the same group, so the program is never left half written.
+        The factory pays any growth of the box from its own balance.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        initBoxedContract: (params: CallParams<GuildFactoryArgs["obj"]["initBoxedContract(string,uint64)void"] | GuildFactoryArgs["tuple"]["initBoxedContract(string,uint64)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the GuildFactory smart contract using the `loadBoxedContract(uint64,byte[])void` ABI method.
+         *
+         * One chunk of the push that the preceding `initBoxedContract` in this group authorized.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        loadBoxedContract: (params: CallParams<GuildFactoryArgs["obj"]["loadBoxedContract(uint64,byte[])void"] | GuildFactoryArgs["tuple"]["loadBoxedContract(uint64,byte[])void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -1420,6 +1522,50 @@ export declare class GuildFactoryClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             return: (undefined | GuildFactoryReturns["updateAkitaDAOEscrow((string,uint64))void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the GuildFactory smart contract using the `initBoxedContract(string,uint64)void` ABI method.
+         *
+        * The Update plugin's child push (`updateFactoryChildContract`), which the DAO uses for every factory:
+        the DAO wallet restages the registered Guild program. It only replaces a program that is already
+        registered, and every chunk must follow in the same group, so the program is never left half written.
+        The factory pays any growth of the box from its own balance.
+    
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        initBoxedContract: (params: CallParams<GuildFactoryArgs["obj"]["initBoxedContract(string,uint64)void"] | GuildFactoryArgs["tuple"]["initBoxedContract(string,uint64)void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | GuildFactoryReturns["initBoxedContract(string,uint64)void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the GuildFactory smart contract using the `loadBoxedContract(uint64,byte[])void` ABI method.
+         *
+         * One chunk of the push that the preceding `initBoxedContract` in this group authorized.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        loadBoxedContract: (params: CallParams<GuildFactoryArgs["obj"]["loadBoxedContract(uint64,byte[])void"] | GuildFactoryArgs["tuple"]["loadBoxedContract(uint64,byte[])void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | GuildFactoryReturns["loadBoxedContract(uint64,byte[])void"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -1727,6 +1873,30 @@ export type GuildFactoryComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     updateAkitaDaoEscrow(params?: CallParams<GuildFactoryArgs['obj']['updateAkitaDAOEscrow((string,uint64))void'] | GuildFactoryArgs['tuple']['updateAkitaDAOEscrow((string,uint64))void']>): GuildFactoryComposer<[...TReturns, GuildFactoryReturns['updateAkitaDAOEscrow((string,uint64))void'] | undefined]>;
+    /**
+     * Calls the initBoxedContract(string,uint64)void ABI method.
+     *
+    * The Update plugin's child push (`updateFactoryChildContract`), which the DAO uses for every factory:
+    the DAO wallet restages the registered Guild program. It only replaces a program that is already
+    registered, and every chunk must follow in the same group, so the program is never left half written.
+    The factory pays any growth of the box from its own balance.
+  
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    initBoxedContract(params?: CallParams<GuildFactoryArgs['obj']['initBoxedContract(string,uint64)void'] | GuildFactoryArgs['tuple']['initBoxedContract(string,uint64)void']>): GuildFactoryComposer<[...TReturns, GuildFactoryReturns['initBoxedContract(string,uint64)void'] | undefined]>;
+    /**
+     * Calls the loadBoxedContract(uint64,byte[])void ABI method.
+     *
+     * One chunk of the push that the preceding `initBoxedContract` in this group authorized.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    loadBoxedContract(params?: CallParams<GuildFactoryArgs['obj']['loadBoxedContract(uint64,byte[])void'] | GuildFactoryArgs['tuple']['loadBoxedContract(uint64,byte[])void']>): GuildFactoryComposer<[...TReturns, GuildFactoryReturns['loadBoxedContract(uint64,byte[])void'] | undefined]>;
     /**
      * Calls the updateGuild(uint64)void ABI method.
      *

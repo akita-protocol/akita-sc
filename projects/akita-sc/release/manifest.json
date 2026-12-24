@@ -8,8 +8,8 @@
     "arc58/account/AbstractedAccount": {
       "name": "AbstractedAccount",
       "approval": {
-        "bytes": 8918,
-        "sha256": "fbfe767457c0b2c1b28a3080650c48b1ce0f19822c98f7fa51ef78bed113ec08"
+        "bytes": 8923,
+        "sha256": "563faadca582e47ff01c3f315671d0f8ec661081628f934c13d1c861a01c475d"
       },
       "clear": {
         "bytes": 4,
@@ -166,8 +166,8 @@
     "arc58/guilds/core/Guild": {
       "name": "Guild",
       "approval": {
-        "bytes": 12943,
-        "sha256": "7c7b5e430c4b06f1af4fbddff41800bae006f52678dfb0438f65b545c962b15d"
+        "bytes": 12958,
+        "sha256": "ce51d5d8130ecaddbeadcb22bc3b76071b0898feff905254ce1696239ea3470d"
       },
       "clear": {
         "bytes": 4,
@@ -178,14 +178,14 @@
     "arc58/guilds/factory/GuildFactory": {
       "name": "GuildFactory",
       "approval": {
-        "bytes": 2012,
-        "sha256": "4ebbbc17fcace5b4970bce36dd34b395803cc5f3cbee7d5242ca32f25a3d6429"
+        "bytes": 2421,
+        "sha256": "e7caa376f114e286dcc72d80c65010d8481c7a063774c5539f5f585c8a273aaf"
       },
       "clear": {
         "bytes": 4,
         "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
       },
-      "extraPages": 0
+      "extraPages": 1
     },
     "arc58/guilds/tests/MockGuildAccountFactory": {
       "name": "MockGuildAccountFactory",
@@ -317,8 +317,8 @@
     "arc58/plugins/dual-stake/DualStakePlugin": {
       "name": "DualStakePlugin",
       "approval": {
-        "bytes": 610,
-        "sha256": "eccd774c629abee58cabcdc56b9a7928c1a675b459d3a1903b395678b3cca3b7"
+        "bytes": 620,
+        "sha256": "fd235ff31939f4672e0a7ff10d7a3af5a1e4398fee9896ed14a93023e831fa88"
       },
       "clear": {
         "bytes": 4,
@@ -439,8 +439,8 @@
     "arc58/plugins/nfd/NFDPlugin": {
       "name": "NFDPlugin",
       "approval": {
-        "bytes": 3073,
-        "sha256": "5eabbd849c670b74e0e9c1e4dd9fdd2f72ea9b515af956f7f82e9d3bd63d6f01"
+        "bytes": 3773,
+        "sha256": "df4492f358320b32cbf3ba1f379a2aacb0e727e0e24e3ff42183aae415cf4530"
       },
       "clear": {
         "bytes": 4,
@@ -463,14 +463,14 @@
     "arc58/plugins/pay/PayPlugin": {
       "name": "PayPlugin",
       "approval": {
-        "bytes": 1854,
-        "sha256": "39f9348081f5befc76666bc8e21e0fac6ccb83f33c8569671ec9852a081bae7d"
+        "bytes": 2478,
+        "sha256": "b81ff5f5cb499aab79abb256b10dbd426600ee74dbd064a12312fe8f38495928"
       },
       "clear": {
         "bytes": 4,
         "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
       },
-      "extraPages": 0
+      "extraPages": 1
     },
     "arc58/plugins/poll/PollPluginContract": {
       "name": "PollPluginContract",
@@ -535,8 +535,8 @@
     "arc58/plugins/social/AkitaSocialPlugin": {
       "name": "AkitaSocialPlugin",
       "approval": {
-        "bytes": 7821,
-        "sha256": "a49e14969471f5a8be6106ce6b8b048a215360f5353caae5da7da4b32890dcc4"
+        "bytes": 7915,
+        "sha256": "d89477636219d860ad13d878090faddc45e4caae074c7f6b8681b4a0f0d77c5e"
       },
       "clear": {
         "bytes": 4,
@@ -1110,8 +1110,8 @@
       "name": "MockBigWallet",
       "testOnly": true,
       "approval": {
-        "bytes": 11337,
-        "sha256": "ac24d654dc49e466805a1bfd90ae3af666f5fd87b721c86d842f00336495bdea"
+        "bytes": 11342,
+        "sha256": "1d60378d7f4f9093ff0a0cab6336675acdd7e95211135688250038c145468f8c"
       },
       "clear": {
         "bytes": 4,
@@ -1164,6 +1164,19 @@
       "approval": {
         "bytes": 217,
         "sha256": "90f8d0518ac549ff5e36b47340ab52c0e53b799e5ae5152d35c2c33e525c66df"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
+    "mocks/dual-stake/MockDualStake": {
+      "name": "MockDualStake",
+      "testOnly": true,
+      "approval": {
+        "bytes": 464,
+        "sha256": "1fc97a1f36dd62804405f1307706ae267fbc447ee2c20cfd53cd2e875f7a869b"
       },
       "clear": {
         "bytes": 4,

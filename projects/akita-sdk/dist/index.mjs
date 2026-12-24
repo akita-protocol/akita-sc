@@ -1,83 +1,101 @@
 import {
   SocialSDK
-} from "./chunk-3Y4IVHZT.mjs";
+} from "./chunk-OV5D2VU6.mjs";
 import {
   StakingSDK
-} from "./chunk-MARICGQA.mjs";
+} from "./chunk-RKW5XFCP.mjs";
 import {
   StakingPoolFactorySDK,
   StakingPoolSDK
-} from "./chunk-KJO6OM7K.mjs";
+} from "./chunk-UXSY2WQJ.mjs";
 import {
   HighlightMessage,
   ServiceStatus,
   SubscriptionsSDK
-} from "./chunk-T4SXAGIT.mjs";
+} from "./chunk-WKSGGP7I.mjs";
 import {
   HyperSwapSDK,
   hyperSwapRootBoxName,
   hyperSwapRootName
-} from "./chunk-RDAEQ6AT.mjs";
+} from "./chunk-LS27XAZK.mjs";
 import {
   ListingSDK,
   MarketplaceSDK
-} from "./chunk-65SVLJKC.mjs";
+} from "./chunk-A5FULIXF.mjs";
 import {
   MetaMerklesSDK
-} from "./chunk-HW4MMGCW.mjs";
+} from "./chunk-QPDCK6E2.mjs";
 import {
   PollFactorySDK,
   PollSDK
-} from "./chunk-NASQ4JWI.mjs";
+} from "./chunk-2BNCEAJZ.mjs";
 import {
   RaffleFactorySDK,
   RaffleSDK
-} from "./chunk-7T7XUS5S.mjs";
+} from "./chunk-CIBM4REF.mjs";
 import {
   RewardsSDK
-} from "./chunk-WD3DBESA.mjs";
+} from "./chunk-HPI5ZJZQ.mjs";
 import {
   AuctionFactorySDK,
   AuctionSDK
-} from "./chunk-JC7LTBSG.mjs";
+} from "./chunk-U4LJOCEP.mjs";
 import {
   PrizeBoxFactorySDK,
   PrizeBoxSDK
-} from "./chunk-QDHBH7PP.mjs";
+} from "./chunk-CNBXQV4O.mjs";
 import {
+  FALCON_1024_PUBLIC_KEY_LENGTH,
+  FALCON_PRF_LENGTH,
+  FALCON_SEED_LENGTH,
+  SITE_FALCON_PRF_SALT,
+  SITE_FALCON_PRF_SALT_LABEL,
+  SITE_FALCON_SCHEME,
+  SITE_FALCON_SEED_INFO,
   authenticateConnectMessage,
   compileP256PasskeyLogicSig,
   createConnectNonce,
   createConnectSecret,
   createNonceTracker,
   createP256PasskeyLogicSigArgs,
+  createSiteFalconSigner,
   decodeConnectUri,
+  deriveSiteFalconAccount,
+  deriveSiteFalconSeed,
   encodeConnectUri,
   extractP256PublicKeyCoordinates,
+  falconAddress,
+  falconPublicKeyFromBase64Url,
   getP256PasskeyCaller,
   getP256PasskeyTeal,
   getPasskeyTransactionChallenge,
   getSessionKeyMultisig,
+  isFalconCredential,
   parseP256DerSignature,
   signTransactionsWithP256Passkey,
+  signTransactionsWithSiteFalcon,
+  siteFalconAccountFromPublicKey,
+  siteFalconEmptySigner,
   validateConnectPayload,
+  validateFalconCredential,
   validateSessionKeyConnectRequest,
   validateSessionKeySession,
   validateWalletConnectFinalizeRequest,
   validateWalletConnectRequest,
   validateWalletConnectSession,
-  verifyConnectMessage
-} from "./chunk-BGTKWMIA.mjs";
+  verifyConnectMessage,
+  withSiteFalconFees
+} from "./chunk-BFNWFYMA.mjs";
 import {
   AkitaDaoSDK
-} from "./chunk-M62PI3XD.mjs";
+} from "./chunk-2H7V4IDU.mjs";
 import "./chunk-6U7KUN4O.mjs";
 import {
   WalletFactorySDK,
   WalletSDK,
   prepareGroup,
   sendPrepared
-} from "./chunk-I2FWVJPU.mjs";
+} from "./chunk-NYE6TURE.mjs";
 import {
   bytesToHexColor,
   hexColorToBytes
@@ -95,7 +113,19 @@ import {
 } from "./chunk-C5XM3R7G.mjs";
 import "./chunk-VXHF5AKC.mjs";
 import {
+  ACCOUNT_GROUPS_MAX_ENTRIES,
+  ACCOUNT_GROUPS_MAX_GROUPS,
+  ACCOUNT_GROUPS_RECORD,
+  ACCOUNT_ICONS_MAX,
+  ACCOUNT_ICONS_RECORD,
   ACCOUNT_IMAGE_RECORD,
+  AGENT_ACCOUNTS_MAX,
+  AGENT_ACCOUNTS_RECORD,
+  AKITA_PREFERENCES_NAMESPACE,
+  AKITA_PREFERENCES_SCOPE,
+  AKITA_PREFERENCE_RECORDS,
+  APP_ICON_RECORD,
+  APP_THEME_RECORD,
   METADATA_CHUNK_BYTES,
   METADATA_FINAL_PART_BYTES,
   METADATA_INLINE_BYTES,
@@ -107,13 +137,28 @@ import {
   METADATA_RECORD_HEADER_BYTES,
   MetaFactory,
   MetaSDK,
+  RECEIVE_QR_ACCOUNTS_MAX,
+  RECEIVE_QR_ACCOUNTS_RECORD,
   RECEIVE_QR_RECORD,
+  RECEIVE_QR_STYLE_RECORD,
   decodeMetadataBoxName,
   decodeMetadataRecord,
+  encodeAccountGroups,
+  encodeAccountIcons,
   encodeAccountImageReference,
+  encodeAgentAccounts,
+  encodeAppIcon,
+  encodeAppTheme,
   encodeMetadataJson,
+  encodeReceiveQrAccountStyles,
   encodeReceiveQrStyle,
+  isAccountGroupsV1,
+  isAccountIconsV1,
   isAccountImageReferenceV1,
+  isAgentAccountsV1,
+  isAppIconV1,
+  isAppThemeV1,
+  isReceiveQrAccountStylesV1,
   isReceiveQrStyleV1,
   metadataBoxName,
   metadataDataKey,
@@ -123,20 +168,28 @@ import {
   metadataPluginValueLimit,
   metadataStorageCost,
   metadataValueLimit,
+  parseAccountGroups,
+  parseAccountIcons,
   parseAccountImageReference,
+  parseAgentAccounts,
+  parseAppIcon,
+  parseAppTheme,
+  parseReceiveQrAccountStyles,
   parseReceiveQrStyle,
+  readMetaPreference,
+  resolveReceiveQrStyle,
   validateMetadataName,
   validateMetadataRecordKey,
   validateMetadataValueSize
-} from "./chunk-QHWMQOAD.mjs";
+} from "./chunk-H5UVLRXH.mjs";
 import "./chunk-RUHR54B7.mjs";
 import {
   EscrowFactorySDK,
   EscrowSDK
-} from "./chunk-BDRJPAWO.mjs";
+} from "./chunk-J3ZVJXEB.mjs";
 import {
   GateSDK
-} from "./chunk-AIWJK33O.mjs";
+} from "./chunk-H3BIRVT6.mjs";
 import "./chunk-XN5GRW52.mjs";
 import {
   ARC65_ALT_PREFIX,
@@ -161,10 +214,10 @@ import {
   removeFixedSignerMemberAction,
   setFixedSignerMemberWeightAction,
   subscriptionVotingOpensAt
-} from "./chunk-BEABGVXU.mjs";
-import "./chunk-SA6NGPPZ.mjs";
-import "./chunk-6V4OENI7.mjs";
-import "./chunk-JJ5F3L3N.mjs";
+} from "./chunk-PVAI6OKA.mjs";
+import "./chunk-DUGISEMV.mjs";
+import "./chunk-W5DOKNO6.mjs";
+import "./chunk-4MXQSSKZ.mjs";
 import {
   BYTES_PER_BOX_REFERENCE,
   DAO_ESCROW_ACTION_V2_ROUNDS,
@@ -178,6 +231,7 @@ import {
   PLUGIN_APP_ID_KEYS,
   PLUGIN_DEFINITIONS,
   REGISTRY_WRITES_STOPPED,
+  RETRYABLE_REJECTION,
   SOCIAL_HINTED_TARGETS,
   TESTNET_APP_IDS,
   TESTNET_PLUGIN_DEPLOYMENTS,
@@ -208,15 +262,28 @@ import {
   setCurrentNetwork,
   shouldWriteRegistry,
   socialHintedTargets
-} from "./chunk-D2HIJZDZ.mjs";
+} from "./chunk-CHHLN5RW.mjs";
 import {
   hasSenderSigner,
   isPluginSDKReturn,
   normalizeSigner
 } from "./chunk-JZMSW77U.mjs";
+import "./chunk-7S25I4Y4.mjs";
 import "./chunk-J5LGTIGS.mjs";
 export {
+  ACCOUNT_GROUPS_MAX_ENTRIES,
+  ACCOUNT_GROUPS_MAX_GROUPS,
+  ACCOUNT_GROUPS_RECORD,
+  ACCOUNT_ICONS_MAX,
+  ACCOUNT_ICONS_RECORD,
   ACCOUNT_IMAGE_RECORD,
+  AGENT_ACCOUNTS_MAX,
+  AGENT_ACCOUNTS_RECORD,
+  AKITA_PREFERENCES_NAMESPACE,
+  AKITA_PREFERENCES_SCOPE,
+  AKITA_PREFERENCE_RECORDS,
+  APP_ICON_RECORD,
+  APP_THEME_RECORD,
   ARC65_ALT_PREFIX,
   ARC65_PREFIX,
   AkitaDaoSDK,
@@ -229,6 +296,9 @@ export {
   ENV_VAR_NAMES,
   EscrowFactorySDK,
   EscrowSDK,
+  FALCON_1024_PUBLIC_KEY_LENGTH,
+  FALCON_PRF_LENGTH,
+  FALCON_SEED_LENGTH,
   FIXED_SIGNER_MEMBER_MBR,
   FixedSignerGuildConsensusSDK,
   FixedSignerWeightMode,
@@ -265,11 +335,19 @@ export {
   PollSDK,
   PrizeBoxFactorySDK,
   PrizeBoxSDK,
+  RECEIVE_QR_ACCOUNTS_MAX,
+  RECEIVE_QR_ACCOUNTS_RECORD,
   RECEIVE_QR_RECORD,
+  RECEIVE_QR_STYLE_RECORD,
   REGISTRY_WRITES_STOPPED,
+  RETRYABLE_REJECTION,
   RaffleFactorySDK,
   RaffleSDK,
   RewardsSDK,
+  SITE_FALCON_PRF_SALT,
+  SITE_FALCON_PRF_SALT_LABEL,
+  SITE_FALCON_SCHEME,
+  SITE_FALCON_SEED_INFO,
   SOCIAL_HINTED_TARGETS,
   ServiceStatus,
   SocialSDK,
@@ -294,15 +372,26 @@ export {
   createEmptyAppIds,
   createNonceTracker,
   createP256PasskeyLogicSigArgs,
+  createSiteFalconSigner,
   decodeConnectUri,
   decodeMetadataBoxName,
   decodeMetadataRecord,
+  deriveSiteFalconAccount,
+  deriveSiteFalconSeed,
   detectNetworkFromClient,
+  encodeAccountGroups,
+  encodeAccountIcons,
   encodeAccountImageReference,
+  encodeAgentAccounts,
+  encodeAppIcon,
+  encodeAppTheme,
   encodeConnectUri,
   encodeMetadataJson,
+  encodeReceiveQrAccountStyles,
   encodeReceiveQrStyle,
   extractP256PublicKeyCoordinates,
+  falconAddress,
+  falconPublicKeyFromBase64Url,
   getAppIdForSDK,
   getAppIdFromEnv,
   getConfigFromEnv,
@@ -326,8 +415,15 @@ export {
   hyperSwapRootName,
   hyperSwapTradeTree,
   installAccessListResourcePopulator,
+  isAccountGroupsV1,
+  isAccountIconsV1,
   isAccountImageReferenceV1,
+  isAgentAccountsV1,
+  isAppIconV1,
+  isAppThemeV1,
+  isFalconCredential,
   isPluginSDKReturn,
+  isReceiveQrAccountStylesV1,
   isReceiveQrStyleV1,
   isSubscriptionSeasoned,
   makeErrorTranslator,
@@ -341,18 +437,26 @@ export {
   metadataValueLimit,
   normalizeSigner,
   offerTermsFromLists,
+  parseAccountGroups,
+  parseAccountIcons,
   parseAccountImageReference,
+  parseAgentAccounts,
+  parseAppIcon,
+  parseAppTheme,
   parseArc65Code,
   parseP256DerSignature,
+  parseReceiveQrAccountStyles,
   parseReceiveQrStyle,
   prepareGroup,
   principal_exports as principal,
+  readMetaPreference,
   registerAccessListResourceCarrier,
   registryWritesStopped,
   removeFixedSignerMemberAction,
   resolveAppId,
   resolveAppIdWithClient,
   resolvePluginDeployment,
+  resolveReceiveQrStyle,
   seedAccessResources,
   seededAccessResources,
   sendPrepared,
@@ -360,10 +464,14 @@ export {
   setFixedSignerMemberWeightAction,
   shouldWriteRegistry,
   signTransactionsWithP256Passkey,
+  signTransactionsWithSiteFalcon,
+  siteFalconAccountFromPublicKey,
+  siteFalconEmptySigner,
   socialHintedTargets,
   subscriptionVotingOpensAt,
   translateCommonError,
   validateConnectPayload,
+  validateFalconCredential,
   validateMetadataName,
   validateMetadataRecordKey,
   validateMetadataValueSize,
@@ -374,6 +482,7 @@ export {
   validateWalletConnectRequest,
   validateWalletConnectSession,
   verifyConnectMessage,
-  withErrorCodeAliases
+  withErrorCodeAliases,
+  withSiteFalconFees
 };
 //# sourceMappingURL=index.mjs.map

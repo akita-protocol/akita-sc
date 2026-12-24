@@ -21,7 +21,7 @@ import { deployAkitaDAO } from '../../../../tests/fixtures/dao';
 import { deployEscrowFactory } from '../../../../tests/fixtures/escrow';
 import { errMethodOnCooldown, errPluginDoesNotExist, errPluginExpired } from '../../account/errors';
 import { NFDPluginAutoRenewWindow, NFDPluginMaxForeignLinkMbr } from './constants';
-import { errCannotAutoRenew, errNotAnNfd, errNotNfdOwner, errPriceAboveMax } from './errors';
+import { errCannotAutoRenew, errNotAnNfd, errNotEnrolled, errNotNfdOwner, errPriceAboveMax } from './errors';
 
 algokit.Config.configure({ populateAppCallResources: true });
 
@@ -118,11 +118,26 @@ describe('NFD plugin contract', () => {
     const expirationOf = async (nfd: MockNfdClient) =>
       algosdk.decodeUint64((await nfd.state.global.expirationTime()).asByteArray()!, 'bigint');
 
-    const autoRenew = (appId: bigint) => keeperWallet.usePlugin({
+    const autoRenew = (appId: bigint, maxPrice = RENEW_PRICE) => keeperWallet.usePlugin({
       sender: stranger.addr,
       signer: stranger.signer,
       callerType: CallerType.Global,
-      calls: [nfdPlugin.autoRenew({ sender: stranger.addr, signer: stranger.signer, appId, maxPrice: RENEW_PRICE })],
+      calls: [nfdPlugin.autoRenew({ sender: stranger.addr, signer: stranger.signer, appId, maxPrice })],
+    });
+
+    // The wallet's owner enrolls an NFD for autoRenew, through their own (admin) grant.
+    const enroll = (appId: bigint, maxPrice = RENEW_PRICE) => keeperWallet.usePlugin({
+      sender: user.addr,
+      signer: user.signer,
+      callerType: CallerType.Admin,
+      calls: [nfdPlugin.enableAutoRenew({ sender: user.addr, signer: user.signer, appId, maxPrice })],
+    });
+
+    const unenroll = (appId: bigint) => keeperWallet.usePlugin({
+      sender: user.addr,
+      signer: user.signer,
+      callerType: CallerType.Admin,
+      calls: [nfdPlugin.disableAutoRenew({ sender: user.addr, signer: user.signer, appId })],
     });
 
     beforeAll(async () => {
@@ -153,10 +168,21 @@ describe('NFD plugin contract', () => {
         callerType: CallerType.Global,
         methods: [{ name: nfdPlugin.autoRenew(), cooldown: 0n }],
       });
+      await keeperWallet.addPlugin({
+        client: nfdPlugin,
+        callerType: CallerType.Admin,
+        methods: [
+          { name: nfdPlugin.enableAutoRenew(), cooldown: 0n },
+          { name: nfdPlugin.disableAutoRenew(), cooldown: 0n },
+        ],
+      });
+      // the plugin's own minimum balance, before enrollments add box storage to it
+      await nfdPlugin.client.appClient.fundAppAccount({ amount: algokit.microAlgo(100_000) });
     });
 
     test('renews an NFD owned by the wallet within the window', async () => {
       const owned = await mintNfd('owned.algo', keeperWallet.client.appAddress.toString(), 10n * ONE_DAY);
+      await enroll(owned.appId);
       const expirationBefore = await expirationOf(owned);
       const walletBefore = await algorand.account.getInformation(keeperWallet.client.appAddress);
 
@@ -171,7 +197,8 @@ describe('NFD plugin contract', () => {
       const foreign = await mintNfd('foreign.algo', stranger.addr.toString(), 10n * ONE_DAY);
       const walletBefore = await algorand.account.getInformation(keeperWallet.client.appAddress);
 
-      await expectContractError(autoRenew(foreign.appId), 'errNnow');
+      await expectContractError(enroll(foreign.appId), 'errNnow');
+      await expectContractError(autoRenew(foreign.appId), 'errNenr');
 
       const walletAfter = await algorand.account.getInformation(keeperWallet.client.appAddress);
       expect(walletAfter.balance.microAlgos).toBe(walletBefore.balance.microAlgos);
@@ -181,7 +208,72 @@ describe('NFD plugin contract', () => {
 
     test('rejects an owned NFD outside the auto-renew window', async () => {
       const later = await mintNfd('later.algo', keeperWallet.client.appAddress.toString(), 60n * ONE_DAY);
+      await enroll(later.appId);
       await expectContractError(autoRenew(later.appId), 'errNarn');
+    });
+
+    test('refuses an NFD minted into the wallet that its owner never enrolled', async () => {
+      // A root owner can mint a segment straight into any account: holding it shows nothing.
+      const gifted = await mintNfd('gifted.algo', keeperWallet.client.appAddress.toString(), 10n * ONE_DAY);
+      const walletBefore = await algorand.account.getInformation(keeperWallet.client.appAddress);
+      const expirationBefore = await expirationOf(gifted);
+
+      await expectContractError(autoRenew(gifted.appId, (1n << 64n) - 1n), 'errNenr');
+
+      const walletAfter = await algorand.account.getInformation(keeperWallet.client.appAddress);
+      expect(walletAfter.balance.microAlgos).toBe(walletBefore.balance.microAlgos);
+      expect(await expirationOf(gifted)).toBe(expirationBefore);
+    });
+
+    test('a caller cannot raise the bound above the owner\'s stored cap', async () => {
+      const capped = await mintNfd('capped.algo', keeperWallet.client.appAddress.toString(), 10n * ONE_DAY);
+      await enroll(capped.appId, RENEW_PRICE - 1n);
+      await expectContractError(autoRenew(capped.appId, (1n << 64n) - 1n), 'errNpmx');
+
+      // the owner raises the cap, and the renewal goes through at the NFD's price
+      await enroll(capped.appId, RENEW_PRICE);
+      await autoRenew(capped.appId, (1n << 64n) - 1n);
+    });
+
+    test('unenrolling stops autoRenew and returns the storage', async () => {
+      const dropped = await mintNfd('dropped.algo', keeperWallet.client.appAddress.toString(), 10n * ONE_DAY);
+      const before = (await algorand.account.getInformation(keeperWallet.client.appAddress)).balance.microAlgos;
+      await enroll(dropped.appId);
+      await unenroll(dropped.appId);
+      const after = (await algorand.account.getInformation(keeperWallet.client.appAddress)).balance.microAlgos;
+      // only fees leave the wallet: the box's storage came back
+      expect(before - after).toBeLessThan(20_000n);
+      await expectContractError(autoRenew(dropped.appId), 'errNenr');
+    });
+
+    test('a grant anyone may call can neither enroll an NFD nor spend through other methods', async () => {
+      const openWallet = await newWallet({
+        algorand,
+        factoryParams: { appId: akitaUniverse.walletFactory.appId, defaultSender: user.addr, defaultSigner: user.signer },
+        sender: user.addr,
+        signer: user.signer,
+        nickname: 'Open Grant Wallet',
+      });
+      await openWallet.client.appClient.fundAppAccount({ amount: algokit.microAlgo(20_000_000) });
+      await openWallet.addPlugin({ client: nfdPlugin, callerType: CallerType.Global });
+      const held = await mintNfd('held.algo', openWallet.client.appAddress.toString(), 10n * ONE_DAY);
+      const asStranger = (call: PluginSDKReturn) => openWallet.usePlugin({
+        sender: stranger.addr, signer: stranger.signer, callerType: CallerType.Global, calls: [call],
+      });
+      const walletBefore = await algorand.account.getInformation(openWallet.client.appAddress);
+
+      await expectContractError(asStranger(nfdPlugin.enableAutoRenew({
+        sender: stranger.addr, signer: stranger.signer, appId: held.appId, maxPrice: (1n << 64n) - 1n,
+      })), 'errNopg');
+      await expectContractError(asStranger(nfdPlugin.renew({
+        sender: stranger.addr, signer: stranger.signer, appId: held.appId, years: 1n, maxPrice: (1n << 64n) - 1n,
+      })), 'errNopg');
+      await expectContractError(asStranger(nfdPlugin.autoRenew({
+        sender: stranger.addr, signer: stranger.signer, appId: held.appId, maxPrice: (1n << 64n) - 1n,
+      })), 'errNenr');
+
+      const walletAfter = await algorand.account.getInformation(openWallet.client.appAddress);
+      expect(walletAfter.balance.microAlgos).toBe(walletBefore.balance.microAlgos);
     });
 
     test('a spoofed wallet cannot spend the plugin app balance (getControlledSpendingAccount)', async () => {
@@ -240,7 +332,7 @@ describe('NFD plugin contract', () => {
       return appClient;
     };
 
-    const use = (calls: PluginSDKReturn[]) => linkWallet.usePlugin({ sender: user.addr, signer: user.signer, callerType: CallerType.Global, calls });
+    const use = (calls: PluginSDKReturn[]) => linkWallet.usePlugin({ sender: user.addr, signer: user.signer, callerType: CallerType.Admin, calls });
 
     /**
      * A plugin call built here rather than through the SDK hook, because these registry calls need
@@ -297,7 +389,8 @@ describe('NFD plugin contract', () => {
         nickname: 'Link Wallet',
       });
       await linkWallet.client.appClient.fundAppAccount({ amount: algokit.microAlgo(20_000_000) });
-      await linkWallet.addPlugin({ client: nfdPlugin, callerType: CallerType.Global });
+      // The plugin refuses a grant anyone may call on every method but autoRenew, so the owner's own grant.
+      await linkWallet.addPlugin({ client: nfdPlugin, callerType: CallerType.Admin });
       owned = await mintNfd('owned-link.algo', walletAddress());
       foreign = await mintNfd('foreign-link.algo', stranger.addr.toString());
     });
@@ -421,8 +514,9 @@ describe('NFD plugin auto-renew safety', () => {
       plugin: '',
       groups: 0n,
     })
+    const ownerMbr = await wallet.getMbr({ escrow: RENEWAL_ESCROW, methodCount: 1n, plugin: '', groups: 0n })
     await wallet.client.appClient.fundAppAccount({
-      amount: algokit.microAlgo(mbr.plugins + mbr.newEscrowMintCost),
+      amount: algokit.microAlgo(mbr.plugins + mbr.newEscrowMintCost + ownerMbr.plugins),
     })
 
     await wallet.addPlugin({
@@ -432,6 +526,15 @@ describe('NFD plugin auto-renew safety', () => {
       escrow: RENEWAL_ESCROW,
       lastValid,
       methods: [{ name: nfdPlugin.autoRenew(), cooldown: 0n }],
+    })
+
+    // the owner's own grant on the same escrow, which enrolls NFDs for autoRenew
+    await wallet.addPlugin({
+      client: nfdPlugin,
+      callerType: CallerType.Other,
+      caller: owner.addr.toString(),
+      escrow: RENEWAL_ESCROW,
+      methods: [{ name: nfdPlugin.enableAutoRenew(), cooldown: 0n }],
     })
 
     const escrow = await wallet.getEscrow(RENEWAL_ESCROW)
@@ -444,6 +547,16 @@ describe('NFD plugin auto-renew safety', () => {
 
     return { wallet, escrowAddress: escrow.address }
   }
+
+  /** The owner enrolls `target` for autoRenew from the renewal escrow, capped at `maxPrice`. */
+  const enroll = async (grant: GrantContext, target: MockNfdRenewalProbeClient, maxPrice = RENEW_PRICE) =>
+    grant.wallet.usePlugin({
+      callerType: CallerType.Other,
+      sender: owner.addr,
+      signer: owner.signer,
+      escrow: RENEWAL_ESCROW,
+      calls: [nfdPlugin.enableAutoRenew({ sender: owner.addr, signer: owner.signer, appId: target.appId, maxPrice })],
+    })
 
   const createNfd = async ({
     name,
@@ -589,6 +702,7 @@ describe('NFD plugin auto-renew safety', () => {
       signer: deployer.signer,
       args: { registry: registry.appId },
     })
+    await nfdPlugin.client.appClient.fundAppAccount({ amount: algokit.microAlgo(100_000) })
     nfdFactory = new MockNfdRenewalProbeFactory({
       algorand,
       defaultSender: deployer.addr,
@@ -612,6 +726,7 @@ describe('NFD plugin auto-renew safety', () => {
       expectedPayer: grant.escrowAddress,
     })
     await configureRegistry(target, targetName)
+    await enroll(grant, target)
 
     const grantInfo = await grant.wallet.getPluginByKey({
       plugin: nfdPlugin.appId,
@@ -658,6 +773,7 @@ describe('NFD plugin auto-renew safety', () => {
       expectedPayer: grant.escrowAddress,
     })
     await configureRegistry(justOutside, 'just-outside.agent')
+    await enroll(grant, justOutside)
     const setJustOutside = await justOutside.params.setExpirationFromNow({
       sender: deployer.addr,
       signer: deployer.signer,
@@ -682,6 +798,7 @@ describe('NFD plugin auto-renew safety', () => {
       expectedPayer: grant.escrowAddress,
     })
     await configureRegistry(exactNow, 'expires-now.agent')
+    await enroll(grant, exactNow)
     const setExactNow = await exactNow.params.setExpirationFromNow({
       sender: deployer.addr,
       signer: deployer.signer,
@@ -706,6 +823,7 @@ describe('NFD plugin auto-renew safety', () => {
       expectedPayer: grant.escrowAddress,
     })
     await configureRegistry(expired, 'expired.agent')
+    await enroll(grant, expired)
     // autoRenew only renews before expiry (expiration >= latest timestamp).
     await expect(autoRenew(grant, expired)).rejects.toThrow(errCannotAutoRenew)
     expect(await expired.state.global.quoteCount()).toBe(0n)
@@ -722,6 +840,7 @@ describe('NFD plugin auto-renew safety', () => {
         expectedPayer: grant.escrowAddress,
       })
       await configureRegistry(target, invalid.name)
+      await enroll(grant, target)
 
       await expect(autoRenew(grant, target)).rejects.toThrow(errCannotAutoRenew)
       expect(await target.state.global.quoteCount()).toBe(0n)
@@ -729,7 +848,7 @@ describe('NFD plugin auto-renew safety', () => {
     }
   })
 
-  test('rejects an unregistered app ID but documents that any second registry-valid NFD target is currently in scope', async () => {
+  test('rejects an unregistered app ID, and a second registry-valid NFD until the owner enrolls it', async () => {
     const grant = await installAutoRenewGrant()
     const expiration = (await latestTimestamp()) + 86_400n
     const registered = await createNfd({
@@ -754,8 +873,12 @@ describe('NFD plugin auto-renew safety', () => {
 
     await expect(autoRenew(grant, impostor)).rejects.toThrow(errNotAnNfd)
     expect(await impostor.state.global.renewalCount()).toBe(0n)
+    await expect(enroll(grant, impostor)).rejects.toThrow(errNotAnNfd)
 
-    // ARC-58 restricts the plugin and selector, but not the autoRenew appId argument.
+    // A second registry-valid NFD the account holds is refused until the owner enrolls it.
+    await expect(autoRenew(grant, secondRegistered)).rejects.toThrow(errNotEnrolled)
+    expect(await secondRegistered.state.global.renewalCount()).toBe(0n)
+    await enroll(grant, secondRegistered)
     await autoRenew(grant, secondRegistered)
     expect(await secondRegistered.state.global.renewalCount()).toBe(1n)
     expect(await registry.state.global.lastCheckedAppId()).toBe(secondRegistered.appId)

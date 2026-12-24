@@ -121,7 +121,7 @@ export interface NetworkAppIds {
   governanceParticipationGate?: bigint;
   /** InferenceNetwork: inference providers, their bonds, and per-request tickets */
   inferenceNetwork?: bigint;
-  /** InferencePlugin: lets a wallet's escrow open InferenceNetwork tickets */
+  /** InferencePlugin: lets a wallet's escrow open InferenceNetwork tickets (pay-as-you-go agent runs) */
   inferencePlugin?: bigint;
 }
 
@@ -206,6 +206,7 @@ export const TESTNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 751968379n, deployedAt: TESTNET_DECEMBER_DEPLOYED_AT },
     { appId: 763128821n, deployedAt: TESTNET_MAY_DEPLOYED_AT },
     { appId: 777361642n, version: '2.0.0', deployedAt: '2026-11-25T23:05:58.488Z' },
+    { appId: 778738628n, version: '2.3.0', deployedAt: '2026-12-01T20:53:13.285Z' },
   ],
   haystackRouterPlugin: [{ appId: 763128851n, deployedAt: TESTNET_MAY_DEPLOYED_AT }],
   hyperSwapPlugin: [
@@ -309,6 +310,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 3368399056n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
     { appId: 3569560828n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
     { appId: 3783377516n, version: '2.0.0', deployedAt: '2026-11-26T02:22:00.103Z' },
+    { appId: 3794114130n, version: '2.3.0', deployedAt: '2026-12-01T21:01:47.112Z' },
   ],
   haystackRouterPlugin: [{ appId: 3569561003n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3579545659n }, { appId: 3783369023n, version: '2.0.0', deployedAt: '2026-11-26T02:10:51.550Z' }],
   hyperSwapPlugin: [
@@ -334,6 +336,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
   dualStakePlugin: [
     { appId: 3368399386n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
     { appId: 3569561317n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
+    { appId: 3786400319n, version: '2.0.1', deployedAt: '2026-11-29T20:34:04.727Z' },
   ],
   gatePlugin: [
     { appId: 3368399411n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
@@ -345,7 +348,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 3569561455n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
     { appId: 3783368085n, version: '2.0.0', deployedAt: '2026-11-26T02:09:04.254Z' },
   ],
-  nfdPlugin: [{ appId: 3368399559n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3570637728n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944055n }, { appId: 3783369090n, deployedAt: '2026-11-26T02:10:57.170Z' }],
+  nfdPlugin: [{ appId: 3368399559n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3570637728n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944055n }, { appId: 3783369090n, deployedAt: '2026-11-26T02:10:57.170Z' }, { appId: 3821509019n, deployedAt: '2026-12-23T05:10:45.000Z' }],
   pollPlugin: [
     { appId: 3368399770n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
     { appId: 3569561749n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
@@ -367,6 +370,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 3633295088n, version: '0.0.2', deployedAt: '2026-07-11T03:29:13.775Z' },
     { appId: 3643581007n, version: '0.0.3', deployedAt: '2026-07-20T05:28:54.584Z' },
     { appId: 3783367682n, version: '2.0.0', deployedAt: '2026-11-26T02:08:20.963Z' },
+    { appId: 3807321285n, version: '2.1.0', deployedAt: '2026-12-09T19:03:45.247Z' },
   ],
   stakingPlugin: [{ appId: 3368400044n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3569562153n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944799n }, { appId: 3642392585n, version: '0.0.3', deployedAt: '2026-07-19T02:57:54.499Z' }, { appId: 3783368727n, version: '2.0.0', deployedAt: '2026-11-26T02:10:20.981Z' }],
   stakingPoolPlugin: [
@@ -484,7 +488,7 @@ export const TESTNET_APP_IDS: NetworkAppIds = {
   guildConsensusFactory: 777361808n,
   guildPlugin: 777361866n,
   welcomePlugin: 777358536n,
-  socialClaim: 0n,
+  socialClaim: 781846717n,
   collectibleVariations: 777361775n,
   walletBalanceReader: 777361926n,
   rewardsV1: 763128244n,
@@ -589,7 +593,7 @@ export const MAINNET_APP_IDS: NetworkAppIds = {
   guildConsensusFactory: 3783380842n,
   guildPlugin: 3783381241n,
   welcomePlugin: 3783368260n,
-  socialClaim: 0n,
+  socialClaim: 3820963724n,
   collectibleVariations: 3783380494n,
   walletBalanceReader: 3783381916n,
   rewardsV1: 3569556095n,

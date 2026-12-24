@@ -24,8 +24,11 @@ runScript(async () => {
   const options = parseBaseArgs('install-pay-policy-grant.ts', `
   --escrow <name>       The DAO wallet escrow that pays out (required)
   --recipient <address> The one address the escrow may pay (required)
-  --assets <ids>        The only assets it may send, comma separated, 0 for ALGO (at most 8).
+  --assets <ids>        The only assets it may send, comma separated, 0 for ALGO (at most 8 on a
+                        PayPlugin that reads list policies).
                         Default: ALGO, the network's AKTA and USDC, and what the escrow holds
+  --list-uri <uri>      Where the receiver and assets are published (ipfs://…), so callers can
+                        make proofs (PayPlugins that read merkle policies)
   --source-link <url>   Source link stored with the grant
   --confirm             Create and execute the proposals (plans only without it)`)
   const escrow = value('--escrow')
@@ -38,7 +41,7 @@ runScript(async () => {
   const plan = options.dryRun || !args.includes('--confirm')
   const daoCreator = (await ctx.algorand.app.getById(ctx.dao.appId)).creator.toString()
   console.log(`Pay policy grant on ${options.network}`)
-  const result = await installPayPolicyGrant(ctx, { escrow, recipient, assets: list?.split(',').map((id) => BigInt(id)), plan,
+  const result = await installPayPolicyGrant(ctx, { escrow, recipient, assets: list?.split(',').map((id) => BigInt(id)), listUri: value('--list-uri'), plan,
     sourceLink: value('--source-link'), sender: options.dryRun ? options.sender ?? daoCreator : ctx.sender })
   const proposals = Number(result.installed) + Number(result.written)
   if (proposals === 0) console.log('Nothing to do.')

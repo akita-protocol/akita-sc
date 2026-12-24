@@ -14,6 +14,7 @@ export { MetaSDK, MetaFactory } from './meta';
 export type { SetMetadataArgs, RemoveMetadataArgs } from './meta';
 export * from './meta/records';
 export * from './meta/schemas';
+export * from './meta/preferences';
 export { PollSDK, PollFactorySDK } from './poll';
 export { PrizeBoxSDK, PrizeBoxFactorySDK } from './prize-box';
 export { RaffleSDK, RaffleFactorySDK } from './raffle';
@@ -25,5 +26,5 @@ export { SubscriptionsSDK, bytesToHexColor, hexColorToBytes, ServicesKey, type S
 export { WalletSDK, WalletFactorySDK } from './wallet';
 export * from './connect';
 export { sendPrepared, prepareGroup, type PreparedGroup, type SendGroupResult, type ForceOptions } from './simulate/prepare';
-export { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, installAccessListResourcePopulator, registerAccessListResourceCarrier, seedAccessResources, seededAccessResources } from './simulate/access-list';
+export { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, installAccessListResourcePopulator, RETRYABLE_REJECTION, registerAccessListResourceCarrier, seedAccessResources, seededAccessResources } from './simulate/access-list';
 export * as principal from './principal';

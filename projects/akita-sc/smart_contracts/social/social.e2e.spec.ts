@@ -2348,6 +2348,33 @@ describe('Full DAO Integration Tests', () => {
       await expect(daoSdk.getPost({ ref: postKey })).resolves.toMatchObject({ againstContentPolicy: false, moderatorFlags: 5n })
     })
 
+    test('a smart-wallet moderator sets content flags through its Social plugin', async () => {
+      // The DAO wallet stands in for any moderator that acts through a smart wallet: the plugin sends
+      // from the wallet's controlled account, which is the account that has to be a moderator.
+      const daoWallet = await akitaUniverse.dao.getWallet()
+      const walletModerator = (await daoWallet.client.state.global.controlledAddress())!.toString()
+      if (!(await daoSdk.getModeratorMeta({ user: walletModerator })).exists) {
+        await algorand.send.payment({
+          sender: deployer.addr,
+          signer: deployer.signer,
+          receiver: daoSdk.moderationClient.appAddress,
+          amount: algokit.microAlgo(1_000_000),
+        })
+        await executeAsDao('social_add_wallet_moderator', [akitaUniverse.socialPlugin.addModerator({ address: walletModerator })])
+      }
+
+      const { postKey } = await user1Sdk.post({ cid: new Uint8Array(36).fill(65) })
+      await executeAsDao('social_plugin_set_flags', [
+        akitaUniverse.socialPlugin.setModeratorContentFlags({ ref: postKey, flags: 1n }),
+      ])
+      await expect(daoSdk.getPost({ ref: postKey })).resolves.toMatchObject({ moderatorFlags: 1n })
+
+      await executeAsDao('social_plugin_clear_flags', [
+        akitaUniverse.socialPlugin.setModeratorContentFlags({ ref: postKey, flags: 0n }),
+      ])
+      await expect(daoSdk.getPost({ ref: postKey })).resolves.toMatchObject({ moderatorFlags: 0n })
+    })
+
     test('flag/unflag and ban/unban cycles do not raise the moderator activity count', async () => {
       await ensureModerator(moderator, 'social_add_moderator_active')
       const { postKey } = await user1Sdk.post({ cid: new Uint8Array(36).fill(63) })

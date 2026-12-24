@@ -5,7 +5,7 @@ import { ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import { beforeAll, describe, expect, test } from 'vitest'
 import { sendPrepared } from 'akita-sdk'
 import { ProposalActionEnum } from 'akita-sdk/dao'
-import { CallerType, encodePayPolicy, decodePayPolicy, PayPluginSDK, WalletSDK } from 'akita-sdk/wallet'
+import { CallerType, encodePayPolicy, payPolicyMatches, PayPluginSDK, WalletSDK } from 'akita-sdk/wallet'
 import { MetaFactory } from '../../../../../akita-sdk/src/meta'
 import { MetaPluginSDK, newMetaPlugin } from '../../../../../akita-sdk/src/wallet/plugins/meta'
 import { AkitaUniverse, buildAkitaUniverse } from '../../../../tests/fixtures/dao'
@@ -96,7 +96,7 @@ describe('PayPlugin policy on a DAO escrow (LocalNet)', () => {
     await sendPrepared(build.windows[0], algorand.client.algod)
 
     const policy = await writer.getPolicy({ wallet: daoWallet.appId, plugin: pay.appId, caller: ALGORAND_ZERO_ADDRESS_STRING, escrow })
-    expect(decodePayPolicy(policy.body)).toEqual({ recipients: [labs], assets: [0n] })
+    expect(payPolicyMatches(policy.body, { recipients: [labs], assets: [0n] })).toBe(true)
     const before = (await algorand.account.getInformation(labs)).balance.microAlgos
     await payFrom(labs)
     expect((await algorand.account.getInformation(labs)).balance.microAlgos).toBe(before + 1_000n)

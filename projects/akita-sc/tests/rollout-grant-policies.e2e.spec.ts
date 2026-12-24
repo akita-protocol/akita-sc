@@ -5,7 +5,7 @@
  */
 import { getNetworkAppIds } from 'akita-sdk'
 import { ProposalActionEnum } from 'akita-sdk/dao'
-import { CallerType, decodePayPolicy, MetaPluginSDK, newMetaPlugin } from 'akita-sdk/wallet'
+import { CallerType, MetaPluginSDK, newMetaPlugin, payPolicyMatches } from 'akita-sdk/wallet'
 import algosdk, { ABIType, ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import { microAlgo } from '@algorandfoundation/algokit-utils'
 import { beforeAll, describe, expect, test } from 'vitest'
@@ -168,7 +168,9 @@ describe('rollout steps: grant policies on the DAO wallet', () => {
       await expect(installPayPolicyGrant(ctx, { escrow: '', recipient, log })).rejects.toThrow('An escrow is required')
       await expect(installPayPolicyGrant(ctx, { escrow: 'rec_missing', recipient, log })).rejects.toThrow('has no escrow')
       await expect(installPayPolicyGrant({ ...ctx, sender: stranger() }, { escrow: labsEscrow, recipient, log })).rejects.toThrow('Only the DAO creator')
-      await expect(installPayPolicyGrant(ctx, { escrow: labsEscrow, recipient, assets: Array.from({ length: 9 }, (_, i) => BigInt(i)), log })).rejects.toThrow('lists 1 to 8 assets')
+      // No cap of 8 assets on a deployment that reads merkle policies.
+      const many = Array.from({ length: 12 }, (_, i) => BigInt(i))
+      expect((await installPayPolicyGrant(ctx, { escrow: labsEscrow, recipient, assets: many, plan: true, log })).assets).toEqual(many)
 
       // Left to itself the list starts with ALGO and holds whatever the escrow holds.
       const defaults = await installPayPolicyGrant(ctx, { escrow: labsEscrow, recipient, plan: true, log })
@@ -183,7 +185,7 @@ describe('rollout steps: grant policies on the DAO wallet', () => {
       expect((await ctx.dao.getBootstrapKeys()).length).toBe(keysBefore)
       const stored = await readDaoGrantPolicy(ctx, { plugin: pay.appId, caller: ALGORAND_ZERO_ADDRESS_STRING, escrow: labsEscrow })
       expect(stored.current).toBe(true)
-      expect(decodePayPolicy(stored.body)).toEqual({ recipients: [recipient], assets: [0n] })
+      expect(payPolicyMatches(stored.body, { recipients: [recipient], assets: [0n] })).toBe(true)
       const done = await rowOf('labs-pay-policy')
       expect(done.status).toBe('done')
       expect(done.detail).toContain(`pays only ${recipient}`)

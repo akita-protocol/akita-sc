@@ -344,6 +344,7 @@ describe('ABI ride-along (spec §7.1 point 3)', () => {
     }
     expect(removed.HyperSwap).toEqual([HYPERSWAP_OLD_ACCEPT])
     expect(removed.PollFactory).toEqual([])
+    expect(removed.GuildFactory).toEqual([])
     // every removal is in the checked-in decision list, and the list holds nothing else
     const all = Object.entries(removed).flatMap(([name, list]) => list.map((signature) => `${name} ${signature}`)).sort()
     expect(loadAcceptedAbiRemovals().map((a) => `${a.contract} ${a.signature}`).sort()).toEqual(all)

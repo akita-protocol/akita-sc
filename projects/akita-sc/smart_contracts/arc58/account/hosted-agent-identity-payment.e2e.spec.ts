@@ -299,9 +299,11 @@ describe('ARC-58 hosted-agent identity payment conformance', () => {
       expect(pluginGrant.admin).toBe(false)
       expect(pluginGrant.canReclaim).toBe(false)
       expect(pluginGrant.cooldown).toBe(0n)
-      expect(pluginGrant.methods).toHaveLength(1)
+      // payPlugin.pay() allows `pay` and `payWithProofs` (a grant with a merkle policy pays through it)
+      expect(pluginGrant.methods).toHaveLength(2)
       expect(Buffer.from(pluginGrant.methods[0][0]).toString('hex')).toBe(PAY_SELECTOR_HEX)
       expect(pluginGrant.methods[0][1]).toBe(0n)
+      expect(Buffer.from(pluginGrant.methods[1][0])).toStrictEqual(Buffer.from(payPlugin.client.appClient.getABIMethod('payWithProofs').getSelector()))
       expect(pluginGrant.useRounds).toBe(true)
       expect(pluginGrant.lastValid).toBeGreaterThanOrEqual(
         BigInt(grantSuggestedParams.firstValid) + 100n,

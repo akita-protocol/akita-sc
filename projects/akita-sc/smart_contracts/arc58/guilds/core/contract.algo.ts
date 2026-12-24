@@ -774,7 +774,8 @@ export class Guild extends Contract implements GuildFactoryCreateInterface {
     const openCaller = plugin.caller === Global.zeroAddress
     loggedAssert(!(plugin.delegationType === DelegationTypeSelf && openCaller), errGuildInvalidAction)
     loggedAssert(!(plugin.useExecutionKey && !openCaller), errGuildInvalidAction)
-    loggedAssert(!(plugin.coverFees && openCaller), errGuildInvalidAction)
+    // An open grant used through execution keys may cover fees: each use is a group a vote approved.
+    loggedAssert(!(plugin.coverFees && openCaller && !plugin.useExecutionKey), errGuildInvalidAction)
     loggedAssert(!(plugin.defaultToEscrow && plugin.escrow === ''), errGuildInvalidAction)
     if (plugin.useExecutionKey) {
       this.validateSettings({
