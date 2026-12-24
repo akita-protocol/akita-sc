@@ -3,8 +3,8 @@ import { abiCall, abimethod, Contract, decodeArc4 } from '@algorandfoundation/al
 import { btoi } from '@algorandfoundation/algorand-typescript/op'
 import { NFDGlobalStateKeysName } from '../../../utils/constants/nfd'
 import { getControlledSpendingAccount, rekeyAddress } from "@akita-protocol/plugin/functions"
-import { NFDGlobalStateKeyExpirationTime, NFDGlobalStateKeyOwner, NFDGlobalStateKeySaleAmountKey, NFDPluginAutoRenewMbr, NFDPluginAutoRenewWindow, NFDPluginBoxPrefixAutoRenewals, NFDPluginGlobalStateKeyRegistry, NFDPluginMaxForeignLinkMbr } from './constants'
-import { errCannotAutoRenew, errNotAnNfd, errNotEnrolled, errNotNfdOwner, errNoSaleAmount, errOpenGrant, errPriceAboveMax } from './errors'
+import { NFDGlobalStateKeyExpirationTime, NFDGlobalStateKeyOwner, NFDGlobalStateKeyParentAppId, NFDGlobalStateKeySaleAmountKey, NFDPluginAutoRenewMbr, NFDPluginAutoRenewWindow, NFDPluginBoxPrefixAutoRenewals, NFDPluginGlobalStateKeyRegistry, NFDPluginMaxForeignLinkMbr, NFDStandardPriceStart, NFDStandardPriceYear } from './constants'
+import { errCannotAutoRenew, errNotAnNfd, errNotEnrolled, errNotNfdOwner, errNoSaleAmount, errOpenGrant, errPriceAboveMax, errPriceBelowLeast } from './errors'
 import { AutoRenewal, AutoRenewalKey } from './types'
 import { AbstractAccountGlobalStateKeysCurrentPlugin } from '../../account/constants'
 import { PluginKey } from '../../account/types'
@@ -24,10 +24,10 @@ export class NFDPlugin extends Contract {
   // BOXES ----------------------------------------------------------------------------------------
 
   /**
-   * The NFDs a wallet's owner chose to auto-renew, each with the most one renewal may cost. Holding an
-   * NFD does not show that the wallet wanted it: a root owner can mint a segment straight into any
-   * account and then set what its renewal costs. So `autoRenew` runs only on an NFD listed here, and
-   * never pays more than the price stored with it, whatever bound its caller passes.
+   * The NFDs a wallet's owner chose to auto-renew, each with the yearly price they accepted, in US
+   * cents. Holding an NFD does not show that the wallet wanted it: a root owner can mint a segment
+   * straight into any account and then set what its renewal costs. So `autoRenew` runs only on an NFD
+   * listed here, and never pays more than `renewalLimit`, whatever bound its caller passes.
    */
   autoRenewals = BoxMap<AutoRenewalKey, AutoRenewal>({ keyPrefix: NFDPluginBoxPrefixAutoRenewals })
 
@@ -80,6 +80,41 @@ export class NFDPlugin extends Contract {
     const key = this.runningGrant(wallet)
     if (key.caller !== Global.zeroAddress) return
     loggedAssert(grantInfo(wallet, key.plugin, key.caller, key.escrow).useExecutionKey, errOpenGrant)
+  }
+
+  /** How many times NFD has raised its standard prices by `time`. */
+  private standardPriceRaises(time: uint64): uint64 {
+    return time < NFDStandardPriceStart ? 0 : (time - NFDStandardPriceStart) / NFDStandardPriceYear
+  }
+
+  /**
+   * The most `autoRenew` pays for this NFD now, in microAlgo: the dollar price its owner accepted, at
+   * the rate NFD itself charges, so a move in the ALGO price does not stop a renewal. The only raise
+   * let through is NFD's own yearly 2%, which nobody but NFD can set:
+   * - a root name costs NFD's standard price, so the accepted price follows that raise
+   * - a root owner sets a segment's price, so the accepted price stays put. It gives way only to the
+   *   least NFD lets any segment cost, which `enableAutoRenewUsd` required it to cover when it was set.
+   */
+  private renewalLimit(appId: Application, enrolled: AutoRenewal): uint64 {
+    let cents: uint64 = enrolled.maxPriceUsd
+    let least: uint64 = 0
+    if (op.AppGlobal.getExBytes(appId.id, Bytes(NFDGlobalStateKeyParentAppId))[1]) {
+      least = abiCall<typeof NFDRegistry.prototype.getConstraints>({
+        appId: this.registry.value,
+        args: []
+      }).returnValue.segmentPlatformCostInAlgo
+    } else {
+      const raises: uint64 = this.standardPriceRaises(Global.latestTimestamp) - this.standardPriceRaises(enrolled.setAt)
+      for (let i: uint64 = 0; i < raises; i++) {
+        cents = cents * 102 / 100
+      }
+    }
+
+    const accepted = abiCall<typeof NFDRegistry.prototype.usdInMicroAlgo>({
+      appId: this.registry.value,
+      args: [cents]
+    }).returnValue
+    return accepted > least ? accepted : least
   }
 
   // LIFE CYCLE METHODS ---------------------------------------------------------------------------
@@ -513,22 +548,31 @@ export class NFDPlugin extends Contract {
   }
 
   /**
-   * Lets `autoRenew` renew `appId` for this wallet, for at most `maxPrice` a renewal. Only a grant
-   * that names its caller (the owner, an admin execution or the owner's own agent) can enroll, never
-   * one anyone may call. Calling it again changes the cap. The account pays the box's storage, which
-   * `disableAutoRenew` returns.
+   * Lets `autoRenew` renew `appId` for this wallet while its yearly price stays at `maxPriceUsd`, in
+   * US cents, or below (see `renewalLimit`). Only a grant that names its caller (the owner, an admin
+   * execution or the owner's own agent) can enroll, never one anyone may call. Calling it again
+   * changes the price. The account pays the box's storage, which `disableAutoRenew` returns.
+   *
+   * App 3821509019 took microAlgo in `enableAutoRenew`. The name differs so that a client built for it
+   * fails here instead of having its microAlgo read as cents.
    */
-  enableAutoRenew(
+  enableAutoRenewUsd(
     wallet: Application,
     rekeyBack: boolean,
     appId: Application,
-    maxPrice: uint64
+    maxPriceUsd: uint64
   ): void {
     const sender = getControlledSpendingAccount(wallet)
     this.requireScopedGrant(wallet)
 
     loggedAssert(this.isNFD(appId), errNotAnNfd)
     this.assertOwnedBy(appId, sender)
+    // No NFD renews for less than this, and `renewalLimit` lets a segment's limit rise with it.
+    const constraints = abiCall<typeof NFDRegistry.prototype.getConstraints>({
+      appId: this.registry.value,
+      args: []
+    }).returnValue
+    loggedAssert(maxPriceUsd >= constraints.segmentPlatformCostInUsd, errPriceBelowLeast)
 
     const key: AutoRenewalKey = { wallet: wallet.id, nfd: appId.id }
     if (!this.autoRenewals(key).exists) {
@@ -542,7 +586,7 @@ export class NFDPlugin extends Contract {
       this.handBack(sender, rekeyBack, wallet)
     }
     // A new spending account (an escrow) replaces the old one, and the refund follows it.
-    this.autoRenewals(key).value = { maxPrice, account: sender }
+    this.autoRenewals(key).value = { maxPriceUsd, setAt: Global.latestTimestamp, account: sender }
   }
 
   /**
@@ -599,8 +643,8 @@ export class NFDPlugin extends Contract {
       args: []
     }).returnValue
     // NFD prices the renewal at call time (USD oracle, and possibly the root's segment price). The
-    // owner's stored cap bounds it for every caller; the caller's own bound can only lower it.
-    loggedAssert(price <= maxPrice && price <= enrolled.maxPrice, errPriceAboveMax)
+    // price the owner accepted bounds it for every caller; the caller's own bound can only lower it.
+    loggedAssert(price <= maxPrice && price <= this.renewalLimit(appId, enrolled), errPriceAboveMax)
 
     abiCall<typeof NFD.prototype.renew>({
       sender,

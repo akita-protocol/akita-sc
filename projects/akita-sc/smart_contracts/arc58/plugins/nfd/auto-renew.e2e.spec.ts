@@ -4,7 +4,7 @@ import { algorandFixture } from '@algorandfoundation/algokit-utils/testing'
 import { sendPrepared } from 'akita-sdk'
 import { CallerType, isFlatAllowance, NFDPluginSDK } from 'akita-sdk/wallet'
 import { ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
-import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest'
 
 import {
   Arc58NfdInstanceMockClient,
@@ -32,11 +32,15 @@ import {
   errPluginOnCooldown,
 } from '../../account/errors'
 import { NFDPluginAutoRenewWindow } from './constants'
-import { errCannotAutoRenew, errNotAnNfd, errNotEnrolled, errNotNfdOwner, errPriceAboveMax } from './errors'
+import { errCannotAutoRenew, errNotAnNfd, errNotEnrolled, errNotNfdOwner, errPriceAboveMax, errPriceBelowLeast } from './errors'
 
 const MAX_UINT64 = 18_446_744_073_709_551_615n
 const AGENT_DELEGATION_TYPE = 2n
 const RENEW_PRICE = 250_000n
+/** the mock registry's ALGO price, and RENEW_PRICE in cents at it: also the least it lets an NFD cost */
+const MICRO_ALGO_PER_CENT = 500n
+const RENEW_PRICE_USD = 500n
+const YEAR = 365n * 24n * 60n * 60n
 const DAY = 24n * 60n * 60n
 const TEST_TIMEOUT = 180_000
 
@@ -162,10 +166,10 @@ async function installAutoRenewGrant(context: NfdAuditContext, options: GrantOpt
 }
 
 /**
- * The owner's own grant on `escrow` enrolls the context's NFD for autoRenew, capped at `maxPrice`.
+ * The owner's own grant on `escrow` enrolls the context's NFD for autoRenew, up to `maxPriceUsd` cents.
  * autoRenew refuses an NFD its owner did not enroll, however it came to hold it.
  */
-async function enrollAutoRenew(context: NfdAuditContext, escrow = '', maxPrice = RENEW_PRICE): Promise<void> {
+async function enrollAutoRenew(context: NfdAuditContext, escrow = '', maxPriceUsd = RENEW_PRICE_USD): Promise<void> {
   const { wallet, owner } = context.scenario
   await wallet.addPlugin({
     client: deployment.nfdPlugin,
@@ -174,14 +178,14 @@ async function enrollAutoRenew(context: NfdAuditContext, escrow = '', maxPrice =
     callerType: CallerType.Other,
     caller: addressOf(owner),
     escrow,
-    methods: [{ name: deployment.nfdPlugin.enableAutoRenew(), cooldown: 0n }],
+    methods: [{ name: deployment.nfdPlugin.enableAutoRenewUsd(), cooldown: 0n }],
   })
   await wallet.usePlugin({
     sender: owner.addr,
     signer: owner.signer,
     callerType: CallerType.Other,
     escrow,
-    calls: [deployment.nfdPlugin.enableAutoRenew({ sender: owner.addr, signer: owner.signer, appId: context.nfd.appId, maxPrice })],
+    calls: [deployment.nfdPlugin.enableAutoRenewUsd({ sender: owner.addr, signer: owner.signer, appId: context.nfd.appId, maxPriceUsd })],
   })
 }
 
@@ -248,7 +252,7 @@ async function invokePluginWindow(
       methodOffsets: [0n],
       fundsRequest: fundsRequest.map(({ asset, amount }) => [asset, amount]),
     },
-    extraFee: microAlgo(5_000n + BigInt(fundsRequest.length) * 1_000n),
+    extraFee: microAlgo(7_000n + BigInt(fundsRequest.length) * 1_000n),
   })
   const composer = await group.composer()
   composer.addAppCallMethodCall(await buildCall(caller, { wallet: wallet.appId, rekeyBack, appId, maxPrice }))
@@ -804,11 +808,11 @@ describe('NFD plugin caller price bounds (MISC-1, MISC-S1)', () => {
         sender: context.scenario.owner.addr,
         signer: context.scenario.owner.signer,
         callerType: CallerType.Other,
-        calls: [deployment.nfdPlugin.enableAutoRenew({
+        calls: [deployment.nfdPlugin.enableAutoRenewUsd({
           sender: context.scenario.owner.addr,
           signer: context.scenario.owner.signer,
           appId: context.nfd.appId,
-          maxPrice: RENEW_PRICE + 1n,
+          maxPriceUsd: RENEW_PRICE_USD + 1n,
         })],
       })
       await invokeAutoRenew(context, { maxPrice: RENEW_PRICE + 1n })
@@ -827,6 +831,133 @@ describe('NFD plugin caller price bounds (MISC-1, MISC-S1)', () => {
         () => invokeRenew(context, 2n, { maxPrice: 2n * RENEW_PRICE - 1n }),
         errPriceAboveMax,
       )
+    },
+    TEST_TIMEOUT,
+  )
+})
+
+describe('NFD auto-renew price in dollars', () => {
+  const SEGMENT_PRICE_USD = 2_999n
+
+  /** NFD charges `cents` for this name at the mock registry's `microAlgoPerCent`. */
+  async function setPricing(
+    context: NfdAuditContext,
+    { cents, microAlgoPerCent = MICRO_ALGO_PER_CENT, leastCents = 500n }: { cents: bigint; microAlgoPerCent?: bigint; leastCents?: bigint },
+  ): Promise<void> {
+    await deployment.registry.send.setPricing({ args: { microAlgoPerCent, leastCents } })
+    await context.nfd.send.setPrice({ args: { price: cents * microAlgoPerCent } })
+  }
+
+  async function enrolledSegment(maxPriceUsd = SEGMENT_PRICE_USD): Promise<NfdAuditContext> {
+    const context = await newContext()
+    await context.nfd.send.setParent({ args: { parentAppId: 1n } })
+    await installAutoRenewGrant(context, { enroll: false })
+    await enrollAutoRenew(context, '', maxPriceUsd)
+    return context
+  }
+
+  const autoRenewAnyPrice = (context: NfdAuditContext) => invokeAutoRenew(context, { maxPrice: MAX_UINT64 })
+
+  afterEach(async () => {
+    await deployment.registry.send.setPricing({ args: { microAlgoPerCent: MICRO_ALGO_PER_CENT, leastCents: 500n } })
+  })
+
+  test(
+    'stores the price in cents, when it was set, and the account',
+    async () => {
+      const context = await enrolledSegment()
+      const key = { wallet: context.scenario.wallet.appId, nfd: context.nfd.appId }
+      const stored = await deployment.nfdPlugin.client.state.box.autoRenewals.value(key)
+      expect(stored?.maxPriceUsd).toBe(SEGMENT_PRICE_USD)
+      expect(stored?.account).toBe(context.scenario.wallet.client.appAddress.toString())
+      const age = (await latestTimestamp()) - stored!.setAt
+      expect(age).toBeGreaterThanOrEqual(0n)
+      expect(age).toBeLessThan(3_600n)
+    },
+    TEST_TIMEOUT,
+  )
+
+  test(
+    'renews at the same dollar price however far ALGO falls or rises',
+    async () => {
+      for (const microAlgoPerCent of [5n * MICRO_ALGO_PER_CENT, MICRO_ALGO_PER_CENT / 5n]) {
+        const context = await enrolledSegment()
+        await setPricing(context, { cents: SEGMENT_PRICE_USD, microAlgoPerCent })
+        await autoRenewAnyPrice(context)
+        expect((await context.nfd.state.global.getAll()).lastPayment).toBe(SEGMENT_PRICE_USD * microAlgoPerCent)
+      }
+    },
+    TEST_TIMEOUT,
+  )
+
+  test(
+    'refuses a segment whose root owner raised the price by one cent, even when it costs less ALGO, and renews once it is back',
+    async () => {
+      const context = await enrolledSegment()
+      await setPricing(context, { cents: SEGMENT_PRICE_USD + 1n })
+      await expectRejectedWithoutMutation(context, () => autoRenewAnyPrice(context), errPriceAboveMax)
+      await setPricing(context, { cents: SEGMENT_PRICE_USD + 1n, microAlgoPerCent: MICRO_ALGO_PER_CENT / 5n })
+      await expectRejectedWithoutMutation(context, () => autoRenewAnyPrice(context), errPriceAboveMax)
+
+      await setPricing(context, { cents: SEGMENT_PRICE_USD })
+      await autoRenewAnyPrice(context)
+      expect((await context.nfd.state.global.getAll()).renewCount).toBe(1n)
+    },
+    TEST_TIMEOUT,
+  )
+
+  test(
+    'lets a segment at the least NFD allows follow that price up, and no further',
+    async () => {
+      const context = await enrolledSegment(500n)
+      await setPricing(context, { cents: 511n, leastCents: 510n })
+      await expectRejectedWithoutMutation(context, () => autoRenewAnyPrice(context), errPriceAboveMax)
+      await setPricing(context, { cents: 510n, leastCents: 510n })
+      await autoRenewAnyPrice(context)
+      expect((await context.nfd.state.global.getAll()).renewCount).toBe(1n)
+    },
+    TEST_TIMEOUT,
+  )
+
+  test(
+    'refuses to enroll below the least NFD allows',
+    async () => {
+      const context = await newContext()
+      await installAutoRenewGrant(context, { enroll: false })
+      await expect(enrollAutoRenew(context, '', RENEW_PRICE_USD - 1n)).rejects.toThrow(errPriceBelowLeast)
+    },
+    TEST_TIMEOUT,
+  )
+
+  test(
+    'lets a root name follow the yearly 2% NFD adds to its standard prices, but not a segment',
+    async () => {
+      const root = await newContext()
+      await installAutoRenewGrant(root, { enroll: false })
+      await enrollAutoRenew(root, '', 624n)
+      const segment = await enrolledSegment(624n)
+      // before NFD's next raise, neither may cost more
+      await setPricing(root, { cents: 636n })
+      await deployment.registry.send.configure({
+        args: { slot: 0n, name: root.nfdName, appId: root.nfd.appId, enabled: true },
+      })
+      await deployment.registry.send.configure({
+        args: { slot: 1n, name: segment.nfdName, appId: segment.nfd.appId, enabled: true },
+      })
+      await expectRejectedWithoutMutation(root, () => autoRenewAnyPrice(root), errPriceAboveMax)
+
+      // two raises later: 624 -> 636 -> 648, rounded down to a cent each time
+      await new TimeWarp(deployment.algorand).timeWarp(2n * YEAR)
+      const later = await latestTimestamp()
+      await root.nfd.send.setExpiration({ args: { expiration: later + 10n * DAY } })
+      await segment.nfd.send.setExpiration({ args: { expiration: later + 10n * DAY } })
+      await setPricing(segment, { cents: 636n })
+      await expectRejectedWithoutMutation(segment, () => autoRenewAnyPrice(segment), errPriceAboveMax)
+      await setPricing(root, { cents: 649n })
+      await expectRejectedWithoutMutation(root, () => autoRenewAnyPrice(root), errPriceAboveMax)
+      await setPricing(root, { cents: 648n })
+      await autoRenewAnyPrice(root)
+      expect((await root.nfd.state.global.getAll()).lastPayment).toBe(648n * MICRO_ALGO_PER_CENT)
     },
     TEST_TIMEOUT,
   )

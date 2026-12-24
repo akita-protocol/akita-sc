@@ -337,8 +337,8 @@ type AutoRenewArgs = (
   & { rekeyBack?: boolean }
 );
 
-type EnableAutoRenewArgs = (
-  Omit<ContractArgs['enableAutoRenew(uint64,bool,uint64,uint64)void'], 'wallet' | 'rekeyBack'>
+type EnableAutoRenewUsdArgs = (
+  Omit<ContractArgs['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'], 'wallet' | 'rekeyBack'>
   & MaybeSigner
   & { rekeyBack?: boolean }
 );
@@ -1194,13 +1194,15 @@ export class NFDPluginSDK extends BaseSDK<NfdPluginClient> {
   }
 
   /**
-   * Enrolls an NFD the account owns for `autoRenew`, with the most one renewal may cost. Use a grant
-   * that names its caller: a grant anyone may call is refused.
+   * Enrolls an NFD the account owns for `autoRenew`, for as long as its yearly price stays at
+   * `maxPriceUsd` or below. That is in US cents (2999 is $29.99), as NFD sets its prices, so a move in
+   * the ALGO price does not stop a renewal. NFD's own yearly 2% raise is let through. Use a grant that
+   * names its caller: a grant anyone may call is refused.
    */
-  enableAutoRenew(): PluginSDKReturn;
-  enableAutoRenew(args: EnableAutoRenewArgs): PluginSDKReturn;
-  enableAutoRenew(args?: EnableAutoRenewArgs): PluginSDKReturn {
-    const methodName = 'enableAutoRenew';
+  enableAutoRenewUsd(): PluginSDKReturn;
+  enableAutoRenewUsd(args: EnableAutoRenewUsdArgs): PluginSDKReturn;
+  enableAutoRenewUsd(args?: EnableAutoRenewUsdArgs): PluginSDKReturn {
+    const methodName = 'enableAutoRenewUsd';
     if (args === undefined) {
       return (_spendingAddress?: ReadableAddress) => ({
         appId: this.client.appId,
@@ -1218,7 +1220,7 @@ export class NFDPluginSDK extends BaseSDK<NfdPluginClient> {
       getTxns: async ({ wallet }: PluginHookParams) => {
         const rekeyBack = args.rekeyBack ?? true;
 
-        const params = await this.client.params.enableAutoRenew({
+        const params = await this.client.params.enableAutoRenewUsd({
           ...sendParams,
           args: { wallet, rekeyBack, ...args },
         });

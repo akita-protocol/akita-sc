@@ -33,13 +33,14 @@ export type Expand<T> = T extends (...args: infer A) => infer R ? (...args: Expa
     [K in keyof O]: O[K];
 } : never;
 export type AutoRenewal = {
-    maxPrice: bigint;
+    maxPriceUsd: bigint;
+    setAt: bigint;
     account: string;
 };
 /**
  * Converts the ABI tuple representation of a AutoRenewal to the struct representation
  */
-export declare function AutoRenewalFromTuple(abiTuple: [bigint, string]): AutoRenewal;
+export declare function AutoRenewalFromTuple(abiTuple: [bigint, bigint, string]): AutoRenewal;
 export type AutoRenewalKey = {
     wallet: bigint;
     nfd: bigint;
@@ -175,11 +176,11 @@ export type NfdPluginArgs = {
             years: bigint | number;
             maxPrice: bigint | number;
         };
-        'enableAutoRenew(uint64,bool,uint64,uint64)void': {
+        'enableAutoRenewUsd(uint64,bool,uint64,uint64)void': {
             wallet: bigint | number;
             rekeyBack: boolean;
             appId: bigint | number;
-            maxPrice: bigint | number;
+            maxPriceUsd: bigint | number;
         };
         'disableAutoRenew(uint64,bool,uint64)void': {
             wallet: bigint | number;
@@ -222,7 +223,7 @@ export type NfdPluginArgs = {
         'vaultOptIn(uint64,bool,uint64,uint64[])void': [wallet: bigint | number, rekeyBack: boolean, appId: bigint | number, assets: bigint[] | number[]];
         'vaultSend(uint64,bool,uint64,uint64,address,string,uint64,uint64[])void': [wallet: bigint | number, rekeyBack: boolean, appId: bigint | number, amount: bigint | number, receiver: string, note: string, asset: bigint | number, otherAssets: bigint[] | number[]];
         'renew(uint64,bool,uint64,uint64,uint64)void': [wallet: bigint | number, rekeyBack: boolean, appId: bigint | number, years: bigint | number, maxPrice: bigint | number];
-        'enableAutoRenew(uint64,bool,uint64,uint64)void': [wallet: bigint | number, rekeyBack: boolean, appId: bigint | number, maxPrice: bigint | number];
+        'enableAutoRenewUsd(uint64,bool,uint64,uint64)void': [wallet: bigint | number, rekeyBack: boolean, appId: bigint | number, maxPriceUsd: bigint | number];
         'disableAutoRenew(uint64,bool,uint64)void': [wallet: bigint | number, rekeyBack: boolean, appId: bigint | number];
         'autoRenew(uint64,bool,uint64,uint64)void': [wallet: bigint | number, rekeyBack: boolean, appId: bigint | number, maxPrice: bigint | number];
         'setPrimaryAddress(uint64,bool,uint64,string,address)void': [wallet: bigint | number, rekeyBack: boolean, appId: bigint | number, fieldName: string, address: string];
@@ -250,7 +251,7 @@ export type NfdPluginReturns = {
     'vaultOptIn(uint64,bool,uint64,uint64[])void': void;
     'vaultSend(uint64,bool,uint64,uint64,address,string,uint64,uint64[])void': void;
     'renew(uint64,bool,uint64,uint64,uint64)void': void;
-    'enableAutoRenew(uint64,bool,uint64,uint64)void': void;
+    'enableAutoRenewUsd(uint64,bool,uint64,uint64)void': void;
     'disableAutoRenew(uint64,bool,uint64)void': void;
     'autoRenew(uint64,bool,uint64,uint64)void': void;
     'setPrimaryAddress(uint64,bool,uint64,string,address)void': void;
@@ -334,10 +335,10 @@ export type NfdPluginTypes = {
         argsObj: NfdPluginArgs['obj']['renew(uint64,bool,uint64,uint64,uint64)void'];
         argsTuple: NfdPluginArgs['tuple']['renew(uint64,bool,uint64,uint64,uint64)void'];
         returns: NfdPluginReturns['renew(uint64,bool,uint64,uint64,uint64)void'];
-    }> & Record<'enableAutoRenew(uint64,bool,uint64,uint64)void' | 'enableAutoRenew', {
-        argsObj: NfdPluginArgs['obj']['enableAutoRenew(uint64,bool,uint64,uint64)void'];
-        argsTuple: NfdPluginArgs['tuple']['enableAutoRenew(uint64,bool,uint64,uint64)void'];
-        returns: NfdPluginReturns['enableAutoRenew(uint64,bool,uint64,uint64)void'];
+    }> & Record<'enableAutoRenewUsd(uint64,bool,uint64,uint64)void' | 'enableAutoRenewUsd', {
+        argsObj: NfdPluginArgs['obj']['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'];
+        argsTuple: NfdPluginArgs['tuple']['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'];
+        returns: NfdPluginReturns['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'];
     }> & Record<'disableAutoRenew(uint64,bool,uint64)void' | 'disableAutoRenew', {
         argsObj: NfdPluginArgs['obj']['disableAutoRenew(uint64,bool,uint64)void'];
         argsTuple: NfdPluginArgs['tuple']['disableAutoRenew(uint64,bool,uint64)void'];
@@ -365,10 +366,10 @@ export type NfdPluginTypes = {
             keys: {};
             maps: {
                 /**
-                * The NFDs a wallet's owner chose to auto-renew, each with the most one renewal may cost. Holding an
-                NFD does not show that the wallet wanted it: a root owner can mint a segment straight into any
-                account and then set what its renewal costs. So `autoRenew` runs only on an NFD listed here, and
-                never pays more than the price stored with it, whatever bound its caller passes.
+                * The NFDs a wallet's owner chose to auto-renew, each with the yearly price they accepted, in US
+                cents. Holding an NFD does not show that the wallet wanted it: a root owner can mint a segment
+                straight into any account and then set what its renewal costs. So `autoRenew` runs only on an NFD
+                listed here, and never pays more than `renewalLimit`, whatever bound its caller passes.
         
                  */
                 autoRenewals: Map<AutoRenewalKey, AutoRenewal>;
@@ -594,18 +595,21 @@ export declare abstract class NfdPluginParamsFactory {
      */
     static renew(params: CallParams<NfdPluginArgs['obj']['renew(uint64,bool,uint64,uint64,uint64)void'] | NfdPluginArgs['tuple']['renew(uint64,bool,uint64,uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
-     * Constructs a no op call for the enableAutoRenew(uint64,bool,uint64,uint64)void ABI method
+     * Constructs a no op call for the enableAutoRenewUsd(uint64,bool,uint64,uint64)void ABI method
      *
-    * Lets `autoRenew` renew `appId` for this wallet, for at most `maxPrice` a renewal. Only a grant
-    that names its caller (the owner, an admin execution or the owner's own agent) can enroll, never
-    one anyone may call. Calling it again changes the cap. The account pays the box's storage, which
-    `disableAutoRenew` returns.
+    * Lets `autoRenew` renew `appId` for this wallet while its yearly price stays at `maxPriceUsd`, in
+    US cents, or below (see `renewalLimit`). Only a grant that names its caller (the owner, an admin
+    execution or the owner's own agent) can enroll, never one anyone may call. Calling it again
+    changes the price. The account pays the box's storage, which `disableAutoRenew` returns.
+  
+    App 3821509019 took microAlgo in `enableAutoRenew`. The name differs so that a client built for it
+    fails here instead of having its microAlgo read as cents.
   
      *
      * @param params Parameters for the call
      * @returns An `AppClientMethodCallParams` object for the call
      */
-    static enableAutoRenew(params: CallParams<NfdPluginArgs['obj']['enableAutoRenew(uint64,bool,uint64,uint64)void'] | NfdPluginArgs['tuple']['enableAutoRenew(uint64,bool,uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    static enableAutoRenewUsd(params: CallParams<NfdPluginArgs['obj']['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'] | NfdPluginArgs['tuple']['enableAutoRenewUsd(uint64,bool,uint64,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the disableAutoRenew(uint64,bool,uint64)void ABI method
      *
@@ -1150,18 +1154,21 @@ export declare class NfdPluginClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
-         * Makes a call to the NFDPlugin smart contract using the `enableAutoRenew(uint64,bool,uint64,uint64)void` ABI method.
+         * Makes a call to the NFDPlugin smart contract using the `enableAutoRenewUsd(uint64,bool,uint64,uint64)void` ABI method.
          *
-        * Lets `autoRenew` renew `appId` for this wallet, for at most `maxPrice` a renewal. Only a grant
-        that names its caller (the owner, an admin execution or the owner's own agent) can enroll, never
-        one anyone may call. Calling it again changes the cap. The account pays the box's storage, which
-        `disableAutoRenew` returns.
+        * Lets `autoRenew` renew `appId` for this wallet while its yearly price stays at `maxPriceUsd`, in
+        US cents, or below (see `renewalLimit`). Only a grant that names its caller (the owner, an admin
+        execution or the owner's own agent) can enroll, never one anyone may call. Calling it again
+        changes the price. The account pays the box's storage, which `disableAutoRenew` returns.
+    
+        App 3821509019 took microAlgo in `enableAutoRenew`. The name differs so that a client built for it
+        fails here instead of having its microAlgo read as cents.
     
          *
          * @param params The params for the smart contract call
          * @returns The call params
          */
-        enableAutoRenew: (params: CallParams<NfdPluginArgs["obj"]["enableAutoRenew(uint64,bool,uint64,uint64)void"] | NfdPluginArgs["tuple"]["enableAutoRenew(uint64,bool,uint64,uint64)void"]> & {
+        enableAutoRenewUsd: (params: CallParams<NfdPluginArgs["obj"]["enableAutoRenewUsd(uint64,bool,uint64,uint64)void"] | NfdPluginArgs["tuple"]["enableAutoRenewUsd(uint64,bool,uint64,uint64)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
@@ -1429,18 +1436,21 @@ export declare class NfdPluginClient {
             signers: Map<number, TransactionSigner>;
         }>;
         /**
-         * Makes a call to the NFDPlugin smart contract using the `enableAutoRenew(uint64,bool,uint64,uint64)void` ABI method.
+         * Makes a call to the NFDPlugin smart contract using the `enableAutoRenewUsd(uint64,bool,uint64,uint64)void` ABI method.
          *
-        * Lets `autoRenew` renew `appId` for this wallet, for at most `maxPrice` a renewal. Only a grant
-        that names its caller (the owner, an admin execution or the owner's own agent) can enroll, never
-        one anyone may call. Calling it again changes the cap. The account pays the box's storage, which
-        `disableAutoRenew` returns.
+        * Lets `autoRenew` renew `appId` for this wallet while its yearly price stays at `maxPriceUsd`, in
+        US cents, or below (see `renewalLimit`). Only a grant that names its caller (the owner, an admin
+        execution or the owner's own agent) can enroll, never one anyone may call. Calling it again
+        changes the price. The account pays the box's storage, which `disableAutoRenew` returns.
+    
+        App 3821509019 took microAlgo in `enableAutoRenew`. The name differs so that a client built for it
+        fails here instead of having its microAlgo read as cents.
     
          *
          * @param params The params for the smart contract call
          * @returns The call transaction
          */
-        enableAutoRenew: (params: CallParams<NfdPluginArgs["obj"]["enableAutoRenew(uint64,bool,uint64,uint64)void"] | NfdPluginArgs["tuple"]["enableAutoRenew(uint64,bool,uint64,uint64)void"]> & {
+        enableAutoRenewUsd: (params: CallParams<NfdPluginArgs["obj"]["enableAutoRenewUsd(uint64,bool,uint64,uint64)void"] | NfdPluginArgs["tuple"]["enableAutoRenewUsd(uint64,bool,uint64,uint64)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -1809,21 +1819,24 @@ export declare class NfdPluginClient {
             transaction: Transaction;
         }>;
         /**
-         * Makes a call to the NFDPlugin smart contract using the `enableAutoRenew(uint64,bool,uint64,uint64)void` ABI method.
+         * Makes a call to the NFDPlugin smart contract using the `enableAutoRenewUsd(uint64,bool,uint64,uint64)void` ABI method.
          *
-        * Lets `autoRenew` renew `appId` for this wallet, for at most `maxPrice` a renewal. Only a grant
-        that names its caller (the owner, an admin execution or the owner's own agent) can enroll, never
-        one anyone may call. Calling it again changes the cap. The account pays the box's storage, which
-        `disableAutoRenew` returns.
+        * Lets `autoRenew` renew `appId` for this wallet while its yearly price stays at `maxPriceUsd`, in
+        US cents, or below (see `renewalLimit`). Only a grant that names its caller (the owner, an admin
+        execution or the owner's own agent) can enroll, never one anyone may call. Calling it again
+        changes the price. The account pays the box's storage, which `disableAutoRenew` returns.
+    
+        App 3821509019 took microAlgo in `enableAutoRenew`. The name differs so that a client built for it
+        fails here instead of having its microAlgo read as cents.
     
          *
          * @param params The params for the smart contract call
          * @returns The call result
          */
-        enableAutoRenew: (params: CallParams<NfdPluginArgs["obj"]["enableAutoRenew(uint64,bool,uint64,uint64)void"] | NfdPluginArgs["tuple"]["enableAutoRenew(uint64,bool,uint64,uint64)void"]> & SendParams & {
+        enableAutoRenewUsd: (params: CallParams<NfdPluginArgs["obj"]["enableAutoRenewUsd(uint64,bool,uint64,uint64)void"] | NfdPluginArgs["tuple"]["enableAutoRenewUsd(uint64,bool,uint64,uint64)void"]> & SendParams & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
-            return: (undefined | NfdPluginReturns["enableAutoRenew(uint64,bool,uint64,uint64)void"]);
+            return: (undefined | NfdPluginReturns["enableAutoRenewUsd(uint64,bool,uint64,uint64)void"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -2078,19 +2091,22 @@ export type NfdPluginComposer<TReturns extends [...any[]] = []> = {
      */
     renew(params?: CallParams<NfdPluginArgs['obj']['renew(uint64,bool,uint64,uint64,uint64)void'] | NfdPluginArgs['tuple']['renew(uint64,bool,uint64,uint64,uint64)void']>): NfdPluginComposer<[...TReturns, NfdPluginReturns['renew(uint64,bool,uint64,uint64,uint64)void'] | undefined]>;
     /**
-     * Calls the enableAutoRenew(uint64,bool,uint64,uint64)void ABI method.
+     * Calls the enableAutoRenewUsd(uint64,bool,uint64,uint64)void ABI method.
      *
-    * Lets `autoRenew` renew `appId` for this wallet, for at most `maxPrice` a renewal. Only a grant
-    that names its caller (the owner, an admin execution or the owner's own agent) can enroll, never
-    one anyone may call. Calling it again changes the cap. The account pays the box's storage, which
-    `disableAutoRenew` returns.
+    * Lets `autoRenew` renew `appId` for this wallet while its yearly price stays at `maxPriceUsd`, in
+    US cents, or below (see `renewalLimit`). Only a grant that names its caller (the owner, an admin
+    execution or the owner's own agent) can enroll, never one anyone may call. Calling it again
+    changes the price. The account pays the box's storage, which `disableAutoRenew` returns.
+  
+    App 3821509019 took microAlgo in `enableAutoRenew`. The name differs so that a client built for it
+    fails here instead of having its microAlgo read as cents.
   
      *
      * @param args The arguments for the contract call
      * @param params Any additional parameters for the call
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
-    enableAutoRenew(params?: CallParams<NfdPluginArgs['obj']['enableAutoRenew(uint64,bool,uint64,uint64)void'] | NfdPluginArgs['tuple']['enableAutoRenew(uint64,bool,uint64,uint64)void']>): NfdPluginComposer<[...TReturns, NfdPluginReturns['enableAutoRenew(uint64,bool,uint64,uint64)void'] | undefined]>;
+    enableAutoRenewUsd(params?: CallParams<NfdPluginArgs['obj']['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'] | NfdPluginArgs['tuple']['enableAutoRenewUsd(uint64,bool,uint64,uint64)void']>): NfdPluginComposer<[...TReturns, NfdPluginReturns['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'] | undefined]>;
     /**
      * Calls the disableAutoRenew(uint64,bool,uint64)void ABI method.
      *

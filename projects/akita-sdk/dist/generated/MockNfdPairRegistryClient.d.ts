@@ -32,6 +32,19 @@ export interface BinaryState {
 export type Expand<T> = T extends (...args: infer A) => infer R ? (...args: Expand<A>) => Expand<R> : T extends infer O ? {
     [K in keyof O]: O[K];
 } : never;
+export type Constraints = {
+    segmentPlatformCostInUsd: bigint;
+    segmentPlatformCostInAlgo: bigint;
+    maxYearsAllowed: bigint;
+    treasuryAddress: string;
+    expiredAuctionDuration: bigint;
+    expiredStartingPrice: bigint;
+    maxMintCarryCost: bigint;
+};
+/**
+ * Converts the ABI tuple representation of a Constraints to the struct representation
+ */
+export declare function ConstraintsFromTuple(abiTuple: [bigint, bigint, bigint, string, bigint, bigint, bigint]): Constraints;
 /**
  * The argument types for the MockNfdPairRegistry contract
  */
@@ -47,6 +60,10 @@ export type MockNfdPairRegistryArgs = {
             secondName: string;
             secondAppId: bigint | number;
         };
+        'usdInMicroAlgo(uint64)uint64': {
+            usdCost: bigint | number;
+        };
+        'getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)': Record<string, never>;
         'isValidNfdAppId(string,uint64)bool': {
             nfdName: string;
             nfdAppId: bigint | number;
@@ -58,6 +75,8 @@ export type MockNfdPairRegistryArgs = {
     tuple: {
         'create()void': [];
         'configure(string,uint64,string,uint64)void': [firstName: string, firstAppId: bigint | number, secondName: string, secondAppId: bigint | number];
+        'usdInMicroAlgo(uint64)uint64': [usdCost: bigint | number];
+        'getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)': [];
         'isValidNfdAppId(string,uint64)bool': [nfdName: string, nfdAppId: bigint | number];
     };
 };
@@ -67,6 +86,8 @@ export type MockNfdPairRegistryArgs = {
 export type MockNfdPairRegistryReturns = {
     'create()void': void;
     'configure(string,uint64,string,uint64)void': void;
+    'usdInMicroAlgo(uint64)uint64': bigint;
+    'getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)': Constraints;
     'isValidNfdAppId(string,uint64)bool': boolean;
 };
 /**
@@ -84,6 +105,14 @@ export type MockNfdPairRegistryTypes = {
         argsObj: MockNfdPairRegistryArgs['obj']['configure(string,uint64,string,uint64)void'];
         argsTuple: MockNfdPairRegistryArgs['tuple']['configure(string,uint64,string,uint64)void'];
         returns: MockNfdPairRegistryReturns['configure(string,uint64,string,uint64)void'];
+    }> & Record<'usdInMicroAlgo(uint64)uint64' | 'usdInMicroAlgo', {
+        argsObj: MockNfdPairRegistryArgs['obj']['usdInMicroAlgo(uint64)uint64'];
+        argsTuple: MockNfdPairRegistryArgs['tuple']['usdInMicroAlgo(uint64)uint64'];
+        returns: MockNfdPairRegistryReturns['usdInMicroAlgo(uint64)uint64'];
+    }> & Record<'getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)' | 'getConstraints', {
+        argsObj: MockNfdPairRegistryArgs['obj']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'];
+        argsTuple: MockNfdPairRegistryArgs['tuple']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'];
+        returns: MockNfdPairRegistryReturns['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'];
     }> & Record<'isValidNfdAppId(string,uint64)bool' | 'isValidNfdAppId', {
         argsObj: MockNfdPairRegistryArgs['obj']['isValidNfdAppId(string,uint64)bool'];
         argsTuple: MockNfdPairRegistryArgs['tuple']['isValidNfdAppId(string,uint64)bool'];
@@ -207,6 +236,22 @@ export declare abstract class MockNfdPairRegistryParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static configure(params: CallParams<MockNfdPairRegistryArgs['obj']['configure(string,uint64,string,uint64)void'] | MockNfdPairRegistryArgs['tuple']['configure(string,uint64,string,uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the usdInMicroAlgo(uint64)uint64 ABI method
+     *
+     * One microAlgo a cent, and nothing costs less than 500.
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static usdInMicroAlgo(params: CallParams<MockNfdPairRegistryArgs['obj']['usdInMicroAlgo(uint64)uint64'] | MockNfdPairRegistryArgs['tuple']['usdInMicroAlgo(uint64)uint64']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64) ABI method
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static getConstraints(params: CallParams<MockNfdPairRegistryArgs['obj']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'] | MockNfdPairRegistryArgs['tuple']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the isValidNfdAppId(string,uint64)bool ABI method
      *
@@ -589,6 +634,26 @@ export declare class MockNfdPairRegistryClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
+         * Makes a call to the MockNfdPairRegistry smart contract using the `usdInMicroAlgo(uint64)uint64` ABI method.
+         *
+         * One microAlgo a cent, and nothing costs less than 500.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        usdInMicroAlgo: (params: CallParams<MockNfdPairRegistryArgs["obj"]["usdInMicroAlgo(uint64)uint64"] | MockNfdPairRegistryArgs["tuple"]["usdInMicroAlgo(uint64)uint64"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
+         * Makes a call to the MockNfdPairRegistry smart contract using the `getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        getConstraints: (params?: CallParams<MockNfdPairRegistryArgs["obj"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"] | MockNfdPairRegistryArgs["tuple"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
          * Makes a call to the MockNfdPairRegistry smart contract using the `isValidNfdAppId(string,uint64)bool` ABI method.
          *
          * @param params The params for the smart contract call
@@ -616,6 +681,34 @@ export declare class MockNfdPairRegistryClient {
          * @returns The call transaction
          */
         configure: (params: CallParams<MockNfdPairRegistryArgs["obj"]["configure(string,uint64,string,uint64)void"] | MockNfdPairRegistryArgs["tuple"]["configure(string,uint64,string,uint64)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the MockNfdPairRegistry smart contract using the `usdInMicroAlgo(uint64)uint64` ABI method.
+         *
+         * One microAlgo a cent, and nothing costs less than 500.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        usdInMicroAlgo: (params: CallParams<MockNfdPairRegistryArgs["obj"]["usdInMicroAlgo(uint64)uint64"] | MockNfdPairRegistryArgs["tuple"]["usdInMicroAlgo(uint64)uint64"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the MockNfdPairRegistry smart contract using the `getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        getConstraints: (params?: CallParams<MockNfdPairRegistryArgs["obj"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"] | MockNfdPairRegistryArgs["tuple"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -657,6 +750,44 @@ export declare class MockNfdPairRegistryClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             return: (undefined | MockNfdPairRegistryReturns["configure(string,uint64,string,uint64)void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the MockNfdPairRegistry smart contract using the `usdInMicroAlgo(uint64)uint64` ABI method.
+         *
+         * One microAlgo a cent, and nothing costs less than 500.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        usdInMicroAlgo: (params: CallParams<MockNfdPairRegistryArgs["obj"]["usdInMicroAlgo(uint64)uint64"] | MockNfdPairRegistryArgs["tuple"]["usdInMicroAlgo(uint64)uint64"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | MockNfdPairRegistryReturns["usdInMicroAlgo(uint64)uint64"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
+         * Makes a call to the MockNfdPairRegistry smart contract using the `getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        getConstraints: (params?: CallParams<MockNfdPairRegistryArgs["obj"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"] | MockNfdPairRegistryArgs["tuple"]["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | MockNfdPairRegistryReturns["getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)"]);
             groupId: string;
             txIds: string[];
             returns?: ABIReturn[] | undefined | undefined;
@@ -740,6 +871,24 @@ export type MockNfdPairRegistryComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     configure(params?: CallParams<MockNfdPairRegistryArgs['obj']['configure(string,uint64,string,uint64)void'] | MockNfdPairRegistryArgs['tuple']['configure(string,uint64,string,uint64)void']>): MockNfdPairRegistryComposer<[...TReturns, MockNfdPairRegistryReturns['configure(string,uint64,string,uint64)void'] | undefined]>;
+    /**
+     * Calls the usdInMicroAlgo(uint64)uint64 ABI method.
+     *
+     * One microAlgo a cent, and nothing costs less than 500.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    usdInMicroAlgo(params?: CallParams<MockNfdPairRegistryArgs['obj']['usdInMicroAlgo(uint64)uint64'] | MockNfdPairRegistryArgs['tuple']['usdInMicroAlgo(uint64)uint64']>): MockNfdPairRegistryComposer<[...TReturns, MockNfdPairRegistryReturns['usdInMicroAlgo(uint64)uint64'] | undefined]>;
+    /**
+     * Calls the getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64) ABI method.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    getConstraints(params?: CallParams<MockNfdPairRegistryArgs['obj']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'] | MockNfdPairRegistryArgs['tuple']['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)']>): MockNfdPairRegistryComposer<[...TReturns, MockNfdPairRegistryReturns['getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)'] | undefined]>;
     /**
      * Calls the isValidNfdAppId(string,uint64)bool ABI method.
      *

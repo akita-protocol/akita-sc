@@ -8,6 +8,8 @@ import {
 } from '@algorandfoundation/algorand-typescript'
 import { abimethod } from '@algorandfoundation/algorand-typescript/arc4'
 
+import type { Constraints } from '../../utils/types/nfd-registry'
+
 /**
  * Test-only registry with two explicit valid name/app ID pairs. Named apart from
  * `mocks/nfd/contract.algo.ts`'s `MockNfdRegistry`: generated clients share one flat SDK directory.
@@ -41,6 +43,23 @@ export class MockNfdPairRegistry extends Contract {
     this.firstAppId.value = firstAppId
     this.secondName.value = secondName
     this.secondAppId.value = secondAppId
+  }
+
+  /** One microAlgo a cent, and nothing costs less than 500. */
+  usdInMicroAlgo(usdCost: uint64): uint64 {
+    return usdCost
+  }
+
+  getConstraints(): Constraints {
+    return {
+      segmentPlatformCostInUsd: 500,
+      segmentPlatformCostInAlgo: 500,
+      maxYearsAllowed: 20,
+      treasuryAddress: Global.zeroAddress,
+      expiredAuctionDuration: 28,
+      expiredStartingPrice: 10_000_000,
+      maxMintCarryCost: 2_164_600,
+    }
   }
 
   isValidNfdAppId(nfdName: string, nfdAppId: uint64): boolean {
