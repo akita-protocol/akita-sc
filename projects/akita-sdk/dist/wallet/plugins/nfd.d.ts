@@ -60,7 +60,7 @@ type RenewArgs = (Omit<ContractArgs['renew(uint64,bool,uint64,uint64,uint64)void
 type AutoRenewArgs = (Omit<ContractArgs['autoRenew(uint64,bool,uint64,uint64)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
     rekeyBack?: boolean;
 });
-type EnableAutoRenewArgs = (Omit<ContractArgs['enableAutoRenew(uint64,bool,uint64,uint64)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
+type EnableAutoRenewUsdArgs = (Omit<ContractArgs['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
     rekeyBack?: boolean;
 });
 type DisableAutoRenewArgs = (Omit<ContractArgs['disableAutoRenew(uint64,bool,uint64)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
@@ -112,11 +112,13 @@ export declare class NFDPluginSDK extends BaseSDK<NfdPluginClient> {
     autoRenew(): PluginSDKReturn;
     autoRenew(args: AutoRenewArgs): PluginSDKReturn;
     /**
-     * Enrolls an NFD the account owns for `autoRenew`, with the most one renewal may cost. Use a grant
-     * that names its caller: a grant anyone may call is refused.
+     * Enrolls an NFD the account owns for `autoRenew`, for as long as its yearly price stays at
+     * `maxPriceUsd` or below. That is in US cents (2999 is $29.99), as NFD sets its prices, so a move in
+     * the ALGO price does not stop a renewal. NFD's own yearly 2% raise is let through. Use a grant that
+     * names its caller: a grant anyone may call is refused.
      */
-    enableAutoRenew(): PluginSDKReturn;
-    enableAutoRenew(args: EnableAutoRenewArgs): PluginSDKReturn;
+    enableAutoRenewUsd(): PluginSDKReturn;
+    enableAutoRenewUsd(args: EnableAutoRenewUsdArgs): PluginSDKReturn;
     /** Stops `autoRenew` for an NFD and returns the enrollment's storage to the account that paid it. */
     disableAutoRenew(): PluginSDKReturn;
     disableAutoRenew(args: DisableAutoRenewArgs): PluginSDKReturn;

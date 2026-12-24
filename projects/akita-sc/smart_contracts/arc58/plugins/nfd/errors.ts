@@ -16,6 +16,8 @@ export const errCannotAutoRenew = 'errNarn'
 export const errNotNfdOwner = 'errNnow'
 /** The NFD's sale or renewal price is above the caller's `maxPrice` */
 export const errPriceAboveMax = 'errNpmx'
+/** An auto-renew price below the least NFD lets any name cost */
+export const errPriceBelowLeast = 'errNplo'
 /** `autoRenew` on an NFD the wallet's owner did not enroll (or enrolled from another account) */
 export const errNotEnrolled = 'errNenr'
 /** A grant anyone may call, without an execution key, on a method that spends the wallet */

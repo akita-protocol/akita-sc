@@ -5,7 +5,7 @@
 main:
     intcblock 1 0 8
     bytecblock "i.expirationTime" "renewPrice"
-    // smart_contracts/mocks/nfd/contract.algo.ts:90
+    // smart_contracts/mocks/nfd/contract.algo.ts:109
     // export class MockNfd extends Contract {
     txn OnCompletion
     !
@@ -18,7 +18,7 @@ main:
     err
 
 main_create_NoOp@6:
-    // smart_contracts/mocks/nfd/contract.algo.ts:90
+    // smart_contracts/mocks/nfd/contract.algo.ts:109
     // export class MockNfd extends Contract {
     pushbytes 0x83be770d // method "create(string,address,uint64,uint64)void"
     txna ApplicationArgs 0
@@ -28,7 +28,7 @@ main_create_NoOp@6:
 
 // smart_contracts/mocks/nfd/contract.algo.ts::MockNfd.create[routing]() -> void:
 create:
-    // smart_contracts/mocks/nfd/contract.algo.ts:96
+    // smart_contracts/mocks/nfd/contract.algo.ts:115
     // @abimethod({ onCreate: 'require' })
     txna ApplicationArgs 1
     dup
@@ -61,39 +61,39 @@ create:
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/mocks/nfd/contract.algo.ts:91
+    // smart_contracts/mocks/nfd/contract.algo.ts:110
     // name = GlobalState<bytes>({ key: 'i.name' })
     pushbytes "i.name"
-    // smart_contracts/mocks/nfd/contract.algo.ts:98
+    // smart_contracts/mocks/nfd/contract.algo.ts:117
     // this.name.value = Bytes(nfdName)
     uncover 4
     app_global_put
-    // smart_contracts/mocks/nfd/contract.algo.ts:92
+    // smart_contracts/mocks/nfd/contract.algo.ts:111
     // owner = GlobalState<bytes>({ key: 'i.owner.a' })
     pushbytes "i.owner.a"
-    // smart_contracts/mocks/nfd/contract.algo.ts:99
+    // smart_contracts/mocks/nfd/contract.algo.ts:118
     // this.owner.value = owner.bytes
     uncover 3
     app_global_put
-    // smart_contracts/mocks/nfd/contract.algo.ts:100
+    // smart_contracts/mocks/nfd/contract.algo.ts:119
     // this.expirationTime.value = itob(expiration)
     swap
     itob
-    // smart_contracts/mocks/nfd/contract.algo.ts:93
+    // smart_contracts/mocks/nfd/contract.algo.ts:112
     // expirationTime = GlobalState<bytes>({ key: 'i.expirationTime' })
     bytec_0 // "i.expirationTime"
-    // smart_contracts/mocks/nfd/contract.algo.ts:100
+    // smart_contracts/mocks/nfd/contract.algo.ts:119
     // this.expirationTime.value = itob(expiration)
     swap
     app_global_put
-    // smart_contracts/mocks/nfd/contract.algo.ts:94
+    // smart_contracts/mocks/nfd/contract.algo.ts:113
     // renewPrice = GlobalState<uint64>({ key: 'renewPrice' })
     bytec_1 // "renewPrice"
-    // smart_contracts/mocks/nfd/contract.algo.ts:101
+    // smart_contracts/mocks/nfd/contract.algo.ts:120
     // this.renewPrice.value = renewPrice
     swap
     app_global_put
-    // smart_contracts/mocks/nfd/contract.algo.ts:96
+    // smart_contracts/mocks/nfd/contract.algo.ts:115
     // @abimethod({ onCreate: 'require' })
     intc_0 // 1
     return
@@ -101,17 +101,17 @@ create:
 
 // smart_contracts/mocks/nfd/contract.algo.ts::MockNfd.getRenewPrice[routing]() -> void:
 getRenewPrice:
-    // smart_contracts/mocks/nfd/contract.algo.ts:105
+    // smart_contracts/mocks/nfd/contract.algo.ts:124
     // return this.renewPrice.value
     intc_1 // 0
-    // smart_contracts/mocks/nfd/contract.algo.ts:94
+    // smart_contracts/mocks/nfd/contract.algo.ts:113
     // renewPrice = GlobalState<uint64>({ key: 'renewPrice' })
     bytec_1 // "renewPrice"
-    // smart_contracts/mocks/nfd/contract.algo.ts:105
+    // smart_contracts/mocks/nfd/contract.algo.ts:124
     // return this.renewPrice.value
     app_global_get_ex
     assert // check GlobalState exists
-    // smart_contracts/mocks/nfd/contract.algo.ts:104
+    // smart_contracts/mocks/nfd/contract.algo.ts:123
     // getRenewPrice(): uint64 {
     itob
     pushbytes 0x151f7c75
@@ -124,7 +124,7 @@ getRenewPrice:
 
 // smart_contracts/mocks/nfd/contract.algo.ts::MockNfd.renew[routing]() -> void:
 renew:
-    // smart_contracts/mocks/nfd/contract.algo.ts:108
+    // smart_contracts/mocks/nfd/contract.algo.ts:127
     // renew(payment: gtxn.PaymentTxn): void {
     txn GroupIndex
     intc_0 // 1
@@ -134,7 +134,7 @@ renew:
     intc_0 // pay
     ==
     assert // transaction type is pay
-    // smart_contracts/mocks/nfd/contract.algo.ts:109
+    // smart_contracts/mocks/nfd/contract.algo.ts:128
     // loggedAssert(payment.receiver === Global.currentApplicationAddress, 'mockNfdRenewReceiver')
     gtxns Receiver
     global CurrentApplicationAddress
@@ -145,14 +145,14 @@ renew:
     err // ERR:mockNfdRenewReceiver
 
 renew_after_assert@3:
-    // smart_contracts/mocks/nfd/contract.algo.ts:110
+    // smart_contracts/mocks/nfd/contract.algo.ts:129
     // loggedAssert(payment.amount >= this.renewPrice.value, 'mockNfdRenewAmount')
     gtxns Amount
     intc_1 // 0
-    // smart_contracts/mocks/nfd/contract.algo.ts:94
+    // smart_contracts/mocks/nfd/contract.algo.ts:113
     // renewPrice = GlobalState<uint64>({ key: 'renewPrice' })
     bytec_1 // "renewPrice"
-    // smart_contracts/mocks/nfd/contract.algo.ts:110
+    // smart_contracts/mocks/nfd/contract.algo.ts:129
     // loggedAssert(payment.amount >= this.renewPrice.value, 'mockNfdRenewAmount')
     app_global_get_ex
     assert // check GlobalState exists
@@ -163,13 +163,13 @@ renew_after_assert@3:
     err // ERR:mockNfdRenewAmount
 
 renew_after_assert@5:
-    // smart_contracts/mocks/nfd/contract.algo.ts:111
+    // smart_contracts/mocks/nfd/contract.algo.ts:130
     // this.expirationTime.value = itob(btoi(this.expirationTime.value) + ONE_YEAR)
     intc_1 // 0
-    // smart_contracts/mocks/nfd/contract.algo.ts:93
+    // smart_contracts/mocks/nfd/contract.algo.ts:112
     // expirationTime = GlobalState<bytes>({ key: 'i.expirationTime' })
     bytec_0 // "i.expirationTime"
-    // smart_contracts/mocks/nfd/contract.algo.ts:111
+    // smart_contracts/mocks/nfd/contract.algo.ts:130
     // this.expirationTime.value = itob(btoi(this.expirationTime.value) + ONE_YEAR)
     app_global_get_ex
     assert // check GlobalState exists
@@ -177,14 +177,14 @@ renew_after_assert@5:
     pushint 31536000
     +
     itob
-    // smart_contracts/mocks/nfd/contract.algo.ts:93
+    // smart_contracts/mocks/nfd/contract.algo.ts:112
     // expirationTime = GlobalState<bytes>({ key: 'i.expirationTime' })
     bytec_0 // "i.expirationTime"
-    // smart_contracts/mocks/nfd/contract.algo.ts:111
+    // smart_contracts/mocks/nfd/contract.algo.ts:130
     // this.expirationTime.value = itob(btoi(this.expirationTime.value) + ONE_YEAR)
     swap
     app_global_put
-    // smart_contracts/mocks/nfd/contract.algo.ts:108
+    // smart_contracts/mocks/nfd/contract.algo.ts:127
     // renew(payment: gtxn.PaymentTxn): void {
     intc_0 // 1
     return

@@ -126,11 +126,12 @@ describe('NFD plugin contract', () => {
     });
 
     // The wallet's owner enrolls an NFD for autoRenew, through their own (admin) grant.
-    const enroll = (appId: bigint, maxPrice = RENEW_PRICE) => keeperWallet.usePlugin({
+    // The mock registry charges one microAlgo a cent.
+    const enroll = (appId: bigint, maxPriceUsd = RENEW_PRICE) => keeperWallet.usePlugin({
       sender: user.addr,
       signer: user.signer,
       callerType: CallerType.Admin,
-      calls: [nfdPlugin.enableAutoRenew({ sender: user.addr, signer: user.signer, appId, maxPrice })],
+      calls: [nfdPlugin.enableAutoRenewUsd({ sender: user.addr, signer: user.signer, appId, maxPriceUsd })],
     });
 
     const unenroll = (appId: bigint) => keeperWallet.usePlugin({
@@ -172,7 +173,7 @@ describe('NFD plugin contract', () => {
         client: nfdPlugin,
         callerType: CallerType.Admin,
         methods: [
-          { name: nfdPlugin.enableAutoRenew(), cooldown: 0n },
+          { name: nfdPlugin.enableAutoRenewUsd(), cooldown: 0n },
           { name: nfdPlugin.disableAutoRenew(), cooldown: 0n },
         ],
       });
@@ -262,8 +263,8 @@ describe('NFD plugin contract', () => {
       });
       const walletBefore = await algorand.account.getInformation(openWallet.client.appAddress);
 
-      await expectContractError(asStranger(nfdPlugin.enableAutoRenew({
-        sender: stranger.addr, signer: stranger.signer, appId: held.appId, maxPrice: (1n << 64n) - 1n,
+      await expectContractError(asStranger(nfdPlugin.enableAutoRenewUsd({
+        sender: stranger.addr, signer: stranger.signer, appId: held.appId, maxPriceUsd: (1n << 64n) - 1n,
       })), 'errNopg');
       await expectContractError(asStranger(nfdPlugin.renew({
         sender: stranger.addr, signer: stranger.signer, appId: held.appId, years: 1n, maxPrice: (1n << 64n) - 1n,
@@ -534,7 +535,7 @@ describe('NFD plugin auto-renew safety', () => {
       callerType: CallerType.Other,
       caller: owner.addr.toString(),
       escrow: RENEWAL_ESCROW,
-      methods: [{ name: nfdPlugin.enableAutoRenew(), cooldown: 0n }],
+      methods: [{ name: nfdPlugin.enableAutoRenewUsd(), cooldown: 0n }],
     })
 
     const escrow = await wallet.getEscrow(RENEWAL_ESCROW)
@@ -548,14 +549,14 @@ describe('NFD plugin auto-renew safety', () => {
     return { wallet, escrowAddress: escrow.address }
   }
 
-  /** The owner enrolls `target` for autoRenew from the renewal escrow, capped at `maxPrice`. */
-  const enroll = async (grant: GrantContext, target: MockNfdRenewalProbeClient, maxPrice = RENEW_PRICE) =>
+  /** The owner enrolls `target` for autoRenew from the renewal escrow, up to `maxPriceUsd` (one microAlgo a cent here). */
+  const enroll = async (grant: GrantContext, target: MockNfdRenewalProbeClient, maxPriceUsd = RENEW_PRICE) =>
     grant.wallet.usePlugin({
       callerType: CallerType.Other,
       sender: owner.addr,
       signer: owner.signer,
       escrow: RENEWAL_ESCROW,
-      calls: [nfdPlugin.enableAutoRenew({ sender: owner.addr, signer: owner.signer, appId: target.appId, maxPrice })],
+      calls: [nfdPlugin.enableAutoRenewUsd({ sender: owner.addr, signer: owner.signer, appId: target.appId, maxPriceUsd })],
     })
 
   const createNfd = async ({

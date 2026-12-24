@@ -414,8 +414,8 @@
       "name": "Arc58NfdInstanceMock",
       "testOnly": true,
       "approval": {
-        "bytes": 686,
-        "sha256": "7e42c9b1c034a5b6d15423a224bce8548e62d0adca832500bf7bf71e2da64110"
+        "bytes": 722,
+        "sha256": "90bc17aa83a9d21d8ea9ecca99875c590d10892d5542407de2d29167588812da"
       },
       "clear": {
         "bytes": 4,
@@ -427,8 +427,8 @@
       "name": "Arc58NfdRegistryMock",
       "testOnly": true,
       "approval": {
-        "bytes": 344,
-        "sha256": "ce296eaf637101e6819123375cff3e2373c9e866902ff3f2e5297d134f8b1b56"
+        "bytes": 513,
+        "sha256": "1204cc992e75eaf1d1916383caca5b15578c3ff7491f68396872797f8b32329b"
       },
       "clear": {
         "bytes": 4,
@@ -439,8 +439,8 @@
     "arc58/plugins/nfd/NFDPlugin": {
       "name": "NFDPlugin",
       "approval": {
-        "bytes": 3773,
-        "sha256": "df4492f358320b32cbf3ba1f379a2aacb0e727e0e24e3ff42183aae415cf4530"
+        "bytes": 4042,
+        "sha256": "d0aa844656a10e95c9d80cea3a6c51898718209f3a5027de7929ffe8fa2ba362"
       },
       "clear": {
         "bytes": 4,
@@ -1422,8 +1422,8 @@
       "name": "MockNfdPairRegistry",
       "testOnly": true,
       "approval": {
-        "bytes": 346,
-        "sha256": "1d0d5bc4cdd2d492254320c22661409a08f6edc8f27fc2e7bb661cfe85c64ee9"
+        "bytes": 465,
+        "sha256": "7fb15ccd10c6bdefc4bd34a5db0eae64ee81d25526869f87865736dfebcafe03"
       },
       "clear": {
         "bytes": 4,
@@ -1448,8 +1448,8 @@
       "name": "MockNfdRegistry",
       "testOnly": true,
       "approval": {
-        "bytes": 635,
-        "sha256": "40af33d2a29a6009a84826cb8002eea937b31995470b66c9be2761e44f5a5311"
+        "bytes": 752,
+        "sha256": "bba8e100df6aafd0ec1c2b03908c54a971316f69dafd0ec8e22345f32a37cebc"
       },
       "clear": {
         "bytes": 4,

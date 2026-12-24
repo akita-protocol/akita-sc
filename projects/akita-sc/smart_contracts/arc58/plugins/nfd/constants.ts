@@ -16,6 +16,15 @@ export const NFDFieldVerifiedAlgoAddresses = 'v.caAlgo.0.as'
 
 export const NFDPluginBoxPrefixAutoRenewals = 'r'
 /**
- * Storage for one `autoRenewals` box: 2,500 + 400 × (1-byte prefix + 16-byte key + 40-byte value).
+ * Storage for one `autoRenewals` box: 2,500 + 400 × (1-byte prefix + 16-byte key + 48-byte value).
  */
-export const NFDPluginAutoRenewMbr = 2_500 + 400 * (1 + 16 + 40)
+export const NFDPluginAutoRenewMbr = 2_500 + 400 * (1 + 16 + 48)
+
+/** The root NFD's app ID (8 bytes). Only a segment has it. */
+export const NFDGlobalStateKeyParentAppId = 'i.parentAppID'
+/**
+ * NFD raises its own standard prices 2% on this date and every 365 days after it, rounded down to a
+ * cent each time (the registry's `calcFuturePrice`).
+ */
+export const NFDStandardPriceStart = 1_725_148_800
+export const NFDStandardPriceYear = 365 * 24 * 60 * 60

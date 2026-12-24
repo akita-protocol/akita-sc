@@ -61,6 +61,9 @@ export type Arc58NfdInstanceMockArgs = {
         'setExpiration(uint64)void': {
             expiration: bigint | number;
         };
+        'setParent(uint64)void': {
+            parentAppId: bigint | number;
+        };
         'setPrice(uint64)void': {
             price: bigint | number;
         };
@@ -92,6 +95,7 @@ export type Arc58NfdInstanceMockArgs = {
         'setName(string)void': [name: string];
         'setOwner(address)void': [owner: string];
         'setExpiration(uint64)void': [expiration: bigint | number];
+        'setParent(uint64)void': [parentAppId: bigint | number];
         'setPrice(uint64)void': [price: bigint | number];
         'setSaleAmount(uint64)void': [amount: bigint | number];
         'setFailure(bool,bool)void': [failPrice: boolean, failRenew: boolean];
@@ -110,6 +114,7 @@ export type Arc58NfdInstanceMockReturns = {
     'setName(string)void': void;
     'setOwner(address)void': void;
     'setExpiration(uint64)void': void;
+    'setParent(uint64)void': void;
     'setPrice(uint64)void': void;
     'setSaleAmount(uint64)void': void;
     'setFailure(bool,bool)void': void;
@@ -145,6 +150,10 @@ export type Arc58NfdInstanceMockTypes = {
         argsObj: Arc58NfdInstanceMockArgs['obj']['setExpiration(uint64)void'];
         argsTuple: Arc58NfdInstanceMockArgs['tuple']['setExpiration(uint64)void'];
         returns: Arc58NfdInstanceMockReturns['setExpiration(uint64)void'];
+    }> & Record<'setParent(uint64)void' | 'setParent', {
+        argsObj: Arc58NfdInstanceMockArgs['obj']['setParent(uint64)void'];
+        argsTuple: Arc58NfdInstanceMockArgs['tuple']['setParent(uint64)void'];
+        returns: Arc58NfdInstanceMockReturns['setParent(uint64)void'];
     }> & Record<'setPrice(uint64)void' | 'setPrice', {
         argsObj: Arc58NfdInstanceMockArgs['obj']['setPrice(uint64)void'];
         argsTuple: Arc58NfdInstanceMockArgs['tuple']['setPrice(uint64)void'];
@@ -184,6 +193,7 @@ export type Arc58NfdInstanceMockTypes = {
                 owner: string;
                 expiration: BinaryState;
                 price: bigint;
+                parentAppId: BinaryState;
                 renewCount: bigint;
                 lastPayment: bigint;
                 ownershipCalls: bigint;
@@ -318,6 +328,15 @@ export declare abstract class Arc58NfdInstanceMockParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static setExpiration(params: CallParams<Arc58NfdInstanceMockArgs['obj']['setExpiration(uint64)void'] | Arc58NfdInstanceMockArgs['tuple']['setExpiration(uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the setParent(uint64)void ABI method
+     *
+     * Makes this NFD a segment of `parentAppId`.
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static setParent(params: CallParams<Arc58NfdInstanceMockArgs['obj']['setParent(uint64)void'] | Arc58NfdInstanceMockArgs['tuple']['setParent(uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the setPrice(uint64)void ABI method
      *
@@ -769,6 +788,17 @@ export declare class Arc58NfdInstanceMockClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
+         * Makes a call to the Arc58NfdInstanceMock smart contract using the `setParent(uint64)void` ABI method.
+         *
+         * Makes this NFD a segment of `parentAppId`.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        setParent: (params: CallParams<Arc58NfdInstanceMockArgs["obj"]["setParent(uint64)void"] | Arc58NfdInstanceMockArgs["tuple"]["setParent(uint64)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
          * Makes a call to the Arc58NfdInstanceMock smart contract using the `setPrice(uint64)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -889,6 +919,21 @@ export declare class Arc58NfdInstanceMockClient {
          * @returns The call transaction
          */
         setExpiration: (params: CallParams<Arc58NfdInstanceMockArgs["obj"]["setExpiration(uint64)void"] | Arc58NfdInstanceMockArgs["tuple"]["setExpiration(uint64)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the Arc58NfdInstanceMock smart contract using the `setParent(uint64)void` ABI method.
+         *
+         * Makes this NFD a segment of `parentAppId`.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        setParent: (params: CallParams<Arc58NfdInstanceMockArgs["obj"]["setParent(uint64)void"] | Arc58NfdInstanceMockArgs["tuple"]["setParent(uint64)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -1071,6 +1116,26 @@ export declare class Arc58NfdInstanceMockClient {
             transaction: Transaction;
         }>;
         /**
+         * Makes a call to the Arc58NfdInstanceMock smart contract using the `setParent(uint64)void` ABI method.
+         *
+         * Makes this NFD a segment of `parentAppId`.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        setParent: (params: CallParams<Arc58NfdInstanceMockArgs["obj"]["setParent(uint64)void"] | Arc58NfdInstanceMockArgs["tuple"]["setParent(uint64)void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | Arc58NfdInstanceMockReturns["setParent(uint64)void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
          * Makes a call to the Arc58NfdInstanceMock smart contract using the `setPrice(uint64)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -1233,6 +1298,10 @@ export declare class Arc58NfdInstanceMockClient {
              */
             price: () => Promise<bigint | undefined>;
             /**
+             * Get the current value of the parentAppId key in global state
+             */
+            parentAppId: () => Promise<BinaryState>;
+            /**
              * Get the current value of the renewCount key in global state
              */
             renewCount: () => Promise<bigint | undefined>;
@@ -1297,6 +1366,16 @@ export type Arc58NfdInstanceMockComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     setExpiration(params?: CallParams<Arc58NfdInstanceMockArgs['obj']['setExpiration(uint64)void'] | Arc58NfdInstanceMockArgs['tuple']['setExpiration(uint64)void']>): Arc58NfdInstanceMockComposer<[...TReturns, Arc58NfdInstanceMockReturns['setExpiration(uint64)void'] | undefined]>;
+    /**
+     * Calls the setParent(uint64)void ABI method.
+     *
+     * Makes this NFD a segment of `parentAppId`.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    setParent(params?: CallParams<Arc58NfdInstanceMockArgs['obj']['setParent(uint64)void'] | Arc58NfdInstanceMockArgs['tuple']['setParent(uint64)void']>): Arc58NfdInstanceMockComposer<[...TReturns, Arc58NfdInstanceMockReturns['setParent(uint64)void'] | undefined]>;
     /**
      * Calls the setPrice(uint64)void ABI method.
      *
