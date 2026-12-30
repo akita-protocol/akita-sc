@@ -13,6 +13,7 @@ import { CallerType, newWallet, WalletSDK } from 'akita-sdk/wallet'
 import algosdk, { ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import { beforeAll, describe, expect, test } from 'vitest'
 import { inferenceTicketId, InferencePluginSDK } from '../../../akita-sdk/src/wallet/plugins/inference'
+import { updateInferenceSettings } from '../../scripts/lib/inference-settings'
 import { AkitaUniverse, buildAkitaUniverse } from '../../tests/fixtures/dao'
 import { buildAddPluginAction, proposeAndExecute } from '../arc58/dao/tests/utils'
 import { InferencePluginFactory } from '../artifacts/arc58/plugins/inference/InferencePluginClient'
@@ -140,6 +141,26 @@ describe('InferenceNetwork under the Akita DAO', () => {
     ])
     expect((await network.send.getProvider({ args: { provider } })).return!.status).toBe(1n)
     expect((await network.state.box.assets.value(universe.usdcAssetId))!.allowed).toBe(1n)
+  }, 600_000)
+
+  test('update:inference-settings changes the settle window for tickets opened after it', async () => {
+    const lines: string[] = []
+    const run = (options: { settleWindow?: bigint; plan?: boolean }) => updateInferenceSettings(
+      { algorand: fixture.algorand, dao: universe.dao, sender: deployer.addr.toString(), signer: deployer.signer },
+      { network: network.appId, plugin: plugin.appId, log: (line) => { lines.push(line) }, ...options },
+    )
+    const settings = () => network.state.global.settings()
+
+    expect(await run({ settleWindow: 21_600n, plan: true })).toEqual({ changed: true })
+    expect((await settings())!.settleWindow).toBe(3_600n)
+    // The plan simulates the real call, so a value the network refuses shows before a proposal exists.
+    await expect(run({ settleWindow: 8n * 86_400n, plan: true })).rejects.toThrow(/errInbw/)
+
+    const { proposalId } = await run({ settleWindow: 21_600n })
+    expect(proposalId).toBeGreaterThan(0n)
+    expect(await settings()).toEqual({ unbondDelay: 30n * 86_400n, settleWindow: 21_600n, openRegistration: false })
+    expect(lines.at(-1)).toMatch(/^Verified: settleWindow 21600/)
+    expect(await run({ settleWindow: 21_600n })).toEqual({ changed: false })
   }, 600_000)
 
   test('fees go to the DAO revenue escrow the DAO names', async () => {
