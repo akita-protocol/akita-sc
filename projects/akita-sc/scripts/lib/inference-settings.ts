@@ -5,8 +5,7 @@
  */
 import algosdk, { ALGORAND_ZERO_ADDRESS_STRING } from 'algosdk'
 import { ProposalActionEnum } from 'akita-sdk/dao'
-import { CallerType } from 'akita-sdk/wallet'
-import { InferencePluginSDK } from '../../../akita-sdk/src/wallet/plugins/inference'
+import { CallerType, InferencePluginSDK } from 'akita-sdk/wallet'
 import { InferenceNetworkClient } from '../../smart_contracts/artifacts/inference/InferenceNetworkClient'
 import type { ScriptContext } from '../script-base'
 import { proposeAndExecute } from '../utils'
