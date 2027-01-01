@@ -236,10 +236,16 @@ export declare class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     getGlobalState(): Promise<WalletGlobalState>;
     getAdmin(): Promise<string>;
     getPlugins(): Promise<ValueMap<PluginKey, PluginInfo>>;
+    /** Read one grant. Throws `PluginNotFoundError` when the wallet has none under that key. */
     getPluginByKey(key: PluginKey): Promise<PluginInfo>;
     getNamedPlugins(): Promise<Map<string, PluginKey>>;
+    /** Read the grant behind a plugin name. Throws `PluginNotFoundError` when no grant has that name. */
     getPluginByName(name: string): Promise<PluginInfo>;
     getEscrows(): Promise<Map<string, EscrowInfo>>;
+    /**
+     * Read one escrow. A name the wallet doesn't hold reads as app 0 and the zero address: check it
+     * with `escrowInfoExists`.
+     */
     getEscrow(escrow: string): Promise<EscrowInfo>;
     getAllowances(): Promise<ValueMap<AllowanceKey, AllowanceInfo>>;
     getAllowance(key: AllowanceKey): Promise<AllowanceInfo>;

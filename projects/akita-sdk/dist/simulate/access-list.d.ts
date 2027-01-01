@@ -1,6 +1,7 @@
 import algosdk, { Address } from 'algosdk';
 import { TransactionComposer } from '@algorandfoundation/algokit-utils/types/composer';
 import type { SendParams } from '@algorandfoundation/algokit-utils/types/transaction';
+import type { AlgoAmount } from '@algorandfoundation/algokit-utils/types/amount';
 type Transaction = Omit<algosdk.Transaction, 'applicationCall'> & {
     applicationCall?: {
         -readonly [K in keyof algosdk.ApplicationTransactionFields]: algosdk.ApplicationTransactionFields[K];
@@ -80,7 +81,9 @@ export declare function unavailableResourceFromFailure(message: string): Simulat
  * the smallest incremental encoded size, which naturally prefers placing a
  * box on a call to its owning app and reusing composite dependencies.
  */
-export declare function populateAccessListResources(input: algosdk.Transaction[], groupAnalysis?: ComposerGroupAnalysis, seeds?: readonly ResourceReference[]): void;
+export declare function populateAccessListResources(input: algosdk.Transaction[], groupAnalysis?: ComposerGroupAnalysis, seeds?: readonly ResourceReference[]): {
+    complete: boolean;
+};
 /**
  * Seed Access-list resources that a group needs, before the preparer packs it (principal-resolution
  * spec §3.6). Typical seeds come from `akita-sdk/principal`: `principalResources(...)` gives `P(W)`,
@@ -146,12 +149,64 @@ export declare function requiredOpcodeCarriers(group: {
     appBudgetConsumed?: number;
     appBudgetAdded?: number;
 }, appCount: number, extraBudget: boolean): number;
-/** Discover, pack Access references, cover fees, and strictly validate before signing. */
-export declare function buildAccessListGroup(composer: TransactionComposer, options?: SendParams, transform?: (transactions: algosdk.TransactionWithSigner[]) => void): Promise<{
+/**
+ * Fees for the discovery simulation of a group whose inner fees are still unknown.
+ *
+ * The simulator debits each fee from its sender, so the old way (every app call at its maxFee)
+ * needed each signer to hold 272 × minFee for every app call it sent: up to 16 × 0.272 ALGO.
+ * Fees pool across the whole group, so the group only needs its worst case once: its own
+ * transactions' fees plus 256 inner transactions. This raises the app calls' fees in group order,
+ * each to at most its own maxFee, until that worst case is covered. Which transaction pays is
+ * fixed by the group's order, never by who holds ALGO, and no sender is asked for more than its
+ * app calls' maxFees, as before. Usually the first app call covers it all. The fees sent are
+ * worked out from the simulation afterwards, so they do not change.
+ */
+export declare function setDiscoveryFees(txns: algosdk.TransactionWithSigner[], maxFees: Map<number, AlgoAmount>, suggestedParams: algosdk.SuggestedParams): Promise<void>;
+/**
+ * Run discovery with every app call in the same resource mode it is sent in.
+ *
+ * algod shares different things for the two modes (go-algorand
+ * data/transactions/logic/resources.go, fillApplicationCallForeign and
+ * fillApplicationCallAccess). A call without an Access list makes its app's
+ * address, and its foreign apps' addresses, available to the whole group. A
+ * call with an Access list shares only its sender, its app, the sender's
+ * locals and what it lists. Discovery of plain calls therefore never reports
+ * an app address that another call reads, because it was implicitly available,
+ * and once packing gives the calls Access lists the strict run fails with
+ * "unavailable Account <app address>". That cost a repair round: three more
+ * simulates for an ordinary wallet plugin call.
+ *
+ * Naming the sender in Access switches a call to Access mode without making
+ * anything new available (the sender always is), so discovery then reports
+ * every resource an Access-mode group needs. A call's box references move
+ * into its Access list, as packing moves them. Calls that keep legacy indexed
+ * arrays (ARC-4 reference arguments, Haystack) stay legacy when sent, so they
+ * are left as they are here too. Returns false when no call was switched.
+ */
+export declare function useAccessModeForDiscovery(txns: readonly algosdk.TransactionWithSigner[]): boolean;
+/**
+ * A send the network refused for a reason the strict check would have caught: a reference the
+ * packing missed, too little opcode budget, or too low a fee. Nothing from a refused group reaches
+ * the chain, so it is safe to build again with the strict check and send.
+ */
+export declare const RETRYABLE_REJECTION: RegExp;
+/**
+ * Discover, pack Access references and cover fees.
+ *
+ * With `verify` (the default) the packed group is also simulated strictly, at its final fees and
+ * with no unnamed resources, before it is returned: 2 simulates. That proves it will run, and its
+ * result is what `simulateResponse` holds. Without `verify` the discovery simulate is the only one,
+ * unless discovery needed extra opcode budget, a repair or extra carrier calls, or an app address
+ * did not fit (see reportedAppAddresses); those groups are still checked, because their packing
+ * is an estimate. A caller that skips the check must be able
+ * to rebuild with it and send again if the network refuses the group (`RETRYABLE_REJECTION`).
+ */
+export declare function buildAccessListGroup(composer: TransactionComposer, options?: SendParams, transform?: (transactions: algosdk.TransactionWithSigner[]) => void, verify?: boolean): Promise<{
     atc: algosdk.AtomicTransactionComposer;
     transactions: algosdk.TransactionWithSigner[];
     methodCalls: Map<number, algosdk.ABIMethod>;
     simulateResponse: algosdk.modelsv2.SimulateResponse | undefined;
+    verified: boolean;
 }>;
 /** Apply Access planning to the Utils 9 composer send path. */
 export declare function installAccessListResourcePopulator(): void;

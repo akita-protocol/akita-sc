@@ -337,6 +337,18 @@ type AutoRenewArgs = (
   & { rekeyBack?: boolean }
 );
 
+type EnableAutoRenewUsdArgs = (
+  Omit<ContractArgs['enableAutoRenewUsd(uint64,bool,uint64,uint64)void'], 'wallet' | 'rekeyBack'>
+  & MaybeSigner
+  & { rekeyBack?: boolean }
+);
+
+type DisableAutoRenewArgs = (
+  Omit<ContractArgs['disableAutoRenew(uint64,bool,uint64)void'], 'wallet' | 'rekeyBack'>
+  & MaybeSigner
+  & { rekeyBack?: boolean }
+);
+
 type SetPrimaryAddressArgs = (
   Omit<ContractArgs['setPrimaryAddress(uint64,bool,uint64,string,address)void'], 'wallet' | 'rekeyBack'>
   & MaybeSigner
@@ -1169,6 +1181,81 @@ export class NFDPluginSDK extends BaseSDK<NfdPluginClient> {
         const rekeyBack = args.rekeyBack ?? true;
 
         const params = await this.client.params.autoRenew({
+          ...sendParams,
+          args: { wallet, rekeyBack, ...args },
+        });
+
+        return [{
+          type: 'methodCall',
+          ...params
+        }];
+      }
+    });
+  }
+
+  /**
+   * Enrolls an NFD the account owns for `autoRenew`, for as long as its yearly price stays at
+   * `maxPriceUsd` or below. That is in US cents (2999 is $29.99), as NFD sets its prices, so a move in
+   * the ALGO price does not stop a renewal. NFD's own yearly 2% raise is let through. Use a grant that
+   * names its caller: a grant anyone may call is refused.
+   */
+  enableAutoRenewUsd(): PluginSDKReturn;
+  enableAutoRenewUsd(args: EnableAutoRenewUsdArgs): PluginSDKReturn;
+  enableAutoRenewUsd(args?: EnableAutoRenewUsdArgs): PluginSDKReturn {
+    const methodName = 'enableAutoRenewUsd';
+    if (args === undefined) {
+      return (_spendingAddress?: ReadableAddress) => ({
+        appId: this.client.appId,
+        selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
+        getTxns
+      });
+    }
+
+    const { sender, signer } = args;
+    const sendParams = this.getRequiredSendParams({ sender, signer });
+
+    return (_spendingAddress?: ReadableAddress) => ({
+      appId: this.client.appId,
+      selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
+      getTxns: async ({ wallet }: PluginHookParams) => {
+        const rekeyBack = args.rekeyBack ?? true;
+
+        const params = await this.client.params.enableAutoRenewUsd({
+          ...sendParams,
+          args: { wallet, rekeyBack, ...args },
+        });
+
+        return [{
+          type: 'methodCall',
+          ...params
+        }];
+      }
+    });
+  }
+
+  /** Stops `autoRenew` for an NFD and returns the enrollment's storage to the account that paid it. */
+  disableAutoRenew(): PluginSDKReturn;
+  disableAutoRenew(args: DisableAutoRenewArgs): PluginSDKReturn;
+  disableAutoRenew(args?: DisableAutoRenewArgs): PluginSDKReturn {
+    const methodName = 'disableAutoRenew';
+    if (args === undefined) {
+      return (_spendingAddress?: ReadableAddress) => ({
+        appId: this.client.appId,
+        selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
+        getTxns
+      });
+    }
+
+    const { sender, signer } = args;
+    const sendParams = this.getRequiredSendParams({ sender, signer });
+
+    return (_spendingAddress?: ReadableAddress) => ({
+      appId: this.client.appId,
+      selectors: [this.client.appClient.getABIMethod(methodName).getSelector()],
+      getTxns: async ({ wallet }: PluginHookParams) => {
+        const rekeyBack = args.rekeyBack ?? true;
+
+        const params = await this.client.params.disableAutoRenew({
           ...sendParams,
           args: { wallet, rekeyBack, ...args },
         });

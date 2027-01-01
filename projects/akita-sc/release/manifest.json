@@ -386,6 +386,18 @@
       },
       "extraPages": 0
     },
+    "arc58/plugins/inference/InferencePlugin": {
+      "name": "InferencePlugin",
+      "approval": {
+        "bytes": 2672,
+        "sha256": "ee3bf834f96a2460637dc8a8a650dcc7ba2927f2b49f191fa42eb6b8417a7c15"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ebf590a0e4e35bf753f533eb6e5a8d40f36b895fea7c7d489a3a0045c011de33"
+      },
+      "extraPages": 1
+    },
     "arc58/plugins/marketplace/MarketplacePlugin": {
       "name": "MarketplacePlugin",
       "approval": {
@@ -414,8 +426,8 @@
       "name": "Arc58NfdInstanceMock",
       "testOnly": true,
       "approval": {
-        "bytes": 686,
-        "sha256": "7e42c9b1c034a5b6d15423a224bce8548e62d0adca832500bf7bf71e2da64110"
+        "bytes": 722,
+        "sha256": "90bc17aa83a9d21d8ea9ecca99875c590d10892d5542407de2d29167588812da"
       },
       "clear": {
         "bytes": 4,
@@ -427,8 +439,8 @@
       "name": "Arc58NfdRegistryMock",
       "testOnly": true,
       "approval": {
-        "bytes": 344,
-        "sha256": "ce296eaf637101e6819123375cff3e2373c9e866902ff3f2e5297d134f8b1b56"
+        "bytes": 513,
+        "sha256": "1204cc992e75eaf1d1916383caca5b15578c3ff7491f68396872797f8b32329b"
       },
       "clear": {
         "bytes": 4,
@@ -439,8 +451,8 @@
     "arc58/plugins/nfd/NFDPlugin": {
       "name": "NFDPlugin",
       "approval": {
-        "bytes": 3073,
-        "sha256": "5eabbd849c670b74e0e9c1e4dd9fdd2f72ea9b515af956f7f82e9d3bd63d6f01"
+        "bytes": 4042,
+        "sha256": "d0aa844656a10e95c9d80cea3a6c51898718209f3a5027de7929ffe8fa2ba362"
       },
       "clear": {
         "bytes": 4,
@@ -535,8 +547,8 @@
     "arc58/plugins/social/AkitaSocialPlugin": {
       "name": "AkitaSocialPlugin",
       "approval": {
-        "bytes": 7821,
-        "sha256": "a49e14969471f5a8be6106ce6b8b048a215360f5353caae5da7da4b32890dcc4"
+        "bytes": 7915,
+        "sha256": "d89477636219d860ad13d878090faddc45e4caae074c7f6b8681b4a0f0d77c5e"
       },
       "clear": {
         "bytes": 4,
@@ -991,6 +1003,44 @@
       },
       "extraPages": 1
     },
+    "inference/InferenceNetwork": {
+      "name": "InferenceNetwork",
+      "approval": {
+        "bytes": 6894,
+        "sha256": "9d68ed775b9a7c0e624a6e76c9080ab18a4592f02952ccb2b56316967a3bff94"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 3
+    },
+    "inference/tests/MockInferenceDAO": {
+      "name": "MockInferenceDAO",
+      "testOnly": true,
+      "approval": {
+        "bytes": 226,
+        "sha256": "065e6b0610bf8ff192410fd4b8f522ff2adfd7cc67be580974b8d6b4358fa98e"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
+    "inference/tests/MockInferenceSubscriptions": {
+      "name": "MockInferenceSubscriptions",
+      "testOnly": true,
+      "approval": {
+        "bytes": 557,
+        "sha256": "452e2d1e2cb23d075a606dcbeb14f65c72c0c4b13f59be738f82496ed8ae4233"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
     "marketplace/Listing": {
       "name": "Listing",
       "approval": {
@@ -1434,8 +1484,8 @@
       "name": "MockNfdPairRegistry",
       "testOnly": true,
       "approval": {
-        "bytes": 346,
-        "sha256": "1d0d5bc4cdd2d492254320c22661409a08f6edc8f27fc2e7bb661cfe85c64ee9"
+        "bytes": 465,
+        "sha256": "7fb15ccd10c6bdefc4bd34a5db0eae64ee81d25526869f87865736dfebcafe03"
       },
       "clear": {
         "bytes": 4,
@@ -1460,8 +1510,8 @@
       "name": "MockNfdRegistry",
       "testOnly": true,
       "approval": {
-        "bytes": 635,
-        "sha256": "40af33d2a29a6009a84826cb8002eea937b31995470b66c9be2761e44f5a5311"
+        "bytes": 752,
+        "sha256": "bba8e100df6aafd0ec1c2b03908c54a971316f69dafd0ec8e22345f32a37cebc"
       },
       "clear": {
         "bytes": 4,

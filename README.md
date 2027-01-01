@@ -256,12 +256,14 @@ A dash means not deployed on that network yet. Each deployment script's receipt
 | `guildConsensusFactory` | [`777361808`](https://lora.algokit.io/testnet/application/777361808) | [`3783380842`](https://lora.algokit.io/mainnet/application/3783380842) |
 | `guildPlugin` | [`777361866`](https://lora.algokit.io/testnet/application/777361866) | [`3783381241`](https://lora.algokit.io/mainnet/application/3783381241) |
 | `welcomePlugin` | [`777358536`](https://lora.algokit.io/testnet/application/777358536) | [`3783368260`](https://lora.algokit.io/mainnet/application/3783368260) |
-| `socialClaim` | — | — |
+| `socialClaim` | [`781846717`](https://lora.algokit.io/testnet/application/781846717) | [`3820963724`](https://lora.algokit.io/mainnet/application/3820963724) |
 | `assetInboxPlugin` | — | — |
 | `walletBalanceReader` | [`777361926`](https://lora.algokit.io/testnet/application/777361926) | [`3783381916`](https://lora.algokit.io/mainnet/application/3783381916) |
 | `governanceParticipationGate` | [`777357149`](https://lora.algokit.io/testnet/application/777357149) | [`3783318970`](https://lora.algokit.io/mainnet/application/3783318970) |
 | `moderatorActivityGate` | [`777357141`](https://lora.algokit.io/testnet/application/777357141) | [`3783318837`](https://lora.algokit.io/mainnet/application/3783318837) |
 | `rewardsV1` | [`763128244`](https://lora.algokit.io/testnet/application/763128244) | [`3569556095`](https://lora.algokit.io/mainnet/application/3569556095) |
+| `inferenceNetwork` | [`777489805`](https://lora.algokit.io/testnet/application/777489805) | [`3784962089`](https://lora.algokit.io/mainnet/application/3784962089) |
+| `inferencePlugin` | [`777489958`](https://lora.algokit.io/testnet/application/777489958) | [`3784962543`](https://lora.algokit.io/mainnet/application/3784962543) |
 
 ### Plugins (Latest Deployments)
 
@@ -283,12 +285,12 @@ new ID automatically and update this table; older entries are never replaced.
 | `haystackRouterPlugin` | [`763128851`](https://lora.algokit.io/testnet/application/763128851) | [`3783369023`](https://lora.algokit.io/mainnet/application/3783369023) |
 | `hyperSwapPlugin` | [`777358238`](https://lora.algokit.io/testnet/application/777358238) | [`3783361853`](https://lora.algokit.io/mainnet/application/3783361853) |
 | `marketplacePlugin` | [`777358517`](https://lora.algokit.io/testnet/application/777358517) | [`3783368085`](https://lora.algokit.io/mainnet/application/3783368085) |
-| `nfdPlugin` | [`777358660`](https://lora.algokit.io/testnet/application/777358660) | [`3783369090`](https://lora.algokit.io/mainnet/application/3783369090) |
+| `nfdPlugin` | [`777358660`](https://lora.algokit.io/testnet/application/777358660) | [`3822994066`](https://lora.algokit.io/mainnet/application/3822994066) |
 | `pollPlugin` | [`777358184`](https://lora.algokit.io/testnet/application/777358184) | [`3783361614`](https://lora.algokit.io/mainnet/application/3783361614) |
 | `rafflePlugin` | [`777358531`](https://lora.algokit.io/testnet/application/777358531) | [`3783368172`](https://lora.algokit.io/mainnet/application/3783368172) |
 | `revenueManagerPlugin` | [`777361196`](https://lora.algokit.io/testnet/application/777361196) | [`3783372465`](https://lora.algokit.io/mainnet/application/3783372465) |
 | `rewardsPlugin` | [`777358621`](https://lora.algokit.io/testnet/application/777358621) | [`3783368772`](https://lora.algokit.io/mainnet/application/3783368772) |
-| `socialPlugin` | [`777358481`](https://lora.algokit.io/testnet/application/777358481) | [`3783367682`](https://lora.algokit.io/mainnet/application/3783367682) |
+| `socialPlugin` | [`777358481`](https://lora.algokit.io/testnet/application/777358481) | [`3807321285`](https://lora.algokit.io/mainnet/application/3807321285) |
 | `stakingPlugin` | [`777358609`](https://lora.algokit.io/testnet/application/777358609) | [`3783368727`](https://lora.algokit.io/mainnet/application/3783368727) |
 | `stakingPoolPlugin` | [`777358499`](https://lora.algokit.io/testnet/application/777358499) | [`3783367889`](https://lora.algokit.io/mainnet/application/3783367889) |
 | `subscriptionsPlugin` | [`777358494`](https://lora.algokit.io/testnet/application/777358494) | [`3783367783`](https://lora.algokit.io/mainnet/application/3783367783) |

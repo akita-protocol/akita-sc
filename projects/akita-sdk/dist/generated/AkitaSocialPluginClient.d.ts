@@ -224,6 +224,12 @@ export type AkitaSocialPluginArgs = {
             rekeyBack: boolean;
             ref: Uint8Array;
         };
+        'setModeratorContentFlags(uint64,bool,byte[32],uint64)void': {
+            wallet: bigint | number;
+            rekeyBack: boolean;
+            ref: Uint8Array;
+            flags: bigint | number;
+        };
         'unban(uint64,bool,address)void': {
             wallet: bigint | number;
             rekeyBack: boolean;
@@ -325,6 +331,7 @@ export type AkitaSocialPluginArgs = {
         'ban(uint64,bool,address,uint64)void': [wallet: bigint | number, rekeyBack: boolean, address: string, expiration: bigint | number];
         'flagPost(uint64,bool,byte[32])void': [wallet: bigint | number, rekeyBack: boolean, ref: Uint8Array];
         'unflagPost(uint64,bool,byte[32])void': [wallet: bigint | number, rekeyBack: boolean, ref: Uint8Array];
+        'setModeratorContentFlags(uint64,bool,byte[32],uint64)void': [wallet: bigint | number, rekeyBack: boolean, ref: Uint8Array, flags: bigint | number];
         'unban(uint64,bool,address)void': [wallet: bigint | number, rekeyBack: boolean, address: string];
         'addAction(uint64,bool,uint64,byte[36])void': [wallet: bigint | number, rekeyBack: boolean, actionAppId: bigint | number, content: Uint8Array];
         'removeAction(uint64,bool,uint64)void': [wallet: bigint | number, rekeyBack: boolean, actionAppId: bigint | number];
@@ -367,6 +374,7 @@ export type AkitaSocialPluginReturns = {
     'ban(uint64,bool,address,uint64)void': void;
     'flagPost(uint64,bool,byte[32])void': void;
     'unflagPost(uint64,bool,byte[32])void': void;
+    'setModeratorContentFlags(uint64,bool,byte[32],uint64)void': void;
     'unban(uint64,bool,address)void': void;
     'addAction(uint64,bool,uint64,byte[36])void': void;
     'removeAction(uint64,bool,uint64)void': void;
@@ -477,6 +485,10 @@ export type AkitaSocialPluginTypes = {
         argsObj: AkitaSocialPluginArgs['obj']['unflagPost(uint64,bool,byte[32])void'];
         argsTuple: AkitaSocialPluginArgs['tuple']['unflagPost(uint64,bool,byte[32])void'];
         returns: AkitaSocialPluginReturns['unflagPost(uint64,bool,byte[32])void'];
+    }> & Record<'setModeratorContentFlags(uint64,bool,byte[32],uint64)void' | 'setModeratorContentFlags', {
+        argsObj: AkitaSocialPluginArgs['obj']['setModeratorContentFlags(uint64,bool,byte[32],uint64)void'];
+        argsTuple: AkitaSocialPluginArgs['tuple']['setModeratorContentFlags(uint64,bool,byte[32],uint64)void'];
+        returns: AkitaSocialPluginReturns['setModeratorContentFlags(uint64,bool,byte[32],uint64)void'];
     }> & Record<'unban(uint64,bool,address)void' | 'unban', {
         argsObj: AkitaSocialPluginArgs['obj']['unban(uint64,bool,address)void'];
         argsTuple: AkitaSocialPluginArgs['tuple']['unban(uint64,bool,address)void'];
@@ -794,6 +806,13 @@ export declare abstract class AkitaSocialPluginParamsFactory {
      * @returns An `AppClientMethodCallParams` object for the call
      */
     static unflagPost(params: CallParams<AkitaSocialPluginArgs['obj']['unflagPost(uint64,bool,byte[32])void'] | AkitaSocialPluginArgs['tuple']['unflagPost(uint64,bool,byte[32])void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
+    /**
+     * Constructs a no op call for the setModeratorContentFlags(uint64,bool,byte[32],uint64)void ABI method
+     *
+     * @param params Parameters for the call
+     * @returns An `AppClientMethodCallParams` object for the call
+     */
+    static setModeratorContentFlags(params: CallParams<AkitaSocialPluginArgs['obj']['setModeratorContentFlags(uint64,bool,byte[32],uint64)void'] | AkitaSocialPluginArgs['tuple']['setModeratorContentFlags(uint64,bool,byte[32],uint64)void']> & CallOnComplete): AppClientMethodCallParams & CallOnComplete;
     /**
      * Constructs a no op call for the unban(uint64,bool,address)void ABI method
      *
@@ -1454,6 +1473,15 @@ export declare class AkitaSocialPluginClient {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<AppCallMethodCall>;
         /**
+         * Makes a call to the AkitaSocialPlugin smart contract using the `setModeratorContentFlags(uint64,bool,byte[32],uint64)void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call params
+         */
+        setModeratorContentFlags: (params: CallParams<AkitaSocialPluginArgs["obj"]["setModeratorContentFlags(uint64,bool,byte[32],uint64)void"] | AkitaSocialPluginArgs["tuple"]["setModeratorContentFlags(uint64,bool,byte[32],uint64)void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<AppCallMethodCall>;
+        /**
          * Makes a call to the AkitaSocialPlugin smart contract using the `unban(uint64,bool,address)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -1865,6 +1893,19 @@ export declare class AkitaSocialPluginClient {
          * @returns The call transaction
          */
         unflagPost: (params: CallParams<AkitaSocialPluginArgs["obj"]["unflagPost(uint64,bool,byte[32])void"] | AkitaSocialPluginArgs["tuple"]["unflagPost(uint64,bool,byte[32])void"]> & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            transactions: Transaction[];
+            methodCalls: Map<number, import("algosdk").ABIMethod>;
+            signers: Map<number, TransactionSigner>;
+        }>;
+        /**
+         * Makes a call to the AkitaSocialPlugin smart contract using the `setModeratorContentFlags(uint64,bool,byte[32],uint64)void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call transaction
+         */
+        setModeratorContentFlags: (params: CallParams<AkitaSocialPluginArgs["obj"]["setModeratorContentFlags(uint64,bool,byte[32],uint64)void"] | AkitaSocialPluginArgs["tuple"]["setModeratorContentFlags(uint64,bool,byte[32],uint64)void"]> & {
             onComplete?: OnApplicationComplete.NoOpOC;
         }) => Promise<{
             transactions: Transaction[];
@@ -2451,6 +2492,24 @@ export declare class AkitaSocialPluginClient {
             transaction: Transaction;
         }>;
         /**
+         * Makes a call to the AkitaSocialPlugin smart contract using the `setModeratorContentFlags(uint64,bool,byte[32],uint64)void` ABI method.
+         *
+         * @param params The params for the smart contract call
+         * @returns The call result
+         */
+        setModeratorContentFlags: (params: CallParams<AkitaSocialPluginArgs["obj"]["setModeratorContentFlags(uint64,bool,byte[32],uint64)void"] | AkitaSocialPluginArgs["tuple"]["setModeratorContentFlags(uint64,bool,byte[32],uint64)void"]> & SendParams & {
+            onComplete?: OnApplicationComplete.NoOpOC;
+        }) => Promise<{
+            return: (undefined | AkitaSocialPluginReturns["setModeratorContentFlags(uint64,bool,byte[32],uint64)void"]);
+            groupId: string;
+            txIds: string[];
+            returns?: ABIReturn[] | undefined | undefined;
+            confirmations: modelsv2.PendingTransactionResponse[];
+            transactions: Transaction[];
+            confirmation: modelsv2.PendingTransactionResponse;
+            transaction: Transaction;
+        }>;
+        /**
          * Makes a call to the AkitaSocialPlugin smart contract using the `unban(uint64,bool,address)void` ABI method.
          *
          * @param params The params for the smart contract call
@@ -2910,6 +2969,14 @@ export type AkitaSocialPluginComposer<TReturns extends [...any[]] = []> = {
      * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
      */
     unflagPost(params?: CallParams<AkitaSocialPluginArgs['obj']['unflagPost(uint64,bool,byte[32])void'] | AkitaSocialPluginArgs['tuple']['unflagPost(uint64,bool,byte[32])void']>): AkitaSocialPluginComposer<[...TReturns, AkitaSocialPluginReturns['unflagPost(uint64,bool,byte[32])void'] | undefined]>;
+    /**
+     * Calls the setModeratorContentFlags(uint64,bool,byte[32],uint64)void ABI method.
+     *
+     * @param args The arguments for the contract call
+     * @param params Any additional parameters for the call
+     * @returns The typed transaction composer so you can fluently chain multiple calls or call execute to execute all queued up transactions
+     */
+    setModeratorContentFlags(params?: CallParams<AkitaSocialPluginArgs['obj']['setModeratorContentFlags(uint64,bool,byte[32],uint64)void'] | AkitaSocialPluginArgs['tuple']['setModeratorContentFlags(uint64,bool,byte[32],uint64)void']>): AkitaSocialPluginComposer<[...TReturns, AkitaSocialPluginReturns['setModeratorContentFlags(uint64,bool,byte[32],uint64)void'] | undefined]>;
     /**
      * Calls the unban(uint64,bool,address)void ABI method.
      *

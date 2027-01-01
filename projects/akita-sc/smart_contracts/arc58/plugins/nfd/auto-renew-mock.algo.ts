@@ -13,7 +13,8 @@ import { abimethod } from '@algorandfoundation/algorand-typescript/arc4'
 import { btoi, itob } from '@algorandfoundation/algorand-typescript/op'
 
 import { NFDGlobalStateKeysName } from '../../../utils/constants/nfd'
-import { NFDGlobalStateKeyExpirationTime, NFDGlobalStateKeySaleAmountKey } from './constants'
+import type { Constraints } from '../../../utils/types/nfd-registry'
+import { NFDGlobalStateKeyExpirationTime, NFDGlobalStateKeyParentAppId, NFDGlobalStateKeySaleAmountKey } from './constants'
 
 const NFDGlobalStateKeyOwner = 'i.owner.a'
 
@@ -25,6 +26,8 @@ export class Arc58NfdRegistryMock extends Contract {
   secondName = GlobalState<string>({ key: 'second_name' })
   secondApp = GlobalState<uint64>({ key: 'second_app' })
   secondEnabled = GlobalState<boolean>({ key: 'second_enabled' })
+  microAlgoPerCent = GlobalState<uint64>({ key: 'micro_algo_per_cent' })
+  leastCents = GlobalState<uint64>({ key: 'least_cents' })
 
   @abimethod({ onCreate: 'require' })
   create(): void {
@@ -34,6 +37,30 @@ export class Arc58NfdRegistryMock extends Contract {
     this.secondName.value = ''
     this.secondApp.value = 0
     this.secondEnabled.value = false
+    this.microAlgoPerCent.value = 500
+    this.leastCents.value = 500
+  }
+
+  /** Sets the ALGO price and the least a segment may cost. */
+  setPricing(microAlgoPerCent: uint64, leastCents: uint64): void {
+    this.microAlgoPerCent.value = microAlgoPerCent
+    this.leastCents.value = leastCents
+  }
+
+  usdInMicroAlgo(usdCost: uint64): uint64 {
+    return usdCost * this.microAlgoPerCent.value
+  }
+
+  getConstraints(): Constraints {
+    return {
+      segmentPlatformCostInUsd: this.leastCents.value,
+      segmentPlatformCostInAlgo: this.leastCents.value * this.microAlgoPerCent.value,
+      maxYearsAllowed: 20,
+      treasuryAddress: Global.zeroAddress,
+      expiredAuctionDuration: 28,
+      expiredStartingPrice: 10_000_000,
+      maxMintCarryCost: 2_164_600,
+    }
   }
 
   configure(slot: uint64, name: string, appId: uint64, enabled: boolean): void {
@@ -66,6 +93,7 @@ export class Arc58NfdInstanceMock extends Contract {
   owner = GlobalState<Account>({ key: NFDGlobalStateKeyOwner })
   expiration = GlobalState<bytes>({ key: NFDGlobalStateKeyExpirationTime })
   price = GlobalState<uint64>({ key: 'test_price' })
+  parentAppId = GlobalState<bytes>({ key: NFDGlobalStateKeyParentAppId })
   renewCount = GlobalState<uint64>({ key: 'renew_count' })
   lastPayment = GlobalState<uint64>({ key: 'last_payment' })
   ownershipCalls = GlobalState<uint64>({ key: 'ownership_calls' })
@@ -110,6 +138,11 @@ export class Arc58NfdInstanceMock extends Contract {
 
   setExpiration(expiration: uint64): void {
     this.expiration.value = itob(expiration)
+  }
+
+  /** Makes this NFD a segment of `parentAppId`. */
+  setParent(parentAppId: uint64): void {
+    this.parentAppId.value = itob(parentAppId)
   }
 
   setPrice(price: uint64): void {

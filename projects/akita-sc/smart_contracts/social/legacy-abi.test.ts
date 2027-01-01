@@ -110,10 +110,13 @@ describe('new social plugin version (§6.11): no existing method changes its ABI
     expect(signatures(deployedPlugin)).toEqual(deployed.contracts.AkitaSocialPlugin.methods)
   })
 
-  test('the new version = deployed ABI + setMetaWallet(uint64,bool)void', () => {
+  // 2.1.0 (#52) added setModeratorContentFlags, which routes a moderator's NSFW marks through the plugin.
+  test('the new version = deployed ABI + setMetaWallet(uint64,bool)void + setModeratorContentFlags', () => {
     const before = deployed.contracts.AkitaSocialPlugin.methods
     const now = signatures(plugin)
-    expect(now.filter((sig) => !before.includes(sig))).toEqual(['setMetaWallet(uint64,bool)void'])
+    expect(now.filter((sig) => !before.includes(sig)).sort()).toEqual(
+      ['setMetaWallet(uint64,bool)void', 'setModeratorContentFlags(uint64,bool,byte[32],uint64)void'].sort(),
+    )
     expect(before.filter((sig) => !now.includes(sig))).toEqual([])
   })
 
@@ -146,13 +149,15 @@ describe('legacy payment terms are pinned to the deployed MainNet social plugins
   test('the four pinned ids are exactly every MainNet social plugin the SDK records from before release 2.0.0', () => {
     // Release 2.0.0 deployed a fifth social plugin on MainNet on 2026-11-26. It is built from the current
     // constants, so the amounts it quotes are the corrected terms: it is not pinned, and legacyTerms is
-    // false for it on MainNet. Every older deployment quotes the deployed terms and has to be pinned.
-    const released = MAINNET_PLUGIN_DEPLOYMENTS.socialPlugin.filter((d) => d.version === '2.0.0').map((d) => Number(d.appId))
-    const older = MAINNET_PLUGIN_DEPLOYMENTS.socialPlugin.filter((d) => d.version !== '2.0.0').map((d) => Number(d.appId)).sort()
-    expect(released).toEqual([3_783_367_682])
+    // false for it on MainNet. 2.1.0 (2026-12-09) is built from the same constants. Every older
+    // deployment quotes the deployed terms and has to be pinned.
+    const current = ['2.0.0', '2.1.0']
+    const released = MAINNET_PLUGIN_DEPLOYMENTS.socialPlugin.filter((d) => current.includes(d.version ?? '')).map((d) => Number(d.appId))
+    const older = MAINNET_PLUGIN_DEPLOYMENTS.socialPlugin.filter((d) => !current.includes(d.version ?? '')).map((d) => Number(d.appId)).sort()
+    expect(released).toEqual([3_783_367_682, 3_807_321_285])
     expect(pins.map(socialConstant).sort()).toEqual(older)
     expect(older).toEqual([3_368_400_007, 3_569_562_087, 3_633_295_088, 3_643_581_007])
-    expect(pins.map(socialConstant)).not.toContain(released[0])
+    for (const id of released) expect(pins.map(socialConstant)).not.toContain(id)
   })
 
   test('the MainNet genesis hash constant is the 32-byte mainnet-v1.0 hash', () => {

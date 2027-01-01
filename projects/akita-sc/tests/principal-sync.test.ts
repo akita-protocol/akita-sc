@@ -59,16 +59,20 @@ describe('principal helper mirror', () => {
   })
 
   test('@akta/plugin exports the third-party surface but not the internal helpers', () => {
-    const index = stripComments(readFileSync(path.resolve(__dirname, '../../akita-plugin/index.ts'), 'utf8'))
+    // index.ts inlines principal.ts (tests/plugin-index.test.ts), so the internal helpers appear in it
+    // as private functions: what matters is that the root does not export them.
+    const index = readFileSync(path.resolve(__dirname, '../../akita-plugin/index.ts'), 'utf8')
+    const rootExports = exportedFunctions(index)
     for (const name of [
       'isGenuineWallet', 'resolvePrincipal', 'tryResolvePrincipal', 'quoteReferrer', 'ownsAtRest',
       'atRestPrincipal', 'thirdPartyPrincipal', 'gateCtx', 'ctxOwns', 'pluginPrincipal', 'windowHint', 'controls',
     ]) {
-      expect(index).toMatch(new RegExp(`\\b${name}\\b`))
+      expect(rootExports).toContain(name)
     }
-    for (const name of INTERNAL_ONLY) expect(index).not.toMatch(new RegExp(`\\b${name}\\b`))
-    // every function the mirror exports is re-exported by the package root
-    for (const name of exportedFunctions(readFileSync(mirror, 'utf8'))) expect(index).toMatch(new RegExp(`\\b${name}\\b`))
+    for (const name of INTERNAL_ONLY) expect(rootExports).not.toContain(name)
+    for (const name of STRIPPED) expect(index).not.toMatch(new RegExp(`\\b${name}\\b`))
+    // every function the mirror exports is exported by the package root
+    for (const name of exportedFunctions(readFileSync(mirror, 'utf8'))) expect(rootExports).toContain(name)
   })
 
   test('error codes inlined in the helper match utils/errors.ts', () => {

@@ -33,6 +33,11 @@ export interface ForceOptions {
    *  sender signs one big fee. Computed from the fees AlgoKit just
    *  distributed during build(), no extra simulate. */
   consolidateFees?: boolean;
+  /** Simulate the packed group strictly before returning it (default true): 2 simulates instead
+   *  of 1. Keep it for a group someone else submits later, or whose `simulateResponse` you read.
+   *  Without it, a send the network refuses with `RETRYABLE_REJECTION` must be prepared again
+   *  with it and resent; nothing from the refused group was committed. */
+  verify?: boolean;
 }
 
 export interface PreparedGroup {
@@ -50,6 +55,8 @@ export interface PreparedGroup {
    * `populateAppCallResources` and `coverAppCallInnerTransactionFees` are on.
    */
   simulateResponse?: SimulateResponse;
+  /** False when the strict check was skipped (`verify: false`). */
+  verified?: boolean;
 }
 
 export interface SendGroupResult {
@@ -72,7 +79,7 @@ export async function prepareGroup(composer: TransactionComposer, overrides: For
       if (overrides.signer) item.signer = overrides.signer;
       if (lease && index === 0) (item.txn as unknown as { lease: Uint8Array }).lease = lease;
     });
-  });
+  }, overrides.verify ?? true);
   const transactions = built.transactions.map(({ txn }, index) => {
     const copy = algosdk.decodeUnsignedTransaction(algosdk.encodeUnsignedTransaction(txn));
     copy.group = undefined;
@@ -86,7 +93,7 @@ export async function prepareGroup(composer: TransactionComposer, overrides: For
     transactions.forEach((txn, index) => { txn.fee = index === 0 ? total : 0n; });
   }
   algosdk.assignGroupID(transactions);
-  return { transactions, signers: built.transactions.map(({ signer }) => signer), groupId: Buffer.from(transactions[0].group!).toString('base64'), methodCalls: built.methodCalls, simulateResponse: built.simulateResponse };
+  return { transactions, signers: built.transactions.map(({ signer }) => signer), groupId: Buffer.from(transactions[0].group!).toString('base64'), methodCalls: built.methodCalls, simulateResponse: built.simulateResponse, verified: built.verified };
 }
 
 export async function sendPrepared(

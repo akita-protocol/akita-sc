@@ -13,8 +13,10 @@ import { encodeLease, microAlgo } from '@algorandfoundation/algokit-utils';
 import { AlgoAmount } from '@algorandfoundation/algokit-utils/types/amount';
 import { BoxIdentifier, BoxReference } from '@algorandfoundation/algokit-utils/types/app-manager';
 import { prepareGroup, PreparedGroup, sendPrepared } from '../simulate/prepare';
+import { RETRYABLE_REJECTION } from '../simulate/access-list';
 import { computeExpectedCost, ExpectedCost } from '../simulate/cost';
 import { WalletGroupComposer } from './group';
+import { PluginNotFoundError, pluginInfoExists } from './errors';
 import { algodPrincipalReader, predictWindowPrincipal, windowPrincipalResources, type Principal, type PrincipalResourceReference } from '../principal';
 import { boxReadHeadroom, BYTES_PER_BOX_REFERENCE, seedAccessResources } from '../simulate/access-list';
 
@@ -24,6 +26,12 @@ export * from './factory';
 export * from './group';
 export * from './plugins';
 export * from "./types";
+
+/** For a read that may meet a missing grant: answer `undefined` for one, and let any other failure through. */
+function missingAsUndefined(error: unknown): undefined {
+  if (error instanceof PluginNotFoundError) return undefined
+  throw error
+}
 
 type ContractArgs = AbstractedAccountArgs["obj"];
 
@@ -186,7 +194,9 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
         const installed = await this.getPluginByKey(key).catch(() => undefined)
         if (installed) ({ methods, useRounds, useExecutionKey } = installed)
       } else {
-        ({ methods, useRounds, useExecutionKey } = await this.getPluginByKey(key))
+        // a grant queued earlier in the same composer group isn't on chain yet: read it as unrestricted
+        const installed = await this.getPluginByKey(key).catch(missingAsUndefined)
+        if (installed) ({ methods, useRounds, useExecutionKey } = installed)
       }
       lastUseRounds = useRounds;
 
@@ -371,7 +381,8 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
   }): Promise<string> {
     if (escrow !== '') return spendingAddress
     const key: PluginKey = { plugin, caller, escrow }
-    const info = this.plugins.get(key) ?? await this.getPluginByKey(key)
+    const info = this.plugins.get(key) ?? await this.getPluginByKey(key).catch(missingAsUndefined)
+    if (!info) return spendingAddress
     return info.escrow !== 0n ? algosdk.getApplicationAddress(info.escrow).toString() : spendingAddress
   }
 
@@ -533,8 +544,8 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
       : BigInt(type) === CallerType.Admin
         ? algosdk.getApplicationAddress(this.appId).toString()
         : address
-    const info = await this.getPluginByKey({ plugin: BigInt(plugin), caller, escrow })
-    if (info.start === 0n) return false
+    const info = await this.getPluginByKey({ plugin: BigInt(plugin), caller, escrow }).catch(missingAsUndefined)
+    if (!info) return false
     const status = await this.client.algorand.client.algod.status().do()
     if (info.useRounds) {
       return BigInt(status.lastRound) > info.lastValid
@@ -597,58 +608,67 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     let result: GroupReturn;
 
     if (consolidateFees || shouldInflate) {
-      // The shared planner discovers and strictly validates resources via
-      // `prepareGroup`, while distributing inner-txn fees; we then consolidate onto
-      // txn[0] and, when coverFees is on, deflate the fundsRequest from the
-      // simulate-only inflated value to the real fee. No extra simulate.
+      // The shared planner discovers resources via `prepareGroup` while
+      // distributing inner-txn fees; we then consolidate onto txn[0] and, when
+      // coverFees is on, deflate the fundsRequest from the simulate-only
+      // inflated value to the real fee. One simulate: the strict check is
+      // skipped, and only if the network refuses the group for something it
+      // would have caught is it prepared again with the check and resent.
       const composer = await group.composer();
       const internalTxns = (composer as unknown as {
         txns: Array<{ type: string; maxFee?: AlgoAmount }>
       }).txns;
       applyDefaultAppCallMaxFees(internalTxns, microAlgo(MAX_SIM_FEE));
 
-      // Sender/signer already match `preparedSendParams` on the composer
-      // calls, so no override is needed for the validated build.
-      const prepared = await prepareGroup(composer);
+      const prepareAndSend = async (verify: boolean) => {
+        // Sender/signer already match `preparedSendParams` on the composer
+        // calls, so no override is needed for the build.
+        const prepared = await prepareGroup(composer, { verify });
 
-      // Sum the fees AlgoKit just distributed — that's our totalFees cap.
-      const totalFees = prepared.transactions.reduce(
-        (acc, t) => acc + BigInt(t.fee ?? 0n),
-        0n
-      );
-
-      // Deflate the fundsRequest: simulate was built with amount + MAX_SIM_FEE,
-      // but the real fee is `totalFees`. Only needed when coverFees is on.
-      if (shouldInflate) {
-        const rekeyTxn = prepared.transactions[0] as unknown as {
-          applicationCall: { appArgs: Uint8Array[] }
-        };
-        const appArgs = rekeyTxn.applicationCall.appArgs;
-        const fundsRequestArgIndex = appArgs.length - 1;
-        appArgs[fundsRequestArgIndex] = this.adjustFundsRequestAmounts(
-          appArgs[fundsRequestArgIndex],
-          fundsRequest,
-          totalFees,
+        // Sum the fees AlgoKit just distributed — that's our totalFees cap.
+        const totalFees = prepared.transactions.reduce(
+          (acc, t) => acc + BigInt(t.fee ?? 0n),
+          0n
         );
-      }
 
-      // Consolidate: all fees onto txn[0], zero the rest.
-      (prepared.transactions[0] as unknown as { fee: bigint }).fee = totalFees;
-      for (let i = 1; i < prepared.transactions.length; i++) {
-        (prepared.transactions[i] as unknown as { fee: bigint }).fee = 0n;
-      }
+        // Deflate the fundsRequest: simulate was built with amount + MAX_SIM_FEE,
+        // but the real fee is `totalFees`. Only needed when coverFees is on.
+        if (shouldInflate) {
+          const rekeyTxn = prepared.transactions[0] as unknown as {
+            applicationCall: { appArgs: Uint8Array[] }
+          };
+          const appArgs = rekeyTxn.applicationCall.appArgs;
+          const fundsRequestArgIndex = appArgs.length - 1;
+          appArgs[fundsRequestArgIndex] = this.adjustFundsRequestAmounts(
+            appArgs[fundsRequestArgIndex],
+            fundsRequest,
+            totalFees,
+          );
+        }
 
-      // Reassign group ID since we mutated fields after the initial grouping.
-      for (const t of prepared.transactions) {
-        (t as unknown as { group: Uint8Array | undefined }).group = undefined;
-      }
-      algosdk.assignGroupID(prepared.transactions);
-      prepared.groupId = Buffer.from(prepared.transactions[0].group!).toString('base64');
+        // Consolidate: all fees onto txn[0], zero the rest.
+        (prepared.transactions[0] as unknown as { fee: bigint }).fee = totalFees;
+        for (let i = 1; i < prepared.transactions.length; i++) {
+          (prepared.transactions[i] as unknown as { fee: bigint }).fee = 0n;
+        }
 
-      result = await sendPrepared(
-        prepared,
-        this.client.algorand.client.algod,
-      ) as unknown as GroupReturn;
+        // Reassign group ID since we mutated fields after the initial grouping.
+        for (const t of prepared.transactions) {
+          (t as unknown as { group: Uint8Array | undefined }).group = undefined;
+        }
+        algosdk.assignGroupID(prepared.transactions);
+        prepared.groupId = Buffer.from(prepared.transactions[0].group!).toString('base64');
+
+        verified = prepared.verified !== false;
+        return await sendPrepared(prepared, this.client.algorand.client.algod) as unknown as GroupReturn;
+      };
+      let verified = false;
+      try {
+        result = await prepareAndSend(false);
+      } catch (error) {
+        if (verified || !RETRYABLE_REJECTION.test(error instanceof Error ? error.message : String(error))) throw error;
+        result = await prepareAndSend(true);
+      }
     } else {
       result = await group.send({ ...sendParams });
     }
@@ -1586,11 +1606,13 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     return this.plugins;
   }
 
+  /** Read one grant. Throws `PluginNotFoundError` when the wallet has none under that key. */
   async getPluginByKey(key: PluginKey): Promise<PluginInfo> {
     const orderedKey: PluginKey = { plugin: key.plugin, caller: key.caller, escrow: key.escrow };
     const info = PluginInfoFromTuple((await this.client.send.arc58GetPlugins({
       args: { keys: [[orderedKey.plugin, orderedKey.caller, orderedKey.escrow]] },
     })).return![0])
+    if (!pluginInfoExists(info)) throw new PluginNotFoundError(orderedKey)
     const methods = info.methods.map((method) => ({
       name: method[0],
       cooldown: method[1],
@@ -1605,9 +1627,11 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     return this.namedPlugins;
   }
 
+  /** Read the grant behind a plugin name. Throws `PluginNotFoundError` when no grant has that name. */
   async getPluginByName(name: string): Promise<PluginInfo> {
     const infos = (await this.client.send.arc58GetNamedPlugins({ args: { names: [name] } })).return!;
     const info = PluginInfoFromTuple(infos[0])
+    if (!pluginInfoExists(info)) throw new PluginNotFoundError({ name })
     const methods = info.methods.map((method) => ({
       name: method[0],
       cooldown: method[1],
@@ -1621,6 +1645,10 @@ export class WalletSDK extends BaseSDK<AbstractedAccountClient> {
     return this.escrows
   }
 
+  /**
+   * Read one escrow. A name the wallet doesn't hold reads as app 0 and the zero address: check it
+   * with `escrowInfoExists`.
+   */
   async getEscrow(escrow: string): Promise<EscrowInfo> {
     return EscrowInfoFromTuple((await this.client.send.arc58GetEscrows({ args: { escrows: [escrow] } })).return![0])
   }

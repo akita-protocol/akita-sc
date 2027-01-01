@@ -2,6 +2,8 @@ import { Account, Application, bytes, Bytes, Global, GlobalState, gtxn, loggedAs
 import { abimethod, Contract } from '@algorandfoundation/algorand-typescript/arc4'
 import { btoi, itob } from '@algorandfoundation/algorand-typescript/op'
 
+import type { Constraints } from '../../utils/types/nfd-registry'
+
 const ONE_YEAR: uint64 = 365 * 24 * 60 * 60
 
 /**
@@ -37,6 +39,23 @@ export class MockNfdRegistry extends Contract {
   setLinkCost(cost: uint64): void {
     loggedAssert(Txn.sender === Global.creatorAddress, 'mockRegistryCreator')
     this.linkCost.value = cost
+  }
+
+  /** One microAlgo a cent, and nothing costs less than 500. */
+  usdInMicroAlgo(usdCost: uint64): uint64 {
+    return usdCost
+  }
+
+  getConstraints(): Constraints {
+    return {
+      segmentPlatformCostInUsd: 500,
+      segmentPlatformCostInAlgo: 500,
+      maxYearsAllowed: 20,
+      treasuryAddress: Global.zeroAddress,
+      expiredAuctionDuration: 28,
+      expiredStartingPrice: 10_000_000,
+      maxMintCarryCost: 2_164_600,
+    }
   }
 
   costToAddToAddress(lookupAddress: Account): uint64 {

@@ -1,12 +1,31 @@
 # @akita-protocol/plugin
 
 Utility library for building ARC-58 plugins for Akita abstracted-account wallets with Algorand
-TypeScript (PuyaTs 1.3.1).
+TypeScript (puya-ts).
 
-> **Importing from contracts.** PuyaTs 1.3.1 does not compile `export { … } from` re-exports, so a
-> contract file cannot import from the package root (`index.ts`). Import from the module files:
-> `@akita-protocol/plugin/functions`, `@akita-protocol/plugin/principal`, `@akita-protocol/plugin/base.algo`,
-> `@akita-protocol/plugin/constants`. `index.ts` is the TypeScript (type-checking) entry point.
+## Install
+
+Add it to an existing puya-ts project:
+
+```bash
+npm install @akita-protocol/plugin
+```
+
+It needs `@algorandfoundation/algorand-typescript` 1.3.1 or later (a peer dependency your puya-ts
+project already has). The package ships TypeScript source, which puya-ts compiles into your contract.
+
+```ts
+import { Account, Application, itxn, uint64 } from '@algorandfoundation/algorand-typescript'
+import { Plugin, getControlledSpendingAccount, rekeyAddress } from '@akita-protocol/plugin'
+
+export class TipPlugin extends Plugin {
+  tip(wallet: Application, rekeyBack: boolean, receiver: Account, amount: uint64): void {
+    itxn
+      .payment({ sender: getControlledSpendingAccount(wallet), receiver, amount, rekeyTo: rekeyAddress(rekeyBack, wallet) })
+      .submit()
+  }
+}
+```
 
 ## Spending helpers (`functions.ts`)
 
@@ -66,7 +85,7 @@ repoint the wallet's `akita_dao` global at a fake DAO.
 5. **Pass the hint last, as `uint64`.** Pass `0` when acting as yourself.
 6. **A plugin hints its own window only** (added 2026-10-04, Phase 0 review). A plugin must pass exactly the wallet whose window it serves (its pinned first argument, `wallet.id`; use `windowHint(wallet)`) as the hint, never a value the caller supplies. A proxy `B` must receive that value from `P` and forward it unchanged. Reason: F2 pins only the plugin's `appArgs(1)`; the plugin arm binds any other hint `Wf` to `S` only through `Wf.spending_address`, which an admin-updated (forged) wallet sets freely. A plugin method that forwards a caller-chosen hint therefore lets anyone attribute the open window's `S` to `Wf`'s controlled address and referrer (T47).
 
-**Not part of the package surface** (neither from `index.ts` nor from `@akita-protocol/plugin/principal`):
+**Not part of the package surface** (exported neither from the package root nor from `@akita-protocol/plugin/principal`):
 `resolvePrincipalCtx` and `walletControlsLive` exist in `principal.ts` but are not exported, and
 the Akita-only `resolvePrincipalFromDexCtx` and `tipWalletFor` are stripped from this mirror. The
 context resolvers trust a caller-supplied `(sender, callerApp)`, which is sound only when those
@@ -96,3 +115,13 @@ except that the Akita-only block between the `// @akita-sc-only:begin` and `// @
 marker lines is removed. Edit the source, then run
 `npx tsx scripts/sync-akita-plugin-principal.ts` from `projects/akita-sc`.
 `tests/principal-sync.test.ts` fails on drift.
+
+## The package root is generated
+
+puya-ts does not compile `export … from` statements, so `index.ts` cannot re-export the module
+files. It is generated instead: the statements of `constants.ts`, `types.ts`, `functions.ts`,
+`principal.ts` and `base.algo.ts`, with their imports merged. Edit the module files, then run
+`npx tsx scripts/sync-akita-plugin-index.ts` from `projects/akita-sc` (after the principal sync, if
+you changed `principal.ts`). `tests/plugin-index.test.ts` fails on drift and compiles a contract
+that imports from the root. The module subpaths (`@akita-protocol/plugin/functions` and so on) keep
+working.

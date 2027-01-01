@@ -3,22 +3,22 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 0 1 8 2
-    bytecblock "first_name" "first_app" "first_enabled" "second_name" "second_app" "second_enabled"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:21
+    intcblock 0 1 8 500
+    bytecblock "micro_algo_per_cent" "first_name" "first_app" "first_enabled" "second_name" "second_app" "second_enabled" "least_cents" 0x151f7c75
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:22
     // export class Arc58NfdRegistryMock extends Contract {
     txn OnCompletion
     !
     assert
     txn ApplicationID
-    bz main_create_NoOp@6
-    pushbytess 0xe2238181 0x4be22fc6 // method "configure(uint64,string,uint64,bool)void", method "isValidNfdAppId(string,uint64)bool"
+    bz main_create_NoOp@9
+    pushbytess 0x2eab6d27 0xa1680801 0x703b8ce7 0xe2238181 0x4be22fc6 // method "setPricing(uint64,uint64)void", method "usdInMicroAlgo(uint64)uint64", method "getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)", method "configure(uint64,string,uint64,bool)void", method "isValidNfdAppId(string,uint64)bool"
     txna ApplicationArgs 0
-    match configure isValidNfdAppId
+    match setPricing usdInMicroAlgo getConstraints configure isValidNfdAppId
     err
 
-main_create_NoOp@6:
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:21
+main_create_NoOp@9:
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:22
     // export class Arc58NfdRegistryMock extends Contract {
     pushbytes 0x4c5c61ba // method "create()void"
     txna ApplicationArgs 0
@@ -28,57 +28,256 @@ main_create_NoOp@6:
 
 // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts::Arc58NfdRegistryMock.create[routing]() -> void:
 create:
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:22
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:23
     // firstName = GlobalState<string>({ key: 'first_name' })
-    bytec_0 // "first_name"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:31
+    bytec_1 // "first_name"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:34
     // this.firstName.value = ''
     pushbytes ""
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:23
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:24
     // firstApp = GlobalState<uint64>({ key: 'first_app' })
-    bytec_1 // "first_app"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:32
+    bytec_2 // "first_app"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:35
     // this.firstApp.value = 0
     intc_0 // 0
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:24
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:25
     // firstEnabled = GlobalState<boolean>({ key: 'first_enabled' })
-    bytec_2 // "first_enabled"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:33
+    bytec_3 // "first_enabled"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:36
     // this.firstEnabled.value = false
     intc_0 // 0
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:25
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:26
     // secondName = GlobalState<string>({ key: 'second_name' })
-    bytec_3 // "second_name"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:34
+    bytec 4 // "second_name"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:37
     // this.secondName.value = ''
     pushbytes ""
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:26
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:27
     // secondApp = GlobalState<uint64>({ key: 'second_app' })
-    bytec 4 // "second_app"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:35
+    bytec 5 // "second_app"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:38
     // this.secondApp.value = 0
     intc_0 // 0
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:27
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:28
     // secondEnabled = GlobalState<boolean>({ key: 'second_enabled' })
-    bytec 5 // "second_enabled"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:36
+    bytec 6 // "second_enabled"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:39
     // this.secondEnabled.value = false
     intc_0 // 0
     app_global_put
     // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:29
+    // microAlgoPerCent = GlobalState<uint64>({ key: 'micro_algo_per_cent' })
+    bytec_0 // "micro_algo_per_cent"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:40
+    // this.microAlgoPerCent.value = 500
+    intc_3 // 500
+    app_global_put
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:30
+    // leastCents = GlobalState<uint64>({ key: 'least_cents' })
+    bytec 7 // "least_cents"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:41
+    // this.leastCents.value = 500
+    intc_3 // 500
+    app_global_put
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:32
     // @abimethod({ onCreate: 'require' })
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts::Arc58NfdRegistryMock.setPricing[routing]() -> void:
+setPricing:
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:45
+    // setPricing(microAlgoPerCent: uint64, leastCents: uint64): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:29
+    // microAlgoPerCent = GlobalState<uint64>({ key: 'micro_algo_per_cent' })
+    bytec_0 // "micro_algo_per_cent"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:46
+    // this.microAlgoPerCent.value = microAlgoPerCent
+    uncover 2
+    app_global_put
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:30
+    // leastCents = GlobalState<uint64>({ key: 'least_cents' })
+    bytec 7 // "least_cents"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:47
+    // this.leastCents.value = leastCents
+    swap
+    app_global_put
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:45
+    // setPricing(microAlgoPerCent: uint64, leastCents: uint64): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts::Arc58NfdRegistryMock.usdInMicroAlgo[routing]() -> void:
+usdInMicroAlgo:
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:50
+    // usdInMicroAlgo(usdCost: uint64): uint64 {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:51
+    // return usdCost * this.microAlgoPerCent.value
+    intc_0 // 0
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:29
+    // microAlgoPerCent = GlobalState<uint64>({ key: 'micro_algo_per_cent' })
+    bytec_0 // "micro_algo_per_cent"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:51
+    // return usdCost * this.microAlgoPerCent.value
+    app_global_get_ex
+    assert // check GlobalState exists
+    *
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:50
+    // usdInMicroAlgo(usdCost: uint64): uint64 {
+    itob
+    bytec 8 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts::Arc58NfdRegistryMock.getConstraints[routing]() -> void:
+getConstraints:
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:56
+    // segmentPlatformCostInUsd: this.leastCents.value,
+    intc_0 // 0
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:30
+    // leastCents = GlobalState<uint64>({ key: 'least_cents' })
+    bytec 7 // "least_cents"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:56
+    // segmentPlatformCostInUsd: this.leastCents.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:57
+    // segmentPlatformCostInAlgo: this.leastCents.value * this.microAlgoPerCent.value,
+    intc_0 // 0
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:29
+    // microAlgoPerCent = GlobalState<uint64>({ key: 'micro_algo_per_cent' })
+    bytec_0 // "micro_algo_per_cent"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:57
+    // segmentPlatformCostInAlgo: this.leastCents.value * this.microAlgoPerCent.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 1
+    *
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:59
+    // treasuryAddress: Global.zeroAddress,
+    global ZeroAddress
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55-63
+    // return {
+    //   segmentPlatformCostInUsd: this.leastCents.value,
+    //   segmentPlatformCostInAlgo: this.leastCents.value * this.microAlgoPerCent.value,
+    //   maxYearsAllowed: 20,
+    //   treasuryAddress: Global.zeroAddress,
+    //   expiredAuctionDuration: 28,
+    //   expiredStartingPrice: 10_000_000,
+    //   maxMintCarryCost: 2_164_600,
+    // }
+    uncover 2
+    itob
+    uncover 2
+    itob
+    concat
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:58
+    // maxYearsAllowed: 20,
+    pushint 20
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55-63
+    // return {
+    //   segmentPlatformCostInUsd: this.leastCents.value,
+    //   segmentPlatformCostInAlgo: this.leastCents.value * this.microAlgoPerCent.value,
+    //   maxYearsAllowed: 20,
+    //   treasuryAddress: Global.zeroAddress,
+    //   expiredAuctionDuration: 28,
+    //   expiredStartingPrice: 10_000_000,
+    //   maxMintCarryCost: 2_164_600,
+    // }
+    itob
+    concat
+    swap
+    concat
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:60
+    // expiredAuctionDuration: 28,
+    pushint 28
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55-63
+    // return {
+    //   segmentPlatformCostInUsd: this.leastCents.value,
+    //   segmentPlatformCostInAlgo: this.leastCents.value * this.microAlgoPerCent.value,
+    //   maxYearsAllowed: 20,
+    //   treasuryAddress: Global.zeroAddress,
+    //   expiredAuctionDuration: 28,
+    //   expiredStartingPrice: 10_000_000,
+    //   maxMintCarryCost: 2_164_600,
+    // }
+    itob
+    concat
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:61
+    // expiredStartingPrice: 10_000_000,
+    pushint 10000000
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55-63
+    // return {
+    //   segmentPlatformCostInUsd: this.leastCents.value,
+    //   segmentPlatformCostInAlgo: this.leastCents.value * this.microAlgoPerCent.value,
+    //   maxYearsAllowed: 20,
+    //   treasuryAddress: Global.zeroAddress,
+    //   expiredAuctionDuration: 28,
+    //   expiredStartingPrice: 10_000_000,
+    //   maxMintCarryCost: 2_164_600,
+    // }
+    itob
+    concat
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:62
+    // maxMintCarryCost: 2_164_600,
+    pushint 2164600
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55-63
+    // return {
+    //   segmentPlatformCostInUsd: this.leastCents.value,
+    //   segmentPlatformCostInAlgo: this.leastCents.value * this.microAlgoPerCent.value,
+    //   maxYearsAllowed: 20,
+    //   treasuryAddress: Global.zeroAddress,
+    //   expiredAuctionDuration: 28,
+    //   expiredStartingPrice: 10_000_000,
+    //   maxMintCarryCost: 2_164_600,
+    // }
+    itob
+    concat
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:54
+    // getConstraints(): Constraints {
+    bytec 8 // 0x151f7c75
+    swap
+    concat
+    log
     intc_1 // 1
     return
 
 
 // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts::Arc58NfdRegistryMock.configure[routing]() -> void:
 configure:
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:39
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:66
     // configure(slot: uint64, name: string, appId: uint64, enabled: boolean): void {
     txna ApplicationArgs 1
     dup
@@ -92,7 +291,7 @@ configure:
     dup
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
-    intc_3 // 2
+    pushint 2
     +
     dig 1
     len
@@ -117,64 +316,64 @@ configure:
     intc_0 // 0
     getbit
     swap
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:40
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:67
     // if (slot === 0) {
     bnz configure_else_body@3
     uncover 3
     pop
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:22
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:23
     // firstName = GlobalState<string>({ key: 'first_name' })
-    bytec_0 // "first_name"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:41
+    bytec_1 // "first_name"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:68
     // this.firstName.value = name
     uncover 2
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:23
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:24
     // firstApp = GlobalState<uint64>({ key: 'first_app' })
-    bytec_1 // "first_app"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:42
+    bytec_2 // "first_app"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:69
     // this.firstApp.value = appId
     uncover 2
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:24
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:25
     // firstEnabled = GlobalState<boolean>({ key: 'first_enabled' })
-    bytec_2 // "first_enabled"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:43
+    bytec_3 // "first_enabled"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:70
     // this.firstEnabled.value = enabled
     swap
     app_global_put
 
 configure_after_if_else@4:
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:39
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:66
     // configure(slot: uint64, name: string, appId: uint64, enabled: boolean): void {
     intc_1 // 1
     return
 
 configure_else_body@3:
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:45
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:72
     // assert(slot === 1)
     uncover 3
     intc_1 // 1
     ==
     assert
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:25
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:26
     // secondName = GlobalState<string>({ key: 'second_name' })
-    bytec_3 // "second_name"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:46
+    bytec 4 // "second_name"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:73
     // this.secondName.value = name
     uncover 2
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:26
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:27
     // secondApp = GlobalState<uint64>({ key: 'second_app' })
-    bytec 4 // "second_app"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:47
+    bytec 5 // "second_app"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:74
     // this.secondApp.value = appId
     uncover 2
     app_global_put
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:27
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:28
     // secondEnabled = GlobalState<boolean>({ key: 'second_enabled' })
-    bytec 5 // "second_enabled"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:48
+    bytec 6 // "second_enabled"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:75
     // this.secondEnabled.value = enabled
     swap
     app_global_put
@@ -183,13 +382,13 @@ configure_else_body@3:
 
 // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts::Arc58NfdRegistryMock.isValidNfdAppId[routing]() -> void:
 isValidNfdAppId:
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:52
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:79
     // isValidNfdAppId(nfdName: string, nfdAppId: uint64): boolean {
     txna ApplicationArgs 1
     dup
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
-    intc_3 // 2
+    pushint 2
     +
     dig 1
     len
@@ -203,22 +402,22 @@ isValidNfdAppId:
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:54
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:81
     // (this.firstEnabled.value && nfdName === this.firstName.value && nfdAppId === this.firstApp.value) ||
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:24
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:25
     // firstEnabled = GlobalState<boolean>({ key: 'first_enabled' })
-    bytec_2 // "first_enabled"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:54
+    bytec_3 // "first_enabled"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:81
     // (this.firstEnabled.value && nfdName === this.firstName.value && nfdAppId === this.firstApp.value) ||
     app_global_get_ex
     assert // check GlobalState exists
     bz isValidNfdAppId_or_contd@4
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:22
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:23
     // firstName = GlobalState<string>({ key: 'first_name' })
-    bytec_0 // "first_name"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:54
+    bytec_1 // "first_name"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:81
     // (this.firstEnabled.value && nfdName === this.firstName.value && nfdAppId === this.firstApp.value) ||
     app_global_get_ex
     assert // check GlobalState exists
@@ -226,10 +425,10 @@ isValidNfdAppId:
     ==
     bz isValidNfdAppId_or_contd@4
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:23
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:24
     // firstApp = GlobalState<uint64>({ key: 'first_app' })
-    bytec_1 // "first_app"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:54
+    bytec_2 // "first_app"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:81
     // (this.firstEnabled.value && nfdName === this.firstName.value && nfdAppId === this.firstApp.value) ||
     app_global_get_ex
     assert // check GlobalState exists
@@ -238,22 +437,22 @@ isValidNfdAppId:
     bnz isValidNfdAppId_bool_true@7
 
 isValidNfdAppId_or_contd@4:
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:82
     // (this.secondEnabled.value && nfdName === this.secondName.value && nfdAppId === this.secondApp.value)
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:27
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:28
     // secondEnabled = GlobalState<boolean>({ key: 'second_enabled' })
-    bytec 5 // "second_enabled"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55
+    bytec 6 // "second_enabled"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:82
     // (this.secondEnabled.value && nfdName === this.secondName.value && nfdAppId === this.secondApp.value)
     app_global_get_ex
     assert // check GlobalState exists
     bz isValidNfdAppId_bool_false@8
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:25
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:26
     // secondName = GlobalState<string>({ key: 'second_name' })
-    bytec_3 // "second_name"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55
+    bytec 4 // "second_name"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:82
     // (this.secondEnabled.value && nfdName === this.secondName.value && nfdAppId === this.secondApp.value)
     app_global_get_ex
     assert // check GlobalState exists
@@ -261,10 +460,10 @@ isValidNfdAppId_or_contd@4:
     ==
     bz isValidNfdAppId_bool_false@8
     intc_0 // 0
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:26
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:27
     // secondApp = GlobalState<uint64>({ key: 'second_app' })
-    bytec 4 // "second_app"
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:55
+    bytec 5 // "second_app"
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:82
     // (this.secondEnabled.value && nfdName === this.secondName.value && nfdAppId === this.secondApp.value)
     app_global_get_ex
     assert // check GlobalState exists
@@ -276,13 +475,13 @@ isValidNfdAppId_bool_true@7:
     intc_1 // 1
 
 isValidNfdAppId_bool_merge@9:
-    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:52
+    // smart_contracts/arc58/plugins/nfd/auto-renew-mock.algo.ts:79
     // isValidNfdAppId(nfdName: string, nfdAppId: uint64): boolean {
     pushbytes 0x00
     intc_0 // 0
     uncover 2
     setbit
-    pushbytes 0x151f7c75
+    bytec 8 // 0x151f7c75
     swap
     concat
     log

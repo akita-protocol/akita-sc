@@ -77,6 +77,9 @@ type FlagPostArgs = (Omit<ContractArgs['flagPost(uint64,bool,byte[32])void'], 'w
 type UnflagPostArgs = (Omit<ContractArgs['unflagPost(uint64,bool,byte[32])void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
     rekeyBack?: boolean;
 });
+type SetModeratorContentFlagsArgs = (Omit<ContractArgs['setModeratorContentFlags(uint64,bool,byte[32],uint64)void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
+    rekeyBack?: boolean;
+});
 type AddActionArgs = (Omit<ContractArgs['addAction(uint64,bool,uint64,byte[36])void'], 'wallet' | 'rekeyBack'> & MaybeSigner & {
     rekeyBack?: boolean;
 });
@@ -152,6 +155,8 @@ export declare class SocialPluginSDK extends BaseSDK<AkitaSocialPluginClient> {
     flagPost(args: FlagPostArgs): PluginSDKReturn;
     unflagPost(): PluginSDKReturn;
     unflagPost(args: UnflagPostArgs): PluginSDKReturn;
+    setModeratorContentFlags(): PluginSDKReturn;
+    setModeratorContentFlags(args: SetModeratorContentFlagsArgs): PluginSDKReturn;
     addAction(): PluginSDKReturn;
     addAction(args: AddActionArgs): PluginSDKReturn;
     removeAction(): PluginSDKReturn;

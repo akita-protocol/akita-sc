@@ -3,7 +3,7 @@
   "sources": [
     "../../../mocks/nfd/contract.algo.ts"
   ],
-  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAcA;;AAAA;AAAA;AAAA;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;;;;;;;AAAA;AAAA;;;;;;AAAA;;;AAAA;;;;AAAA;AACa;AAaa;AAAtB;AAZM;AAaa;AAAnB;AAZM;AAaa;AAAnB;AAZQ;;AAaa;AAArB;AAZU;;AAaa;AAAvB;AAZY;AAaa;;AAAzB;AAPD;AAAA;AAUD;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AACe;;AAAe;;AAAf;AAAb;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAtBS;AAuBT;AAAA;AAFF;AAAA;AAKA;;;AAAA;AAAA;AAAA;AAAA;AACE;;;AACO;AA5BE;AA4BF;AAAA;AAFT;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAKA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AACE;;;AACa;;AAAyB;;AAAzB;AAAb;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AACA;AAjCM;AAiCN;AAAA;AAAoB;AAApB;AAjCM;AAiCN;AAAA;AA7BY;AA8Ba;;AAAzB;AACO;AAnCD;AAmCC;AAAA;AALT;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAQA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;;AAAA;AAAA;AAAA;AAAA;AACE;;;AACa;;AAAA;AAAb;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AACA;AAxCM;AAwCN;AAAA;AAAoB;AAApB;AAxCM;AAwCN;AAAA;AArCY;AAsCZ;AAAA;AAJF;AAAA;AAOA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACE;;;AACA;AA7CQ;;AA6CR;AAAA;AAAsB;AAAtB;AA7CQ;;AA6CR;AAAA;AA3CY;AA4CZ;AAAA;AAHF;AAAA;AAMA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACE;;;AACA;AAlDU;;AAkDV;AAAA;AAAwB;AAAxB;AAlDU;;AAkDV;AAAA;AAjDY;AAkDZ;AAAA;AAHF;AAAA;;AAMC;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAGK;;AAAA;AAAgB;;AAAhB;AAAJ;;;;AACS;AAJV;;;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAM2D;;;;;;;;AAAnC;AAAA;AAAA;;AAChB;;;AAAU;AAAA;AAAV;;;;AAPR;;;;AAAA;;;AAlDc;;AAAgB;;AAAhB;AAAb;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;",
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAgBA;;AAAA;AAAA;AAAA;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;;;;;;;;;;;;;AAAA;AAgCE;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAhCF;;;;;;AAAA;;;AAAA;;;;AAAA;AACa;AAaa;AAAtB;AAZM;AAaa;AAAnB;AAZM;;AAaa;AAAnB;AAZQ;;AAaa;AAArB;AAZU;;AAaa;AAAvB;AAZY;AAaa;;AAAzB;AAPD;AAAA;AAUD;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AACe;;AAAe;;AAAf;AAAb;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAtBS;AAuBT;AAAA;AAFF;AAAA;AAMA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAgBA;;;AAAA;AAAA;AAAA;AAAA;AACE;;;AACO;AA7CE;AA6CF;AAAA;AAFT;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAKA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AACE;;;AACa;;AAAyB;;AAAzB;AAAb;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AACA;AAlDM;AAkDN;AAAA;AAAoB;AAApB;AAlDM;AAkDN;AAAA;AA9CY;AA+Ca;;AAAzB;AACO;AApDD;AAoDC;AAAA;AALT;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAQA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;;AAAA;AAAA;AAAA;AAAA;AACE;;;AACa;;AAAA;AAAb;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AACA;AAzDM;;AAyDN;AAAA;AAAoB;AAApB;AAzDM;;AAyDN;AAAA;AAtDY;AAuDZ;AAAA;AAJF;AAAA;AAOA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACE;;;AACA;AA9DQ;;AA8DR;AAAA;AAAsB;AAAtB;AA9DQ;;AA8DR;AAAA;AA5DY;AA6DZ;AAAA;AAHF;AAAA;AAMA;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACE;;;AACA;AAnEU;;AAmEV;AAAA;AAAwB;AAAxB;AAnEU;;AAmEV;AAAA;AAlEY;AAmEZ;AAAA;AAHF;AAAA;;AAMC;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAGK;;AAAA;AAAgB;;AAAhB;AAAJ;;;;AACS;AAJV;;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAM2D;;;;;;;;AAAnC;AAAA;AAAA;;AAChB;;;AAAU;AAAA;AAAV;;;;AAPR;;;;AAAA;;;AAnEc;;AAAgB;;AAAhB;AAAb;;;AAAA;;;;;;;;;;;;;;;;;;;;;;;AAAA;AAAA;",
   "op_pc_offset": 0,
   "pc_events": {
     "1": {
@@ -14,7 +14,7 @@
       "op": "intcblock 0 1 8 32"
     },
     "7": {
-      "op": "bytecblock \"lastAddress\" \"mints\" \"linkCost\" \"links\" \"unlinks\" \"primaries\" 0x151f7c75"
+      "op": "bytecblock \"lastAddress\" \"mints\" 0x151f7c75 \"linkCost\" \"links\" \"unlinks\" \"primaries\""
     },
     "65": {
       "op": "txn OnCompletion",
@@ -48,22 +48,26 @@
       ]
     },
     "71": {
-      "op": "bz main_create_NoOp@11",
+      "op": "bz main_create_NoOp@13",
       "stack_out": []
     },
     "74": {
-      "op": "pushbytess 0x3e6d32a0 0x4f63fff6 0x3e8e4b76 0x940fa471 0x95d8f5cc 0xd671155b 0x4be22fc6 // method \"setLinkCost(uint64)void\", method \"costToAddToAddress(address)uint64\", method \"mintNfd(pay,string,address,bool)uint64\", method \"linkNfdAddress(string,uint64,address)void\", method \"unlinkNfdAddress(string,uint64,address)void\", method \"setAddressPrimaryNfd(string,uint64,address)void\", method \"isValidNfdAppId(string,uint64)bool\"",
+      "op": "pushbytess 0x3e6d32a0 0xa1680801 0x703b8ce7 0x4f63fff6 0x3e8e4b76 0x940fa471 0x95d8f5cc 0xd671155b 0x4be22fc6 // method \"setLinkCost(uint64)void\", method \"usdInMicroAlgo(uint64)uint64\", method \"getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64)\", method \"costToAddToAddress(address)uint64\", method \"mintNfd(pay,string,address,bool)uint64\", method \"linkNfdAddress(string,uint64,address)void\", method \"unlinkNfdAddress(string,uint64,address)void\", method \"setAddressPrimaryNfd(string,uint64,address)void\", method \"isValidNfdAppId(string,uint64)bool\"",
       "defined_out": [
         "Method(costToAddToAddress(address)uint64)",
+        "Method(getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64))",
         "Method(isValidNfdAppId(string,uint64)bool)",
         "Method(linkNfdAddress(string,uint64,address)void)",
         "Method(mintNfd(pay,string,address,bool)uint64)",
         "Method(setAddressPrimaryNfd(string,uint64,address)void)",
         "Method(setLinkCost(uint64)void)",
-        "Method(unlinkNfdAddress(string,uint64,address)void)"
+        "Method(unlinkNfdAddress(string,uint64,address)void)",
+        "Method(usdInMicroAlgo(uint64)uint64)"
       ],
       "stack_out": [
         "Method(setLinkCost(uint64)void)",
+        "Method(usdInMicroAlgo(uint64)uint64)",
+        "Method(getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64))",
         "Method(costToAddToAddress(address)uint64)",
         "Method(mintNfd(pay,string,address,bool)uint64)",
         "Method(linkNfdAddress(string,uint64,address)void)",
@@ -72,20 +76,24 @@
         "Method(isValidNfdAppId(string,uint64)bool)"
       ]
     },
-    "111": {
+    "121": {
       "op": "txna ApplicationArgs 0",
       "defined_out": [
         "Method(costToAddToAddress(address)uint64)",
+        "Method(getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64))",
         "Method(isValidNfdAppId(string,uint64)bool)",
         "Method(linkNfdAddress(string,uint64,address)void)",
         "Method(mintNfd(pay,string,address,bool)uint64)",
         "Method(setAddressPrimaryNfd(string,uint64,address)void)",
         "Method(setLinkCost(uint64)void)",
         "Method(unlinkNfdAddress(string,uint64,address)void)",
+        "Method(usdInMicroAlgo(uint64)uint64)",
         "tmp%4#0"
       ],
       "stack_out": [
         "Method(setLinkCost(uint64)void)",
+        "Method(usdInMicroAlgo(uint64)uint64)",
+        "Method(getConstraints()(uint64,uint64,uint64,address,uint64,uint64,uint64))",
         "Method(costToAddToAddress(address)uint64)",
         "Method(mintNfd(pay,string,address,bool)uint64)",
         "Method(linkNfdAddress(string,uint64,address)void)",
@@ -95,15 +103,43 @@
         "tmp%4#0"
       ]
     },
-    "114": {
-      "op": "match setLinkCost costToAddToAddress mintNfd linkNfdAddress unlinkNfdAddress setAddressPrimaryNfd isValidNfdAppId",
+    "124": {
+      "op": "match setLinkCost usdInMicroAlgo main_getConstraints_route@5 costToAddToAddress mintNfd linkNfdAddress unlinkNfdAddress setAddressPrimaryNfd isValidNfdAppId",
       "stack_out": []
     },
-    "130": {
+    "144": {
       "op": "err"
     },
-    "131": {
-      "block": "main_create_NoOp@11",
+    "145": {
+      "block": "main_getConstraints_route@5",
+      "stack_in": [],
+      "op": "pushbytes base32(CUPXY5IAAAAAAAAAAH2AAAAAAAAAAAPUAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAAAABGEWQAAAAAAAAAQQO6A)",
+      "defined_out": [
+        "CUPXY5IAAAAAAAAAAH2AAAAAAAAAAAPUAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAAAABGEWQAAAAAAAAAQQO6A"
+      ],
+      "stack_out": [
+        "CUPXY5IAAAAAAAAAAH2AAAAAAAAAAAPUAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAAAABGEWQAAAAAAAAAQQO6A"
+      ]
+    },
+    "231": {
+      "op": "log",
+      "stack_out": []
+    },
+    "232": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "233": {
+      "op": "return",
+      "stack_out": []
+    },
+    "234": {
+      "block": "main_create_NoOp@13",
       "stack_in": [],
       "op": "pushbytes 0x4c5c61ba // method \"create()void\"",
       "defined_out": [
@@ -113,7 +149,7 @@
         "Method(create()void)"
       ]
     },
-    "137": {
+    "240": {
       "op": "txna ApplicationArgs 0",
       "defined_out": [
         "Method(create()void)",
@@ -124,19 +160,19 @@
         "tmp%5#0"
       ]
     },
-    "140": {
+    "243": {
       "op": "match create",
       "stack_out": []
     },
-    "144": {
+    "247": {
       "op": "err"
     },
-    "145": {
+    "248": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.create[routing]",
       "params": {},
       "block": "create",
       "stack_in": [],
-      "op": "bytec_2 // \"linkCost\"",
+      "op": "bytec_3 // \"linkCost\"",
       "defined_out": [
         "\"linkCost\""
       ],
@@ -144,7 +180,7 @@
         "\"linkCost\""
       ]
     },
-    "146": {
+    "249": {
       "op": "intc_0 // 0",
       "defined_out": [
         "\"linkCost\"",
@@ -155,11 +191,11 @@
         "0"
       ]
     },
-    "147": {
+    "250": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "148": {
+    "251": {
       "op": "bytec_1 // \"mints\"",
       "defined_out": [
         "\"mints\""
@@ -168,19 +204,19 @@
         "\"mints\""
       ]
     },
-    "149": {
+    "252": {
       "op": "intc_0 // 0",
       "stack_out": [
         "\"mints\"",
         "0"
       ]
     },
-    "150": {
+    "253": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "151": {
-      "op": "bytec_3 // \"links\"",
+    "254": {
+      "op": "bytec 4 // \"links\"",
       "defined_out": [
         "\"links\""
       ],
@@ -188,19 +224,19 @@
         "\"links\""
       ]
     },
-    "152": {
+    "256": {
       "op": "intc_0 // 0",
       "stack_out": [
         "\"links\"",
         "0"
       ]
     },
-    "153": {
+    "257": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "154": {
-      "op": "bytec 4 // \"unlinks\"",
+    "258": {
+      "op": "bytec 5 // \"unlinks\"",
       "defined_out": [
         "\"unlinks\""
       ],
@@ -208,19 +244,19 @@
         "\"unlinks\""
       ]
     },
-    "156": {
+    "260": {
       "op": "intc_0 // 0",
       "stack_out": [
         "\"unlinks\"",
         "0"
       ]
     },
-    "157": {
+    "261": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "158": {
-      "op": "bytec 5 // \"primaries\"",
+    "262": {
+      "op": "bytec 6 // \"primaries\"",
       "defined_out": [
         "\"primaries\""
       ],
@@ -228,18 +264,18 @@
         "\"primaries\""
       ]
     },
-    "160": {
+    "264": {
       "op": "intc_0 // 0",
       "stack_out": [
         "\"primaries\"",
         "0"
       ]
     },
-    "161": {
+    "265": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "162": {
+    "266": {
       "op": "bytec_0 // \"lastAddress\"",
       "defined_out": [
         "\"lastAddress\""
@@ -248,7 +284,7 @@
         "\"lastAddress\""
       ]
     },
-    "163": {
+    "267": {
       "op": "global ZeroAddress",
       "defined_out": [
         "\"lastAddress\"",
@@ -259,11 +295,11 @@
         "tmp%0#0"
       ]
     },
-    "165": {
+    "269": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "166": {
+    "270": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1"
@@ -272,11 +308,11 @@
         "1"
       ]
     },
-    "167": {
+    "271": {
       "op": "return",
       "stack_out": []
     },
-    "168": {
+    "272": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.setLinkCost[routing]",
       "params": {},
       "block": "setLinkCost",
@@ -289,7 +325,7 @@
         "tmp%0#0"
       ]
     },
-    "171": {
+    "275": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -300,7 +336,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "172": {
+    "276": {
       "op": "len",
       "defined_out": [
         "len%0#0",
@@ -311,7 +347,7 @@
         "len%0#0"
       ]
     },
-    "173": {
+    "277": {
       "op": "intc_2 // 8",
       "defined_out": [
         "8",
@@ -324,7 +360,7 @@
         "8"
       ]
     },
-    "174": {
+    "278": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -335,14 +371,14 @@
         "eq%0#0"
       ]
     },
-    "175": {
+    "279": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": [
         "tmp%0#0"
       ]
     },
-    "176": {
+    "280": {
       "op": "btoi",
       "defined_out": [
         "cost#0"
@@ -351,7 +387,7 @@
         "cost#0"
       ]
     },
-    "177": {
+    "281": {
       "op": "txn Sender",
       "defined_out": [
         "cost#0",
@@ -362,7 +398,7 @@
         "tmp%0#1"
       ]
     },
-    "179": {
+    "283": {
       "op": "global CreatorAddress",
       "defined_out": [
         "cost#0",
@@ -375,7 +411,7 @@
         "tmp%1#1"
       ]
     },
-    "181": {
+    "285": {
       "op": "==",
       "defined_out": [
         "cost#0",
@@ -386,13 +422,13 @@
         "tmp%2#0"
       ]
     },
-    "182": {
+    "286": {
       "op": "bnz setLinkCost_after_assert@3",
       "stack_out": [
         "cost#0"
       ]
     },
-    "185": {
+    "289": {
       "op": "pushbytes \"ERR:mockRegistryCreator\"",
       "defined_out": [
         "\"ERR:mockRegistryCreator\"",
@@ -403,22 +439,22 @@
         "\"ERR:mockRegistryCreator\""
       ]
     },
-    "210": {
+    "314": {
       "op": "log",
       "stack_out": [
         "cost#0"
       ]
     },
-    "211": {
+    "315": {
       "error": "ERR:mockRegistryCreator",
       "op": "err // ERR:mockRegistryCreator"
     },
-    "212": {
+    "316": {
       "block": "setLinkCost_after_assert@3",
       "stack_in": [
         "cost#0"
       ],
-      "op": "bytec_2 // \"linkCost\"",
+      "op": "bytec_3 // \"linkCost\"",
       "defined_out": [
         "\"linkCost\""
       ],
@@ -427,7 +463,7 @@
         "\"linkCost\""
       ]
     },
-    "213": {
+    "317": {
       "op": "swap",
       "defined_out": [
         "\"linkCost\"",
@@ -438,11 +474,11 @@
         "cost#0"
       ]
     },
-    "214": {
+    "318": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "215": {
+    "319": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1"
@@ -451,11 +487,121 @@
         "1"
       ]
     },
-    "216": {
+    "320": {
       "op": "return",
       "stack_out": []
     },
-    "217": {
+    "321": {
+      "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.usdInMicroAlgo[routing]",
+      "params": {},
+      "block": "usdInMicroAlgo",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "324": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "325": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0"
+      ]
+    },
+    "326": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "327": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "328": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "329": {
+      "op": "bytec_2 // 0x151f7c75",
+      "defined_out": [
+        "0x151f7c75",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "0x151f7c75"
+      ]
+    },
+    "330": {
+      "op": "swap",
+      "stack_out": [
+        "0x151f7c75",
+        "tmp%0#0"
+      ]
+    },
+    "331": {
+      "op": "concat",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "332": {
+      "op": "log",
+      "stack_out": []
+    },
+    "333": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "334": {
+      "op": "return",
+      "stack_out": []
+    },
+    "335": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.costToAddToAddress[routing]",
       "params": {},
       "block": "costToAddToAddress",
@@ -468,7 +614,7 @@
         "tmp%0#0"
       ]
     },
-    "220": {
+    "338": {
       "op": "len",
       "defined_out": [
         "len%0#0"
@@ -477,7 +623,7 @@
         "len%0#0"
       ]
     },
-    "221": {
+    "339": {
       "op": "intc_3 // 32",
       "defined_out": [
         "32",
@@ -488,7 +634,7 @@
         "32"
       ]
     },
-    "222": {
+    "340": {
       "op": "==",
       "defined_out": [
         "eq%0#0"
@@ -497,16 +643,16 @@
         "eq%0#0"
       ]
     },
-    "223": {
+    "341": {
       "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "stack_out": []
     },
-    "224": {
+    "342": {
       "callsub": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.noRekey",
       "op": "callsub noRekey"
     },
-    "227": {
+    "345": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0"
@@ -515,8 +661,8 @@
         "0"
       ]
     },
-    "228": {
-      "op": "bytec_2 // \"linkCost\"",
+    "346": {
+      "op": "bytec_3 // \"linkCost\"",
       "defined_out": [
         "\"linkCost\"",
         "0"
@@ -526,7 +672,7 @@
         "\"linkCost\""
       ]
     },
-    "229": {
+    "347": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -537,14 +683,14 @@
         "maybe_exists%0#0"
       ]
     },
-    "230": {
+    "348": {
       "error": "check GlobalState exists",
       "op": "assert // check GlobalState exists",
       "stack_out": [
         "maybe_value%0#0"
       ]
     },
-    "231": {
+    "349": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0"
@@ -553,8 +699,8 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "232": {
-      "op": "bytec 6 // 0x151f7c75",
+    "350": {
+      "op": "bytec_2 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
         "aggregate%val_as_bytes%0#0"
@@ -564,14 +710,14 @@
         "0x151f7c75"
       ]
     },
-    "234": {
+    "351": {
       "op": "swap",
       "stack_out": [
         "0x151f7c75",
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "235": {
+    "352": {
       "op": "concat",
       "defined_out": [
         "tmp%4#0"
@@ -580,11 +726,11 @@
         "tmp%4#0"
       ]
     },
-    "236": {
+    "353": {
       "op": "log",
       "stack_out": []
     },
-    "237": {
+    "354": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1"
@@ -593,11 +739,11 @@
         "1"
       ]
     },
-    "238": {
+    "355": {
       "op": "return",
       "stack_out": []
     },
-    "239": {
+    "356": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.mintNfd[routing]",
       "params": {},
       "block": "mintNfd",
@@ -610,7 +756,7 @@
         "tmp%0#0"
       ]
     },
-    "241": {
+    "358": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -621,7 +767,7 @@
         "1"
       ]
     },
-    "242": {
+    "359": {
       "op": "-",
       "defined_out": [
         "purchaseTxn#0"
@@ -630,7 +776,7 @@
         "purchaseTxn#0"
       ]
     },
-    "243": {
+    "360": {
       "op": "dup",
       "defined_out": [
         "purchaseTxn#0",
@@ -641,7 +787,7 @@
         "purchaseTxn#0 (copy)"
       ]
     },
-    "244": {
+    "361": {
       "op": "gtxns TypeEnum",
       "defined_out": [
         "gtxn_type%0#0",
@@ -652,7 +798,7 @@
         "gtxn_type%0#0"
       ]
     },
-    "246": {
+    "363": {
       "op": "intc_1 // pay",
       "defined_out": [
         "gtxn_type%0#0",
@@ -665,7 +811,7 @@
         "pay"
       ]
     },
-    "247": {
+    "364": {
       "op": "==",
       "defined_out": [
         "gtxn_type_matches%0#0",
@@ -676,14 +822,14 @@
         "gtxn_type_matches%0#0"
       ]
     },
-    "248": {
+    "365": {
       "error": "transaction type is pay",
       "op": "assert // transaction type is pay",
       "stack_out": [
         "purchaseTxn#0"
       ]
     },
-    "249": {
+    "366": {
       "op": "txna ApplicationArgs 1",
       "defined_out": [
         "purchaseTxn#0",
@@ -694,7 +840,7 @@
         "tmp%1#0"
       ]
     },
-    "252": {
+    "369": {
       "op": "dup",
       "defined_out": [
         "purchaseTxn#0",
@@ -707,7 +853,7 @@
         "tmp%1#0 (copy)"
       ]
     },
-    "253": {
+    "370": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -722,7 +868,7 @@
         "0"
       ]
     },
-    "254": {
+    "371": {
       "error": "invalid array length header",
       "op": "extract_uint16 // on error: invalid array length header",
       "defined_out": [
@@ -736,7 +882,7 @@
         "aggregate%array_length%0#0"
       ]
     },
-    "255": {
+    "372": {
       "op": "pushint 2",
       "defined_out": [
         "2",
@@ -751,7 +897,7 @@
         "2"
       ]
     },
-    "257": {
+    "374": {
       "op": "+",
       "defined_out": [
         "add%0#0",
@@ -764,7 +910,7 @@
         "add%0#0"
       ]
     },
-    "258": {
+    "375": {
       "op": "swap",
       "stack_out": [
         "purchaseTxn#0",
@@ -772,7 +918,7 @@
         "tmp%1#0"
       ]
     },
-    "259": {
+    "376": {
       "op": "len",
       "defined_out": [
         "add%0#0",
@@ -785,7 +931,7 @@
         "len%0#0"
       ]
     },
-    "260": {
+    "377": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -796,14 +942,14 @@
         "eq%0#0"
       ]
     },
-    "261": {
+    "378": {
       "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "stack_out": [
         "purchaseTxn#0"
       ]
     },
-    "262": {
+    "379": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "purchaseTxn#0",
@@ -814,7 +960,7 @@
         "tmp%3#0"
       ]
     },
-    "265": {
+    "382": {
       "op": "len",
       "defined_out": [
         "len%1#0",
@@ -825,7 +971,7 @@
         "len%1#0"
       ]
     },
-    "266": {
+    "383": {
       "op": "intc_3 // 32",
       "defined_out": [
         "32",
@@ -838,7 +984,7 @@
         "32"
       ]
     },
-    "267": {
+    "384": {
       "op": "==",
       "defined_out": [
         "eq%1#0",
@@ -849,14 +995,14 @@
         "eq%1#0"
       ]
     },
-    "268": {
+    "385": {
       "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "stack_out": [
         "purchaseTxn#0"
       ]
     },
-    "269": {
+    "386": {
       "op": "txna ApplicationArgs 3",
       "defined_out": [
         "purchaseTxn#0",
@@ -867,7 +1013,7 @@
         "tmp%5#0"
       ]
     },
-    "272": {
+    "389": {
       "op": "len",
       "defined_out": [
         "len%2#0",
@@ -878,7 +1024,7 @@
         "len%2#0"
       ]
     },
-    "273": {
+    "390": {
       "op": "intc_1 // 1",
       "stack_out": [
         "purchaseTxn#0",
@@ -886,7 +1032,7 @@
         "1"
       ]
     },
-    "274": {
+    "391": {
       "op": "==",
       "defined_out": [
         "eq%2#0",
@@ -897,18 +1043,18 @@
         "eq%2#0"
       ]
     },
-    "275": {
+    "392": {
       "error": "invalid number of bytes for arc4.bool",
       "op": "assert // invalid number of bytes for arc4.bool",
       "stack_out": [
         "purchaseTxn#0"
       ]
     },
-    "276": {
+    "393": {
       "callsub": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.noRekey",
       "op": "callsub noRekey"
     },
-    "279": {
+    "396": {
       "op": "gtxns Receiver",
       "defined_out": [
         "tmp%0#1"
@@ -917,7 +1063,7 @@
         "tmp%0#1"
       ]
     },
-    "281": {
+    "398": {
       "op": "global CurrentApplicationAddress",
       "defined_out": [
         "tmp%0#1",
@@ -928,7 +1074,7 @@
         "tmp%1#1"
       ]
     },
-    "283": {
+    "400": {
       "op": "==",
       "defined_out": [
         "tmp%2#1"
@@ -937,11 +1083,11 @@
         "tmp%2#1"
       ]
     },
-    "284": {
+    "401": {
       "op": "bnz mintNfd_after_assert@3",
       "stack_out": []
     },
-    "287": {
+    "404": {
       "op": "pushbytes \"ERR:mockRegistryMintReceiver\"",
       "defined_out": [
         "\"ERR:mockRegistryMintReceiver\""
@@ -950,15 +1096,15 @@
         "\"ERR:mockRegistryMintReceiver\""
       ]
     },
-    "317": {
+    "434": {
       "op": "log",
       "stack_out": []
     },
-    "318": {
+    "435": {
       "error": "ERR:mockRegistryMintReceiver",
       "op": "err // ERR:mockRegistryMintReceiver"
     },
-    "319": {
+    "436": {
       "block": "mintNfd_after_assert@3",
       "stack_in": [],
       "op": "intc_0 // 0",
@@ -969,7 +1115,7 @@
         "0"
       ]
     },
-    "320": {
+    "437": {
       "op": "bytec_1 // \"mints\"",
       "defined_out": [
         "\"mints\"",
@@ -980,7 +1126,7 @@
         "\"mints\""
       ]
     },
-    "321": {
+    "438": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -991,14 +1137,14 @@
         "maybe_exists%0#0"
       ]
     },
-    "322": {
+    "439": {
       "error": "check GlobalState exists",
       "op": "assert // check GlobalState exists",
       "stack_out": [
         "maybe_value%0#0"
       ]
     },
-    "323": {
+    "440": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -1009,7 +1155,7 @@
         "1"
       ]
     },
-    "324": {
+    "441": {
       "op": "+",
       "defined_out": [
         "tmp%3#1"
@@ -1018,25 +1164,25 @@
         "tmp%3#1"
       ]
     },
-    "325": {
+    "442": {
       "op": "bytec_1 // \"mints\"",
       "stack_out": [
         "tmp%3#1",
         "\"mints\""
       ]
     },
-    "326": {
+    "443": {
       "op": "swap",
       "stack_out": [
         "\"mints\"",
         "tmp%3#1"
       ]
     },
-    "327": {
+    "444": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "328": {
+    "445": {
       "op": "bytec_0 // \"lastAddress\"",
       "defined_out": [
         "\"lastAddress\""
@@ -1045,7 +1191,7 @@
         "\"lastAddress\""
       ]
     },
-    "329": {
+    "446": {
       "op": "txn Sender",
       "defined_out": [
         "\"lastAddress\"",
@@ -1056,24 +1202,24 @@
         "tmp%4#1"
       ]
     },
-    "331": {
+    "448": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "332": {
+    "449": {
       "op": "intc_0 // 0",
       "stack_out": [
         "0"
       ]
     },
-    "333": {
+    "450": {
       "op": "bytec_1 // \"mints\"",
       "stack_out": [
         "0",
         "\"mints\""
       ]
     },
-    "334": {
+    "451": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%1#0",
@@ -1084,14 +1230,14 @@
         "maybe_exists%1#0"
       ]
     },
-    "335": {
+    "452": {
       "error": "check GlobalState exists",
       "op": "assert // check GlobalState exists",
       "stack_out": [
         "maybe_value%1#0"
       ]
     },
-    "336": {
+    "453": {
       "op": "itob",
       "defined_out": [
         "aggregate%val_as_bytes%0#0"
@@ -1100,8 +1246,8 @@
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "337": {
-      "op": "bytec 6 // 0x151f7c75",
+    "454": {
+      "op": "bytec_2 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
         "aggregate%val_as_bytes%0#0"
@@ -1111,14 +1257,14 @@
         "0x151f7c75"
       ]
     },
-    "339": {
+    "455": {
       "op": "swap",
       "stack_out": [
         "0x151f7c75",
         "aggregate%val_as_bytes%0#0"
       ]
     },
-    "340": {
+    "456": {
       "op": "concat",
       "defined_out": [
         "tmp%9#0"
@@ -1127,21 +1273,21 @@
         "tmp%9#0"
       ]
     },
-    "341": {
+    "457": {
       "op": "log",
       "stack_out": []
     },
-    "342": {
+    "458": {
       "op": "intc_1 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "343": {
+    "459": {
       "op": "return",
       "stack_out": []
     },
-    "344": {
+    "460": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.linkNfdAddress[routing]",
       "params": {},
       "block": "linkNfdAddress",
@@ -1154,7 +1300,7 @@
         "tmp%0#0"
       ]
     },
-    "347": {
+    "463": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -1165,7 +1311,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "348": {
+    "464": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -1178,7 +1324,7 @@
         "0"
       ]
     },
-    "349": {
+    "465": {
       "error": "invalid array length header",
       "op": "extract_uint16 // on error: invalid array length header",
       "defined_out": [
@@ -1190,7 +1336,7 @@
         "aggregate%array_length%0#0"
       ]
     },
-    "350": {
+    "466": {
       "op": "pushint 2",
       "defined_out": [
         "2",
@@ -1203,7 +1349,7 @@
         "2"
       ]
     },
-    "352": {
+    "468": {
       "op": "+",
       "defined_out": [
         "add%0#0",
@@ -1214,14 +1360,14 @@
         "add%0#0"
       ]
     },
-    "353": {
+    "469": {
       "op": "swap",
       "stack_out": [
         "add%0#0",
         "tmp%0#0"
       ]
     },
-    "354": {
+    "470": {
       "op": "len",
       "defined_out": [
         "add%0#0",
@@ -1232,7 +1378,7 @@
         "len%0#0"
       ]
     },
-    "355": {
+    "471": {
       "op": "==",
       "defined_out": [
         "eq%0#0"
@@ -1241,12 +1387,12 @@
         "eq%0#0"
       ]
     },
-    "356": {
+    "472": {
       "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "stack_out": []
     },
-    "357": {
+    "473": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "tmp%2#0"
@@ -1255,7 +1401,7 @@
         "tmp%2#0"
       ]
     },
-    "360": {
+    "476": {
       "op": "len",
       "defined_out": [
         "len%1#0"
@@ -1264,7 +1410,7 @@
         "len%1#0"
       ]
     },
-    "361": {
+    "477": {
       "op": "intc_2 // 8",
       "defined_out": [
         "8",
@@ -1275,7 +1421,7 @@
         "8"
       ]
     },
-    "362": {
+    "478": {
       "op": "==",
       "defined_out": [
         "eq%1#0"
@@ -1284,15 +1430,15 @@
         "eq%1#0"
       ]
     },
-    "363": {
+    "479": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": []
     },
-    "364": {
+    "480": {
       "op": "txna ApplicationArgs 3"
     },
-    "367": {
+    "483": {
       "op": "dupn 2",
       "defined_out": [
         "addrToVerify#0",
@@ -1304,7 +1450,7 @@
         "addrToVerify#0 (copy)"
       ]
     },
-    "369": {
+    "485": {
       "op": "len",
       "defined_out": [
         "addrToVerify#0",
@@ -1316,7 +1462,7 @@
         "len%2#0"
       ]
     },
-    "370": {
+    "486": {
       "op": "intc_3 // 32",
       "defined_out": [
         "32",
@@ -1330,7 +1476,7 @@
         "32"
       ]
     },
-    "371": {
+    "487": {
       "op": "==",
       "defined_out": [
         "addrToVerify#0",
@@ -1342,7 +1488,7 @@
         "eq%2#0"
       ]
     },
-    "372": {
+    "488": {
       "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "stack_out": [
@@ -1350,11 +1496,11 @@
         "addrToVerify#0"
       ]
     },
-    "373": {
+    "489": {
       "callsub": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.noRekey",
       "op": "callsub noRekey"
     },
-    "376": {
+    "492": {
       "op": "txn Sender",
       "defined_out": [
         "addrToVerify#0",
@@ -1366,7 +1512,7 @@
         "tmp%0#1"
       ]
     },
-    "378": {
+    "494": {
       "op": "==",
       "defined_out": [
         "addrToVerify#0",
@@ -1377,13 +1523,13 @@
         "tmp%1#1"
       ]
     },
-    "379": {
+    "495": {
       "op": "bnz linkNfdAddress_after_assert@3",
       "stack_out": [
         "addrToVerify#0"
       ]
     },
-    "382": {
+    "498": {
       "op": "pushbytes \"ERR:mockRegistryLinkSender\"",
       "defined_out": [
         "\"ERR:mockRegistryLinkSender\"",
@@ -1394,17 +1540,17 @@
         "\"ERR:mockRegistryLinkSender\""
       ]
     },
-    "410": {
+    "526": {
       "op": "log",
       "stack_out": [
         "addrToVerify#0"
       ]
     },
-    "411": {
+    "527": {
       "error": "ERR:mockRegistryLinkSender",
       "op": "err // ERR:mockRegistryLinkSender"
     },
-    "412": {
+    "528": {
       "block": "linkNfdAddress_after_assert@3",
       "stack_in": [
         "addrToVerify#0"
@@ -1418,8 +1564,8 @@
         "0"
       ]
     },
-    "413": {
-      "op": "bytec_3 // \"links\"",
+    "529": {
+      "op": "bytec 4 // \"links\"",
       "defined_out": [
         "\"links\"",
         "0"
@@ -1430,7 +1576,7 @@
         "\"links\""
       ]
     },
-    "414": {
+    "531": {
       "op": "app_global_get_ex",
       "defined_out": [
         "maybe_exists%0#0",
@@ -1442,7 +1588,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "415": {
+    "532": {
       "error": "check GlobalState exists",
       "op": "assert // check GlobalState exists",
       "stack_out": [
@@ -1450,7 +1596,7 @@
         "maybe_value%0#0"
       ]
     },
-    "416": {
+    "533": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -1462,7 +1608,7 @@
         "1"
       ]
     },
-    "417": {
+    "534": {
       "op": "+",
       "defined_out": [
         "tmp%2#1"
@@ -1472,15 +1618,15 @@
         "tmp%2#1"
       ]
     },
-    "418": {
-      "op": "bytec_3 // \"links\"",
+    "535": {
+      "op": "bytec 4 // \"links\"",
       "stack_out": [
         "addrToVerify#0",
         "tmp%2#1",
         "\"links\""
       ]
     },
-    "419": {
+    "537": {
       "op": "swap",
       "stack_out": [
         "addrToVerify#0",
@@ -1488,13 +1634,13 @@
         "tmp%2#1"
       ]
     },
-    "420": {
+    "538": {
       "op": "app_global_put",
       "stack_out": [
         "addrToVerify#0"
       ]
     },
-    "421": {
+    "539": {
       "op": "bytec_0 // \"lastAddress\"",
       "defined_out": [
         "\"lastAddress\""
@@ -1504,7 +1650,7 @@
         "\"lastAddress\""
       ]
     },
-    "422": {
+    "540": {
       "op": "swap",
       "defined_out": [
         "\"lastAddress\"",
@@ -1515,21 +1661,21 @@
         "addrToVerify#0"
       ]
     },
-    "423": {
+    "541": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "424": {
+    "542": {
       "op": "intc_1 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "425": {
+    "543": {
       "op": "return",
       "stack_out": []
     },
-    "426": {
+    "544": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.unlinkNfdAddress[routing]",
       "params": {},
       "block": "unlinkNfdAddress",
@@ -1542,7 +1688,7 @@
         "tmp%0#0"
       ]
     },
-    "429": {
+    "547": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -1553,7 +1699,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "430": {
+    "548": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -1566,7 +1712,7 @@
         "0"
       ]
     },
-    "431": {
+    "549": {
       "error": "invalid array length header",
       "op": "extract_uint16 // on error: invalid array length header",
       "defined_out": [
@@ -1578,7 +1724,7 @@
         "aggregate%array_length%0#0"
       ]
     },
-    "432": {
+    "550": {
       "op": "pushint 2",
       "defined_out": [
         "2",
@@ -1591,7 +1737,7 @@
         "2"
       ]
     },
-    "434": {
+    "552": {
       "op": "+",
       "defined_out": [
         "add%0#0",
@@ -1602,14 +1748,14 @@
         "add%0#0"
       ]
     },
-    "435": {
+    "553": {
       "op": "swap",
       "stack_out": [
         "add%0#0",
         "tmp%0#0"
       ]
     },
-    "436": {
+    "554": {
       "op": "len",
       "defined_out": [
         "add%0#0",
@@ -1620,7 +1766,7 @@
         "len%0#0"
       ]
     },
-    "437": {
+    "555": {
       "op": "==",
       "defined_out": [
         "eq%0#0"
@@ -1629,12 +1775,12 @@
         "eq%0#0"
       ]
     },
-    "438": {
+    "556": {
       "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "stack_out": []
     },
-    "439": {
+    "557": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "tmp%2#0"
@@ -1643,7 +1789,7 @@
         "tmp%2#0"
       ]
     },
-    "442": {
+    "560": {
       "op": "len",
       "defined_out": [
         "len%1#0"
@@ -1652,7 +1798,7 @@
         "len%1#0"
       ]
     },
-    "443": {
+    "561": {
       "op": "intc_2 // 8",
       "defined_out": [
         "8",
@@ -1663,7 +1809,7 @@
         "8"
       ]
     },
-    "444": {
+    "562": {
       "op": "==",
       "defined_out": [
         "eq%1#0"
@@ -1672,12 +1818,12 @@
         "eq%1#0"
       ]
     },
-    "445": {
+    "563": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": []
     },
-    "446": {
+    "564": {
       "op": "txna ApplicationArgs 3",
       "defined_out": [
         "addrToRemove#0"
@@ -1686,7 +1832,7 @@
         "addrToRemove#0"
       ]
     },
-    "449": {
+    "567": {
       "op": "dup",
       "defined_out": [
         "addrToRemove#0",
@@ -1697,7 +1843,7 @@
         "addrToRemove#0 (copy)"
       ]
     },
-    "450": {
+    "568": {
       "op": "len",
       "defined_out": [
         "addrToRemove#0",
@@ -1708,7 +1854,7 @@
         "len%2#0"
       ]
     },
-    "451": {
+    "569": {
       "op": "intc_3 // 32",
       "defined_out": [
         "32",
@@ -1721,7 +1867,7 @@
         "32"
       ]
     },
-    "452": {
+    "570": {
       "op": "==",
       "defined_out": [
         "addrToRemove#0",
@@ -1732,26 +1878,26 @@
         "eq%2#0"
       ]
     },
-    "453": {
+    "571": {
       "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "stack_out": [
         "addrToRemove#0"
       ]
     },
-    "454": {
+    "572": {
       "callsub": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.noRekey",
       "op": "callsub noRekey"
     },
-    "457": {
+    "575": {
       "op": "intc_0 // 0",
       "stack_out": [
         "addrToRemove#0",
         "0"
       ]
     },
-    "458": {
-      "op": "bytec 4 // \"unlinks\"",
+    "576": {
+      "op": "bytec 5 // \"unlinks\"",
       "defined_out": [
         "\"unlinks\"",
         "0",
@@ -1763,7 +1909,7 @@
         "\"unlinks\""
       ]
     },
-    "460": {
+    "578": {
       "op": "app_global_get_ex",
       "defined_out": [
         "addrToRemove#0",
@@ -1776,7 +1922,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "461": {
+    "579": {
       "error": "check GlobalState exists",
       "op": "assert // check GlobalState exists",
       "stack_out": [
@@ -1784,7 +1930,7 @@
         "maybe_value%0#0"
       ]
     },
-    "462": {
+    "580": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -1797,7 +1943,7 @@
         "1"
       ]
     },
-    "463": {
+    "581": {
       "op": "+",
       "defined_out": [
         "addrToRemove#0",
@@ -1808,15 +1954,15 @@
         "tmp%0#1"
       ]
     },
-    "464": {
-      "op": "bytec 4 // \"unlinks\"",
+    "582": {
+      "op": "bytec 5 // \"unlinks\"",
       "stack_out": [
         "addrToRemove#0",
         "tmp%0#1",
         "\"unlinks\""
       ]
     },
-    "466": {
+    "584": {
       "op": "swap",
       "stack_out": [
         "addrToRemove#0",
@@ -1824,13 +1970,13 @@
         "tmp%0#1"
       ]
     },
-    "467": {
+    "585": {
       "op": "app_global_put",
       "stack_out": [
         "addrToRemove#0"
       ]
     },
-    "468": {
+    "586": {
       "op": "bytec_0 // \"lastAddress\"",
       "defined_out": [
         "\"lastAddress\"",
@@ -1841,28 +1987,28 @@
         "\"lastAddress\""
       ]
     },
-    "469": {
+    "587": {
       "op": "swap",
       "stack_out": [
         "\"lastAddress\"",
         "addrToRemove#0"
       ]
     },
-    "470": {
+    "588": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "471": {
+    "589": {
       "op": "intc_1 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "472": {
+    "590": {
       "op": "return",
       "stack_out": []
     },
-    "473": {
+    "591": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.setAddressPrimaryNfd[routing]",
       "params": {},
       "block": "setAddressPrimaryNfd",
@@ -1875,7 +2021,7 @@
         "tmp%0#0"
       ]
     },
-    "476": {
+    "594": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -1886,7 +2032,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "477": {
+    "595": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -1899,7 +2045,7 @@
         "0"
       ]
     },
-    "478": {
+    "596": {
       "error": "invalid array length header",
       "op": "extract_uint16 // on error: invalid array length header",
       "defined_out": [
@@ -1911,7 +2057,7 @@
         "aggregate%array_length%0#0"
       ]
     },
-    "479": {
+    "597": {
       "op": "pushint 2",
       "defined_out": [
         "2",
@@ -1924,7 +2070,7 @@
         "2"
       ]
     },
-    "481": {
+    "599": {
       "op": "+",
       "defined_out": [
         "add%0#0",
@@ -1935,14 +2081,14 @@
         "add%0#0"
       ]
     },
-    "482": {
+    "600": {
       "op": "swap",
       "stack_out": [
         "add%0#0",
         "tmp%0#0"
       ]
     },
-    "483": {
+    "601": {
       "op": "len",
       "defined_out": [
         "add%0#0",
@@ -1953,7 +2099,7 @@
         "len%0#0"
       ]
     },
-    "484": {
+    "602": {
       "op": "==",
       "defined_out": [
         "eq%0#0"
@@ -1962,12 +2108,12 @@
         "eq%0#0"
       ]
     },
-    "485": {
+    "603": {
       "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "stack_out": []
     },
-    "486": {
+    "604": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "tmp%2#0"
@@ -1976,7 +2122,7 @@
         "tmp%2#0"
       ]
     },
-    "489": {
+    "607": {
       "op": "len",
       "defined_out": [
         "len%1#0"
@@ -1985,7 +2131,7 @@
         "len%1#0"
       ]
     },
-    "490": {
+    "608": {
       "op": "intc_2 // 8",
       "defined_out": [
         "8",
@@ -1996,7 +2142,7 @@
         "8"
       ]
     },
-    "491": {
+    "609": {
       "op": "==",
       "defined_out": [
         "eq%1#0"
@@ -2005,12 +2151,12 @@
         "eq%1#0"
       ]
     },
-    "492": {
+    "610": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": []
     },
-    "493": {
+    "611": {
       "op": "txna ApplicationArgs 3",
       "defined_out": [
         "addrBeingModified#0"
@@ -2019,7 +2165,7 @@
         "addrBeingModified#0"
       ]
     },
-    "496": {
+    "614": {
       "op": "dup",
       "defined_out": [
         "addrBeingModified#0",
@@ -2030,7 +2176,7 @@
         "addrBeingModified#0 (copy)"
       ]
     },
-    "497": {
+    "615": {
       "op": "len",
       "defined_out": [
         "addrBeingModified#0",
@@ -2041,7 +2187,7 @@
         "len%2#0"
       ]
     },
-    "498": {
+    "616": {
       "op": "intc_3 // 32",
       "defined_out": [
         "32",
@@ -2054,7 +2200,7 @@
         "32"
       ]
     },
-    "499": {
+    "617": {
       "op": "==",
       "defined_out": [
         "addrBeingModified#0",
@@ -2065,26 +2211,26 @@
         "eq%2#0"
       ]
     },
-    "500": {
+    "618": {
       "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
       "stack_out": [
         "addrBeingModified#0"
       ]
     },
-    "501": {
+    "619": {
       "callsub": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.noRekey",
       "op": "callsub noRekey"
     },
-    "504": {
+    "622": {
       "op": "intc_0 // 0",
       "stack_out": [
         "addrBeingModified#0",
         "0"
       ]
     },
-    "505": {
-      "op": "bytec 5 // \"primaries\"",
+    "623": {
+      "op": "bytec 6 // \"primaries\"",
       "defined_out": [
         "\"primaries\"",
         "0",
@@ -2096,7 +2242,7 @@
         "\"primaries\""
       ]
     },
-    "507": {
+    "625": {
       "op": "app_global_get_ex",
       "defined_out": [
         "addrBeingModified#0",
@@ -2109,7 +2255,7 @@
         "maybe_exists%0#0"
       ]
     },
-    "508": {
+    "626": {
       "error": "check GlobalState exists",
       "op": "assert // check GlobalState exists",
       "stack_out": [
@@ -2117,7 +2263,7 @@
         "maybe_value%0#0"
       ]
     },
-    "509": {
+    "627": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1",
@@ -2130,7 +2276,7 @@
         "1"
       ]
     },
-    "510": {
+    "628": {
       "op": "+",
       "defined_out": [
         "addrBeingModified#0",
@@ -2141,15 +2287,15 @@
         "tmp%0#1"
       ]
     },
-    "511": {
-      "op": "bytec 5 // \"primaries\"",
+    "629": {
+      "op": "bytec 6 // \"primaries\"",
       "stack_out": [
         "addrBeingModified#0",
         "tmp%0#1",
         "\"primaries\""
       ]
     },
-    "513": {
+    "631": {
       "op": "swap",
       "stack_out": [
         "addrBeingModified#0",
@@ -2157,13 +2303,13 @@
         "tmp%0#1"
       ]
     },
-    "514": {
+    "632": {
       "op": "app_global_put",
       "stack_out": [
         "addrBeingModified#0"
       ]
     },
-    "515": {
+    "633": {
       "op": "bytec_0 // \"lastAddress\"",
       "defined_out": [
         "\"lastAddress\"",
@@ -2174,28 +2320,28 @@
         "\"lastAddress\""
       ]
     },
-    "516": {
+    "634": {
       "op": "swap",
       "stack_out": [
         "\"lastAddress\"",
         "addrBeingModified#0"
       ]
     },
-    "517": {
+    "635": {
       "op": "app_global_put",
       "stack_out": []
     },
-    "518": {
+    "636": {
       "op": "intc_1 // 1",
       "stack_out": [
         "1"
       ]
     },
-    "519": {
+    "637": {
       "op": "return",
       "stack_out": []
     },
-    "520": {
+    "638": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.isValidNfdAppId[routing]",
       "params": {},
       "block": "isValidNfdAppId",
@@ -2205,7 +2351,7 @@
         "name#0"
       ]
     },
-    "521": {
+    "639": {
       "op": "txna ApplicationArgs 1",
       "defined_out": [
         "tmp%0#0"
@@ -2215,7 +2361,7 @@
         "tmp%0#0"
       ]
     },
-    "524": {
+    "642": {
       "op": "dup",
       "defined_out": [
         "tmp%0#0",
@@ -2227,7 +2373,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "525": {
+    "643": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -2241,7 +2387,7 @@
         "0"
       ]
     },
-    "526": {
+    "644": {
       "error": "invalid array length header",
       "op": "extract_uint16 // on error: invalid array length header",
       "defined_out": [
@@ -2254,7 +2400,7 @@
         "aggregate%array_length%0#0"
       ]
     },
-    "527": {
+    "645": {
       "op": "pushint 2",
       "defined_out": [
         "2",
@@ -2268,7 +2414,7 @@
         "2"
       ]
     },
-    "529": {
+    "647": {
       "op": "+",
       "defined_out": [
         "add%0#0",
@@ -2280,7 +2426,7 @@
         "add%0#0"
       ]
     },
-    "530": {
+    "648": {
       "op": "dig 1",
       "stack_out": [
         "name#0",
@@ -2289,7 +2435,7 @@
         "tmp%0#0 (copy)"
       ]
     },
-    "532": {
+    "650": {
       "op": "len",
       "defined_out": [
         "add%0#0",
@@ -2303,7 +2449,7 @@
         "len%0#0"
       ]
     },
-    "533": {
+    "651": {
       "op": "==",
       "defined_out": [
         "eq%0#0",
@@ -2315,7 +2461,7 @@
         "eq%0#0"
       ]
     },
-    "534": {
+    "652": {
       "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
       "stack_out": [
@@ -2323,7 +2469,7 @@
         "tmp%0#0"
       ]
     },
-    "535": {
+    "653": {
       "op": "extract 2 0",
       "defined_out": [
         "nfdName#0"
@@ -2333,7 +2479,7 @@
         "nfdName#0"
       ]
     },
-    "538": {
+    "656": {
       "op": "txna ApplicationArgs 2",
       "defined_out": [
         "nfdName#0",
@@ -2345,7 +2491,7 @@
         "tmp%2#0"
       ]
     },
-    "541": {
+    "659": {
       "op": "dup",
       "defined_out": [
         "nfdName#0",
@@ -2359,7 +2505,7 @@
         "tmp%2#0 (copy)"
       ]
     },
-    "542": {
+    "660": {
       "op": "len",
       "defined_out": [
         "len%1#0",
@@ -2373,7 +2519,7 @@
         "len%1#0"
       ]
     },
-    "543": {
+    "661": {
       "op": "intc_2 // 8",
       "defined_out": [
         "8",
@@ -2389,7 +2535,7 @@
         "8"
       ]
     },
-    "544": {
+    "662": {
       "op": "==",
       "defined_out": [
         "eq%1#0",
@@ -2403,7 +2549,7 @@
         "eq%1#0"
       ]
     },
-    "545": {
+    "663": {
       "error": "invalid number of bytes for arc4.uint64",
       "op": "assert // invalid number of bytes for arc4.uint64",
       "stack_out": [
@@ -2412,7 +2558,7 @@
         "tmp%2#0"
       ]
     },
-    "546": {
+    "664": {
       "op": "btoi",
       "defined_out": [
         "nfdAppId#0",
@@ -2424,7 +2570,7 @@
         "nfdAppId#0"
       ]
     },
-    "547": {
+    "665": {
       "op": "dup",
       "defined_out": [
         "nfdAppId#0",
@@ -2437,7 +2583,7 @@
         "nfdAppId#0"
       ]
     },
-    "548": {
+    "666": {
       "op": "app_params_get AppCreator",
       "defined_out": [
         "check%0#0",
@@ -2453,7 +2599,7 @@
         "check%0#0"
       ]
     },
-    "550": {
+    "668": {
       "error": "application exists",
       "op": "assert // application exists",
       "stack_out": [
@@ -2463,7 +2609,7 @@
         "value%0#0"
       ]
     },
-    "551": {
+    "669": {
       "op": "global CreatorAddress",
       "defined_out": [
         "nfdAppId#0",
@@ -2479,7 +2625,7 @@
         "tmp%0#1"
       ]
     },
-    "553": {
+    "671": {
       "op": "!=",
       "defined_out": [
         "nfdAppId#0",
@@ -2493,7 +2639,7 @@
         "tmp%1#1"
       ]
     },
-    "554": {
+    "672": {
       "op": "bz isValidNfdAppId_after_if_else@3",
       "stack_out": [
         "name#0",
@@ -2501,14 +2647,14 @@
         "nfdAppId#0"
       ]
     },
-    "557": {
+    "675": {
       "op": "pop",
       "stack_out": [
         "name#0",
         "nfdName#0"
       ]
     },
-    "558": {
+    "676": {
       "op": "intc_0 // 0",
       "defined_out": [
         "nfdName#0",
@@ -2520,7 +2666,7 @@
         "tmp%4#0"
       ]
     },
-    "559": {
+    "677": {
       "block": "isValidNfdAppId_after_inlined_smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.isValidNfdAppId@8",
       "stack_in": [
         "name#0",
@@ -2538,7 +2684,7 @@
         "0x00"
       ]
     },
-    "562": {
+    "680": {
       "op": "intc_0 // 0",
       "defined_out": [
         "0",
@@ -2552,7 +2698,7 @@
         "0"
       ]
     },
-    "563": {
+    "681": {
       "op": "uncover 2",
       "defined_out": [
         "0",
@@ -2567,7 +2713,7 @@
         "tmp%4#0"
       ]
     },
-    "565": {
+    "683": {
       "op": "setbit",
       "defined_out": [
         "aggregate%encoded_bool%0#0"
@@ -2578,8 +2724,8 @@
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "566": {
-      "op": "bytec 6 // 0x151f7c75",
+    "684": {
+      "op": "bytec_2 // 0x151f7c75",
       "defined_out": [
         "0x151f7c75",
         "aggregate%encoded_bool%0#0"
@@ -2591,7 +2737,7 @@
         "0x151f7c75"
       ]
     },
-    "568": {
+    "685": {
       "op": "swap",
       "stack_out": [
         "name#0",
@@ -2600,7 +2746,7 @@
         "aggregate%encoded_bool%0#0"
       ]
     },
-    "569": {
+    "686": {
       "op": "concat",
       "defined_out": [
         "tmp%6#0"
@@ -2611,14 +2757,14 @@
         "tmp%6#0"
       ]
     },
-    "570": {
+    "687": {
       "op": "log",
       "stack_out": [
         "name#0",
         "nfdName#0"
       ]
     },
-    "571": {
+    "688": {
       "op": "intc_1 // 1",
       "defined_out": [
         "1"
@@ -2629,14 +2775,14 @@
         "1"
       ]
     },
-    "572": {
+    "689": {
       "op": "return",
       "stack_out": [
         "name#0",
         "nfdName#0"
       ]
     },
-    "573": {
+    "690": {
       "block": "isValidNfdAppId_after_if_else@3",
       "stack_in": [
         "name#0",
@@ -2655,7 +2801,7 @@
         "\"i.name\""
       ]
     },
-    "581": {
+    "698": {
       "op": "app_global_get_ex",
       "defined_out": [
         "exists#0",
@@ -2668,7 +2814,7 @@
         "exists#0"
       ]
     },
-    "582": {
+    "699": {
       "op": "swap",
       "stack_out": [
         "name#0",
@@ -2677,7 +2823,7 @@
         "name#0"
       ]
     },
-    "583": {
+    "700": {
       "op": "bury 3",
       "defined_out": [
         "exists#0",
@@ -2689,14 +2835,14 @@
         "exists#0"
       ]
     },
-    "585": {
+    "702": {
       "op": "bz isValidNfdAppId_bool_false@6",
       "stack_out": [
         "name#0",
         "nfdName#0"
       ]
     },
-    "588": {
+    "705": {
       "op": "dup2",
       "defined_out": [
         "name#0",
@@ -2709,7 +2855,7 @@
         "nfdName#0"
       ]
     },
-    "589": {
+    "706": {
       "op": "==",
       "defined_out": [
         "name#0",
@@ -2722,14 +2868,14 @@
         "tmp%2#1"
       ]
     },
-    "590": {
+    "707": {
       "op": "bz isValidNfdAppId_bool_false@6",
       "stack_out": [
         "name#0",
         "nfdName#0"
       ]
     },
-    "593": {
+    "710": {
       "op": "intc_1 // 1",
       "defined_out": [
         "and_result%0#0",
@@ -2742,7 +2888,7 @@
         "and_result%0#0"
       ]
     },
-    "594": {
+    "711": {
       "op": "b isValidNfdAppId_after_inlined_smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.isValidNfdAppId@8",
       "defined_out": [
         "name#0",
@@ -2755,7 +2901,7 @@
         "tmp%4#0"
       ]
     },
-    "597": {
+    "714": {
       "block": "isValidNfdAppId_bool_false@6",
       "stack_in": [
         "name#0",
@@ -2771,7 +2917,7 @@
         "and_result%0#0"
       ]
     },
-    "598": {
+    "715": {
       "op": "b isValidNfdAppId_after_inlined_smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.isValidNfdAppId@8",
       "defined_out": [
         "tmp%4#0"
@@ -2782,7 +2928,7 @@
         "tmp%4#0"
       ]
     },
-    "601": {
+    "718": {
       "subroutine": "smart_contracts/mocks/nfd/contract.algo.ts::MockNfdRegistry.noRekey",
       "params": {},
       "block": "noRekey",
@@ -2795,7 +2941,7 @@
         "tmp%0#0"
       ]
     },
-    "603": {
+    "720": {
       "op": "global ZeroAddress",
       "defined_out": [
         "tmp%0#0",
@@ -2806,7 +2952,7 @@
         "tmp%1#0"
       ]
     },
-    "605": {
+    "722": {
       "op": "==",
       "defined_out": [
         "tmp%2#0"
@@ -2815,11 +2961,11 @@
         "tmp%2#0"
       ]
     },
-    "606": {
+    "723": {
       "op": "bnz noRekey_after_assert@2",
       "stack_out": []
     },
-    "609": {
+    "726": {
       "op": "pushbytes \"ERR:mockRegistryRekey\"",
       "defined_out": [
         "\"ERR:mockRegistryRekey\""
@@ -2828,15 +2974,15 @@
         "\"ERR:mockRegistryRekey\""
       ]
     },
-    "632": {
+    "749": {
       "op": "log",
       "stack_out": []
     },
-    "633": {
+    "750": {
       "error": "ERR:mockRegistryRekey",
       "op": "err // ERR:mockRegistryRekey"
     },
-    "634": {
+    "751": {
       "block": "noRekey_after_assert@2",
       "stack_in": [],
       "retsub": true,

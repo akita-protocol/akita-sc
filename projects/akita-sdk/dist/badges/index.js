@@ -3,8 +3,8 @@
 var _chunkZGCVKZRLjs = require('../chunk-ZGCVKZRL.js');
 
 
-var _chunkNIQFYFVJjs = require('../chunk-NIQFYFVJ.js');
-require('../chunk-QLFTRPVJ.js');
+var _chunkHCMQJJDNjs = require('../chunk-HCMQJJDN.js');
+require('../chunk-2FGYBSVO.js');
 require('../chunk-WXNDITZI.js');
 require('../chunk-ZBQUQOUN.js');
 require('../chunk-PZ5AY32C.js');
@@ -1767,7 +1767,7 @@ var BADGES_ERROR_MESSAGES = {
 var translateBadgesError = _chunkZGCVKZRLjs.makeErrorTranslator.call(void 0, BADGES_ERROR_MESSAGES);
 
 // src/badges/index.ts
-var BadgeVaultSDK = class extends _chunkNIQFYFVJjs.BaseSDK {
+var BadgeVaultSDK = class extends _chunkHCMQJJDNjs.BaseSDK {
   constructor(params) {
     super({ factory: BadgeVaultFactory, ...params });
   }
@@ -1860,7 +1860,7 @@ var BadgeVaultSDK = class extends _chunkNIQFYFVJjs.BaseSDK {
     await this.client.send.makePermanent({ ...sendParams, args: { holder, asset } });
   }
 };
-var BadgeRegistrySDK = class extends _chunkNIQFYFVJjs.BaseSDK {
+var BadgeRegistrySDK = class extends _chunkHCMQJJDNjs.BaseSDK {
   constructor(params) {
     super({ factory: BadgeRegistryFactory, ...params });
   }

@@ -11,6 +11,7 @@ import type {
   SerializedAllowance,
   SessionKeyConnectRequest,
   SessionKeySession,
+  WalletConnectAccount,
   WalletConnectCredential,
   WalletConnectFalconCredential,
   WalletConnectFinalizeRequest,
@@ -119,6 +120,7 @@ export function validateConnectPayload(payload: ConnectRequest | ConnectResponse
   if (payload.type === 'wallet-connect-revoke') {
     if (payload.v !== 3 || !payload.sessionId) throw new Error('Invalid wallet-connect revocation request')
   }
+  if (payload.type === 'wallet-connect-approved') validateAccount(payload.account)
   if (payload.type === 'wallet-connect-ready') validateWalletConnectSession(payload.session)
   if (payload.type === 'wallet-connect-revoked' && !payload.sessionId) {
     throw new Error('Invalid wallet-connect revocation response')
@@ -195,6 +197,17 @@ function validateAllowances(allowances: SerializedAllowance[]): void {
 }
 
 const ADDRESS_PATTERN = /^[A-Z2-7]{58}$/
+const MAX_ESCROW_NAME = 64
+
+function validateEscrowName(name: string, label: string): void {
+  if (typeof name !== 'string' || !name || name.length > MAX_ESCROW_NAME) {
+    throw new Error(`${label} needs a name of 1 to ${MAX_ESCROW_NAME} characters`)
+  }
+}
+
+function validateAccount(account: WalletConnectAccount): void {
+  if (account.escrow !== undefined) validateEscrowName(account.escrow, 'A sub-account')
+}
 
 export function validateWalletConnectRequest(request: WalletConnectRequest): void {
   if (request.v !== 3) throw new Error('Unsupported wallet-connect protocol version')
@@ -216,6 +229,10 @@ export function validateWalletConnectRequest(request: WalletConnectRequest): voi
   if (request.expiresAt <= Math.floor(Date.now() / 1000)) {
     throw new Error('Requested session has already expired')
   }
+  if (request.newAccount !== undefined) {
+    validateEscrowName(request.newAccount.name, 'A suggested account')
+    validateAllowances(request.newAccount.allowances ?? [])
+  }
   validatePluginRequests(request.plugins)
 }
 
@@ -229,8 +246,8 @@ export function validateSessionKeyConnectRequest(request: SessionKeyConnectReque
     throw new Error('The browser and server session keys must differ')
   }
   getSessionKeyMultisig(request.browserKey, request.serverKey)
-  if (!request.escrowName || request.escrowName.length > 64) {
-    throw new Error('Session keys need an escrow name of at most 64 characters')
+  if (!request.escrowName || request.escrowName.length > MAX_ESCROW_NAME) {
+    throw new Error(`Session keys need an escrow name of at most ${MAX_ESCROW_NAME} characters`)
   }
   if (request.expiresAt <= Math.floor(Date.now() / 1000)) {
     throw new Error('Requested session has already expired')
@@ -302,6 +319,7 @@ export function validateWalletConnectSession(session: WalletConnectSession): voi
   if (!/^[A-Z2-7]{58}$/.test(session.account.address) || !/^[A-Z2-7]{58}$/.test(session.credential.caller)) {
     throw new Error('Invalid Akita wallet session address')
   }
+  validateAccount(session.account)
   const origin = new URL(session.dapp.origin)
   const rpId = session.credential.rpId.toLowerCase()
   const host = origin.hostname.toLowerCase()

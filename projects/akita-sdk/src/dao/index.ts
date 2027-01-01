@@ -991,7 +991,13 @@ export class AkitaDaoSDK extends BaseSDK<AkitaDaoClient> {
     const sendParams = this.getRequiredSendParams({ sender, signer });
     const toClear = leases ?? await this.getBootstrapKeys()
     if (toClear.length === 0) return undefined
-    return await this.client.send.clearBootstrapKeys({ ...sendParams, args: { leases: toClear } })
+    // Each lease costs up to 2 inner calls to the wallet (arc58_getExecutions, arc58_removeExecutionKey).
+    return await this.client.send.clearBootstrapKeys({
+      ...sendParams,
+      args: { leases: toClear },
+      coverAppCallInnerTransactionFees: true,
+      maxFee: microAlgo(1_000n * (1n + 2n * BigInt(toClear.length))),
+    })
   }
 
   async getGlobalState(): Promise<AkitaDaoGlobalState> {

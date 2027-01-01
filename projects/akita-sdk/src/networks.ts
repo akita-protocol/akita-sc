@@ -119,6 +119,10 @@ export interface NetworkAppIds {
   moderatorActivityGate?: bigint;
   /** GovernanceParticipationGate (context-aware sub-gate over AkitaDAO.getGovernanceParticipation) */
   governanceParticipationGate?: bigint;
+  /** InferenceNetwork: inference providers, their bonds, and per-request tickets */
+  inferenceNetwork?: bigint;
+  /** InferencePlugin: lets a wallet's escrow open InferenceNetwork tickets (pay-as-you-go agent runs) */
+  inferencePlugin?: bigint;
 }
 
 export const PLUGIN_APP_ID_KEYS = ['revenueManagerPlugin', 'updatePlugin', 'optinPlugin', 'selfOptinPlugin', 'asaManagerPlugin', 'payPlugin', 'haystackRouterPlugin', 'hyperSwapPlugin', 'subscriptionsPlugin', 'auctionPlugin', 'daoPlugin', 'dualStakePlugin', 'gatePlugin', 'marketplacePlugin', 'nfdPlugin', 'pollPlugin', 'rafflePlugin', 'rewardsPlugin', 'socialPlugin', 'stakingPlugin', 'stakingPoolPlugin'] as const satisfies readonly (keyof NetworkAppIds)[];
@@ -344,7 +348,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 3569561455n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
     { appId: 3783368085n, version: '2.0.0', deployedAt: '2026-11-26T02:09:04.254Z' },
   ],
-  nfdPlugin: [{ appId: 3368399559n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3570637728n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944055n }, { appId: 3783369090n, deployedAt: '2026-11-26T02:10:57.170Z' }],
+  nfdPlugin: [{ appId: 3368399559n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3570637728n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944055n }, { appId: 3783369090n, deployedAt: '2026-11-26T02:10:57.170Z' }, { appId: 3821509019n, deployedAt: '2026-12-23T05:10:45.000Z' }, { appId: 3822994066n, deployedAt: '2026-12-24T22:06:22.121Z' }],
   pollPlugin: [
     { appId: 3368399770n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT },
     { appId: 3569561749n, deployedAt: MAINNET_MAY_DEPLOYED_AT },
@@ -366,6 +370,7 @@ export const MAINNET_PLUGIN_DEPLOYMENTS: NetworkPluginDeployments = {
     { appId: 3633295088n, version: '0.0.2', deployedAt: '2026-07-11T03:29:13.775Z' },
     { appId: 3643581007n, version: '0.0.3', deployedAt: '2026-07-20T05:28:54.584Z' },
     { appId: 3783367682n, version: '2.0.0', deployedAt: '2026-11-26T02:08:20.963Z' },
+    { appId: 3807321285n, version: '2.1.0', deployedAt: '2026-12-09T19:03:45.247Z' },
   ],
   stakingPlugin: [{ appId: 3368400044n, deployedAt: MAINNET_DECEMBER_DEPLOYED_AT }, { appId: 3569562153n, deployedAt: MAINNET_MAY_DEPLOYED_AT }, { appId: 3572944799n }, { appId: 3642392585n, version: '0.0.3', deployedAt: '2026-07-19T02:57:54.499Z' }, { appId: 3783368727n, version: '2.0.0', deployedAt: '2026-11-26T02:10:20.981Z' }],
   stakingPoolPlugin: [
@@ -483,12 +488,14 @@ export const TESTNET_APP_IDS: NetworkAppIds = {
   guildConsensusFactory: 777361808n,
   guildPlugin: 777361866n,
   welcomePlugin: 777358536n,
-  socialClaim: 0n,
+  socialClaim: 781846717n,
   collectibleVariations: 777361775n,
   walletBalanceReader: 777361926n,
   rewardsV1: 763128244n,
   governanceParticipationGate: 777357149n,
   moderatorActivityGate: 777357141n,
+  inferenceNetwork: 777489805n,
+  inferencePlugin: 777489958n,
 };
 
 /**
@@ -586,12 +593,14 @@ export const MAINNET_APP_IDS: NetworkAppIds = {
   guildConsensusFactory: 3783380842n,
   guildPlugin: 3783381241n,
   welcomePlugin: 3783368260n,
-  socialClaim: 0n,
+  socialClaim: 3820963724n,
   collectibleVariations: 3783380494n,
   walletBalanceReader: 3783381916n,
   rewardsV1: 3569556095n,
   governanceParticipationGate: 3783318970n,
   moderatorActivityGate: 3783318837n,
+  inferenceNetwork: 3784962089n,
+  inferencePlugin: 3784962543n,
 };
 
 /**
@@ -928,6 +937,8 @@ export const ENV_TO_NETWORK_KEY: Record<string, keyof NetworkAppIds> = {
   COLLECTIBLE_VARIATIONS_APP_ID: 'collectibleVariations',
   WALLET_BALANCE_READER_APP_ID: 'walletBalanceReader',
   REWARDS_V1_APP_ID: 'rewardsV1',
+  INFERENCE_NETWORK_APP_ID: 'inferenceNetwork',
+  INFERENCE_PLUGIN_APP_ID: 'inferencePlugin',
 };
 
 /**
