@@ -98,7 +98,7 @@ badges from the vault's boxes. `akita-sdk/wallet` exports `BadgesPluginSDK`.
 
 ## Not done yet
 
-- Deploy scripts and rollout steps. Nothing is deployed to any network.
+- Deployment. `npm run deploy:badges` (from `projects/akita-sc`) plans the deployment and sends nothing without `--confirm`. With `--confirm --manifest <receipt> --register` it creates BadgeRegistry, BadgeVault and BadgesPluginContract, funds each 0.1 ALGO and records `badgeRegistry`, `badgeVault` and `badgesPlugin` in the SDK and README. No DAO proposal is needed. Nothing is deployed to any network yet.
 - The review-badge issuer app.
-- Akita's 3D badge metadata format, and the client check that only shows badges in it.
+- Akita's 3D badge metadata format (the pin profile of the render-bundle ARC), and the client check that only shows badges in it.
 - Clients: the Badges tab in akita-rn and akita-desktop, and which issuers' badges to show.
