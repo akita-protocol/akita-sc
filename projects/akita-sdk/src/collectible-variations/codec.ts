@@ -260,3 +260,194 @@ export function parseDepositLog(logs: Uint8Array[]): bigint | undefined {
   }
   return undefined;
 }
+
+// MEDIA REFS, FLAT IMAGES AND RENDER BUNDLE BODIES ---------------------------
+
+/** MediaRef mime codes. 0 is custom: the mime string follows the URI. */
+export const MIME_CODES: Record<string, number> = {
+  'image/png': 1,
+  'image/jpeg': 2,
+  'image/webp': 3,
+  'image/gif': 4,
+  'image/avif': 5,
+  'image/svg+xml': 6,
+  'video/mp4': 7,
+  'text/html': 8,
+  'model/gltf-binary': 9,
+};
+const MIME_NAMES = Object.fromEntries(Object.entries(MIME_CODES).map(([k, v]) => [v, k]));
+
+const BASE32 = 'abcdefghijklmnopqrstuvwxyz234567';
+
+/** Binary CIDv1 from its multibase base32 string (`b...`, as `bafy...`). */
+export function cidToBytes(cid: string): Uint8Array {
+  if (!cid.startsWith('b')) throw new Error('Only base32 CIDv1 strings (b...) are supported');
+  const out: number[] = [];
+  let bits = 0;
+  let value = 0;
+  for (const ch of cid.slice(1).toLowerCase()) {
+    const i = BASE32.indexOf(ch);
+    if (i < 0) throw new Error(`Invalid base32 character '${ch}' in CID`);
+    value = (value << 5) | i;
+    bits += 5;
+    if (bits >= 8) {
+      bits -= 8;
+      out.push((value >> bits) & 0xff);
+    }
+  }
+  if (out[0] !== 0x01) throw new Error('Not a CIDv1');
+  return new Uint8Array(out);
+}
+
+/** The base32 string (`b...`) of a binary CIDv1. */
+export function cidFromBytes(bytes: Uint8Array): string {
+  let out = 'b';
+  let bits = 0;
+  let value = 0;
+  for (const byte of bytes) {
+    value = (value << 8) | byte;
+    bits += 8;
+    while (bits >= 5) {
+      bits -= 5;
+      out += BASE32[(value >> bits) & 31];
+    }
+  }
+  if (bits > 0) out += BASE32[(value << (5 - bits)) & 31];
+  return out;
+}
+
+const fromBase64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const toBase64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
+
+/** The 32-byte digest of an SRI `sha256-<base64>` string. */
+export function sriToSha256(integrity: string): Uint8Array {
+  if (!integrity.startsWith('sha256-')) throw new Error('Only sha256 SRI strings are supported');
+  const digest = fromBase64(integrity.slice(7));
+  if (digest.length !== 32) throw new Error('A sha256 digest is 32 bytes');
+  return digest;
+}
+export const sha256ToSri = (digest: Uint8Array) => `sha256-${toBase64(digest)}`;
+
+export type MediaRef = {
+  /** `ipfs://<cid>` with a bare CID is stored as a binary CID; anything else as a UTF-8 URI. */
+  uri: string;
+  mime: string;
+  width?: number;
+  height?: number;
+  size?: number;
+  /** SHA-256 of the file, as 32 bytes or an SRI `sha256-...` string. */
+  sha256?: Uint8Array | string;
+};
+
+export function encodeMediaRef(ref: MediaRef): Uint8Array {
+  const bare = /^ipfs:\/\/(b[a-z2-7]+)$/.exec(ref.uri);
+  const uri = bare ? cidToBytes(bare[1]) : text.encode(ref.uri);
+  if (uri.length > 255) throw new Error('A MediaRef URI is at most 255 bytes');
+  const mime = MIME_CODES[ref.mime] ?? 0;
+  const hasDims = ref.width !== undefined && ref.height !== undefined;
+  const hasSize = ref.size !== undefined;
+  const digest = typeof ref.sha256 === 'string' ? sriToSha256(ref.sha256) : ref.sha256;
+  const parts: Uint8Array[] = [
+    new Uint8Array([(hasDims ? 1 : 0) | (hasSize ? 2 : 0) | (digest ? 4 : 0), mime, bare ? 1 : 2, uri.length]),
+    uri,
+  ];
+  if (mime === 0) {
+    const custom = text.encode(ref.mime);
+    parts.push(new Uint8Array([custom.length]), custom);
+  }
+  if (hasDims) {
+    const dims = new Uint8Array(4);
+    new DataView(dims.buffer).setUint16(0, ref.width!);
+    new DataView(dims.buffer).setUint16(2, ref.height!);
+    parts.push(dims);
+  }
+  if (hasSize) {
+    const size = new Uint8Array(4);
+    new DataView(size.buffer).setUint32(0, ref.size!);
+    parts.push(size);
+  }
+  if (digest) {
+    if (digest.length !== 32) throw new Error('A MediaRef sha256 is 32 bytes');
+    parts.push(digest);
+  }
+  return concatBytes(...parts);
+}
+
+export function decodeMediaRef(bytes: Uint8Array, at = 0): { ref: MediaRef & { sha256?: Uint8Array }; length: number } {
+  const start = at;
+  const flags = bytes[at];
+  const mimeCode = bytes[at + 1];
+  const uriKind = bytes[at + 2];
+  const uriLength = bytes[at + 3];
+  at += 4;
+  const rawUri = bytes.slice(at, at + uriLength);
+  at += uriLength;
+  const uri = uriKind === 1 ? `ipfs://${cidFromBytes(rawUri)}` : new TextDecoder().decode(rawUri);
+  let mime = MIME_NAMES[mimeCode] ?? '';
+  if (mimeCode === 0) {
+    const n = bytes[at];
+    mime = new TextDecoder().decode(bytes.slice(at + 1, at + 1 + n));
+    at += 1 + n;
+  }
+  const ref: MediaRef & { sha256?: Uint8Array } = { uri, mime };
+  if (flags & 1) {
+    ref.width = u16(bytes, at);
+    ref.height = u16(bytes, at + 2);
+    at += 4;
+  }
+  if (flags & 2) {
+    ref.size = view(bytes).getUint32(at);
+    at += 4;
+  }
+  if (flags & 4) {
+    ref.sha256 = bytes.slice(at, at + 32);
+    at += 32;
+  }
+  return { ref, length: at - start };
+}
+
+/** A flat image: 1..15 MediaRefs, largest first. */
+export function encodeFlatImage(refs: MediaRef[]): Uint8Array {
+  if (refs.length < 1 || refs.length > 15) throw new Error('A flat image has 1..15 MediaRefs');
+  const out = concatBytes(new Uint8Array([refs.length]), ...refs.map(encodeMediaRef));
+  if (out.length > L.MaxFlatBytes) throw new Error(`A flat image is at most ${L.MaxFlatBytes} bytes`);
+  return out;
+}
+
+export function decodeFlatImage(bytes: Uint8Array): MediaRef[] {
+  const refs: MediaRef[] = [];
+  let at = 1;
+  for (let i = 0; i < bytes[0]; i++) {
+    const { ref, length } = decodeMediaRef(bytes, at);
+    refs.push(ref);
+    at += length;
+  }
+  return refs;
+}
+
+/** Sub byte of a render-bundle variation: the bundle's profile. */
+export const BUNDLE_PROFILE = { card: 1, pin: 2 } as const;
+
+export type RenderReference = {
+  /** `ipfs://<CIDv1>` of the bundle directory, or the bare CID. */
+  bundle: string;
+  /** SRI `sha256-...` of the bundle's manifest.json. */
+  integrity: string;
+  /** Manifest major version, 1 by default. */
+  version?: number;
+};
+
+/** Body of a render-bundle variation: CID length, CID, SHA-256 of manifest.json, manifest major version. */
+export function encodeRenderBundleBody(reference: RenderReference): Uint8Array {
+  const cid = cidToBytes(reference.bundle.replace(/^ipfs:\/\//, ''));
+  return concatBytes(new Uint8Array([cid.length]), cid, sriToSha256(reference.integrity), new Uint8Array([reference.version ?? 1]));
+}
+
+export function decodeRenderBundleBody(body: Uint8Array): Required<RenderReference> {
+  const n = body[0];
+  return {
+    bundle: `ipfs://${cidFromBytes(body.slice(1, 1 + n))}`,
+    integrity: sha256ToSri(body.slice(1 + n, 33 + n)),
+    version: body[33 + n],
+  };
+}

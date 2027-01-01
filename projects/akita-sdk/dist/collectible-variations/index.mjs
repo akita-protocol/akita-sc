@@ -1581,6 +1581,155 @@ function parseDepositLog(logs) {
   }
   return void 0;
 }
+var MIME_CODES = {
+  "image/png": 1,
+  "image/jpeg": 2,
+  "image/webp": 3,
+  "image/gif": 4,
+  "image/avif": 5,
+  "image/svg+xml": 6,
+  "video/mp4": 7,
+  "text/html": 8,
+  "model/gltf-binary": 9
+};
+var MIME_NAMES = Object.fromEntries(Object.entries(MIME_CODES).map(([k, v]) => [v, k]));
+var BASE32 = "abcdefghijklmnopqrstuvwxyz234567";
+function cidToBytes(cid) {
+  if (!cid.startsWith("b")) throw new Error("Only base32 CIDv1 strings (b...) are supported");
+  const out = [];
+  let bits = 0;
+  let value = 0;
+  for (const ch of cid.slice(1).toLowerCase()) {
+    const i = BASE32.indexOf(ch);
+    if (i < 0) throw new Error(`Invalid base32 character '${ch}' in CID`);
+    value = value << 5 | i;
+    bits += 5;
+    if (bits >= 8) {
+      bits -= 8;
+      out.push(value >> bits & 255);
+    }
+  }
+  if (out[0] !== 1) throw new Error("Not a CIDv1");
+  return new Uint8Array(out);
+}
+function cidFromBytes(bytes) {
+  let out = "b";
+  let bits = 0;
+  let value = 0;
+  for (const byte of bytes) {
+    value = value << 8 | byte;
+    bits += 8;
+    while (bits >= 5) {
+      bits -= 5;
+      out += BASE32[value >> bits & 31];
+    }
+  }
+  if (bits > 0) out += BASE32[value << 5 - bits & 31];
+  return out;
+}
+var fromBase64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+var toBase64 = (b) => btoa(String.fromCharCode(...b));
+function sriToSha256(integrity) {
+  if (!integrity.startsWith("sha256-")) throw new Error("Only sha256 SRI strings are supported");
+  const digest = fromBase64(integrity.slice(7));
+  if (digest.length !== 32) throw new Error("A sha256 digest is 32 bytes");
+  return digest;
+}
+var sha256ToSri = (digest) => `sha256-${toBase64(digest)}`;
+function encodeMediaRef(ref) {
+  const bare = /^ipfs:\/\/(b[a-z2-7]+)$/.exec(ref.uri);
+  const uri = bare ? cidToBytes(bare[1]) : text.encode(ref.uri);
+  if (uri.length > 255) throw new Error("A MediaRef URI is at most 255 bytes");
+  const mime = MIME_CODES[ref.mime] ?? 0;
+  const hasDims = ref.width !== void 0 && ref.height !== void 0;
+  const hasSize = ref.size !== void 0;
+  const digest = typeof ref.sha256 === "string" ? sriToSha256(ref.sha256) : ref.sha256;
+  const parts = [
+    new Uint8Array([(hasDims ? 1 : 0) | (hasSize ? 2 : 0) | (digest ? 4 : 0), mime, bare ? 1 : 2, uri.length]),
+    uri
+  ];
+  if (mime === 0) {
+    const custom = text.encode(ref.mime);
+    parts.push(new Uint8Array([custom.length]), custom);
+  }
+  if (hasDims) {
+    const dims = new Uint8Array(4);
+    new DataView(dims.buffer).setUint16(0, ref.width);
+    new DataView(dims.buffer).setUint16(2, ref.height);
+    parts.push(dims);
+  }
+  if (hasSize) {
+    const size = new Uint8Array(4);
+    new DataView(size.buffer).setUint32(0, ref.size);
+    parts.push(size);
+  }
+  if (digest) {
+    if (digest.length !== 32) throw new Error("A MediaRef sha256 is 32 bytes");
+    parts.push(digest);
+  }
+  return concatBytes(...parts);
+}
+function decodeMediaRef(bytes, at = 0) {
+  const start = at;
+  const flags = bytes[at];
+  const mimeCode = bytes[at + 1];
+  const uriKind = bytes[at + 2];
+  const uriLength = bytes[at + 3];
+  at += 4;
+  const rawUri = bytes.slice(at, at + uriLength);
+  at += uriLength;
+  const uri = uriKind === 1 ? `ipfs://${cidFromBytes(rawUri)}` : new TextDecoder().decode(rawUri);
+  let mime = MIME_NAMES[mimeCode] ?? "";
+  if (mimeCode === 0) {
+    const n = bytes[at];
+    mime = new TextDecoder().decode(bytes.slice(at + 1, at + 1 + n));
+    at += 1 + n;
+  }
+  const ref = { uri, mime };
+  if (flags & 1) {
+    ref.width = u16(bytes, at);
+    ref.height = u16(bytes, at + 2);
+    at += 4;
+  }
+  if (flags & 2) {
+    ref.size = view(bytes).getUint32(at);
+    at += 4;
+  }
+  if (flags & 4) {
+    ref.sha256 = bytes.slice(at, at + 32);
+    at += 32;
+  }
+  return { ref, length: at - start };
+}
+function encodeFlatImage(refs) {
+  if (refs.length < 1 || refs.length > 15) throw new Error("A flat image has 1..15 MediaRefs");
+  const out = concatBytes(new Uint8Array([refs.length]), ...refs.map(encodeMediaRef));
+  if (out.length > MaxFlatBytes) throw new Error(`A flat image is at most ${MaxFlatBytes} bytes`);
+  return out;
+}
+function decodeFlatImage(bytes) {
+  const refs = [];
+  let at = 1;
+  for (let i = 0; i < bytes[0]; i++) {
+    const { ref, length } = decodeMediaRef(bytes, at);
+    refs.push(ref);
+    at += length;
+  }
+  return refs;
+}
+var BUNDLE_PROFILE = { card: 1, pin: 2 };
+function encodeRenderBundleBody(reference) {
+  const cid = cidToBytes(reference.bundle.replace(/^ipfs:\/\//, ""));
+  return concatBytes(new Uint8Array([cid.length]), cid, sriToSha256(reference.integrity), new Uint8Array([reference.version ?? 1]));
+}
+function decodeRenderBundleBody(body) {
+  const n = body[0];
+  return {
+    bundle: `ipfs://${cidFromBytes(body.slice(1, 1 + n))}`,
+    integrity: sha256ToSri(body.slice(1 + n, 33 + n)),
+    version: body[33 + n]
+  };
+}
 
 // src/collectible-variations/errors.ts
 var COLLECTIBLE_VARIATIONS_ERROR_MESSAGES = {
@@ -1828,19 +1977,29 @@ var CollectibleVariationsSDK = class extends BaseSDK {
   }
 };
 export {
+  BUNDLE_PROFILE,
   CLOSED,
   COLLECTIBLE_VARIATIONS_ERROR_MESSAGES,
   CollectibleVariationsSDK,
   DEFAULT_POLICY,
+  MIME_CODES,
   OPEN,
   assetPolicyBoxName,
+  cidFromBytes,
+  cidToBytes,
   concatBytes,
+  decodeFlatImage,
   decodeGrant,
   decodeMain,
+  decodeMediaRef,
   decodePin,
   decodePolicy,
+  decodeRenderBundleBody,
   decodeVariation,
   decodeWriterSet,
+  encodeFlatImage,
+  encodeMediaRef,
+  encodeRenderBundleBody,
   encodeWriterSet,
   grantBoxName,
   layout_exports as layout,
@@ -1848,7 +2007,9 @@ export {
   managerPolicyBoxName,
   metaRootName,
   parseDepositLog,
+  sha256ToSri,
   slotBytes,
+  sriToSha256,
   translateCollectibleVariationsError,
   uint64Bytes,
   variationBoxName
