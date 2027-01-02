@@ -1,0 +1,990 @@
+#pragma version 13
+#pragma typetrack false
+#pragma autosalt false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 1 2 8
+    bytecblock "i" "akita_dao" 0x151f7c75 "ERR:errBgBp" 0xb44bb65a "ERR:errBgNo" 0x00 "wallet" "ERR:errNdao" "version"
+    // smart_contracts/badges/registry.algo.ts:40-41
+    // @contract({ avmVersion: 13 })
+    // export class BadgeRegistry extends UpgradeableAkitaBaseContract {
+    pushbytes 0xea9180dd // method "update(string)void"
+    txna ApplicationArgs 0
+    match main_update_route@2
+
+main_switch_case_next@3:
+    // smart_contracts/badges/registry.algo.ts:40-41
+    // @contract({ avmVersion: 13 })
+    // export class BadgeRegistry extends UpgradeableAkitaBaseContract {
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@14
+    pushbytess 0x2c1be3a5 0xaaebe941 0xb801c504 0x2dfb0dc2 0xc0c24781 0x945f3c89 0x33e92c94 0x854dede0 // method "setIssuer(pay,string,string,string)void", method "removeIssuer()uint64", method "setListed(address,bool)void", method "issuerCost(address,string,string,string)uint64", method "isIssuer(address)bool", method "getIssuer(address)(uint64,bool,string,string,string)", method "updateAkitaDAO(uint64)void", method "opUp()void"
+    txna ApplicationArgs 0
+    match setIssuer removeIssuer setListed issuerCost isIssuer getIssuer updateAkitaDAO main_opUp_route@12
+    err
+
+main_opUp_route@12:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:30
+    // opUp(): void { }
+    intc_1 // 1
+    return
+
+main_create_NoOp@14:
+    // smart_contracts/badges/registry.algo.ts:40-41
+    // @contract({ avmVersion: 13 })
+    // export class BadgeRegistry extends UpgradeableAkitaBaseContract {
+    pushbytes 0xcd9ad67e // method "create(string,uint64)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_update_route@2:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    txn OnCompletion
+    pushint 4 // UpdateApplication
+    ==
+    txn ApplicationID
+    &&
+    assert
+    b update
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.create[routing]() -> void:
+create:
+    // smart_contracts/badges/registry.algo.ts:46
+    // @abimethod({ onCreate: 'require' })
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/utils/base-contracts/upgradeable.ts:14
+    // version = GlobalState<string>({ key: GlobalStateKeyVersion })
+    bytec 9 // "version"
+    // smart_contracts/badges/registry.algo.ts:48
+    // this.version.value = version
+    uncover 2
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/badges/registry.algo.ts:49
+    // this.akitaDAO.value = Application(akitaDAO)
+    swap
+    app_global_put
+    // smart_contracts/badges/registry.algo.ts:46
+    // @abimethod({ onCreate: 'require' })
+    intc_1 // 1
+    return
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.setIssuer[routing]() -> void:
+setIssuer:
+    // smart_contracts/badges/registry.algo.ts:55
+    // @abimethod()
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/badges/registry.algo.ts:57
+    // const info = this.profile(name, image, criteria)
+    callsub profile
+    // smart_contracts/badges/registry.algo.ts:145
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 2
+    assert // account funded
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    // smart_contracts/badges/registry.algo.ts:59
+    // if (this.issuers(Txn.sender).exists) this.issuers(Txn.sender).delete()
+    txn Sender
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    concat
+    // smart_contracts/badges/registry.algo.ts:59
+    // if (this.issuers(Txn.sender).exists) this.issuers(Txn.sender).delete()
+    box_len
+    bury 1
+    bz setIssuer_after_if_else@3
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    // smart_contracts/badges/registry.algo.ts:59
+    // if (this.issuers(Txn.sender).exists) this.issuers(Txn.sender).delete()
+    txn Sender
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    concat
+    // smart_contracts/badges/registry.algo.ts:59
+    // if (this.issuers(Txn.sender).exists) this.issuers(Txn.sender).delete()
+    box_del
+    pop
+
+setIssuer_after_if_else@3:
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    // smart_contracts/badges/registry.algo.ts:60
+    // this.issuers(Txn.sender).value = clone(info)
+    txn Sender
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    concat
+    // smart_contracts/badges/registry.algo.ts:60
+    // this.issuers(Txn.sender).value = clone(info)
+    dup
+    box_del
+    pop
+    dig 1
+    box_put
+    // smart_contracts/badges/registry.algo.ts:145
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 2
+    assert // account funded
+    // smart_contracts/badges/registry.algo.ts:62
+    // loggedAssert(payment.receiver === Global.currentApplicationAddress, errBadPayment)
+    dig 3
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    bnz setIssuer_after_assert@5
+    bytec_3 // "ERR:errBgBp"
+    log
+    err // ERR:errBgBp
+
+setIssuer_after_assert@5:
+    // smart_contracts/badges/registry.algo.ts:63
+    // if (after >= before) {
+    dig 1
+    dig 3
+    >=
+    bz setIssuer_else_body@9
+    // smart_contracts/badges/registry.algo.ts:64
+    // loggedAssert(payment.amount === after - before, errBadPayment)
+    uncover 3
+    gtxns Amount
+    uncover 2
+    uncover 3
+    -
+    ==
+    bnz setIssuer_after_if_else@12
+    bytec_3 // "ERR:errBgBp"
+    log
+    err // ERR:errBgBp
+
+setIssuer_after_if_else@12:
+    // smart_contracts/badges/registry.algo.ts:69
+    // emit<IssuerChanged>({ issuer: Txn.sender, app: info.app, listed: false, exists: true })
+    txn Sender
+    swap
+    extract 0 8
+    concat
+    pushbytes 0x40
+    concat
+    bytec 4 // method "IssuerChanged(address,uint64,bool,bool)"
+    swap
+    concat
+    log
+    // smart_contracts/badges/registry.algo.ts:55
+    // @abimethod()
+    intc_1 // 1
+    return
+
+setIssuer_else_body@9:
+    // smart_contracts/badges/registry.algo.ts:66
+    // loggedAssert(payment.amount === 0, errBadPayment)
+    uncover 3
+    gtxns Amount
+    bz setIssuer_after_assert@11
+    bytec_3 // "ERR:errBgBp"
+    log
+    err // ERR:errBgBp
+
+setIssuer_after_assert@11:
+    // smart_contracts/badges/registry.algo.ts:67
+    // this.refund(Txn.sender, before - after)
+    txn Sender
+    uncover 3
+    uncover 3
+    -
+    callsub refund
+    b setIssuer_after_if_else@12
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.removeIssuer[routing]() -> void:
+removeIssuer:
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    // smart_contracts/badges/registry.algo.ts:75
+    // loggedAssert(this.issuers(Txn.sender).exists, errNoIssuer)
+    txn Sender
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    concat
+    // smart_contracts/badges/registry.algo.ts:75
+    // loggedAssert(this.issuers(Txn.sender).exists, errNoIssuer)
+    box_len
+    bury 1
+    bnz removeIssuer_after_assert@3
+    bytec 5 // "ERR:errBgNo"
+    log
+    err // ERR:errBgNo
+
+removeIssuer_after_assert@3:
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    // smart_contracts/badges/registry.algo.ts:76
+    // const app = this.issuers(Txn.sender).value.app
+    txn Sender
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    concat
+    // smart_contracts/badges/registry.algo.ts:76
+    // const app = this.issuers(Txn.sender).value.app
+    intc_0 // 0
+    intc_3 // 8
+    box_extract // on error: index out of bounds
+    btoi
+    // smart_contracts/badges/registry.algo.ts:145
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    // smart_contracts/badges/registry.algo.ts:78
+    // this.issuers(Txn.sender).delete()
+    txn Sender
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    concat
+    // smart_contracts/badges/registry.algo.ts:78
+    // this.issuers(Txn.sender).delete()
+    box_del
+    pop
+    // smart_contracts/badges/registry.algo.ts:145
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    // smart_contracts/badges/registry.algo.ts:79
+    // const refund: uint64 = before - this.appMinBalance()
+    -
+    // smart_contracts/badges/registry.algo.ts:80
+    // this.refund(Txn.sender, refund)
+    txn Sender
+    dig 1
+    callsub refund
+    // smart_contracts/badges/registry.algo.ts:81
+    // emit<IssuerChanged>({ issuer: Txn.sender, app, listed: false, exists: false })
+    txn Sender
+    uncover 2
+    itob
+    concat
+    bytec 6 // 0x00
+    concat
+    bytec 4 // method "IssuerChanged(address,uint64,bool,bool)"
+    swap
+    concat
+    log
+    // smart_contracts/badges/registry.algo.ts:73
+    // @abimethod()
+    itob
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.setListed[routing]() -> void:
+setListed:
+    // smart_contracts/badges/registry.algo.ts:88
+    // @abimethod()
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    // smart_contracts/badges/registry.algo.ts:90
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 7 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/badges/registry.algo.ts:90
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz setListed_after_assert@3
+    bytec 8 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+setListed_after_assert@3:
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    dig 2
+    concat
+    dup
+    // smart_contracts/badges/registry.algo.ts:91
+    // loggedAssert(this.issuers(issuer).exists, errNoIssuer)
+    box_len
+    bury 1
+    bnz setListed_after_assert@5
+    bytec 5 // "ERR:errBgNo"
+    log
+    err // ERR:errBgNo
+
+setListed_after_assert@5:
+    // smart_contracts/badges/registry.algo.ts:92
+    // const info = clone(this.issuers(issuer).value)
+    dup
+    box_get
+    assert // Box must have value
+    // smart_contracts/badges/registry.algo.ts:93
+    // info.listed = listed
+    pushint 64
+    uncover 3
+    dup
+    cover 3
+    setbit
+    // smart_contracts/badges/registry.algo.ts:93-94
+    // info.listed = listed
+    // this.issuers(issuer).value = clone(info)
+    dig 2
+    intc_3 // 8
+    intc_1 // 1
+    box_extract
+    intc_0 // 0
+    dig 3
+    setbit
+    uncover 3
+    intc_3 // 8
+    uncover 2
+    box_replace // on error: index out of bounds
+    // smart_contracts/badges/registry.algo.ts:95
+    // emit<IssuerChanged>({ issuer, app: info.app, listed, exists: true })
+    extract 0 8
+    uncover 2
+    swap
+    concat
+    bytec 6 // 0x00
+    intc_0 // 0
+    uncover 3
+    setbit
+    intc_1 // 1
+    dup
+    setbit
+    concat
+    bytec 4 // method "IssuerChanged(address,uint64,bool,bool)"
+    swap
+    concat
+    log
+    // smart_contracts/badges/registry.algo.ts:88
+    // @abimethod()
+    intc_1 // 1
+    return
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.issuerCost[routing]() -> void:
+issuerCost:
+    // smart_contracts/badges/registry.algo.ts:104
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 3
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 4
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/badges/registry.algo.ts:106
+    // const next: uint64 = this.boxMbr(encodeArc4(this.profile(name, image, criteria)).length)
+    callsub profile
+    len
+    // smart_contracts/badges/registry.algo.ts:141
+    // return BoxFlatMbr + BoxByteMbr * (IssuerKeyBytes + valueBytes)
+    pushint 33
+    +
+    pushint 400
+    *
+    pushint 2500
+    +
+    swap
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    swap
+    concat
+    // smart_contracts/badges/registry.algo.ts:107
+    // const [length, exists] = op.Box.length(this.issuers(issuer).key)
+    box_len
+    // smart_contracts/badges/registry.algo.ts:108
+    // const stored: uint64 = exists ? this.boxMbr(length) : 0
+    bz issuerCost_ternary_false@3
+    // smart_contracts/badges/registry.algo.ts:141
+    // return BoxFlatMbr + BoxByteMbr * (IssuerKeyBytes + valueBytes)
+    pushint 33
+    +
+    pushint 400
+    *
+    pushint 2500
+    +
+    swap
+
+issuerCost_ternary_merge@4:
+    // smart_contracts/badges/registry.algo.ts:109
+    // return next > stored ? next - stored : 0
+    dup
+    dig 2
+    >
+    bz issuerCost_ternary_false@6
+    swap
+    -
+
+issuerCost_ternary_merge@7:
+    // smart_contracts/badges/registry.algo.ts:104
+    // @abimethod({ readonly: true })
+    itob
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+issuerCost_ternary_false@6:
+    popn 2
+    // smart_contracts/badges/registry.algo.ts:109
+    // return next > stored ? next - stored : 0
+    intc_0 // 0
+    b issuerCost_ternary_merge@7
+
+issuerCost_ternary_false@3:
+    pop
+    // smart_contracts/badges/registry.algo.ts:108
+    // const stored: uint64 = exists ? this.boxMbr(length) : 0
+    intc_0 // 0
+    swap
+    b issuerCost_ternary_merge@4
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.isIssuer[routing]() -> void:
+isIssuer:
+    // smart_contracts/badges/registry.algo.ts:112
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    swap
+    concat
+    // smart_contracts/badges/registry.algo.ts:114
+    // return this.issuers(issuer).exists
+    box_len
+    bury 1
+    // smart_contracts/badges/registry.algo.ts:112
+    // @abimethod({ readonly: true })
+    bytec 6 // 0x00
+    intc_0 // 0
+    uncover 2
+    setbit
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.getIssuer[routing]() -> void:
+getIssuer:
+    // smart_contracts/badges/registry.algo.ts:117
+    // @abimethod({ readonly: true })
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/badges/registry.algo.ts:42
+    // issuers = BoxMap<Account, IssuerInfo>({ keyPrefix: BadgeRegistryBoxPrefixIssuers })
+    bytec_0 // "i"
+    swap
+    concat
+    dup
+    // smart_contracts/badges/registry.algo.ts:119
+    // loggedAssert(this.issuers(issuer).exists, errNoIssuer)
+    box_len
+    bury 1
+    bnz getIssuer_after_assert@3
+    bytec 5 // "ERR:errBgNo"
+    log
+    err // ERR:errBgNo
+
+getIssuer_after_assert@3:
+    // smart_contracts/badges/registry.algo.ts:120
+    // return clone(this.issuers(issuer).value)
+    box_get
+    assert // Box must have value
+    // smart_contracts/badges/registry.algo.ts:117
+    // @abimethod({ readonly: true })
+    bytec_2 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/utils/base-contracts/upgradeable.ts::UpgradeableAkitaBaseContract.update[routing]() -> void:
+update:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:37
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 7 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:37
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz update_after_assert@3
+    bytec 8 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+update_after_assert@3:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:38
+    // const [plugins] = op.AppGlobal.getExBytes(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysPluginAppList))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:38
+    // const [plugins] = op.AppGlobal.getExBytes(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysPluginAppList))
+    app_global_get_ex
+    assert // check GlobalState exists
+    pushbytes "pal"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:39
+    // const updatePlugin = decodeArc4<PluginAppList>(plugins).update
+    pushint 16
+    extract_uint64
+    // smart_contracts/utils/base-contracts/upgradeable.ts:40
+    // loggedAssert(Global.callerApplicationId === updatePlugin, errInvalidUpgrade)
+    global CallerApplicationID
+    ==
+    bnz update_after_assert@5
+    pushbytes "ERR:errIupg"
+    log
+    err // ERR:errIupg
+
+update_after_assert@5:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:14
+    // version = GlobalState<string>({ key: GlobalStateKeyVersion })
+    bytec 9 // "version"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:41
+    // this.version.value = newVersion
+    swap
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    intc_1 // 1
+    return
+
+
+// smart_contracts/utils/base-contracts/upgradeable.ts::AkitaBaseContract.updateAkitaDAO[routing]() -> void:
+updateAkitaDAO:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:25
+    // updateAkitaDAO(akitaDAO: Application): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/utils/base-contracts/upgradeable.ts:26
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 7 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:26
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz updateAkitaDAO_after_assert@3
+    bytec 8 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+updateAkitaDAO_after_assert@3:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_1 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:27
+    // this.akitaDAO.value = akitaDAO
+    swap
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:25
+    // updateAkitaDAO(akitaDAO: Application): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.profile(name: bytes, image: bytes, criteria: bytes) -> bytes:
+profile:
+    // smart_contracts/badges/registry.algo.ts:125
+    // private profile(name: string, image: string, criteria: string): IssuerInfo {
+    proto 3 1
+    // smart_contracts/badges/registry.algo.ts:126
+    // loggedAssert(Bytes(name).length > 0, errBadArgument)
+    frame_dig -3
+    len
+    dup
+    bnz profile_after_assert@2
+    pushbytes "ERR:errBgBa"
+    log
+    err // ERR:errBgBa
+
+profile_after_assert@2:
+    // smart_contracts/badges/registry.algo.ts:128
+    // Bytes(name).length <= MaxIssuerNameBytes &&
+    dup
+    pushint 64
+    <=
+    // smart_contracts/badges/registry.algo.ts:128-129
+    // Bytes(name).length <= MaxIssuerNameBytes &&
+    //   Bytes(image).length <= MaxIssuerUriBytes &&
+    bz profile_bool_false@6
+    // smart_contracts/badges/registry.algo.ts:129
+    // Bytes(image).length <= MaxIssuerUriBytes &&
+    frame_dig -2
+    len
+    pushint 256
+    <=
+    // smart_contracts/badges/registry.algo.ts:128-129
+    // Bytes(name).length <= MaxIssuerNameBytes &&
+    //   Bytes(image).length <= MaxIssuerUriBytes &&
+    bz profile_bool_false@6
+    // smart_contracts/badges/registry.algo.ts:130
+    // Bytes(criteria).length <= MaxIssuerUriBytes,
+    frame_dig -1
+    len
+    pushint 256
+    <=
+    // smart_contracts/badges/registry.algo.ts:128-130
+    // Bytes(name).length <= MaxIssuerNameBytes &&
+    //   Bytes(image).length <= MaxIssuerUriBytes &&
+    //   Bytes(criteria).length <= MaxIssuerUriBytes,
+    bz profile_bool_false@6
+    intc_1 // 1
+
+profile_bool_merge@7:
+    // smart_contracts/badges/registry.algo.ts:127-132
+    // loggedAssert(
+    //   Bytes(name).length <= MaxIssuerNameBytes &&
+    //     Bytes(image).length <= MaxIssuerUriBytes &&
+    //     Bytes(criteria).length <= MaxIssuerUriBytes,
+    //   errTooLarge,
+    // )
+    bnz profile_after_assert@9
+    pushbytes "ERR:errBgTl"
+    log
+    err // ERR:errBgTl
+
+profile_after_assert@9:
+    // smart_contracts/badges/registry.algo.ts:135
+    // const caller = Global.callerApplicationId
+    global CallerApplicationID
+    dup
+    // smart_contracts/badges/registry.algo.ts:136
+    // const app: uint64 = caller !== 0 && Txn.sender === Application(caller).address ? caller : 0
+    bz profile_bool_false@12
+    txn Sender
+    dig 1
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bz profile_bool_false@12
+    intc_1 // 1
+
+profile_bool_merge@13:
+    // smart_contracts/badges/registry.algo.ts:136
+    // const app: uint64 = caller !== 0 && Txn.sender === Application(caller).address ? caller : 0
+    intc_0 // 0
+    cover 2
+    select
+    // smart_contracts/badges/registry.algo.ts:137
+    // return { app, listed: false, name, image, criteria }
+    itob
+    swap
+    itob
+    extract 6 2
+    frame_dig -3
+    concat
+    swap
+    pushbytes 0x00000f
+    concat
+    dig 1
+    len
+    pushint 15
+    +
+    frame_dig -2
+    len
+    itob
+    extract 6 2
+    frame_dig -2
+    concat
+    dig 1
+    itob
+    extract 6 2
+    uncover 3
+    swap
+    concat
+    dig 1
+    len
+    uncover 3
+    +
+    frame_dig -1
+    len
+    itob
+    extract 6 2
+    frame_dig -1
+    concat
+    swap
+    itob
+    extract 6 2
+    uncover 2
+    swap
+    concat
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    retsub
+
+profile_bool_false@12:
+    intc_0 // 0
+    b profile_bool_merge@13
+
+profile_bool_false@6:
+    intc_0 // 0
+    b profile_bool_merge@7
+
+
+// smart_contracts/badges/registry.algo.ts::BadgeRegistry.refund(to: bytes, amount: uint64) -> void:
+refund:
+    // smart_contracts/badges/registry.algo.ts:148
+    // private refund(to: Account, amount: uint64): void {
+    proto 2 0
+    // smart_contracts/badges/registry.algo.ts:149
+    // if (amount === 0) return
+    frame_dig -1
+    bnz refund_after_if_else@2
+    retsub
+
+refund_after_if_else@2:
+    // smart_contracts/badges/registry.algo.ts:151
+    // const [balance] = op.AcctParams.acctBalance(to)
+    frame_dig -2
+    acct_params_get AcctBalance
+    pop
+    // smart_contracts/badges/registry.algo.ts:152
+    // if (balance === 0 && amount < Global.minBalance) receiver = Txn.sender
+    bz refund_and_contd@3
+    frame_dig -2
+
+refund_after_if_else@5:
+    // smart_contracts/badges/registry.algo.ts:153
+    // itxn.payment({ receiver, amount, fee: 0 }).submit()
+    itxn_begin
+    frame_dig -1
+    itxn_field Amount
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    retsub
+
+refund_and_contd@3:
+    // smart_contracts/badges/registry.algo.ts:152
+    // if (balance === 0 && amount < Global.minBalance) receiver = Txn.sender
+    frame_dig -1
+    global MinBalance
+    <
+    bnz refund_if_body@4
+    frame_dig -2
+    b refund_after_if_else@5
+
+refund_if_body@4:
+    // smart_contracts/badges/registry.algo.ts:152
+    // if (balance === 0 && amount < Global.minBalance) receiver = Txn.sender
+    txn Sender
+    b refund_after_if_else@5

@@ -104,6 +104,12 @@ export interface NetworkAppIds {
     inferenceNetwork?: bigint;
     /** InferencePlugin: lets a wallet's escrow open InferenceNetwork tickets (pay-as-you-go agent runs) */
     inferencePlugin?: bigint;
+    /** BadgeVault: holds badge NFTs for their holders; never updatable */
+    badgeVault?: bigint;
+    /** BadgeRegistry: badge issuer profiles and the DAO's listing */
+    badgeRegistry?: bigint;
+    /** BadgesPluginContract: lets a wallet issue badges and manage its issuer profile */
+    badgesPlugin?: bigint;
 }
 export declare const PLUGIN_APP_ID_KEYS: readonly ["revenueManagerPlugin", "updatePlugin", "optinPlugin", "selfOptinPlugin", "asaManagerPlugin", "payPlugin", "haystackRouterPlugin", "hyperSwapPlugin", "subscriptionsPlugin", "auctionPlugin", "daoPlugin", "dualStakePlugin", "gatePlugin", "marketplacePlugin", "nfdPlugin", "pollPlugin", "rafflePlugin", "rewardsPlugin", "socialPlugin", "stakingPlugin", "stakingPoolPlugin"];
 export type PluginAppIdKey = (typeof PLUGIN_APP_ID_KEYS)[number];

@@ -1,0 +1,472 @@
+{
+  "version": 3,
+  "sources": [
+    "../../../mocks/badges/contract.algo.ts"
+  ],
+  "mappings": ";AAsDA;;AAAA;AAAA;AAAA;;AAAA;;;AAAA;;;;;;AAAA;;;AAAA;;;;AAAA;AAAA;;;;;;AAAA;;;AAAA;;;;AAAA;AACW;;;;;;;;AAIa;;AAApB;AAFD;;AAAA;AAKD;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AACE;;;;;AAAA;;;;;;;;;;;;;AAAA;;;;AAAA;;;;AAAA;AADF;;AAAA",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "@algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "3": {
+      "op": "!",
+      "defined_out": [
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "tmp%1#0"
+      ]
+    },
+    "4": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "5": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "7": {
+      "op": "bz main_create_NoOp@5",
+      "stack_out": []
+    },
+    "10": {
+      "op": "pushbytes 0xee7a20d0 // method \"list(uint64,address,bool)void\"",
+      "defined_out": [
+        "Method(list(uint64,address,bool)void)"
+      ],
+      "stack_out": [
+        "Method(list(uint64,address,bool)void)"
+      ]
+    },
+    "16": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(list(uint64,address,bool)void)",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "Method(list(uint64,address,bool)void)",
+        "tmp%4#0"
+      ]
+    },
+    "19": {
+      "op": "match list",
+      "stack_out": []
+    },
+    "23": {
+      "op": "err"
+    },
+    "24": {
+      "block": "main_create_NoOp@5",
+      "stack_in": [],
+      "op": "pushbytes 0x4c5c61ba // method \"create()void\"",
+      "defined_out": [
+        "Method(create()void)"
+      ],
+      "stack_out": [
+        "Method(create()void)"
+      ]
+    },
+    "30": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(create()void)",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "Method(create()void)",
+        "tmp%5#0"
+      ]
+    },
+    "33": {
+      "op": "match create",
+      "stack_out": []
+    },
+    "37": {
+      "op": "err"
+    },
+    "38": {
+      "subroutine": "smart_contracts/mocks/badges/contract.algo.ts::MockBadgeDao.create[routing]",
+      "params": {},
+      "block": "create",
+      "stack_in": [],
+      "op": "pushbytes \"wallet\"",
+      "defined_out": [
+        "\"wallet\""
+      ],
+      "stack_out": [
+        "\"wallet\""
+      ]
+    },
+    "46": {
+      "op": "global CurrentApplicationID",
+      "defined_out": [
+        "\"wallet\"",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "\"wallet\"",
+        "tmp%0#0"
+      ]
+    },
+    "48": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "49": {
+      "op": "pushint 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "51": {
+      "op": "return",
+      "stack_out": []
+    },
+    "52": {
+      "subroutine": "smart_contracts/mocks/badges/contract.algo.ts::MockBadgeDao.list[routing]",
+      "params": {},
+      "block": "list",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "55": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "56": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0"
+      ]
+    },
+    "57": {
+      "op": "pushint 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "59": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "60": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "61": {
+      "op": "btoi",
+      "defined_out": [
+        "registry#0"
+      ],
+      "stack_out": [
+        "registry#0"
+      ]
+    },
+    "62": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "registry#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0"
+      ]
+    },
+    "65": {
+      "op": "dup",
+      "defined_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%2#0 (copy)"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%2#0 (copy)"
+      ]
+    },
+    "66": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0",
+        "registry#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "len%1#0"
+      ]
+    },
+    "67": {
+      "op": "pushint 32",
+      "defined_out": [
+        "32",
+        "len%1#0",
+        "registry#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "len%1#0",
+        "32"
+      ]
+    },
+    "69": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "registry#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "eq%1#0"
+      ]
+    },
+    "70": {
+      "error": "invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "op": "assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>",
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0"
+      ]
+    },
+    "71": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0"
+      ]
+    },
+    "74": {
+      "op": "dup",
+      "defined_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%4#0 (copy)"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "tmp%4#0 (copy)"
+      ]
+    },
+    "75": {
+      "op": "len",
+      "defined_out": [
+        "len%2#0",
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "len%2#0"
+      ]
+    },
+    "76": {
+      "op": "pushint 1",
+      "defined_out": [
+        "1",
+        "len%2#0",
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "len%2#0",
+        "1"
+      ]
+    },
+    "78": {
+      "op": "==",
+      "defined_out": [
+        "eq%2#0",
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0",
+        "eq%2#0"
+      ]
+    },
+    "79": {
+      "error": "invalid number of bytes for arc4.bool",
+      "op": "assert // invalid number of bytes for arc4.bool",
+      "stack_out": [
+        "registry#0",
+        "tmp%2#0",
+        "tmp%4#0"
+      ]
+    },
+    "80": {
+      "op": "itxn_begin"
+    },
+    "81": {
+      "op": "uncover 2",
+      "stack_out": [
+        "tmp%2#0",
+        "tmp%4#0",
+        "registry#0"
+      ]
+    },
+    "83": {
+      "op": "itxn_field ApplicationID",
+      "stack_out": [
+        "tmp%2#0",
+        "tmp%4#0"
+      ]
+    },
+    "85": {
+      "op": "pushbytes 0xb801c504 // method \"setListed(address,bool)void\"",
+      "defined_out": [
+        "Method(setListed(address,bool)void)",
+        "tmp%2#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%2#0",
+        "tmp%4#0",
+        "Method(setListed(address,bool)void)"
+      ]
+    },
+    "91": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": [
+        "tmp%2#0",
+        "tmp%4#0"
+      ]
+    },
+    "93": {
+      "op": "swap",
+      "stack_out": [
+        "tmp%4#0",
+        "tmp%2#0"
+      ]
+    },
+    "94": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "96": {
+      "op": "itxn_field ApplicationArgs",
+      "stack_out": []
+    },
+    "98": {
+      "op": "pushint 6 // appl",
+      "defined_out": [
+        "appl"
+      ],
+      "stack_out": [
+        "appl"
+      ]
+    },
+    "100": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": []
+    },
+    "102": {
+      "op": "pushint 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "104": {
+      "op": "itxn_field Fee",
+      "stack_out": []
+    },
+    "106": {
+      "op": "itxn_submit"
+    },
+    "107": {
+      "op": "pushint 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "109": {
+      "op": "return",
+      "stack_out": []
+    }
+  }
+}

@@ -3,6 +3,7 @@ import {
   AsaManagerPluginSDK,
   AssetOptInMinBalance,
   AuctionPluginSDK,
+  BadgesPluginSDK,
   CallerType,
   ControlledMbrMoveFee,
   DAOPluginSDK,
@@ -134,20 +135,20 @@ import {
   verifyPayProof,
   voteOnGuildProposal,
   walletControlledAddress
-} from "../chunk-4FKQWZNF.mjs";
+} from "../chunk-QK2H7VYU.mjs";
 import "../chunk-LHUPJJI4.mjs";
 import "../chunk-TWVKGIBP.mjs";
-import "../chunk-C5XM3R7G.mjs";
-import "../chunk-VXHF5AKC.mjs";
-import "../chunk-6NKM6EQU.mjs";
-import "../chunk-RUHR54B7.mjs";
-import "../chunk-BXE47LAS.mjs";
-import "../chunk-XN5GRW52.mjs";
-import "../chunk-GOQ4H3PG.mjs";
 import "../chunk-DUGISEMV.mjs";
 import "../chunk-W5DOKNO6.mjs";
-import "../chunk-75E3GGSX.mjs";
-import "../chunk-SW7KO6HM.mjs";
+import "../chunk-C5XM3R7G.mjs";
+import "../chunk-VXHF5AKC.mjs";
+import "../chunk-4KSJPCX3.mjs";
+import "../chunk-RUHR54B7.mjs";
+import "../chunk-25DJKMTA.mjs";
+import "../chunk-XN5GRW52.mjs";
+import "../chunk-GOQ4H3PG.mjs";
+import "../chunk-34TKHPHZ.mjs";
+import "../chunk-H7RQOPW3.mjs";
 import "../chunk-JZMSW77U.mjs";
 import "../chunk-7S25I4Y4.mjs";
 import "../chunk-J5LGTIGS.mjs";
@@ -157,6 +158,7 @@ export {
   AsaManagerPluginSDK as AsaMintPluginSDK,
   AssetOptInMinBalance,
   AuctionPluginSDK,
+  BadgesPluginSDK,
   CallerType,
   ControlledMbrMoveFee,
   DAOPluginSDK,

@@ -123,6 +123,12 @@ export interface NetworkAppIds {
   inferenceNetwork?: bigint;
   /** InferencePlugin: lets a wallet's escrow open InferenceNetwork tickets (pay-as-you-go agent runs) */
   inferencePlugin?: bigint;
+  /** BadgeVault: holds badge NFTs for their holders; never updatable */
+  badgeVault?: bigint;
+  /** BadgeRegistry: badge issuer profiles and the DAO's listing */
+  badgeRegistry?: bigint;
+  /** BadgesPluginContract: lets a wallet issue badges and manage its issuer profile */
+  badgesPlugin?: bigint;
 }
 
 export const PLUGIN_APP_ID_KEYS = ['revenueManagerPlugin', 'updatePlugin', 'optinPlugin', 'selfOptinPlugin', 'asaManagerPlugin', 'payPlugin', 'haystackRouterPlugin', 'hyperSwapPlugin', 'subscriptionsPlugin', 'auctionPlugin', 'daoPlugin', 'dualStakePlugin', 'gatePlugin', 'marketplacePlugin', 'nfdPlugin', 'pollPlugin', 'rafflePlugin', 'rewardsPlugin', 'socialPlugin', 'stakingPlugin', 'stakingPoolPlugin'] as const satisfies readonly (keyof NetworkAppIds)[];
@@ -496,6 +502,9 @@ export const TESTNET_APP_IDS: NetworkAppIds = {
   moderatorActivityGate: 777357141n,
   inferenceNetwork: 777489805n,
   inferencePlugin: 777489958n,
+  badgeVault: 0n,
+  badgeRegistry: 0n,
+  badgesPlugin: 0n,
 };
 
 /**
@@ -601,6 +610,9 @@ export const MAINNET_APP_IDS: NetworkAppIds = {
   moderatorActivityGate: 3783318837n,
   inferenceNetwork: 3784962089n,
   inferencePlugin: 3784962543n,
+  badgeVault: 0n,
+  badgeRegistry: 0n,
+  badgesPlugin: 0n,
 };
 
 /**
@@ -939,6 +951,9 @@ export const ENV_TO_NETWORK_KEY: Record<string, keyof NetworkAppIds> = {
   REWARDS_V1_APP_ID: 'rewardsV1',
   INFERENCE_NETWORK_APP_ID: 'inferenceNetwork',
   INFERENCE_PLUGIN_APP_ID: 'inferencePlugin',
+  BADGE_VAULT_APP_ID: 'badgeVault',
+  BADGE_REGISTRY_APP_ID: 'badgeRegistry',
+  BADGES_PLUGIN_APP_ID: 'badgesPlugin',
 };
 
 /**
