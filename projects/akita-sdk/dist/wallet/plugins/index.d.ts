@@ -17,6 +17,7 @@ export * from './haystack-router';
 export * from './hyper-swap';
 export * from './marketplace';
 export * from './nfd';
+export * from './omnigem';
 export * from './poll';
 export * from './raffle';
 export * from './rewards';

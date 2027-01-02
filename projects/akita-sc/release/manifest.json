@@ -448,6 +448,18 @@
       },
       "extraPages": 1
     },
+    "arc58/plugins/omnigem/OmnigemPlugin": {
+      "name": "OmnigemPlugin",
+      "approval": {
+        "bytes": 361,
+        "sha256": "b5f10734bce134d4994c9e704f7a0f057cdd5bccd33e3bb518015398c250408a"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 0
+    },
     "arc58/plugins/optin/OptInPlugin": {
       "name": "OptInPlugin",
       "approval": {
@@ -1833,6 +1845,18 @@
         "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
       },
       "extraPages": 0
+    },
+    "omnigem-kennel/OmnigemKennel": {
+      "name": "OmnigemKennel",
+      "approval": {
+        "bytes": 6343,
+        "sha256": "2e2a98e08577fa68de6ebc58775d133a4b7fc83ebfd6977be03dba49d765bf33"
+      },
+      "clear": {
+        "bytes": 4,
+        "sha256": "ed90f0d2da1f1d1abd773c45230651a292a90edbc12a7bf859a493a12a640ce7"
+      },
+      "extraPages": 3
     },
     "poll/Poll": {
       "name": "Poll",
