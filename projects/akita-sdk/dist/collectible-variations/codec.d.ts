@@ -90,3 +90,48 @@ export type Grant = {
 export declare function decodeGrant(value: Uint8Array): Grant;
 /** The required deposit from a failed call's logs (`cv:deposit:` || amount), if it logged one. */
 export declare function parseDepositLog(logs: Uint8Array[]): bigint | undefined;
+/** MediaRef mime codes. 0 is custom: the mime string follows the URI. */
+export declare const MIME_CODES: Record<string, number>;
+/** Binary CIDv1 from its multibase base32 string (`b...`, as `bafy...`). */
+export declare function cidToBytes(cid: string): Uint8Array;
+/** The base32 string (`b...`) of a binary CIDv1. */
+export declare function cidFromBytes(bytes: Uint8Array): string;
+/** The 32-byte digest of an SRI `sha256-<base64>` string. */
+export declare function sriToSha256(integrity: string): Uint8Array;
+export declare const sha256ToSri: (digest: Uint8Array) => string;
+export type MediaRef = {
+    /** `ipfs://<cid>` with a bare CID is stored as a binary CID; anything else as a UTF-8 URI. */
+    uri: string;
+    mime: string;
+    width?: number;
+    height?: number;
+    size?: number;
+    /** SHA-256 of the file, as 32 bytes or an SRI `sha256-...` string. */
+    sha256?: Uint8Array | string;
+};
+export declare function encodeMediaRef(ref: MediaRef): Uint8Array;
+export declare function decodeMediaRef(bytes: Uint8Array, at?: number): {
+    ref: MediaRef & {
+        sha256?: Uint8Array;
+    };
+    length: number;
+};
+/** A flat image: 1..15 MediaRefs, largest first. */
+export declare function encodeFlatImage(refs: MediaRef[]): Uint8Array;
+export declare function decodeFlatImage(bytes: Uint8Array): MediaRef[];
+/** Sub byte of a render-bundle variation: the bundle's profile. */
+export declare const BUNDLE_PROFILE: {
+    readonly card: 1;
+    readonly pin: 2;
+};
+export type RenderReference = {
+    /** `ipfs://<CIDv1>` of the bundle directory, or the bare CID. */
+    bundle: string;
+    /** SRI `sha256-...` of the bundle's manifest.json. */
+    integrity: string;
+    /** Manifest major version, 1 by default. */
+    version?: number;
+};
+/** Body of a render-bundle variation: CID length, CID, SHA-256 of manifest.json, manifest major version. */
+export declare function encodeRenderBundleBody(reference: RenderReference): Uint8Array;
+export declare function decodeRenderBundleBody(body: Uint8Array): Required<RenderReference>;
