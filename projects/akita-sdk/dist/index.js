@@ -1,49 +1,64 @@
 "use strict";Object.defineProperty(exports, "__esModule", {value: true});
 
-var _chunkC3X5VKQ6js = require('./chunk-C3X5VKQ6.js');
+var _chunkBGWFACGXjs = require('./chunk-BGWFACGX.js');
 
 
-var _chunkFZQL25YVjs = require('./chunk-FZQL25YV.js');
-
-
-
-var _chunk6D52O7WNjs = require('./chunk-6D52O7WN.js');
+var _chunkXSLB5IYOjs = require('./chunk-XSLB5IYO.js');
 
 
 
-
-var _chunkP2GK2Y45js = require('./chunk-P2GK2Y45.js');
+var _chunkCNS3GBIIjs = require('./chunk-CNS3GBII.js');
 
 
 
 
-var _chunkJ6QARK7Kjs = require('./chunk-J6QARK7K.js');
+var _chunk2ZBPXQCHjs = require('./chunk-2ZBPXQCH.js');
 
 
 
-var _chunk4HSGBPJPjs = require('./chunk-4HSGBPJP.js');
-
-
-var _chunkXM7NEOTHjs = require('./chunk-XM7NEOTH.js');
 
 
 
-var _chunk4KKUSGMRjs = require('./chunk-4KKUSGMR.js');
 
 
 
-var _chunkSA3K7LA7js = require('./chunk-SA3K7LA7.js');
-
-
-var _chunkVYZ6ZNZ7js = require('./chunk-VYZ6ZNZ7.js');
 
 
 
-var _chunkLMSRTVAAjs = require('./chunk-LMSRTVAA.js');
+
+
+var _chunkUJGJKH6Ojs = require('./chunk-UJGJKH6O.js');
 
 
 
-var _chunkBKUJTWEMjs = require('./chunk-BKUJTWEM.js');
+
+var _chunkL3Z25TOQjs = require('./chunk-L3Z25TOQ.js');
+
+
+
+var _chunkKDKX76UQjs = require('./chunk-KDKX76UQ.js');
+
+
+var _chunkNHB4VH7Mjs = require('./chunk-NHB4VH7M.js');
+
+
+var _chunk5WN4GSXHjs = require('./chunk-5WN4GSXH.js');
+
+
+
+var _chunkLEFW4JAEjs = require('./chunk-LEFW4JAE.js');
+
+
+
+var _chunk2MAUXS67js = require('./chunk-2MAUXS67.js');
+
+
+
+var _chunkWVQKY4K6js = require('./chunk-WVQKY4K6.js');
+
+
+
+var _chunkIL3RTJCBjs = require('./chunk-IL3RTJCB.js');
 
 
 
@@ -88,14 +103,14 @@ var _chunkBKUJTWEMjs = require('./chunk-BKUJTWEM.js');
 var _chunkC6JML3TJjs = require('./chunk-C6JML3TJ.js');
 
 
-var _chunkK3WAF2LQjs = require('./chunk-K3WAF2LQ.js');
+var _chunk6TXBUOIAjs = require('./chunk-6TXBUOIA.js');
 require('./chunk-3EAX2W3B.js');
 
 
 
 
 
-var _chunk5T55HECTjs = require('./chunk-5T55HECT.js');
+var _chunk65QXHD7Ejs = require('./chunk-65QXHD7E.js');
 
 
 
@@ -103,6 +118,8 @@ var _chunk6PXDU6U7js = require('./chunk-6PXDU6U7.js');
 
 
 var _chunkF244CUWJjs = require('./chunk-F244CUWJ.js');
+require('./chunk-EJIPNGIH.js');
+require('./chunk-JT7VEKRJ.js');
 
 
 
@@ -181,42 +198,17 @@ require('./chunk-5Z3F6G6P.js');
 
 
 
-var _chunk3JFZVJF5js = require('./chunk-3JFZVJF5.js');
+var _chunkW5WEUW7Zjs = require('./chunk-W5WEUW7Z.js');
 require('./chunk-J43IZCZC.js');
+require('./chunk-5FFWTD7D.js');
 
 
 
-var _chunkZWDDYEFQjs = require('./chunk-ZWDDYEFQ.js');
+var _chunkEXGIOZIHjs = require('./chunk-EXGIOZIH.js');
 
 
-var _chunkRIDXC3YSjs = require('./chunk-RIDXC3YS.js');
+var _chunk6ZJ2TOTCjs = require('./chunk-6ZJ2TOTC.js');
 require('./chunk-AP6ZTMST.js');
-
-
-
-
-
-
-
-
-var _chunkZGCVKZRLjs = require('./chunk-ZGCVKZRL.js');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-var _chunkUJGJKH6Ojs = require('./chunk-UJGJKH6O.js');
-require('./chunk-EJIPNGIH.js');
-require('./chunk-JT7VEKRJ.js');
 require('./chunk-HCMQJJDN.js');
 
 
@@ -268,6 +260,15 @@ var _chunk2FGYBSVOjs = require('./chunk-2FGYBSVO.js');
 
 
 var _chunkWXNDITZIjs = require('./chunk-WXNDITZI.js');
+
+
+
+
+
+
+
+
+var _chunkZGCVKZRLjs = require('./chunk-ZGCVKZRL.js');
 require('./chunk-ZBQUQOUN.js');
 require('./chunk-PZ5AY32C.js');
 
@@ -484,5 +485,5 @@ require('./chunk-PZ5AY32C.js');
 
 
 
-exports.ACCOUNT_GROUPS_MAX_ENTRIES = _chunk3JFZVJF5js.ACCOUNT_GROUPS_MAX_ENTRIES; exports.ACCOUNT_GROUPS_MAX_GROUPS = _chunk3JFZVJF5js.ACCOUNT_GROUPS_MAX_GROUPS; exports.ACCOUNT_GROUPS_RECORD = _chunk3JFZVJF5js.ACCOUNT_GROUPS_RECORD; exports.ACCOUNT_ICONS_MAX = _chunk3JFZVJF5js.ACCOUNT_ICONS_MAX; exports.ACCOUNT_ICONS_RECORD = _chunk3JFZVJF5js.ACCOUNT_ICONS_RECORD; exports.ACCOUNT_IMAGE_RECORD = _chunk3JFZVJF5js.ACCOUNT_IMAGE_RECORD; exports.AGENT_ACCOUNTS_MAX = _chunk3JFZVJF5js.AGENT_ACCOUNTS_MAX; exports.AGENT_ACCOUNTS_RECORD = _chunk3JFZVJF5js.AGENT_ACCOUNTS_RECORD; exports.AKITA_PREFERENCES_NAMESPACE = _chunk3JFZVJF5js.AKITA_PREFERENCES_NAMESPACE; exports.AKITA_PREFERENCES_SCOPE = _chunk3JFZVJF5js.AKITA_PREFERENCES_SCOPE; exports.AKITA_PREFERENCE_RECORDS = _chunk3JFZVJF5js.AKITA_PREFERENCE_RECORDS; exports.APP_ICON_RECORD = _chunk3JFZVJF5js.APP_ICON_RECORD; exports.APP_THEME_RECORD = _chunk3JFZVJF5js.APP_THEME_RECORD; exports.ARC65_ALT_PREFIX = _chunkZGCVKZRLjs.ARC65_ALT_PREFIX; exports.ARC65_PREFIX = _chunkZGCVKZRLjs.ARC65_PREFIX; exports.AkitaDaoSDK = _chunkK3WAF2LQjs.AkitaDaoSDK; exports.AuctionFactorySDK = _chunkLMSRTVAAjs.AuctionFactorySDK; exports.AuctionSDK = _chunkLMSRTVAAjs.AuctionSDK; exports.BYTES_PER_BOX_REFERENCE = _chunk2FGYBSVOjs.BYTES_PER_BOX_REFERENCE; exports.COMMON_ERROR_MESSAGES = _chunkZGCVKZRLjs.COMMON_ERROR_MESSAGES; exports.DAO_ESCROW_ACTION_V2_ROUNDS = _chunk2FGYBSVOjs.DAO_ESCROW_ACTION_V2_ROUNDS; exports.ENV_TO_NETWORK_KEY = _chunk2FGYBSVOjs.ENV_TO_NETWORK_KEY; exports.ENV_VAR_NAMES = _chunk2FGYBSVOjs.ENV_VAR_NAMES; exports.EscrowFactorySDK = _chunkZWDDYEFQjs.EscrowFactorySDK; exports.EscrowSDK = _chunkZWDDYEFQjs.EscrowSDK; exports.FALCON_1024_PUBLIC_KEY_LENGTH = _chunkC6JML3TJjs.FALCON_1024_PUBLIC_KEY_LENGTH; exports.FALCON_PRF_LENGTH = _chunkC6JML3TJjs.FALCON_PRF_LENGTH; exports.FALCON_SEED_LENGTH = _chunkC6JML3TJjs.FALCON_SEED_LENGTH; exports.FIXED_SIGNER_MEMBER_MBR = _chunkUJGJKH6Ojs.FIXED_SIGNER_MEMBER_MBR; exports.FixedSignerGuildConsensusSDK = _chunkUJGJKH6Ojs.FixedSignerGuildConsensusSDK; exports.FixedSignerWeightMode = _chunkUJGJKH6Ojs.FixedSignerWeightMode; exports.GateSDK = _chunkRIDXC3YSjs.GateSDK; exports.GuildActionType = _chunkUJGJKH6Ojs.GuildActionType; exports.GuildFactorySDK = _chunkUJGJKH6Ojs.GuildFactorySDK; exports.GuildSDK = _chunkUJGJKH6Ojs.GuildSDK; exports.HYPER_SWAP_MAX_OFFER_DURATION = _chunkYKKIQIROjs.HYPER_SWAP_MAX_OFFER_DURATION; exports.HighlightMessage = _chunkP2GK2Y45js.HighlightMessage; exports.HyperSwapSDK = _chunkJ6QARK7Kjs.HyperSwapSDK; exports.ListingSDK = _chunk4HSGBPJPjs.ListingSDK; exports.LockedTokenGuildConsensusSDK = _chunkUJGJKH6Ojs.LockedTokenGuildConsensusSDK; exports.MAINNET_APP_IDS = _chunk2FGYBSVOjs.MAINNET_APP_IDS; exports.MAINNET_PLUGIN_DEPLOYMENTS = _chunk2FGYBSVOjs.MAINNET_PLUGIN_DEPLOYMENTS; exports.METADATA_CHUNK_BYTES = _chunk3JFZVJF5js.METADATA_CHUNK_BYTES; exports.METADATA_FINAL_PART_BYTES = _chunk3JFZVJF5js.METADATA_FINAL_PART_BYTES; exports.METADATA_INLINE_BYTES = _chunk3JFZVJF5js.METADATA_INLINE_BYTES; exports.METADATA_MAX_APP_ARGS_BYTES = _chunk3JFZVJF5js.METADATA_MAX_APP_ARGS_BYTES; exports.METADATA_MAX_KEY_BYTES = _chunk3JFZVJF5js.METADATA_MAX_KEY_BYTES; exports.METADATA_MAX_NAME_BYTES = _chunk3JFZVJF5js.METADATA_MAX_NAME_BYTES; exports.METADATA_MAX_VALUE_BYTES = _chunk3JFZVJF5js.METADATA_MAX_VALUE_BYTES; exports.METADATA_PART_BYTES = _chunk3JFZVJF5js.METADATA_PART_BYTES; exports.METADATA_RECORD_HEADER_BYTES = _chunk3JFZVJF5js.METADATA_RECORD_HEADER_BYTES; exports.MarketplaceSDK = _chunk4HSGBPJPjs.MarketplaceSDK; exports.MetaFactory = _chunk3JFZVJF5js.MetaFactory; exports.MetaMerklesSDK = _chunkXM7NEOTHjs.MetaMerklesSDK; exports.MetaSDK = _chunk3JFZVJF5js.MetaSDK; exports.NETWORK_APP_IDS = _chunk2FGYBSVOjs.NETWORK_APP_IDS; exports.NETWORK_PLUGIN_DEPLOYMENTS = _chunk2FGYBSVOjs.NETWORK_PLUGIN_DEPLOYMENTS; exports.PAYER_RECORD_MBR = _chunk2FGYBSVOjs.PAYER_RECORD_MBR; exports.PLUGIN_APP_ID_KEYS = _chunk2FGYBSVOjs.PLUGIN_APP_ID_KEYS; exports.PLUGIN_DEFINITIONS = _chunk2FGYBSVOjs.PLUGIN_DEFINITIONS; exports.PollFactorySDK = _chunk4KKUSGMRjs.PollFactorySDK; exports.PollSDK = _chunk4KKUSGMRjs.PollSDK; exports.PrizeBoxFactorySDK = _chunkBKUJTWEMjs.PrizeBoxFactorySDK; exports.PrizeBoxSDK = _chunkBKUJTWEMjs.PrizeBoxSDK; exports.RECEIVE_QR_ACCOUNTS_MAX = _chunk3JFZVJF5js.RECEIVE_QR_ACCOUNTS_MAX; exports.RECEIVE_QR_ACCOUNTS_RECORD = _chunk3JFZVJF5js.RECEIVE_QR_ACCOUNTS_RECORD; exports.RECEIVE_QR_RECORD = _chunk3JFZVJF5js.RECEIVE_QR_RECORD; exports.RECEIVE_QR_STYLE_RECORD = _chunk3JFZVJF5js.RECEIVE_QR_STYLE_RECORD; exports.REGISTRY_WRITES_STOPPED = _chunk2FGYBSVOjs.REGISTRY_WRITES_STOPPED; exports.RETRYABLE_REJECTION = _chunk2FGYBSVOjs.RETRYABLE_REJECTION; exports.RaffleFactorySDK = _chunkSA3K7LA7js.RaffleFactorySDK; exports.RaffleSDK = _chunkSA3K7LA7js.RaffleSDK; exports.RewardsSDK = _chunkVYZ6ZNZ7js.RewardsSDK; exports.SITE_FALCON_PRF_SALT = _chunkC6JML3TJjs.SITE_FALCON_PRF_SALT; exports.SITE_FALCON_PRF_SALT_LABEL = _chunkC6JML3TJjs.SITE_FALCON_PRF_SALT_LABEL; exports.SITE_FALCON_SCHEME = _chunkC6JML3TJjs.SITE_FALCON_SCHEME; exports.SITE_FALCON_SEED_INFO = _chunkC6JML3TJjs.SITE_FALCON_SEED_INFO; exports.SOCIAL_HINTED_TARGETS = _chunk2FGYBSVOjs.SOCIAL_HINTED_TARGETS; exports.ServiceStatus = _chunkP2GK2Y45js.ServiceStatus; exports.SocialSDK = _chunkC3X5VKQ6js.SocialSDK; exports.StakingPoolFactorySDK = _chunk6D52O7WNjs.StakingPoolFactorySDK; exports.StakingPoolSDK = _chunk6D52O7WNjs.StakingPoolSDK; exports.StakingSDK = _chunkFZQL25YVjs.StakingSDK; exports.SubscriptionGuildConsensusSDK = _chunkUJGJKH6Ojs.SubscriptionGuildConsensusSDK; exports.SubscriptionsSDK = _chunkP2GK2Y45js.SubscriptionsSDK; exports.TESTNET_APP_IDS = _chunk2FGYBSVOjs.TESTNET_APP_IDS; exports.TESTNET_PLUGIN_DEPLOYMENTS = _chunk2FGYBSVOjs.TESTNET_PLUGIN_DEPLOYMENTS; exports.WalletFactorySDK = _chunk5T55HECTjs.WalletFactorySDK; exports.WalletSDK = _chunk5T55HECTjs.WalletSDK; exports.addFixedSignerMembersAction = _chunkUJGJKH6Ojs.addFixedSignerMembersAction; exports.authenticateConnectMessage = _chunkC6JML3TJjs.authenticateConnectMessage; exports.boxReadHeadroom = _chunk2FGYBSVOjs.boxReadHeadroom; exports.buildAppIdsFromEnv = _chunk2FGYBSVOjs.buildAppIdsFromEnv; exports.bytesToHexColor = _chunk6PXDU6U7js.bytesToHexColor; exports.compileP256PasskeyLogicSig = _chunkC6JML3TJjs.compileP256PasskeyLogicSig; exports.computeOfferTerms = _chunkYKKIQIROjs.computeOfferTerms; exports.createConnectNonce = _chunkC6JML3TJjs.createConnectNonce; exports.createConnectSecret = _chunkC6JML3TJjs.createConnectSecret; exports.createEmptyAppIds = _chunk2FGYBSVOjs.createEmptyAppIds; exports.createNonceTracker = _chunkC6JML3TJjs.createNonceTracker; exports.createP256PasskeyLogicSigArgs = _chunkC6JML3TJjs.createP256PasskeyLogicSigArgs; exports.createSiteFalconSigner = _chunkC6JML3TJjs.createSiteFalconSigner; exports.decodeConnectUri = _chunkC6JML3TJjs.decodeConnectUri; exports.decodeMetadataBoxName = _chunk3JFZVJF5js.decodeMetadataBoxName; exports.decodeMetadataRecord = _chunk3JFZVJF5js.decodeMetadataRecord; exports.deriveSiteFalconAccount = _chunkC6JML3TJjs.deriveSiteFalconAccount; exports.deriveSiteFalconSeed = _chunkC6JML3TJjs.deriveSiteFalconSeed; exports.detectNetworkFromClient = _chunk2FGYBSVOjs.detectNetworkFromClient; exports.encodeAccountGroups = _chunk3JFZVJF5js.encodeAccountGroups; exports.encodeAccountIcons = _chunk3JFZVJF5js.encodeAccountIcons; exports.encodeAccountImageReference = _chunk3JFZVJF5js.encodeAccountImageReference; exports.encodeAgentAccounts = _chunk3JFZVJF5js.encodeAgentAccounts; exports.encodeAppIcon = _chunk3JFZVJF5js.encodeAppIcon; exports.encodeAppTheme = _chunk3JFZVJF5js.encodeAppTheme; exports.encodeConnectUri = _chunkC6JML3TJjs.encodeConnectUri; exports.encodeMetadataJson = _chunk3JFZVJF5js.encodeMetadataJson; exports.encodeReceiveQrAccountStyles = _chunk3JFZVJF5js.encodeReceiveQrAccountStyles; exports.encodeReceiveQrStyle = _chunk3JFZVJF5js.encodeReceiveQrStyle; exports.extractP256PublicKeyCoordinates = _chunkC6JML3TJjs.extractP256PublicKeyCoordinates; exports.falconAddress = _chunkC6JML3TJjs.falconAddress; exports.falconPublicKeyFromBase64Url = _chunkC6JML3TJjs.falconPublicKeyFromBase64Url; exports.getAppIdForSDK = _chunk2FGYBSVOjs.getAppIdForSDK; exports.getAppIdFromEnv = _chunk2FGYBSVOjs.getAppIdFromEnv; exports.getConfigFromEnv = _chunk2FGYBSVOjs.getConfigFromEnv; exports.getCurrentNetwork = _chunk2FGYBSVOjs.getCurrentNetwork; exports.getDaoEscrowActionV2Cutover = _chunk2FGYBSVOjs.getDaoEscrowActionV2Cutover; exports.getEnvVar = _chunk2FGYBSVOjs.getEnvVar; exports.getKnownPluginAppIds = _chunk2FGYBSVOjs.getKnownPluginAppIds; exports.getLatestPluginDeployment = _chunk2FGYBSVOjs.getLatestPluginDeployment; exports.getNetworkAppIds = _chunk2FGYBSVOjs.getNetworkAppIds; exports.getNetworkFromEnv = _chunk2FGYBSVOjs.getNetworkFromEnv; exports.getP256PasskeyCaller = _chunkC6JML3TJjs.getP256PasskeyCaller; exports.getP256PasskeyTeal = _chunkC6JML3TJjs.getP256PasskeyTeal; exports.getPasskeyTransactionChallenge = _chunkC6JML3TJjs.getPasskeyTransactionChallenge; exports.getPluginDeployments = _chunk2FGYBSVOjs.getPluginDeployments; exports.getPluginUpdate = _chunk2FGYBSVOjs.getPluginUpdate; exports.getSessionKeyMultisig = _chunkC6JML3TJjs.getSessionKeyMultisig; exports.hasSenderSigner = _chunkWXNDITZIjs.hasSenderSigner; exports.hexColorToBytes = _chunk6PXDU6U7js.hexColorToBytes; exports.hyperSwapParticipantTree = _chunkYKKIQIROjs.hyperSwapParticipantTree; exports.hyperSwapRootBoxName = _chunkJ6QARK7Kjs.hyperSwapRootBoxName; exports.hyperSwapRootName = _chunkJ6QARK7Kjs.hyperSwapRootName; exports.hyperSwapTradeTree = _chunkYKKIQIROjs.hyperSwapTradeTree; exports.installAccessListResourcePopulator = _chunk2FGYBSVOjs.installAccessListResourcePopulator; exports.isAccountGroupsV1 = _chunk3JFZVJF5js.isAccountGroupsV1; exports.isAccountIconsV1 = _chunk3JFZVJF5js.isAccountIconsV1; exports.isAccountImageReferenceV1 = _chunk3JFZVJF5js.isAccountImageReferenceV1; exports.isAgentAccountsV1 = _chunk3JFZVJF5js.isAgentAccountsV1; exports.isAppIconV1 = _chunk3JFZVJF5js.isAppIconV1; exports.isAppThemeV1 = _chunk3JFZVJF5js.isAppThemeV1; exports.isFalconCredential = _chunkC6JML3TJjs.isFalconCredential; exports.isPluginSDKReturn = _chunkWXNDITZIjs.isPluginSDKReturn; exports.isReceiveQrAccountStylesV1 = _chunk3JFZVJF5js.isReceiveQrAccountStylesV1; exports.isReceiveQrStyleV1 = _chunk3JFZVJF5js.isReceiveQrStyleV1; exports.isSubscriptionSeasoned = _chunkUJGJKH6Ojs.isSubscriptionSeasoned; exports.makeErrorTranslator = _chunkZGCVKZRLjs.makeErrorTranslator; exports.metadataBoxName = _chunk3JFZVJF5js.metadataBoxName; exports.metadataDataKey = _chunk3JFZVJF5js.metadataDataKey; exports.metadataDataParts = _chunk3JFZVJF5js.metadataDataParts; exports.metadataKeyBytes = _chunk3JFZVJF5js.metadataKeyBytes; exports.metadataOwnerKey = _chunk3JFZVJF5js.metadataOwnerKey; exports.metadataPluginValueLimit = _chunk3JFZVJF5js.metadataPluginValueLimit; exports.metadataStorageCost = _chunk3JFZVJF5js.metadataStorageCost; exports.metadataValueLimit = _chunk3JFZVJF5js.metadataValueLimit; exports.normalizeSigner = _chunkWXNDITZIjs.normalizeSigner; exports.offerTermsFromLists = _chunkYKKIQIROjs.offerTermsFromLists; exports.parseAccountGroups = _chunk3JFZVJF5js.parseAccountGroups; exports.parseAccountIcons = _chunk3JFZVJF5js.parseAccountIcons; exports.parseAccountImageReference = _chunk3JFZVJF5js.parseAccountImageReference; exports.parseAgentAccounts = _chunk3JFZVJF5js.parseAgentAccounts; exports.parseAppIcon = _chunk3JFZVJF5js.parseAppIcon; exports.parseAppTheme = _chunk3JFZVJF5js.parseAppTheme; exports.parseArc65Code = _chunkZGCVKZRLjs.parseArc65Code; exports.parseP256DerSignature = _chunkC6JML3TJjs.parseP256DerSignature; exports.parseReceiveQrAccountStyles = _chunk3JFZVJF5js.parseReceiveQrAccountStyles; exports.parseReceiveQrStyle = _chunk3JFZVJF5js.parseReceiveQrStyle; exports.prepareGroup = _chunk5T55HECTjs.prepareGroup; exports.principal = _chunkF244CUWJjs.principal_exports; exports.readMetaPreference = _chunk3JFZVJF5js.readMetaPreference; exports.registerAccessListResourceCarrier = _chunk2FGYBSVOjs.registerAccessListResourceCarrier; exports.registryWritesStopped = _chunk2FGYBSVOjs.registryWritesStopped; exports.removeFixedSignerMemberAction = _chunkUJGJKH6Ojs.removeFixedSignerMemberAction; exports.resolveAppId = _chunk2FGYBSVOjs.resolveAppId; exports.resolveAppIdWithClient = _chunk2FGYBSVOjs.resolveAppIdWithClient; exports.resolvePluginDeployment = _chunk2FGYBSVOjs.resolvePluginDeployment; exports.resolveReceiveQrStyle = _chunk3JFZVJF5js.resolveReceiveQrStyle; exports.seedAccessResources = _chunk2FGYBSVOjs.seedAccessResources; exports.seededAccessResources = _chunk2FGYBSVOjs.seededAccessResources; exports.sendPrepared = _chunk5T55HECTjs.sendPrepared; exports.setCurrentNetwork = _chunk2FGYBSVOjs.setCurrentNetwork; exports.setFixedSignerMemberWeightAction = _chunkUJGJKH6Ojs.setFixedSignerMemberWeightAction; exports.shouldWriteRegistry = _chunk2FGYBSVOjs.shouldWriteRegistry; exports.signTransactionsWithP256Passkey = _chunkC6JML3TJjs.signTransactionsWithP256Passkey; exports.signTransactionsWithSiteFalcon = _chunkC6JML3TJjs.signTransactionsWithSiteFalcon; exports.siteFalconAccountFromPublicKey = _chunkC6JML3TJjs.siteFalconAccountFromPublicKey; exports.siteFalconEmptySigner = _chunkC6JML3TJjs.siteFalconEmptySigner; exports.socialHintedTargets = _chunk2FGYBSVOjs.socialHintedTargets; exports.subscriptionVotingOpensAt = _chunkUJGJKH6Ojs.subscriptionVotingOpensAt; exports.translateCommonError = _chunkZGCVKZRLjs.translateCommonError; exports.validateConnectPayload = _chunkC6JML3TJjs.validateConnectPayload; exports.validateFalconCredential = _chunkC6JML3TJjs.validateFalconCredential; exports.validateMetadataName = _chunk3JFZVJF5js.validateMetadataName; exports.validateMetadataRecordKey = _chunk3JFZVJF5js.validateMetadataRecordKey; exports.validateMetadataValueSize = _chunk3JFZVJF5js.validateMetadataValueSize; exports.validateOffer = _chunkYKKIQIROjs.validateOffer; exports.validateSessionKeyConnectRequest = _chunkC6JML3TJjs.validateSessionKeyConnectRequest; exports.validateSessionKeySession = _chunkC6JML3TJjs.validateSessionKeySession; exports.validateWalletConnectFinalizeRequest = _chunkC6JML3TJjs.validateWalletConnectFinalizeRequest; exports.validateWalletConnectRequest = _chunkC6JML3TJjs.validateWalletConnectRequest; exports.validateWalletConnectSession = _chunkC6JML3TJjs.validateWalletConnectSession; exports.verifyConnectMessage = _chunkC6JML3TJjs.verifyConnectMessage; exports.withErrorCodeAliases = _chunkZGCVKZRLjs.withErrorCodeAliases; exports.withSiteFalconFees = _chunkC6JML3TJjs.withSiteFalconFees;
+exports.ACCOUNT_GROUPS_MAX_ENTRIES = _chunkW5WEUW7Zjs.ACCOUNT_GROUPS_MAX_ENTRIES; exports.ACCOUNT_GROUPS_MAX_GROUPS = _chunkW5WEUW7Zjs.ACCOUNT_GROUPS_MAX_GROUPS; exports.ACCOUNT_GROUPS_RECORD = _chunkW5WEUW7Zjs.ACCOUNT_GROUPS_RECORD; exports.ACCOUNT_ICONS_MAX = _chunkW5WEUW7Zjs.ACCOUNT_ICONS_MAX; exports.ACCOUNT_ICONS_RECORD = _chunkW5WEUW7Zjs.ACCOUNT_ICONS_RECORD; exports.ACCOUNT_IMAGE_RECORD = _chunkW5WEUW7Zjs.ACCOUNT_IMAGE_RECORD; exports.AGENT_ACCOUNTS_MAX = _chunkW5WEUW7Zjs.AGENT_ACCOUNTS_MAX; exports.AGENT_ACCOUNTS_RECORD = _chunkW5WEUW7Zjs.AGENT_ACCOUNTS_RECORD; exports.AKITA_PREFERENCES_NAMESPACE = _chunkW5WEUW7Zjs.AKITA_PREFERENCES_NAMESPACE; exports.AKITA_PREFERENCES_SCOPE = _chunkW5WEUW7Zjs.AKITA_PREFERENCES_SCOPE; exports.AKITA_PREFERENCE_RECORDS = _chunkW5WEUW7Zjs.AKITA_PREFERENCE_RECORDS; exports.APP_ICON_RECORD = _chunkW5WEUW7Zjs.APP_ICON_RECORD; exports.APP_THEME_RECORD = _chunkW5WEUW7Zjs.APP_THEME_RECORD; exports.ARC65_ALT_PREFIX = _chunkZGCVKZRLjs.ARC65_ALT_PREFIX; exports.ARC65_PREFIX = _chunkZGCVKZRLjs.ARC65_PREFIX; exports.AkitaDaoSDK = _chunk6TXBUOIAjs.AkitaDaoSDK; exports.AuctionFactorySDK = _chunkWVQKY4K6js.AuctionFactorySDK; exports.AuctionSDK = _chunkWVQKY4K6js.AuctionSDK; exports.BYTES_PER_BOX_REFERENCE = _chunk2FGYBSVOjs.BYTES_PER_BOX_REFERENCE; exports.COMMON_ERROR_MESSAGES = _chunkZGCVKZRLjs.COMMON_ERROR_MESSAGES; exports.DAO_ESCROW_ACTION_V2_ROUNDS = _chunk2FGYBSVOjs.DAO_ESCROW_ACTION_V2_ROUNDS; exports.ENV_TO_NETWORK_KEY = _chunk2FGYBSVOjs.ENV_TO_NETWORK_KEY; exports.ENV_VAR_NAMES = _chunk2FGYBSVOjs.ENV_VAR_NAMES; exports.EscrowFactorySDK = _chunkEXGIOZIHjs.EscrowFactorySDK; exports.EscrowSDK = _chunkEXGIOZIHjs.EscrowSDK; exports.FALCON_1024_PUBLIC_KEY_LENGTH = _chunkC6JML3TJjs.FALCON_1024_PUBLIC_KEY_LENGTH; exports.FALCON_PRF_LENGTH = _chunkC6JML3TJjs.FALCON_PRF_LENGTH; exports.FALCON_SEED_LENGTH = _chunkC6JML3TJjs.FALCON_SEED_LENGTH; exports.FIXED_SIGNER_MEMBER_MBR = _chunkUJGJKH6Ojs.FIXED_SIGNER_MEMBER_MBR; exports.FixedSignerGuildConsensusSDK = _chunkUJGJKH6Ojs.FixedSignerGuildConsensusSDK; exports.FixedSignerWeightMode = _chunkUJGJKH6Ojs.FixedSignerWeightMode; exports.GateSDK = _chunk6ZJ2TOTCjs.GateSDK; exports.GuildActionType = _chunkUJGJKH6Ojs.GuildActionType; exports.GuildFactorySDK = _chunkUJGJKH6Ojs.GuildFactorySDK; exports.GuildSDK = _chunkUJGJKH6Ojs.GuildSDK; exports.HYPER_SWAP_MAX_OFFER_DURATION = _chunkYKKIQIROjs.HYPER_SWAP_MAX_OFFER_DURATION; exports.HighlightMessage = _chunk2ZBPXQCHjs.HighlightMessage; exports.HyperSwapSDK = _chunkL3Z25TOQjs.HyperSwapSDK; exports.ListingSDK = _chunkKDKX76UQjs.ListingSDK; exports.LockedTokenGuildConsensusSDK = _chunkUJGJKH6Ojs.LockedTokenGuildConsensusSDK; exports.MAINNET_APP_IDS = _chunk2FGYBSVOjs.MAINNET_APP_IDS; exports.MAINNET_PLUGIN_DEPLOYMENTS = _chunk2FGYBSVOjs.MAINNET_PLUGIN_DEPLOYMENTS; exports.METADATA_CHUNK_BYTES = _chunkW5WEUW7Zjs.METADATA_CHUNK_BYTES; exports.METADATA_FINAL_PART_BYTES = _chunkW5WEUW7Zjs.METADATA_FINAL_PART_BYTES; exports.METADATA_INLINE_BYTES = _chunkW5WEUW7Zjs.METADATA_INLINE_BYTES; exports.METADATA_MAX_APP_ARGS_BYTES = _chunkW5WEUW7Zjs.METADATA_MAX_APP_ARGS_BYTES; exports.METADATA_MAX_KEY_BYTES = _chunkW5WEUW7Zjs.METADATA_MAX_KEY_BYTES; exports.METADATA_MAX_NAME_BYTES = _chunkW5WEUW7Zjs.METADATA_MAX_NAME_BYTES; exports.METADATA_MAX_VALUE_BYTES = _chunkW5WEUW7Zjs.METADATA_MAX_VALUE_BYTES; exports.METADATA_PART_BYTES = _chunkW5WEUW7Zjs.METADATA_PART_BYTES; exports.METADATA_RECORD_HEADER_BYTES = _chunkW5WEUW7Zjs.METADATA_RECORD_HEADER_BYTES; exports.MarketplaceSDK = _chunkKDKX76UQjs.MarketplaceSDK; exports.MetaFactory = _chunkW5WEUW7Zjs.MetaFactory; exports.MetaMerklesSDK = _chunk5WN4GSXHjs.MetaMerklesSDK; exports.MetaSDK = _chunkW5WEUW7Zjs.MetaSDK; exports.NETWORK_APP_IDS = _chunk2FGYBSVOjs.NETWORK_APP_IDS; exports.NETWORK_PLUGIN_DEPLOYMENTS = _chunk2FGYBSVOjs.NETWORK_PLUGIN_DEPLOYMENTS; exports.PAYER_RECORD_MBR = _chunk2FGYBSVOjs.PAYER_RECORD_MBR; exports.PLUGIN_APP_ID_KEYS = _chunk2FGYBSVOjs.PLUGIN_APP_ID_KEYS; exports.PLUGIN_DEFINITIONS = _chunk2FGYBSVOjs.PLUGIN_DEFINITIONS; exports.PollFactorySDK = _chunkLEFW4JAEjs.PollFactorySDK; exports.PollSDK = _chunkLEFW4JAEjs.PollSDK; exports.PrizeBoxFactorySDK = _chunkIL3RTJCBjs.PrizeBoxFactorySDK; exports.PrizeBoxSDK = _chunkIL3RTJCBjs.PrizeBoxSDK; exports.RECEIVE_QR_ACCOUNTS_MAX = _chunkW5WEUW7Zjs.RECEIVE_QR_ACCOUNTS_MAX; exports.RECEIVE_QR_ACCOUNTS_RECORD = _chunkW5WEUW7Zjs.RECEIVE_QR_ACCOUNTS_RECORD; exports.RECEIVE_QR_RECORD = _chunkW5WEUW7Zjs.RECEIVE_QR_RECORD; exports.RECEIVE_QR_STYLE_RECORD = _chunkW5WEUW7Zjs.RECEIVE_QR_STYLE_RECORD; exports.REGISTRY_WRITES_STOPPED = _chunk2FGYBSVOjs.REGISTRY_WRITES_STOPPED; exports.RETRYABLE_REJECTION = _chunk2FGYBSVOjs.RETRYABLE_REJECTION; exports.RaffleFactorySDK = _chunk2MAUXS67js.RaffleFactorySDK; exports.RaffleSDK = _chunk2MAUXS67js.RaffleSDK; exports.RewardsSDK = _chunkNHB4VH7Mjs.RewardsSDK; exports.SITE_FALCON_PRF_SALT = _chunkC6JML3TJjs.SITE_FALCON_PRF_SALT; exports.SITE_FALCON_PRF_SALT_LABEL = _chunkC6JML3TJjs.SITE_FALCON_PRF_SALT_LABEL; exports.SITE_FALCON_SCHEME = _chunkC6JML3TJjs.SITE_FALCON_SCHEME; exports.SITE_FALCON_SEED_INFO = _chunkC6JML3TJjs.SITE_FALCON_SEED_INFO; exports.SOCIAL_HINTED_TARGETS = _chunk2FGYBSVOjs.SOCIAL_HINTED_TARGETS; exports.ServiceStatus = _chunk2ZBPXQCHjs.ServiceStatus; exports.SocialSDK = _chunkBGWFACGXjs.SocialSDK; exports.StakingPoolFactorySDK = _chunkCNS3GBIIjs.StakingPoolFactorySDK; exports.StakingPoolSDK = _chunkCNS3GBIIjs.StakingPoolSDK; exports.StakingSDK = _chunkXSLB5IYOjs.StakingSDK; exports.SubscriptionGuildConsensusSDK = _chunkUJGJKH6Ojs.SubscriptionGuildConsensusSDK; exports.SubscriptionsSDK = _chunk2ZBPXQCHjs.SubscriptionsSDK; exports.TESTNET_APP_IDS = _chunk2FGYBSVOjs.TESTNET_APP_IDS; exports.TESTNET_PLUGIN_DEPLOYMENTS = _chunk2FGYBSVOjs.TESTNET_PLUGIN_DEPLOYMENTS; exports.WalletFactorySDK = _chunk65QXHD7Ejs.WalletFactorySDK; exports.WalletSDK = _chunk65QXHD7Ejs.WalletSDK; exports.addFixedSignerMembersAction = _chunkUJGJKH6Ojs.addFixedSignerMembersAction; exports.authenticateConnectMessage = _chunkC6JML3TJjs.authenticateConnectMessage; exports.boxReadHeadroom = _chunk2FGYBSVOjs.boxReadHeadroom; exports.buildAppIdsFromEnv = _chunk2FGYBSVOjs.buildAppIdsFromEnv; exports.bytesToHexColor = _chunk6PXDU6U7js.bytesToHexColor; exports.compileP256PasskeyLogicSig = _chunkC6JML3TJjs.compileP256PasskeyLogicSig; exports.computeOfferTerms = _chunkYKKIQIROjs.computeOfferTerms; exports.createConnectNonce = _chunkC6JML3TJjs.createConnectNonce; exports.createConnectSecret = _chunkC6JML3TJjs.createConnectSecret; exports.createEmptyAppIds = _chunk2FGYBSVOjs.createEmptyAppIds; exports.createNonceTracker = _chunkC6JML3TJjs.createNonceTracker; exports.createP256PasskeyLogicSigArgs = _chunkC6JML3TJjs.createP256PasskeyLogicSigArgs; exports.createSiteFalconSigner = _chunkC6JML3TJjs.createSiteFalconSigner; exports.decodeConnectUri = _chunkC6JML3TJjs.decodeConnectUri; exports.decodeMetadataBoxName = _chunkW5WEUW7Zjs.decodeMetadataBoxName; exports.decodeMetadataRecord = _chunkW5WEUW7Zjs.decodeMetadataRecord; exports.deriveSiteFalconAccount = _chunkC6JML3TJjs.deriveSiteFalconAccount; exports.deriveSiteFalconSeed = _chunkC6JML3TJjs.deriveSiteFalconSeed; exports.detectNetworkFromClient = _chunk2FGYBSVOjs.detectNetworkFromClient; exports.encodeAccountGroups = _chunkW5WEUW7Zjs.encodeAccountGroups; exports.encodeAccountIcons = _chunkW5WEUW7Zjs.encodeAccountIcons; exports.encodeAccountImageReference = _chunkW5WEUW7Zjs.encodeAccountImageReference; exports.encodeAgentAccounts = _chunkW5WEUW7Zjs.encodeAgentAccounts; exports.encodeAppIcon = _chunkW5WEUW7Zjs.encodeAppIcon; exports.encodeAppTheme = _chunkW5WEUW7Zjs.encodeAppTheme; exports.encodeConnectUri = _chunkC6JML3TJjs.encodeConnectUri; exports.encodeMetadataJson = _chunkW5WEUW7Zjs.encodeMetadataJson; exports.encodeReceiveQrAccountStyles = _chunkW5WEUW7Zjs.encodeReceiveQrAccountStyles; exports.encodeReceiveQrStyle = _chunkW5WEUW7Zjs.encodeReceiveQrStyle; exports.extractP256PublicKeyCoordinates = _chunkC6JML3TJjs.extractP256PublicKeyCoordinates; exports.falconAddress = _chunkC6JML3TJjs.falconAddress; exports.falconPublicKeyFromBase64Url = _chunkC6JML3TJjs.falconPublicKeyFromBase64Url; exports.getAppIdForSDK = _chunk2FGYBSVOjs.getAppIdForSDK; exports.getAppIdFromEnv = _chunk2FGYBSVOjs.getAppIdFromEnv; exports.getConfigFromEnv = _chunk2FGYBSVOjs.getConfigFromEnv; exports.getCurrentNetwork = _chunk2FGYBSVOjs.getCurrentNetwork; exports.getDaoEscrowActionV2Cutover = _chunk2FGYBSVOjs.getDaoEscrowActionV2Cutover; exports.getEnvVar = _chunk2FGYBSVOjs.getEnvVar; exports.getKnownPluginAppIds = _chunk2FGYBSVOjs.getKnownPluginAppIds; exports.getLatestPluginDeployment = _chunk2FGYBSVOjs.getLatestPluginDeployment; exports.getNetworkAppIds = _chunk2FGYBSVOjs.getNetworkAppIds; exports.getNetworkFromEnv = _chunk2FGYBSVOjs.getNetworkFromEnv; exports.getP256PasskeyCaller = _chunkC6JML3TJjs.getP256PasskeyCaller; exports.getP256PasskeyTeal = _chunkC6JML3TJjs.getP256PasskeyTeal; exports.getPasskeyTransactionChallenge = _chunkC6JML3TJjs.getPasskeyTransactionChallenge; exports.getPluginDeployments = _chunk2FGYBSVOjs.getPluginDeployments; exports.getPluginUpdate = _chunk2FGYBSVOjs.getPluginUpdate; exports.getSessionKeyMultisig = _chunkC6JML3TJjs.getSessionKeyMultisig; exports.hasSenderSigner = _chunkWXNDITZIjs.hasSenderSigner; exports.hexColorToBytes = _chunk6PXDU6U7js.hexColorToBytes; exports.hyperSwapParticipantTree = _chunkYKKIQIROjs.hyperSwapParticipantTree; exports.hyperSwapRootBoxName = _chunkL3Z25TOQjs.hyperSwapRootBoxName; exports.hyperSwapRootName = _chunkL3Z25TOQjs.hyperSwapRootName; exports.hyperSwapTradeTree = _chunkYKKIQIROjs.hyperSwapTradeTree; exports.installAccessListResourcePopulator = _chunk2FGYBSVOjs.installAccessListResourcePopulator; exports.isAccountGroupsV1 = _chunkW5WEUW7Zjs.isAccountGroupsV1; exports.isAccountIconsV1 = _chunkW5WEUW7Zjs.isAccountIconsV1; exports.isAccountImageReferenceV1 = _chunkW5WEUW7Zjs.isAccountImageReferenceV1; exports.isAgentAccountsV1 = _chunkW5WEUW7Zjs.isAgentAccountsV1; exports.isAppIconV1 = _chunkW5WEUW7Zjs.isAppIconV1; exports.isAppThemeV1 = _chunkW5WEUW7Zjs.isAppThemeV1; exports.isFalconCredential = _chunkC6JML3TJjs.isFalconCredential; exports.isPluginSDKReturn = _chunkWXNDITZIjs.isPluginSDKReturn; exports.isReceiveQrAccountStylesV1 = _chunkW5WEUW7Zjs.isReceiveQrAccountStylesV1; exports.isReceiveQrStyleV1 = _chunkW5WEUW7Zjs.isReceiveQrStyleV1; exports.isSubscriptionSeasoned = _chunkUJGJKH6Ojs.isSubscriptionSeasoned; exports.makeErrorTranslator = _chunkZGCVKZRLjs.makeErrorTranslator; exports.metadataBoxName = _chunkW5WEUW7Zjs.metadataBoxName; exports.metadataDataKey = _chunkW5WEUW7Zjs.metadataDataKey; exports.metadataDataParts = _chunkW5WEUW7Zjs.metadataDataParts; exports.metadataKeyBytes = _chunkW5WEUW7Zjs.metadataKeyBytes; exports.metadataOwnerKey = _chunkW5WEUW7Zjs.metadataOwnerKey; exports.metadataPluginValueLimit = _chunkW5WEUW7Zjs.metadataPluginValueLimit; exports.metadataStorageCost = _chunkW5WEUW7Zjs.metadataStorageCost; exports.metadataValueLimit = _chunkW5WEUW7Zjs.metadataValueLimit; exports.normalizeSigner = _chunkWXNDITZIjs.normalizeSigner; exports.offerTermsFromLists = _chunkYKKIQIROjs.offerTermsFromLists; exports.parseAccountGroups = _chunkW5WEUW7Zjs.parseAccountGroups; exports.parseAccountIcons = _chunkW5WEUW7Zjs.parseAccountIcons; exports.parseAccountImageReference = _chunkW5WEUW7Zjs.parseAccountImageReference; exports.parseAgentAccounts = _chunkW5WEUW7Zjs.parseAgentAccounts; exports.parseAppIcon = _chunkW5WEUW7Zjs.parseAppIcon; exports.parseAppTheme = _chunkW5WEUW7Zjs.parseAppTheme; exports.parseArc65Code = _chunkZGCVKZRLjs.parseArc65Code; exports.parseP256DerSignature = _chunkC6JML3TJjs.parseP256DerSignature; exports.parseReceiveQrAccountStyles = _chunkW5WEUW7Zjs.parseReceiveQrAccountStyles; exports.parseReceiveQrStyle = _chunkW5WEUW7Zjs.parseReceiveQrStyle; exports.prepareGroup = _chunk65QXHD7Ejs.prepareGroup; exports.principal = _chunkF244CUWJjs.principal_exports; exports.readMetaPreference = _chunkW5WEUW7Zjs.readMetaPreference; exports.registerAccessListResourceCarrier = _chunk2FGYBSVOjs.registerAccessListResourceCarrier; exports.registryWritesStopped = _chunk2FGYBSVOjs.registryWritesStopped; exports.removeFixedSignerMemberAction = _chunkUJGJKH6Ojs.removeFixedSignerMemberAction; exports.resolveAppId = _chunk2FGYBSVOjs.resolveAppId; exports.resolveAppIdWithClient = _chunk2FGYBSVOjs.resolveAppIdWithClient; exports.resolvePluginDeployment = _chunk2FGYBSVOjs.resolvePluginDeployment; exports.resolveReceiveQrStyle = _chunkW5WEUW7Zjs.resolveReceiveQrStyle; exports.seedAccessResources = _chunk2FGYBSVOjs.seedAccessResources; exports.seededAccessResources = _chunk2FGYBSVOjs.seededAccessResources; exports.sendPrepared = _chunk65QXHD7Ejs.sendPrepared; exports.setCurrentNetwork = _chunk2FGYBSVOjs.setCurrentNetwork; exports.setFixedSignerMemberWeightAction = _chunkUJGJKH6Ojs.setFixedSignerMemberWeightAction; exports.shouldWriteRegistry = _chunk2FGYBSVOjs.shouldWriteRegistry; exports.signTransactionsWithP256Passkey = _chunkC6JML3TJjs.signTransactionsWithP256Passkey; exports.signTransactionsWithSiteFalcon = _chunkC6JML3TJjs.signTransactionsWithSiteFalcon; exports.siteFalconAccountFromPublicKey = _chunkC6JML3TJjs.siteFalconAccountFromPublicKey; exports.siteFalconEmptySigner = _chunkC6JML3TJjs.siteFalconEmptySigner; exports.socialHintedTargets = _chunk2FGYBSVOjs.socialHintedTargets; exports.subscriptionVotingOpensAt = _chunkUJGJKH6Ojs.subscriptionVotingOpensAt; exports.translateCommonError = _chunkZGCVKZRLjs.translateCommonError; exports.validateConnectPayload = _chunkC6JML3TJjs.validateConnectPayload; exports.validateFalconCredential = _chunkC6JML3TJjs.validateFalconCredential; exports.validateMetadataName = _chunkW5WEUW7Zjs.validateMetadataName; exports.validateMetadataRecordKey = _chunkW5WEUW7Zjs.validateMetadataRecordKey; exports.validateMetadataValueSize = _chunkW5WEUW7Zjs.validateMetadataValueSize; exports.validateOffer = _chunkYKKIQIROjs.validateOffer; exports.validateSessionKeyConnectRequest = _chunkC6JML3TJjs.validateSessionKeyConnectRequest; exports.validateSessionKeySession = _chunkC6JML3TJjs.validateSessionKeySession; exports.validateWalletConnectFinalizeRequest = _chunkC6JML3TJjs.validateWalletConnectFinalizeRequest; exports.validateWalletConnectRequest = _chunkC6JML3TJjs.validateWalletConnectRequest; exports.validateWalletConnectSession = _chunkC6JML3TJjs.validateWalletConnectSession; exports.verifyConnectMessage = _chunkC6JML3TJjs.verifyConnectMessage; exports.withErrorCodeAliases = _chunkZGCVKZRLjs.withErrorCodeAliases; exports.withSiteFalconFees = _chunkC6JML3TJjs.withSiteFalconFees;
 //# sourceMappingURL=index.js.map

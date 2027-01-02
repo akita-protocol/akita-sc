@@ -55,6 +55,11 @@
       "require": "./dist/collectible-variations/index.js",
       "import": "./dist/collectible-variations/index.mjs"
     },
+    "./omnigems": {
+      "types": "./dist/omnigems/index.d.ts",
+      "require": "./dist/omnigems/index.js",
+      "import": "./dist/omnigems/index.mjs"
+    },
     "./meta": {
       "types": "./dist/meta/index.d.ts",
       "require": "./dist/meta/index.js",
@@ -129,6 +134,9 @@
       ],
       "collectible-variations": [
         "./dist/collectible-variations/index.d.ts"
+      ],
+      "omnigems": [
+        "./dist/omnigems/index.d.ts"
       ],
       "dao": [
         "./dist/dao/index.d.ts"

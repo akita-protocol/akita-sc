@@ -1,0 +1,5710 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 1 2 8 136 255 29700
+    bytecblock "akita_dao" "d" 0x "config" "revenue" "akita_escrow" "wallet" "p" 0x00 "serials" "c" "k" "diamond_head" "diamond_tail" "ERR:errNdao" "ERR:errKbl" "akita_assets" "ERR:errKpe" "o" 0x151f7c75 "r" "ERR:errKno" "ERR:errKbt" "ERR:errKdi" 0x80 "ERR:errKbb" 0x068101 "ERR:errNcls" "ERR:errNrky" "version" "creator" "ERR:errKro" "card_url" "ERR:errKnc" "ERR:errKnh" 0x0000 "ERR:errKlk" 0xf4230417 "ERR:errKtm" "pal"
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:155
+    // revenue = GlobalState<uint64>({ key: 'revenue', initialValue: 0 })
+    bytec 4 // "revenue"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:157
+    // diamondHead = GlobalState<uint64>({ key: 'diamond_head', initialValue: 0 })
+    bytec 12 // "diamond_head"
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:158
+    // diamondTail = GlobalState<uint64>({ key: 'diamond_tail', initialValue: 0 })
+    bytec 13 // "diamond_tail"
+    intc_0 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:145
+    // export class OmnigemKennel extends AkitaBaseFeeGeneratorContract {
+    pushbytes 0xea9180dd // method "update(string)void"
+    txna ApplicationArgs 0
+    match main_update_route@4
+
+main_switch_case_next@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:145
+    // export class OmnigemKennel extends AkitaBaseFeeGeneratorContract {
+    txn OnCompletion
+    !
+    assert
+    txn ApplicationID
+    bz main_create_NoOp@27
+    pushbytess 0x02fba015 0x0178f94b 0xa1fb506b 0x851050c2 0x0739e91a 0x48b553a5 0x394eaeb2 0xa004b49b 0x4aec14b7 0x198f6b78 0x04e6a313 0xde8054a7 0x0199d8f7 0x2f1a76e7 0x7f172618 0xb683e247 0xae84cbd8 0x33e92c94 0x854dede0 // method "setConfig((address,uint64,bool,uint64,uint64,uint64,uint64,uint64,uint64,uint64),string)void", method "pause()void", method "init(pay)void", method "register(pay,uint64[],byte[],bool)void", method "stockDiamond(pay,axfer)void", method "releaseBlank(uint64,address)void", method "optIn(pay,uint64)void", method "tradeIn(pay,axfer,byte[9],uint64,byte[9])uint64", method "applyCard(axfer,uint64)void", method "applyUncollectedCard(uint64,uint64)void", method "claimDiamond(pay,(uint64,uint64,uint64,uint64),byte[])uint64", method "collect(uint64)void", method "requestShuffle(pay,axfer,uint64,uint64,uint64,uint64)void", method "draw(uint64)void", method "markPublished(uint64,byte[9])void", method "sweepRevenue()void", method "updateAkitaDAOEscrow((string,uint64))void", method "updateAkitaDAO(uint64)void", method "opUp()void"
+    txna ApplicationArgs 0
+    match setConfig pause init register stockDiamond releaseBlank optIn tradeIn applyCard applyUncollectedCard claimDiamond collect requestShuffle draw markPublished sweepRevenue updateAkitaDAOEscrow updateAkitaDAO main_opUp_route@25
+    err
+
+main_opUp_route@25:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:30
+    // opUp(): void { }
+    intc_1 // 1
+    return
+
+main_create_NoOp@27:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:145
+    // export class OmnigemKennel extends AkitaBaseFeeGeneratorContract {
+    pushbytes 0x7cb8aec5 // method "create(string,uint64,(string,uint64),address,(address,uint64,bool,uint64,uint64,uint64,uint64,uint64,uint64,uint64),string)void"
+    txna ApplicationArgs 0
+    match create
+    err
+
+main_update_route@4:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    txn OnCompletion
+    pushint 4 // UpdateApplication
+    ==
+    txn ApplicationID
+    &&
+    assert
+    b update
+
+
+// _puya_lib.util.ensure_budget(required_budget: uint64, fee_source: uint64) -> void:
+ensure_budget:
+    proto 2 0
+    frame_dig -2
+    pushint 10
+    +
+
+ensure_budget_while_top@1:
+    dup
+    global OpcodeBudget
+    >
+    bz ensure_budget_after_while@6
+    itxn_begin
+    pushint 6 // appl
+    itxn_field TypeEnum
+    pushint 5 // DeleteApplication
+    itxn_field OnCompletion
+    bytec 26 // 0x068101
+    itxn_field ApprovalProgram
+    bytec 26 // 0x068101
+    itxn_field ClearStateProgram
+    frame_dig -1
+    switch ensure_budget_switch_case_0@3 ensure_budget_switch_case_1@4
+
+ensure_budget_switch_case_next@5:
+    itxn_submit
+    b ensure_budget_while_top@1
+
+ensure_budget_switch_case_1@4:
+    global MinTxnFee
+    itxn_field Fee
+    b ensure_budget_switch_case_next@5
+
+ensure_budget_switch_case_0@3:
+    intc_0 // 0
+    itxn_field Fee
+    b ensure_budget_switch_case_next@5
+
+ensure_budget_after_while@6:
+    retsub
+
+
+// smart_contracts/utils/functions.ts::assertBoundAssetTransfer(txn: uint64, sender: bytes, receiver: bytes, asset: uint64, amount: uint64) -> void:
+assertBoundAssetTransfer:
+    // smart_contracts/utils/functions.ts:187-193
+    // export function assertBoundAssetTransfer(
+    //   txn: gtxn.AssetTransferTxn,
+    //   sender: Account,
+    //   receiver: Account,
+    //   asset: Asset,
+    //   amount: uint64
+    // ): void {
+    proto 5 0
+    // smart_contracts/utils/functions.ts:177
+    // loggedAssert(txn.sender === sender, errInvalidPaymentSender)
+    frame_dig -5
+    gtxns Sender
+    frame_dig -4
+    ==
+    bnz assertBoundAssetTransfer_after_assert@9
+    pushbytes "ERR:errIpms"
+    log
+    err // ERR:errIpms
+
+assertBoundAssetTransfer_after_assert@9:
+    // smart_contracts/utils/functions.ts:178
+    // loggedAssert(txn.assetSender === Global.zeroAddress, errClawbackForbidden)
+    frame_dig -5
+    gtxns AssetSender
+    global ZeroAddress
+    ==
+    bnz assertBoundAssetTransfer_after_assert@11
+    pushbytes "ERR:errNclw"
+    log
+    err // ERR:errNclw
+
+assertBoundAssetTransfer_after_assert@11:
+    // smart_contracts/utils/functions.ts:179
+    // loggedAssert(txn.assetCloseTo === Global.zeroAddress, errCloseForbidden)
+    frame_dig -5
+    gtxns AssetCloseTo
+    global ZeroAddress
+    ==
+    bnz assertBoundAssetTransfer_after_assert@13
+    bytec 27 // "ERR:errNcls"
+    log
+    err // ERR:errNcls
+
+assertBoundAssetTransfer_after_assert@13:
+    // smart_contracts/utils/functions.ts:180
+    // loggedAssert(txn.rekeyTo === Global.zeroAddress, errRekeyForbidden)
+    frame_dig -5
+    gtxns RekeyTo
+    global ZeroAddress
+    ==
+    bnz assertBoundAssetTransfer_after_assert@15
+    bytec 28 // "ERR:errNrky"
+    log
+    err // ERR:errNrky
+
+assertBoundAssetTransfer_after_assert@15:
+    // smart_contracts/utils/functions.ts:195
+    // loggedAssert(txn.assetReceiver === receiver, errInvalidAssetReceiver)
+    frame_dig -5
+    gtxns AssetReceiver
+    frame_dig -3
+    ==
+    bnz assertBoundAssetTransfer_after_assert@2
+    pushbytes "ERR:errIare"
+    log
+    err // ERR:errIare
+
+assertBoundAssetTransfer_after_assert@2:
+    // smart_contracts/utils/functions.ts:196
+    // loggedAssert(txn.xferAsset === asset, errInvalidAsset)
+    frame_dig -5
+    gtxns XferAsset
+    frame_dig -2
+    ==
+    bnz assertBoundAssetTransfer_after_assert@4
+    pushbytes "ERR:errIast"
+    log
+    err // ERR:errIast
+
+assertBoundAssetTransfer_after_assert@4:
+    // smart_contracts/utils/functions.ts:197
+    // loggedAssert(txn.assetAmount === amount, errInvalidAssetAmount)
+    frame_dig -5
+    gtxns AssetAmount
+    frame_dig -1
+    ==
+    bnz assertBoundAssetTransfer_after_assert@6
+    pushbytes "ERR:errIaam"
+    log
+    err // ERR:errIaam
+
+assertBoundAssetTransfer_after_assert@6:
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.create[routing]() -> void:
+create:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:386
+    // @abimethod({ onCreate: 'require' })
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 3
+    dup
+    len
+    dig 1
+    intc_0 // 0
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    pushint 10
+    ==
+    assert // invalid tail pointer at index 0 of ((len+utf8[]),uint64)
+    dig 2
+    swap
+    dig 2
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 12
+    +
+    ==
+    assert // invalid number of bytes for smart_contracts/utils/base-contracts/base.ts::EscrowConfig
+    txna ApplicationArgs 4
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    txna ApplicationArgs 5
+    dup
+    len
+    pushint 97
+    ==
+    assert // invalid number of bytes for smart_contracts/omnigem-kennel/types.ts::KennelConfig
+    txna ApplicationArgs 6
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:14
+    // version = GlobalState<string>({ key: GlobalStateKeyVersion })
+    bytec 29 // "version"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:395
+    // this.version.value = version
+    uncover 6
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:396
+    // this.akitaDAO.value = akitaDAO
+    uncover 5
+    app_global_put
+    // smart_contracts/utils/base-contracts/base.ts:48
+    // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
+    bytec 5 // "akita_escrow"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:397
+    // this.akitaDAOEscrow.value = clone(akitaDAOEscrow)
+    uncover 4
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:150
+    // omnigemCreator = GlobalState<Account>({ key: 'creator' })
+    bytec 30 // "creator"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:398
+    // this.omnigemCreator.value = omnigemCreator
+    uncover 3
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:399
+    // this.setConfigValue(config, cardUrl)
+    callsub setConfigValue
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:386
+    // @abimethod({ onCreate: 'require' })
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.setConfig[routing]() -> void:
+setConfig:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:412
+    // setConfig(config: KennelConfig, cardUrl: string): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 97
+    ==
+    assert // invalid number of bytes for smart_contracts/omnigem-kennel/types.ts::KennelConfig
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:413
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 6 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:413
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz setConfig_after_assert@3
+    bytec 14 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+setConfig_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:414
+    // this.setConfigValue(config, cardUrl)
+    callsub setConfigValue
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:412
+    // setConfig(config: KennelConfig, cardUrl: string): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.pause[routing]() -> void:
+pause:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:419
+    // this.requireOperator()
+    callsub requireOperator
+    // smart_contracts/omnigem-kennel/contract.algo.ts:420
+    // this.config.value.paused = true
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:151
+    // config = GlobalState<KennelConfig>({ key: 'config' })
+    bytec_3 // "config"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:420
+    // this.config.value.paused = true
+    app_global_get_ex
+    assert // check GlobalState exists
+    pushint 320
+    intc_1 // 1
+    setbit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:151
+    // config = GlobalState<KennelConfig>({ key: 'config' })
+    bytec_3 // "config"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:420
+    // this.config.value.paused = true
+    swap
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:418
+    // pause(): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.init[routing]() -> void:
+init:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:426
+    // init(deposit: gtxn.PaymentTxn): void {
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    // smart_contracts/omnigem-kennel/contract.algo.ts:427
+    // this.requireOperator()
+    callsub requireOperator
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:172
+    // serials = Box<bytes>({ key: BoxKeySerials })
+    bytec 9 // "serials"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:429
+    // this.serials.create({ size: SERIALS_SIZE })
+    pushint 626
+    box_create
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:430
+    // this.settle(deposit, before, 0)
+    intc_0 // 0
+    callsub settle
+    // smart_contracts/omnigem-kennel/contract.algo.ts:426
+    // init(deposit: gtxn.PaymentTxn): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.register[routing]() -> void:
+register:
+    intc_0 // 0
+    bytec_2 // ""
+    // smart_contracts/omnigem-kennel/contract.algo.ts:440
+    // register(deposit: gtxn.PaymentTxn, assets: uint64[], traits: bytes, artDue: boolean): void {
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txna ApplicationArgs 1
+    dupn 2
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    dup
+    cover 2
+    dup
+    intc_3 // 8
+    *
+    intc_2 // 2
+    +
+    uncover 2
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<uint64>
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    dup
+    cover 3
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_1 // 1
+    ==
+    assert // invalid number of bytes for arc4.bool
+    intc_0 // 0
+    getbit
+    cover 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:441
+    // this.requireOperator()
+    callsub requireOperator
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 4
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:443
+    // loggedAssert(traits.length === assets.length * SLOTS, errBadTraits)
+    len
+    swap
+    pushint 9
+    *
+    ==
+    bnz register_after_assert@3
+    bytec 22 // "ERR:errKbt"
+    log
+    err // ERR:errKbt
+
+register_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:444
+    // ensureBudget(1_000 * assets.length, OpUpFeeSource.GroupCredit)
+    pushint 1000
+    dig 1
+    *
+    intc_0 // 0
+    callsub ensure_budget
+    // smart_contracts/omnigem-kennel/contract.algo.ts:446
+    // for (let i: uint64 = 0; i < assets.length; i++) {
+    intc_0 // 0
+
+register_while_top@4:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:446
+    // for (let i: uint64 = 0; i < assets.length; i++) {
+    dup
+    dig 2
+    <
+    bz register_after_while@26
+    // smart_contracts/omnigem-kennel/contract.algo.ts:447
+    // const asset = Asset(assets[i])
+    dig 5
+    extract 2 0
+    dig 1
+    intc_3 // 8
+    *
+    extract_uint64
+    dup
+    bury 9
+    // smart_contracts/omnigem-kennel/contract.algo.ts:448
+    // const serial = this.serialOf(asset)
+    callsub serialOf
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:449
+    // loggedAssert(serial > LAST_DIAMOND_SERIAL, errDiamond)
+    pushint 249
+    >
+    bnz register_after_assert@7
+    bytec 23 // "ERR:errKdi"
+    log
+    err // ERR:errKdi
+
+register_after_assert@7:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:450
+    // this.claimSerial(serial)
+    callsub claimSerial
+    // smart_contracts/omnigem-kennel/contract.algo.ts:452
+    // const combo = op.extract(traits, i * SLOTS, SLOTS).toFixed({ length: 9 })
+    dup
+    pushint 9
+    *
+    dig 5
+    swap
+    pushint 9
+    extract3
+    dup
+    bury 10
+    len
+    pushint 9
+    ==
+    assert // Length must be 9
+    // smart_contracts/omnigem-kennel/contract.algo.ts:454
+    // for (let slot: uint64 = 0; slot < SLOTS; slot++) {
+    intc_0 // 0
+
+register_while_top@8:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:454
+    // for (let slot: uint64 = 0; slot < SLOTS; slot++) {
+    dup
+    pushint 9
+    <
+    bz register_after_while@12
+    // smart_contracts/omnigem-kennel/contract.algo.ts:455
+    // loggedAssert(op.getByte(combo, slot) < op.getByte(counts, slot), errBadTraits)
+    dig 9
+    dig 1
+    dup
+    cover 2
+    getbyte
+    pushbytes 0x13031915052524141c
+    uncover 2
+    getbyte
+    <
+    bnz register_after_assert@11
+    bytec 22 // "ERR:errKbt"
+    log
+    err // ERR:errKbt
+
+register_after_assert@11:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:454
+    // for (let slot: uint64 = 0; slot < SLOTS; slot++) {
+    intc_1 // 1
+    +
+    b register_while_top@8
+
+register_after_while@12:
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:457
+    // const tier = this.tierOf(op.getByte(combo, 0))
+    dig 8
+    intc_0 // 0
+    getbyte
+    callsub tierOf
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:458
+    // loggedAssert(tier !== TIER_DIAMOND, errDiamond)
+    pushint 5
+    !=
+    bnz register_after_assert@14
+    bytec 23 // "ERR:errKdi"
+    log
+    err // ERR:errKdi
+
+register_after_assert@14:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:162
+    // combos = BoxMap<bytes<9>, uint64>({ keyPrefix: BoxPrefixCombos })
+    bytec 10 // "c"
+    dig 10
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:459
+    // loggedAssert(!this.combos(combo).exists, errComboTaken)
+    box_len
+    bury 1
+    bz register_after_assert@16
+    pushbytes "ERR:errKct"
+    log
+    err // ERR:errKct
+
+register_after_assert@16:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:460
+    // this.combos(combo).value = asset.id
+    dig 9
+    itob
+    swap
+    dig 1
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:462
+    // if (this.dogs(asset).exists) {
+    box_len
+    bury 1
+    bz register_else_body@22
+    // smart_contracts/omnigem-kennel/contract.algo.ts:464
+    // const [held] = op.AssetHolding.assetBalance(Global.currentApplicationAddress, asset)
+    global CurrentApplicationAddress
+    dig 10
+    asset_holding_get AssetBalance
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:465
+    // loggedAssert(held === 0, errBlank)
+    bz register_after_assert@19
+    bytec 15 // "ERR:errKbl"
+    log
+    err // ERR:errKbl
+
+register_after_assert@19:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:466
+    // loggedAssert(this.dogs(asset).value.tier.asUint64() === tier, errTierChanged)
+    dup
+    box_get
+    assert // Box must have value
+    intc_0 // 0
+    getbyte
+    uncover 3
+    ==
+    bnz register_after_assert@21
+    pushbytes "ERR:errKtc"
+    log
+    err // ERR:errKtc
+
+register_after_assert@21:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:467
+    // this.dogs(asset).value.blank = false
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    pushint 4
+    intc_0 // 0
+    setbit
+    dig 1
+    intc_2 // 2
+    uncover 2
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:468
+    // this.dogs(asset).value.artDue = true
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    pushint 3
+    intc_1 // 1
+    setbit
+    dig 1
+    intc_2 // 2
+    uncover 2
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:469
+    // this.dogs(asset).value.traits = combo
+    pushint 3
+    dig 10
+    box_replace // on error: index out of bounds
+
+register_after_if_else@25:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:446
+    // for (let i: uint64 = 0; i < assets.length; i++) {
+    intc_1 // 1
+    +
+    b register_while_top@4
+
+register_else_body@22:
+    pop
+    bury 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:470
+    // } else if (artDue) {
+    dig 3
+    bz register_after_if_else@25
+    // smart_contracts/omnigem-kennel/contract.algo.ts:471
+    // this.createDog(asset, combo, true)
+    dig 7
+    dig 9
+    intc_1 // 1
+    callsub createDog
+    b register_after_if_else@25
+
+register_after_while@26:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:475
+    // this.settle(deposit, before, 0)
+    dig 6
+    dig 3
+    intc_0 // 0
+    callsub settle
+    // smart_contracts/omnigem-kennel/contract.algo.ts:440
+    // register(deposit: gtxn.PaymentTxn, assets: uint64[], traits: bytes, artDue: boolean): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.stockDiamond[routing]() -> void:
+stockDiamond:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:479
+    // stockDiamond(deposit: gtxn.PaymentTxn, transfer: gtxn.AssetTransferTxn): void {
+    txn GroupIndex
+    intc_2 // 2
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    pushint 4 // axfer
+    ==
+    assert // transaction type is axfer
+    // smart_contracts/omnigem-kennel/contract.algo.ts:480
+    // this.requireOperator()
+    callsub requireOperator
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 2
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:482
+    // const asset = transfer.xferAsset
+    dup
+    gtxns XferAsset
+    dup
+    uncover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:483
+    // assertBoundAssetTransfer(transfer, Txn.sender, Global.currentApplicationAddress, asset, 1)
+    txn Sender
+    global CurrentApplicationAddress
+    dig 3
+    intc_1 // 1
+    callsub assertBoundAssetTransfer
+    // smart_contracts/omnigem-kennel/contract.algo.ts:484
+    // const serial = this.serialOf(asset)
+    callsub serialOf
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:485
+    // loggedAssert(serial <= LAST_DIAMOND_SERIAL, errNotDiamondSlot)
+    pushint 249
+    <=
+    bnz stockDiamond_after_assert@3
+    pushbytes "ERR:errKns"
+    log
+    err // ERR:errKns
+
+stockDiamond_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:486
+    // this.claimSerial(serial)
+    callsub claimSerial
+    // smart_contracts/omnigem-kennel/contract.algo.ts:487
+    // this.diamonds(this.diamondTail.value).value = asset
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:158
+    // diamondTail = GlobalState<uint64>({ key: 'diamond_tail', initialValue: 0 })
+    bytec 13 // "diamond_tail"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:487
+    // this.diamonds(this.diamondTail.value).value = asset
+    app_global_get_ex
+    assert // check GlobalState exists
+    dup
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:170
+    // diamonds = BoxMap<uint64, Asset>({ keyPrefix: BoxPrefixDiamonds })
+    pushbytes "q"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:487
+    // this.diamonds(this.diamondTail.value).value = asset
+    uncover 2
+    itob
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:488
+    // this.diamondTail.value += 1
+    intc_1 // 1
+    +
+    // smart_contracts/omnigem-kennel/contract.algo.ts:158
+    // diamondTail = GlobalState<uint64>({ key: 'diamond_tail', initialValue: 0 })
+    bytec 13 // "diamond_tail"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:488
+    // this.diamondTail.value += 1
+    swap
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:489
+    // this.settle(deposit, before, 0)
+    intc_0 // 0
+    callsub settle
+    // smart_contracts/omnigem-kennel/contract.algo.ts:479
+    // stockDiamond(deposit: gtxn.PaymentTxn, transfer: gtxn.AssetTransferTxn): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.releaseBlank[routing]() -> void:
+releaseBlank:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:493
+    // releaseBlank(asset: Asset, receiver: Account): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    cover 2
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 32>
+    // smart_contracts/omnigem-kennel/contract.algo.ts:494
+    // this.requireOperator()
+    callsub requireOperator
+    // smart_contracts/omnigem-kennel/contract.algo.ts:495
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.blank, errNotBlank)
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:495
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.blank, errNotBlank)
+    box_len
+    bury 1
+    bz releaseBlank_bool_false@4
+    dup
+    box_get
+    assert // Box must have value
+    pushint 20
+    getbit
+    bz releaseBlank_bool_false@4
+    intc_1 // 1
+
+releaseBlank_bool_merge@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:495
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.blank, errNotBlank)
+    bnz releaseBlank_after_assert@7
+    pushbytes "ERR:errKnb"
+    log
+    err // ERR:errKnb
+
+releaseBlank_after_assert@7:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:496
+    // loggedAssert(!this.dogs(asset).value.artDue, errPictureDue)
+    box_get
+    assert // Box must have value
+    pushint 19
+    getbit
+    bz releaseBlank_after_assert@9
+    pushbytes "ERR:errKpd"
+    log
+    err // ERR:errKpd
+
+releaseBlank_after_assert@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:497
+    // loggedAssert(receiver.isOptedIn(asset), errReceiverNotOptedIn)
+    dup
+    dig 2
+    asset_holding_get AssetBalance
+    bury 1
+    bnz releaseBlank_after_assert@11
+    bytec 31 // "ERR:errKro"
+    log
+    err // ERR:errKro
+
+releaseBlank_after_assert@11:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:498
+    // this.sendAndOptOut(asset, receiver)
+    callsub sendAndOptOut
+    // smart_contracts/omnigem-kennel/contract.algo.ts:493
+    // releaseBlank(asset: Asset, receiver: Account): void {
+    intc_1 // 1
+    return
+
+releaseBlank_bool_false@4:
+    intc_0 // 0
+    b releaseBlank_bool_merge@5
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.optIn[routing]() -> void:
+optIn:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:513
+    // optIn(deposit: gtxn.PaymentTxn, asset: Asset): void {
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 2
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:515
+    // let spent: uint64 = 0
+    intc_0 // 0
+    cover 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:516
+    // if (asset.id !== getAkitaAssets(this.akitaDAO.value).akta) {
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:516
+    // if (asset.id !== getAkitaAssets(this.akitaDAO.value).akta) {
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:267
+    // const akitaAssetsBytes = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysAkitaAssets))[0]
+    bytec 16 // "akita_assets"
+    app_global_get_ex
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:516
+    // if (asset.id !== getAkitaAssets(this.akitaDAO.value).akta) {
+    intc_0 // 0
+    extract_uint64
+    !=
+    bz optIn_else_body@3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:517
+    // this.serialOf(asset)
+    dig 3
+    callsub serialOf
+    pop
+
+optIn_after_if_else@6:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:521
+    // if (!Global.currentApplicationAddress.isOptedIn(asset)) {
+    global CurrentApplicationAddress
+    dig 4
+    asset_holding_get AssetBalance
+    bury 1
+    bnz optIn_after_if_else@9
+    // smart_contracts/omnigem-kennel/contract.algo.ts:522
+    // itxn.assetTransfer({ assetReceiver: Global.currentApplicationAddress, assetAmount: 0, xferAsset: asset }).submit()
+    itxn_begin
+    global CurrentApplicationAddress
+    dig 4
+    itxn_field XferAsset
+    intc_0 // 0
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+optIn_after_if_else@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:524
+    // this.settle(deposit, before, spent)
+    dig 2
+    callsub settle
+    // smart_contracts/omnigem-kennel/contract.algo.ts:513
+    // optIn(deposit: gtxn.PaymentTxn, asset: Asset): void {
+    intc_1 // 1
+    return
+
+optIn_else_body@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:518
+    // } else if (!this.akitaDAOEscrow.value.app.address.isOptedIn(asset)) {
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/base.ts:48
+    // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
+    bytec 5 // "akita_escrow"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:518
+    // } else if (!this.akitaDAOEscrow.value.app.address.isOptedIn(asset)) {
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 2
+    extract_uint64
+    app_params_get AppAddress
+    assert // application exists
+    dig 4
+    asset_holding_get AssetBalance
+    bury 1
+    bnz optIn_after_if_else@6
+    // smart_contracts/omnigem-kennel/contract.algo.ts:519
+    // spent = this.optAkitaEscrowInAndSend(asset, 0)
+    dig 3
+    intc_0 // 0
+    callsub optAkitaEscrowInAndSend
+    bury 3
+    b optIn_after_if_else@6
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.tradeIn[routing]() -> void:
+tradeIn:
+    intc_0 // 0
+    dupn 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:533-539
+    // tradeIn(
+    //   deposit: gtxn.PaymentTxn,
+    //   transfer: gtxn.AssetTransferTxn,
+    //   traits: bytes<9>,
+    //   target: Asset,
+    //   targetTraits: bytes<9>,
+    // ): uint64 {
+    txn GroupIndex
+    intc_2 // 2
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dupn 2
+    gtxns TypeEnum
+    pushint 4 // axfer
+    ==
+    assert // transaction type is axfer
+    txna ApplicationArgs 1
+    dup
+    cover 3
+    len
+    pushint 9
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 9>
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    cover 2
+    txna ApplicationArgs 3
+    dup
+    cover 4
+    len
+    pushint 9
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 9>
+    // smart_contracts/omnigem-kennel/contract.algo.ts:540
+    // this.requireLive()
+    callsub requireLive
+    // smart_contracts/omnigem-kennel/contract.algo.ts:541
+    // ensureBudget(2_800, OpUpFeeSource.GroupCredit)
+    pushint 2800
+    intc_0 // 0
+    callsub ensure_budget
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 5
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:544
+    // const asset = transfer.xferAsset
+    swap
+    gtxns XferAsset
+    dup
+    uncover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:545
+    // loggedAssert(asset !== target, errSameDog)
+    !=
+    bnz tradeIn_after_assert@3
+    pushbytes "ERR:errKsd"
+    log
+    err // ERR:errKsd
+
+tradeIn_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:546
+    // assertBoundAssetTransfer(transfer, Txn.sender, Global.currentApplicationAddress, asset, 1)
+    txn Sender
+    global CurrentApplicationAddress
+    uncover 6
+    cover 2
+    dig 3
+    dup
+    cover 4
+    intc_1 // 1
+    callsub assertBoundAssetTransfer
+    // smart_contracts/omnigem-kennel/contract.algo.ts:547
+    // const dog = this.loadDog(asset, traits)
+    uncover 5
+    callsub loadDog
+    dupn 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:548
+    // loggedAssert(dog.tier.asUint64() !== TIER_DIAMOND, errDiamond)
+    extract 0 1
+    cover 2
+    intc_0 // 0
+    getbyte
+    pushint 5
+    !=
+    bnz tradeIn_after_assert@5
+    bytec 23 // "ERR:errKdi"
+    log
+    err // ERR:errKdi
+
+tradeIn_after_assert@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:549
+    // loggedAssert(!dog.blank, errBlank)
+    dup
+    pushint 20
+    getbit
+    bz tradeIn_after_assert@7
+    bytec 15 // "ERR:errKbl"
+    log
+    err // ERR:errKbl
+
+tradeIn_after_assert@7:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:550
+    // loggedAssert(!dog.pending, errPending)
+    dup
+    pushint 18
+    getbit
+    bz tradeIn_after_assert@9
+    bytec 17 // "ERR:errKpe"
+    log
+    err // ERR:errKpe
+
+tradeIn_after_assert@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:552
+    // this.requireHolder(target)
+    dig 3
+    dup
+    callsub requireHolder
+    // smart_contracts/omnigem-kennel/contract.algo.ts:553
+    // const goal = this.loadDog(target, targetTraits)
+    uncover 5
+    callsub loadDog
+    dup
+    bury 9
+    // smart_contracts/omnigem-kennel/contract.algo.ts:554
+    // loggedAssert(!goal.unlocked, errAlreadyUnlocked)
+    pushint 16
+    getbit
+    bz tradeIn_after_assert@11
+    pushbytes "ERR:errKau"
+    log
+    err // ERR:errKau
+
+tradeIn_after_assert@11:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:555
+    // loggedAssert(!goal.blank, errBlank)
+    dig 7
+    pushint 20
+    getbit
+    bz tradeIn_after_assert@13
+    bytec 15 // "ERR:errKbl"
+    log
+    err // ERR:errKbl
+
+tradeIn_after_assert@13:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:557
+    // const config = clone(this.config.value)
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:151
+    // config = GlobalState<KennelConfig>({ key: 'config' })
+    bytec_3 // "config"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:557
+    // const config = clone(this.config.value)
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/omnigem-kennel/contract.algo.ts:558
+    // const needed = goal.tier.asUint64() === TIER_NORMAL ? config.normalUnlock : config.gemUnlock
+    dig 8
+    intc_0 // 0
+    getbyte
+    bnz tradeIn_ternary_false@15
+    pushint 89
+    extract_uint64
+
+tradeIn_ternary_merge@16:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:559
+    // const credits: uint64 = goal.credits.asUint64() + 1
+    dig 8
+    intc_1 // 1
+    getbyte
+    intc_1 // 1
+    +
+    // smart_contracts/omnigem-kennel/contract.algo.ts:560
+    // this.dogs(target).value.credits = new Uint8(credits)
+    dup
+    itob
+    dup
+    bitlen
+    intc_3 // 8
+    <=
+    assert // overflow
+    extract 7 1
+    uncover 6
+    itob
+    dup
+    bury 12
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    dup
+    bury 10
+    // smart_contracts/omnigem-kennel/contract.algo.ts:560
+    // this.dogs(target).value.credits = new Uint8(credits)
+    intc_1 // 1
+    uncover 2
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:561
+    // if (credits >= needed) {
+    <=
+    bz tradeIn_after_if_else@18
+    // smart_contracts/omnigem-kennel/contract.algo.ts:562
+    // this.dogs(target).value.unlocked = true
+    dig 5
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    intc_0 // 0
+    intc_1 // 1
+    setbit
+    intc_2 // 2
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:564
+    // this.pools(target).value = this.addTraits(op.bzero(POOL_SIZE).toFixed({ length: 136 }), TIER_EMERALD, goal.traits)
+    intc 4 // 136
+    bzero
+    dup
+    len
+    intc 4 // 136
+    ==
+    assert // Length must be 136
+    dig 7
+    extract 3 9
+    intc_1 // 1
+    swap
+    callsub addTraits
+    // smart_contracts/omnigem-kennel/contract.algo.ts:164
+    // pools = BoxMap<Asset, bytes<136>>({ keyPrefix: BoxPrefixPools })
+    bytec 7 // "p"
+    dig 9
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:564
+    // this.pools(target).value = this.addTraits(op.bzero(POOL_SIZE).toFixed({ length: 136 }), TIER_EMERALD, goal.traits)
+    swap
+    box_put
+
+tradeIn_after_if_else@18:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:567-576
+    // const card = itxn
+    //   .assetConfig({
+    //     assetName: 'Omnigem Trait Card',
+    //     unitName: 'AOGCARD',
+    //     total: 1,
+    //     decimals: 0,
+    //     manager: Global.currentApplicationAddress,
+    //     url: this.cardUrl.value,
+    //   })
+    //   .submit().createdAsset
+    itxn_begin
+    // smart_contracts/omnigem-kennel/contract.algo.ts:573
+    // manager: Global.currentApplicationAddress,
+    global CurrentApplicationAddress
+    // smart_contracts/omnigem-kennel/contract.algo.ts:574
+    // url: this.cardUrl.value,
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:153
+    // cardUrl = GlobalState<string>({ key: 'card_url' })
+    bytec 32 // "card_url"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:574
+    // url: this.cardUrl.value,
+    app_global_get_ex
+    assert // check GlobalState exists
+    itxn_field ConfigAssetURL
+    itxn_field ConfigAssetManager
+    // smart_contracts/omnigem-kennel/contract.algo.ts:572
+    // decimals: 0,
+    intc_0 // 0
+    itxn_field ConfigAssetDecimals
+    // smart_contracts/omnigem-kennel/contract.algo.ts:571
+    // total: 1,
+    intc_1 // 1
+    itxn_field ConfigAssetTotal
+    // smart_contracts/omnigem-kennel/contract.algo.ts:570
+    // unitName: 'AOGCARD',
+    pushbytes "AOGCARD"
+    itxn_field ConfigAssetUnitName
+    // smart_contracts/omnigem-kennel/contract.algo.ts:569
+    // assetName: 'Omnigem Trait Card',
+    pushbytes "Omnigem Trait Card"
+    itxn_field ConfigAssetName
+    // smart_contracts/omnigem-kennel/contract.algo.ts:567-575
+    // const card = itxn
+    //   .assetConfig({
+    //     assetName: 'Omnigem Trait Card',
+    //     unitName: 'AOGCARD',
+    //     total: 1,
+    //     decimals: 0,
+    //     manager: Global.currentApplicationAddress,
+    //     url: this.cardUrl.value,
+    //   })
+    pushint 3
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/omnigem-kennel/contract.algo.ts:567-576
+    // const card = itxn
+    //   .assetConfig({
+    //     assetName: 'Omnigem Trait Card',
+    //     unitName: 'AOGCARD',
+    //     total: 1,
+    //     decimals: 0,
+    //     manager: Global.currentApplicationAddress,
+    //     url: this.cardUrl.value,
+    //   })
+    //   .submit().createdAsset
+    itxn_submit
+    itxn CreatedAssetID
+    // smart_contracts/omnigem-kennel/contract.algo.ts:577
+    // this.cards(card).value = dog.traits
+    dig 1
+    dup
+    cover 2
+    extract 3 9
+    swap
+    itob
+    dup
+    cover 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:167
+    // cards = BoxMap<Asset, bytes<9>>({ keyPrefix: BoxPrefixCards })
+    bytec 11 // "k"
+    dig 1
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:577
+    // this.cards(card).value = dog.traits
+    dig 2
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:578
+    // this.owners(card).value = Txn.sender
+    txn Sender
+    // smart_contracts/omnigem-kennel/contract.algo.ts:169
+    // owners = BoxMap<Asset, Account>({ keyPrefix: BoxPrefixOwners })
+    bytec 18 // "o"
+    uncover 2
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:578
+    // this.owners(card).value = Txn.sender
+    swap
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:162
+    // combos = BoxMap<bytes<9>, uint64>({ keyPrefix: BoxPrefixCombos })
+    bytec 10 // "c"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:580
+    // this.combos(dog.traits).delete()
+    box_del
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:581
+    // this.freeSerial(this.serialOf(asset))
+    dig 4
+    callsub serialOf
+    // smart_contracts/omnigem-kennel/contract.algo.ts:232
+    // const at: uint64 = serial / 8
+    dup
+    intc_3 // 8
+    /
+    // smart_contracts/omnigem-kennel/contract.algo.ts:172
+    // serials = Box<bytes>({ key: BoxKeySerials })
+    bytec 9 // "serials"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:233
+    // this.serials.replace(at, op.setBit(this.serials.extract(at, 1), serial % 8, 0))
+    dig 1
+    intc_1 // 1
+    box_extract
+    uncover 2
+    intc_3 // 8
+    %
+    intc_0 // 0
+    setbit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:172
+    // serials = Box<bytes>({ key: BoxKeySerials })
+    bytec 9 // "serials"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:233
+    // this.serials.replace(at, op.setBit(this.serials.extract(at, 1), serial % 8, 0))
+    cover 2
+    box_replace
+    // smart_contracts/omnigem-kennel/contract.algo.ts:582
+    // if (dog.unlocked) {
+    pushint 16
+    getbit
+    bz tradeIn_after_if_else@21
+    // smart_contracts/omnigem-kennel/contract.algo.ts:583
+    // this.pools(asset).delete()
+    dig 3
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:164
+    // pools = BoxMap<Asset, bytes<136>>({ keyPrefix: BoxPrefixPools })
+    bytec 7 // "p"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:583
+    // this.pools(asset).delete()
+    box_del
+    pop
+
+tradeIn_after_if_else@21:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:589
+    // used: dog.used,
+    swap
+    pushint 17
+    getbit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:593
+    // traits: op.bzero(SLOTS).toFixed({ length: 9 }),
+    pushint 9
+    bzero
+    // smart_contracts/omnigem-kennel/contract.algo.ts:585-594
+    // this.dogs(asset).value = {
+    //   tier: dog.tier,
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: dog.used,
+    //   pending: false,
+    //   artDue: true,
+    //   blank: true,
+    //   traits: op.bzero(SLOTS).toFixed({ length: 9 }),
+    // }
+    uncover 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:587
+    // credits: new Uint8(0),
+    bytec 8 // 0x00
+    // smart_contracts/omnigem-kennel/contract.algo.ts:585-594
+    // this.dogs(asset).value = {
+    //   tier: dog.tier,
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: dog.used,
+    //   pending: false,
+    //   artDue: true,
+    //   blank: true,
+    //   traits: op.bzero(SLOTS).toFixed({ length: 9 }),
+    // }
+    concat
+    bytec 8 // 0x00
+    intc_1 // 1
+    uncover 4
+    setbit
+    intc_2 // 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:590
+    // pending: false,
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:585-594
+    // this.dogs(asset).value = {
+    //   tier: dog.tier,
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: dog.used,
+    //   pending: false,
+    //   artDue: true,
+    //   blank: true,
+    //   traits: op.bzero(SLOTS).toFixed({ length: 9 }),
+    // }
+    setbit
+    pushint 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:591
+    // artDue: true,
+    intc_1 // 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:585-594
+    // this.dogs(asset).value = {
+    //   tier: dog.tier,
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: dog.used,
+    //   pending: false,
+    //   artDue: true,
+    //   blank: true,
+    //   traits: op.bzero(SLOTS).toFixed({ length: 9 }),
+    // }
+    setbit
+    pushint 4
+    // smart_contracts/omnigem-kennel/contract.algo.ts:592
+    // blank: true,
+    intc_1 // 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:585-594
+    // this.dogs(asset).value = {
+    //   tier: dog.tier,
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: dog.used,
+    //   pending: false,
+    //   artDue: true,
+    //   blank: true,
+    //   traits: op.bzero(SLOTS).toFixed({ length: 9 }),
+    // }
+    setbit
+    concat
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:585
+    // this.dogs(asset).value = {
+    uncover 2
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:585-594
+    // this.dogs(asset).value = {
+    //   tier: dog.tier,
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: dog.used,
+    //   pending: false,
+    //   artDue: true,
+    //   blank: true,
+    //   traits: op.bzero(SLOTS).toFixed({ length: 9 }),
+    // }
+    swap
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:596
+    // this.settle(deposit, before, 0)
+    cover 2
+    intc_0 // 0
+    callsub settle
+    // smart_contracts/omnigem-kennel/contract.algo.ts:533-539
+    // tradeIn(
+    //   deposit: gtxn.PaymentTxn,
+    //   transfer: gtxn.AssetTransferTxn,
+    //   traits: bytes<9>,
+    //   target: Asset,
+    //   targetTraits: bytes<9>,
+    // ): uint64 {
+    bytec 19 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+tradeIn_ternary_false@15:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:558
+    // const needed = goal.tier.asUint64() === TIER_NORMAL ? config.normalUnlock : config.gemUnlock
+    pushint 81
+    extract_uint64
+    b tradeIn_ternary_merge@16
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.applyCard[routing]() -> void:
+applyCard:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:601
+    // applyCard(transfer: gtxn.AssetTransferTxn, asset: Asset): void {
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dupn 2
+    gtxns TypeEnum
+    pushint 4 // axfer
+    ==
+    assert // transaction type is axfer
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:602
+    // this.requireLive()
+    callsub requireLive
+    // smart_contracts/omnigem-kennel/contract.algo.ts:603
+    // ensureBudget(6_000, OpUpFeeSource.GroupCredit)
+    pushint 6000
+    intc_0 // 0
+    callsub ensure_budget
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 3
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:605
+    // const card = transfer.xferAsset
+    gtxns XferAsset
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:606
+    // loggedAssert(this.cards(card).exists, errNotCard)
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:167
+    // cards = BoxMap<Asset, bytes<9>>({ keyPrefix: BoxPrefixCards })
+    bytec 11 // "k"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:606
+    // loggedAssert(this.cards(card).exists, errNotCard)
+    box_len
+    bury 1
+    bnz applyCard_after_assert@3
+    bytec 33 // "ERR:errKnc"
+    log
+    err // ERR:errKnc
+
+applyCard_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:607
+    // assertBoundAssetTransfer(transfer, Txn.sender, Global.currentApplicationAddress, card, 1)
+    txn Sender
+    global CurrentApplicationAddress
+    uncover 3
+    cover 2
+    dig 3
+    intc_1 // 1
+    callsub assertBoundAssetTransfer
+    // smart_contracts/omnigem-kennel/contract.algo.ts:608
+    // this.applyTraits(card, asset)
+    uncover 2
+    callsub applyTraits
+    // smart_contracts/omnigem-kennel/contract.algo.ts:609
+    // itxn.payment({ receiver: Txn.sender, amount: before - this.minBalance() }).submit()
+    itxn_begin
+    txn Sender
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:609
+    // itxn.payment({ receiver: Txn.sender, amount: before - this.minBalance() }).submit()
+    uncover 2
+    swap
+    -
+    itxn_field Amount
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:601
+    // applyCard(transfer: gtxn.AssetTransferTxn, asset: Asset): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.applyUncollectedCard[routing]() -> void:
+applyUncollectedCard:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:613
+    // applyUncollectedCard(card: Asset, asset: Asset): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    swap
+    // smart_contracts/omnigem-kennel/contract.algo.ts:614
+    // this.requireLive()
+    callsub requireLive
+    // smart_contracts/omnigem-kennel/contract.algo.ts:615
+    // ensureBudget(6_000, OpUpFeeSource.GroupCredit)
+    pushint 6000
+    intc_0 // 0
+    callsub ensure_budget
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 2
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:617
+    // loggedAssert(this.cards(card).exists, errNotCard)
+    itob
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:167
+    // cards = BoxMap<Asset, bytes<9>>({ keyPrefix: BoxPrefixCards })
+    bytec 11 // "k"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:617
+    // loggedAssert(this.cards(card).exists, errNotCard)
+    box_len
+    bury 1
+    bnz applyUncollectedCard_after_assert@3
+    bytec 33 // "ERR:errKnc"
+    log
+    err // ERR:errKnc
+
+applyUncollectedCard_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:169
+    // owners = BoxMap<Asset, Account>({ keyPrefix: BoxPrefixOwners })
+    bytec 18 // "o"
+    swap
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:618
+    // loggedAssert(this.owners(card).exists && this.owners(card).value === Txn.sender, errNotHolder)
+    box_len
+    bury 1
+    bz applyUncollectedCard_bool_false@6
+    dup
+    box_get
+    assert // Box must have value
+    txn Sender
+    ==
+    bz applyUncollectedCard_bool_false@6
+    intc_1 // 1
+
+applyUncollectedCard_bool_merge@7:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:618
+    // loggedAssert(this.owners(card).exists && this.owners(card).value === Txn.sender, errNotHolder)
+    bnz applyUncollectedCard_after_assert@9
+    bytec 34 // "ERR:errKnh"
+    log
+    err // ERR:errKnh
+
+applyUncollectedCard_after_assert@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:619
+    // this.owners(card).delete()
+    box_del
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:620
+    // this.applyTraits(card, asset)
+    cover 2
+    callsub applyTraits
+    // smart_contracts/omnigem-kennel/contract.algo.ts:621
+    // itxn.payment({ receiver: Txn.sender, amount: before - this.minBalance() }).submit()
+    itxn_begin
+    txn Sender
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:621
+    // itxn.payment({ receiver: Txn.sender, amount: before - this.minBalance() }).submit()
+    uncover 2
+    swap
+    -
+    itxn_field Amount
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:613
+    // applyUncollectedCard(card: Asset, asset: Asset): void {
+    intc_1 // 1
+    return
+
+applyUncollectedCard_bool_false@6:
+    intc_0 // 0
+    b applyUncollectedCard_bool_merge@7
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.claimDiamond[routing]() -> void:
+claimDiamond:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:632
+    // claimDiamond(deposit: gtxn.PaymentTxn, gems: [uint64, uint64, uint64, uint64], traits: bytes): uint64 {
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 32
+    ==
+    assert // invalid number of bytes for arc4.tuple<uint64,uint64,uint64,uint64>
+    txna ApplicationArgs 2
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:633
+    // this.requireLive()
+    callsub requireLive
+    // smart_contracts/omnigem-kennel/contract.algo.ts:634
+    // ensureBudget(9_000, OpUpFeeSource.GroupCredit)
+    pushint 9000
+    intc_0 // 0
+    callsub ensure_budget
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 2
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:636
+    // loggedAssert(traits.length === 4 * SLOTS, errBadTraits)
+    len
+    pushint 36
+    ==
+    bnz claimDiamond_after_assert@3
+    bytec 22 // "ERR:errKbt"
+    log
+    err // ERR:errKbt
+
+claimDiamond_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:637
+    // loggedAssert(this.diamondHead.value < this.diamondTail.value, errNoDiamonds)
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:157
+    // diamondHead = GlobalState<uint64>({ key: 'diamond_head', initialValue: 0 })
+    bytec 12 // "diamond_head"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:637
+    // loggedAssert(this.diamondHead.value < this.diamondTail.value, errNoDiamonds)
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:158
+    // diamondTail = GlobalState<uint64>({ key: 'diamond_tail', initialValue: 0 })
+    bytec 13 // "diamond_tail"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:637
+    // loggedAssert(this.diamondHead.value < this.diamondTail.value, errNoDiamonds)
+    app_global_get_ex
+    assert // check GlobalState exists
+    <
+    bnz claimDiamond_after_assert@5
+    pushbytes "ERR:errKnd"
+    log
+    err // ERR:errKnd
+
+claimDiamond_after_assert@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:639
+    // let pool = op.bzero(POOL_SIZE).toFixed({ length: 136 })
+    intc 4 // 136
+    bzero
+    dup
+    len
+    intc 4 // 136
+    ==
+    assert // Length must be 136
+    // smart_contracts/omnigem-kennel/contract.algo.ts:640
+    // const assets = [gems[0], gems[1], gems[2], gems[3]]
+    uncover 2
+    dup
+    extract 0 8
+    dig 1
+    extract 8 8
+    dig 2
+    extract 16 8
+    uncover 3
+    extract 24 8
+    pushbytes 0x0004
+    uncover 4
+    concat
+    uncover 3
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:641
+    // for (let i: uint64 = 0; i < 4; i++) {
+    intc_0 // 0
+
+claimDiamond_while_top@6:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:641
+    // for (let i: uint64 = 0; i < 4; i++) {
+    dup
+    pushint 4
+    <
+    bz claimDiamond_after_while@16
+    // smart_contracts/omnigem-kennel/contract.algo.ts:642
+    // const gem = Asset(assets[i])
+    dig 1
+    extract 2 0
+    dig 1
+    intc_3 // 8
+    *
+    extract_uint64
+    dup
+    cover 4
+    // smart_contracts/omnigem-kennel/contract.algo.ts:643
+    // this.requireHolder(gem)
+    dup
+    callsub requireHolder
+    // smart_contracts/omnigem-kennel/contract.algo.ts:644
+    // const dog = this.loadDog(gem, op.extract(traits, i * SLOTS, SLOTS).toFixed({ length: 9 }))
+    dig 1
+    pushint 9
+    *
+    dig 7
+    swap
+    pushint 9
+    extract3
+    dup
+    len
+    pushint 9
+    ==
+    assert // Length must be 9
+    callsub loadDog
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:645
+    // loggedAssert(dog.tier.asUint64() === i + 1, errWrongGem)
+    intc_0 // 0
+    getbyte
+    swap
+    intc_1 // 1
+    +
+    dup
+    cover 2
+    ==
+    bnz claimDiamond_after_assert@9
+    pushbytes "ERR:errKwg"
+    log
+    err // ERR:errKwg
+
+claimDiamond_after_assert@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:646
+    // loggedAssert(!dog.used, errGemUsed)
+    dig 1
+    pushint 17
+    getbit
+    bz claimDiamond_after_assert@11
+    pushbytes "ERR:errKgu"
+    log
+    err // ERR:errKgu
+
+claimDiamond_after_assert@11:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:647
+    // loggedAssert(!dog.blank, errBlank)
+    dig 1
+    pushint 20
+    getbit
+    bz claimDiamond_after_assert@13
+    bytec 15 // "ERR:errKbl"
+    log
+    err // ERR:errKbl
+
+claimDiamond_after_assert@13:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:648
+    // loggedAssert(!dog.pending, errPending)
+    dig 1
+    pushint 18
+    getbit
+    bz claimDiamond_after_assert@15
+    bytec 17 // "ERR:errKpe"
+    log
+    err // ERR:errKpe
+
+claimDiamond_after_assert@15:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:649
+    // this.dogs(gem).value.used = true
+    uncover 4
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:649
+    // this.dogs(gem).value.used = true
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    intc_1 // 1
+    dup
+    setbit
+    intc_2 // 2
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:650
+    // pool = this.addTraits(pool, TIER_DIAMOND, dog.traits)
+    swap
+    extract 3 9
+    uncover 3
+    pushint 5
+    uncover 2
+    callsub addTraits
+    cover 2
+    b claimDiamond_while_top@6
+
+claimDiamond_after_while@16:
+    popn 2
+    uncover 2
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:652
+    // pool = this.addTrait(pool, SLOT_FUR, FUR_EMERALD)
+    pushint 3
+    intc_3 // 8
+    callsub addTrait
+    // smart_contracts/omnigem-kennel/contract.algo.ts:653
+    // pool = this.addTrait(pool, SLOT_FUR, FUR_RUBY)
+    pushints 3 17
+    callsub addTrait
+    // smart_contracts/omnigem-kennel/contract.algo.ts:654
+    // pool = this.addTrait(pool, SLOT_FUR, FUR_SAPPHIRE)
+    pushints 3 18
+    callsub addTrait
+    // smart_contracts/omnigem-kennel/contract.algo.ts:655
+    // pool = this.addTrait(pool, SLOT_FUR, FUR_TOPAZ)
+    pushints 3 20
+    callsub addTrait
+    // smart_contracts/omnigem-kennel/contract.algo.ts:656
+    // pool = this.addTrait(pool, SLOT_FUR, FUR_DIAMOND)
+    pushints 3 7
+    callsub addTrait
+    // smart_contracts/omnigem-kennel/contract.algo.ts:658
+    // const head = this.diamondHead.value
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:157
+    // diamondHead = GlobalState<uint64>({ key: 'diamond_head', initialValue: 0 })
+    bytec 12 // "diamond_head"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:658
+    // const head = this.diamondHead.value
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/omnigem-kennel/contract.algo.ts:659
+    // const diamond = this.diamonds(head).value
+    dup
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:170
+    // diamonds = BoxMap<uint64, Asset>({ keyPrefix: BoxPrefixDiamonds })
+    pushbytes "q"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:659
+    // const diamond = this.diamonds(head).value
+    dup
+    box_get
+    assert // Box must have value
+    btoi
+    // smart_contracts/omnigem-kennel/contract.algo.ts:660
+    // this.diamonds(head).delete()
+    swap
+    box_del
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:661
+    // this.diamondHead.value = head + 1
+    swap
+    intc_1 // 1
+    +
+    // smart_contracts/omnigem-kennel/contract.algo.ts:157
+    // diamondHead = GlobalState<uint64>({ key: 'diamond_head', initialValue: 0 })
+    bytec 12 // "diamond_head"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:661
+    // this.diamondHead.value = head + 1
+    swap
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:663
+    // this.createDog(diamond, op.setByte(op.bzero(SLOTS), 0, BACKGROUND_DIAMOND).toFixed({ length: 9 }), false)
+    pushint 9
+    bzero
+    intc_0 // 0
+    pushint 3
+    setbyte
+    dup
+    len
+    pushint 9
+    ==
+    assert // Length must be 9
+    dig 1
+    swap
+    intc_0 // 0
+    callsub createDog
+    // smart_contracts/omnigem-kennel/contract.algo.ts:664
+    // this.dogs(diamond).value.unlocked = true
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    dig 1
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:664
+    // this.dogs(diamond).value.unlocked = true
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    intc_0 // 0
+    intc_1 // 1
+    setbit
+    dig 1
+    intc_2 // 2
+    uncover 2
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:665
+    // this.dogs(diamond).value.pending = true
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    intc_2 // 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:664
+    // this.dogs(diamond).value.unlocked = true
+    intc_1 // 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:665
+    // this.dogs(diamond).value.pending = true
+    setbit
+    intc_2 // 2
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:164
+    // pools = BoxMap<Asset, bytes<136>>({ keyPrefix: BoxPrefixPools })
+    bytec 7 // "p"
+    dig 1
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:666
+    // this.pools(diamond).value = pool
+    uncover 2
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:667
+    // this.owners(diamond).value = Txn.sender
+    txn Sender
+    // smart_contracts/omnigem-kennel/contract.algo.ts:169
+    // owners = BoxMap<Asset, Account>({ keyPrefix: BoxPrefixOwners })
+    bytec 18 // "o"
+    dig 2
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:667
+    // this.owners(diamond).value = Txn.sender
+    swap
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:669
+    // round: this.commitRound(),
+    callsub commitRound
+    // smart_contracts/omnigem-kennel/contract.algo.ts:670
+    // requester: Txn.sender,
+    txn Sender
+    // smart_contracts/omnigem-kennel/contract.algo.ts:672
+    // boostSlot: new Uint8(0),
+    intc_0 // 0
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:668-676
+    // this.requests(diamond).value = {
+    //   round: this.commitRound(),
+    //   requester: Txn.sender,
+    //   fee: 0,
+    //   boostSlot: new Uint8(0),
+    //   boostTrait: new Uint8(0),
+    //   boostUnits: 0,
+    //   first: true,
+    // }
+    uncover 2
+    itob
+    uncover 2
+    concat
+    dig 1
+    concat
+    bytec 35 // 0x0000
+    concat
+    swap
+    concat
+    bytec 24 // 0x80
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:165
+    // requests = BoxMap<Asset, ShuffleRequest>({ keyPrefix: BoxPrefixRequests })
+    bytec 20 // "r"
+    dig 2
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:668-676
+    // this.requests(diamond).value = {
+    //   round: this.commitRound(),
+    //   requester: Txn.sender,
+    //   fee: 0,
+    //   boostSlot: new Uint8(0),
+    //   boostTrait: new Uint8(0),
+    //   boostUnits: 0,
+    //   first: true,
+    // }
+    swap
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:678
+    // this.settle(deposit, before, COMBO_MBR)
+    cover 2
+    pushint 9700
+    callsub settle
+    // smart_contracts/omnigem-kennel/contract.algo.ts:632
+    // claimDiamond(deposit: gtxn.PaymentTxn, gems: [uint64, uint64, uint64, uint64], traits: bytes): uint64 {
+    bytec 19 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.collect[routing]() -> void:
+collect:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:683
+    // collect(asset: Asset): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:684
+    // loggedAssert(this.owners(asset).exists, errNothingToCollect)
+    itob
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:169
+    // owners = BoxMap<Asset, Account>({ keyPrefix: BoxPrefixOwners })
+    bytec 18 // "o"
+    swap
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:684
+    // loggedAssert(this.owners(asset).exists, errNothingToCollect)
+    box_len
+    bury 1
+    bnz collect_after_assert@3
+    pushbytes "ERR:errKcl"
+    log
+    err // ERR:errKcl
+
+collect_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 2
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:686
+    // const owner = this.owners(asset).value
+    dup
+    box_get
+    swap
+    dup
+    cover 2
+    cover 3
+    assert // Box must have value
+    // smart_contracts/omnigem-kennel/contract.algo.ts:687
+    // loggedAssert(owner.isOptedIn(asset), errReceiverNotOptedIn)
+    dig 4
+    asset_holding_get AssetBalance
+    bury 1
+    bnz collect_after_assert@5
+    bytec 31 // "ERR:errKro"
+    log
+    err // ERR:errKro
+
+collect_after_assert@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:688
+    // this.owners(asset).delete()
+    box_del
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:689
+    // itxn.payment({ receiver: owner, amount: before - this.minBalance() }).submit()
+    itxn_begin
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:689
+    // itxn.payment({ receiver: owner, amount: before - this.minBalance() }).submit()
+    uncover 2
+    swap
+    -
+    itxn_field Amount
+    dup
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:167
+    // cards = BoxMap<Asset, bytes<9>>({ keyPrefix: BoxPrefixCards })
+    bytec 11 // "k"
+    uncover 3
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:690
+    // if (this.cards(asset).exists) {
+    box_len
+    bury 1
+    bz collect_else_body@9
+    // smart_contracts/omnigem-kennel/contract.algo.ts:691
+    // itxn.assetTransfer({ xferAsset: asset, assetReceiver: owner, assetAmount: 1 }).submit()
+    itxn_begin
+    intc_1 // 1
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    itxn_field XferAsset
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+collect_after_if_else@10:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:683
+    // collect(asset: Asset): void {
+    intc_1 // 1
+    return
+
+collect_else_body@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:693
+    // this.sendAndOptOut(asset, owner)
+    callsub sendAndOptOut
+    b collect_after_if_else@10
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.requestShuffle[routing]() -> void:
+requestShuffle:
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:705-712
+    // requestShuffle(
+    //   deposit: gtxn.PaymentTxn,
+    //   fee: gtxn.AssetTransferTxn,
+    //   asset: Asset,
+    //   boostSlot: uint64,
+    //   boostTrait: uint64,
+    //   boostUnits: uint64,
+    // ): void {
+    txn GroupIndex
+    intc_2 // 2
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // pay
+    ==
+    assert // transaction type is pay
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    pushint 4 // axfer
+    ==
+    assert // transaction type is axfer
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    cover 2
+    txna ApplicationArgs 3
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    cover 2
+    txna ApplicationArgs 4
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:713
+    // this.requireLive()
+    callsub requireLive
+    // smart_contracts/omnigem-kennel/contract.algo.ts:714
+    // ensureBudget(2_100, OpUpFeeSource.GroupCredit)
+    pushint 2100
+    intc_0 // 0
+    callsub ensure_budget
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    swap
+    cover 3
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:716
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.unlocked, errLocked)
+    itob
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:716
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.unlocked, errLocked)
+    box_len
+    bury 1
+    bz requestShuffle_bool_false@4
+    dig 1
+    box_get
+    assert // Box must have value
+    pushint 16
+    getbit
+    bz requestShuffle_bool_false@4
+    intc_1 // 1
+
+requestShuffle_bool_merge@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:716
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.unlocked, errLocked)
+    bnz requestShuffle_after_assert@7
+    bytec 36 // "ERR:errKlk"
+    log
+    err // ERR:errKlk
+
+requestShuffle_after_assert@7:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:717
+    // loggedAssert(!this.dogs(asset).value.pending, errPending)
+    dig 1
+    box_get
+    assert // Box must have value
+    pushint 18
+    getbit
+    bz requestShuffle_after_assert@9
+    bytec 17 // "ERR:errKpe"
+    log
+    err // ERR:errKpe
+
+requestShuffle_after_assert@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:718
+    // this.requireHolder(asset)
+    callsub requireHolder
+    // smart_contracts/omnigem-kennel/contract.algo.ts:720
+    // const config = clone(this.config.value)
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:151
+    // config = GlobalState<KennelConfig>({ key: 'config' })
+    bytec_3 // "config"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:720
+    // const config = clone(this.config.value)
+    app_global_get_ex
+    swap
+    bury 10
+    assert // check GlobalState exists
+    // smart_contracts/omnigem-kennel/contract.algo.ts:721
+    // if (boostSlot === 0) {
+    dig 5
+    bnz requestShuffle_else_body@17
+    // smart_contracts/omnigem-kennel/contract.algo.ts:722
+    // loggedAssert(boostUnits === 0 && boostTrait === 0, errBadBoost)
+    dig 3
+    bnz requestShuffle_bool_false@13
+    dig 4
+    bnz requestShuffle_bool_false@13
+    intc_1 // 1
+
+requestShuffle_bool_merge@14:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:722
+    // loggedAssert(boostUnits === 0 && boostTrait === 0, errBadBoost)
+    bnz requestShuffle_after_if_else@31
+    bytec 25 // "ERR:errKbb"
+    log
+    err // ERR:errKbb
+
+requestShuffle_after_if_else@31:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:728
+    // const tier = this.dogs(asset).value.tier.asUint64()
+    dup
+    box_get
+    assert // Box must have value
+    intc_0 // 0
+    getbyte
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:729
+    // let price: uint64 = boostUnits * config.boostPrice
+    dig 10
+    pushint 65
+    extract_uint64
+    dig 6
+    *
+    swap
+    // smart_contracts/omnigem-kennel/contract.algo.ts:730
+    // if (tier === TIER_DIAMOND) price += config.diamondPrice
+    pushint 5
+    ==
+    bz requestShuffle_else_body@33
+    bury 1
+    dig 9
+    pushint 41
+    extract_uint64
+    +
+
+requestShuffle_after_if_else@37:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:735
+    // Txn.sender,
+    txn Sender
+    // smart_contracts/omnigem-kennel/contract.algo.ts:736
+    // Global.currentApplicationAddress,
+    global CurrentApplicationAddress
+    // smart_contracts/omnigem-kennel/contract.algo.ts:737
+    // Asset(getAkitaAssets(this.akitaDAO.value).akta),
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:737
+    // Asset(getAkitaAssets(this.akitaDAO.value).akta),
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:267
+    // const akitaAssetsBytes = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysAkitaAssets))[0]
+    bytec 16 // "akita_assets"
+    app_global_get_ex
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:737
+    // Asset(getAkitaAssets(this.akitaDAO.value).akta),
+    intc_0 // 0
+    extract_uint64
+    // smart_contracts/omnigem-kennel/contract.algo.ts:733-739
+    // assertBoundAssetTransfer(
+    //   fee,
+    //   Txn.sender,
+    //   Global.currentApplicationAddress,
+    //   Asset(getAkitaAssets(this.akitaDAO.value).akta),
+    //   price,
+    // )
+    dig 10
+    cover 3
+    dig 4
+    callsub assertBoundAssetTransfer
+    // smart_contracts/omnigem-kennel/contract.algo.ts:741
+    // this.dogs(asset).value.pending = true
+    dig 1
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    intc_2 // 2
+    intc_1 // 1
+    setbit
+    intc_2 // 2
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:743
+    // round: this.commitRound(),
+    callsub commitRound
+    // smart_contracts/omnigem-kennel/contract.algo.ts:744
+    // requester: Txn.sender,
+    txn Sender
+    // smart_contracts/omnigem-kennel/contract.algo.ts:746
+    // boostSlot: new Uint8(boostSlot),
+    dig 8
+    itob
+    dup
+    bitlen
+    intc_3 // 8
+    <=
+    assert // overflow
+    extract 7 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:747
+    // boostTrait: new Uint8(boostTrait),
+    dig 8
+    itob
+    dup
+    bitlen
+    intc_3 // 8
+    <=
+    assert // overflow
+    extract 7 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:742-750
+    // this.requests(asset).value = {
+    //   round: this.commitRound(),
+    //   requester: Txn.sender,
+    //   fee: price,
+    //   boostSlot: new Uint8(boostSlot),
+    //   boostTrait: new Uint8(boostTrait),
+    //   boostUnits,
+    //   first: false,
+    // }
+    uncover 3
+    itob
+    uncover 3
+    concat
+    uncover 3
+    itob
+    concat
+    uncover 2
+    concat
+    swap
+    concat
+    dig 4
+    itob
+    concat
+    bytec 8 // 0x00
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:165
+    // requests = BoxMap<Asset, ShuffleRequest>({ keyPrefix: BoxPrefixRequests })
+    bytec 20 // "r"
+    dig 3
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:742-750
+    // this.requests(asset).value = {
+    //   round: this.commitRound(),
+    //   requester: Txn.sender,
+    //   fee: price,
+    //   boostSlot: new Uint8(boostSlot),
+    //   boostTrait: new Uint8(boostTrait),
+    //   boostUnits,
+    //   first: false,
+    // }
+    swap
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:751
+    // this.settle(deposit, before, 0)
+    dig 7
+    dig 3
+    intc_0 // 0
+    callsub settle
+    // smart_contracts/omnigem-kennel/contract.algo.ts:705-712
+    // requestShuffle(
+    //   deposit: gtxn.PaymentTxn,
+    //   fee: gtxn.AssetTransferTxn,
+    //   asset: Asset,
+    //   boostSlot: uint64,
+    //   boostTrait: uint64,
+    //   boostUnits: uint64,
+    // ): void {
+    intc_1 // 1
+    return
+
+requestShuffle_else_body@33:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:731
+    // else if (tier === TIER_NORMAL) price += config.normalPrice
+    swap
+    bnz requestShuffle_else_body@35
+    dig 9
+    pushint 57
+    extract_uint64
+    +
+    b requestShuffle_after_if_else@37
+
+requestShuffle_else_body@35:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:732
+    // else price += config.gemPrice
+    dig 9
+    pushint 49
+    extract_uint64
+    +
+    b requestShuffle_after_if_else@37
+
+requestShuffle_bool_false@13:
+    intc_0 // 0
+    b requestShuffle_bool_merge@14
+
+requestShuffle_else_body@17:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:724
+    // loggedAssert(boostSlot < SLOTS && boostUnits > 0 && boostUnits <= config.maxBoost, errBadBoost)
+    dig 5
+    pushint 9
+    <
+    bz requestShuffle_bool_false@21
+    dig 3
+    bz requestShuffle_bool_false@21
+    dig 8
+    pushint 73
+    extract_uint64
+    dig 4
+    >=
+    bz requestShuffle_bool_false@21
+    intc_1 // 1
+
+requestShuffle_bool_merge@22:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:724
+    // loggedAssert(boostSlot < SLOTS && boostUnits > 0 && boostUnits <= config.maxBoost, errBadBoost)
+    bnz requestShuffle_after_assert@24
+    bytec 25 // "ERR:errKbb"
+    log
+    err // ERR:errKbb
+
+requestShuffle_after_assert@24:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:725
+    // loggedAssert(boostTrait < 255 && this.poolHas(asset, boostSlot, boostTrait), errBadBoost)
+    dig 4
+    intc 5 // 255
+    <
+    bz requestShuffle_bool_false@27
+    // smart_contracts/omnigem-kennel/contract.algo.ts:164
+    // pools = BoxMap<Asset, bytes<136>>({ keyPrefix: BoxPrefixPools })
+    bytec 7 // "p"
+    dig 2
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:755
+    // const pool = this.pools(asset).value
+    box_get
+    swap
+    dup
+    uncover 2
+    assert // Box must have value
+    // smart_contracts/omnigem-kennel/contract.algo.ts:756
+    // const at: uint64 = (slot - 1) * POOL_SLOT_SIZE
+    dig 7
+    intc_1 // 1
+    -
+    pushint 17
+    *
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:757
+    // const count = op.getByte(pool, at)
+    getbyte
+    // smart_contracts/omnigem-kennel/contract.algo.ts:758
+    // for (let i: uint64 = 1; i <= count; i++) {
+    intc_1 // 1
+
+requestShuffle_while_top@39:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:758
+    // for (let i: uint64 = 1; i <= count; i++) {
+    dup
+    dig 2
+    <=
+    bz requestShuffle_after_while@43
+    // smart_contracts/omnigem-kennel/contract.algo.ts:759
+    // if (op.getByte(pool, at + i) === trait) return true
+    dig 2
+    dig 1
+    +
+    dig 4
+    swap
+    getbyte
+    dig 9
+    ==
+    bz requestShuffle_after_if_else@42
+    popn 4
+    intc_1 // 1
+
+requestShuffle_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.poolHas@44:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:725
+    // loggedAssert(boostTrait < 255 && this.poolHas(asset, boostSlot, boostTrait), errBadBoost)
+    bz requestShuffle_bool_false@27
+    intc_1 // 1
+
+requestShuffle_bool_merge@28:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:725
+    // loggedAssert(boostTrait < 255 && this.poolHas(asset, boostSlot, boostTrait), errBadBoost)
+    bnz requestShuffle_after_if_else@31
+    bytec 25 // "ERR:errKbb"
+    log
+    err // ERR:errKbb
+
+requestShuffle_bool_false@27:
+    intc_0 // 0
+    b requestShuffle_bool_merge@28
+
+requestShuffle_after_if_else@42:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:758
+    // for (let i: uint64 = 1; i <= count; i++) {
+    intc_1 // 1
+    +
+    b requestShuffle_while_top@39
+
+requestShuffle_after_while@43:
+    popn 4
+    // smart_contracts/omnigem-kennel/contract.algo.ts:761
+    // return false
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:725
+    // loggedAssert(boostTrait < 255 && this.poolHas(asset, boostSlot, boostTrait), errBadBoost)
+    b requestShuffle_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.poolHas@44
+
+requestShuffle_bool_false@21:
+    intc_0 // 0
+    b requestShuffle_bool_merge@22
+
+requestShuffle_bool_false@4:
+    intc_0 // 0
+    b requestShuffle_bool_merge@5
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.draw[routing]() -> void:
+draw:
+    intc_0 // 0
+    dupn 4
+    bytec_2 // ""
+    dupn 5
+    // smart_contracts/omnigem-kennel/contract.algo.ts:772
+    // draw(asset: Asset): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:773
+    // loggedAssert(this.requests(asset).exists, errNotPending)
+    itob
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:165
+    // requests = BoxMap<Asset, ShuffleRequest>({ keyPrefix: BoxPrefixRequests })
+    bytec 20 // "r"
+    swap
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:773
+    // loggedAssert(this.requests(asset).exists, errNotPending)
+    box_len
+    bury 1
+    bnz draw_after_assert@3
+    pushbytes "ERR:errKnp"
+    log
+    err // ERR:errKnp
+
+draw_after_assert@3:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:774
+    // const request = clone(this.requests(asset).value)
+    dup
+    box_get
+    swap
+    dup
+    cover 2
+    cover 3
+    assert // Box must have value
+    // smart_contracts/omnigem-kennel/contract.algo.ts:775
+    // loggedAssert(Global.round >= request.round + BEACON_LAG_ROUNDS, errTooEarly)
+    global Round
+    dig 1
+    extract 0 8
+    cover 4
+    swap
+    intc_0 // 0
+    extract_uint64
+    dup
+    cover 3
+    pushint 4
+    +
+    >=
+    bnz draw_after_assert@5
+    pushbytes "ERR:errKte"
+    log
+    err // ERR:errKte
+
+draw_after_assert@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:777-780
+    // const random = abiCall<typeof RandomnessBeacon.prototype.get>({
+    //   appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    //   args: [request.round, op.itob(asset.id)],
+    // }).returnValue
+    itxn_begin
+    // smart_contracts/omnigem-kennel/contract.algo.ts:779
+    // args: [request.round, op.itob(asset.id)],
+    pushbytes 0x0008
+    dig 5
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:778
+    // appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:778
+    // appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:221
+    // const [otherAppListBytes] = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysOtherAppList))
+    pushbytes "oal"
+    app_global_get_ex
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:778
+    // appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    intc_0 // 0
+    extract_uint64
+    itxn_field ApplicationID
+    // smart_contracts/omnigem-kennel/contract.algo.ts:777-780
+    // const random = abiCall<typeof RandomnessBeacon.prototype.get>({
+    //   appId: getOtherAppList(this.akitaDAO.value).vrfBeacon,
+    //   args: [request.round, op.itob(asset.id)],
+    // }).returnValue
+    pushbytes 0x189392c5 // method "get(uint64,byte[])byte[]"
+    itxn_field ApplicationArgs
+    uncover 4
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 4 0
+    dig 1
+    extract 0 4
+    bytec 19 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for bytes
+    extract 6 0
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:781
+    // if (random.length === 0) {
+    len
+    bnz draw_after_if_else@10
+    pop
+    uncover 2
+    pop
+    uncover 2
+    pop
+    uncover 2
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:782
+    // loggedAssert(Global.round >= request.round + BEACON_MAX_WAIT_ROUNDS, errBeaconNotReady)
+    global Round
+    uncover 2
+    pushint 1000
+    +
+    >=
+    bnz draw_after_assert@9
+    pushbytes "ERR:errKbn"
+    log
+    err // ERR:errKbn
+
+draw_after_assert@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:783
+    // this.requests(asset).value.round = this.commitRound()
+    callsub commitRound
+    itob
+    intc_0 // 0
+    swap
+    box_replace // on error: index out of bounds
+
+draw_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.draw@29:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:772
+    // draw(asset: Asset): void {
+    intc_1 // 1
+    return
+
+draw_after_if_else@10:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:787
+    // const seed = op.sha256(random.concat(op.itob(asset.id)).concat(op.itob(request.round)))
+    dig 4
+    dup
+    cover 2
+    concat
+    uncover 3
+    itob
+    concat
+    sha256
+    bury 12
+    // smart_contracts/omnigem-kennel/contract.algo.ts:164
+    // pools = BoxMap<Asset, bytes<136>>({ keyPrefix: BoxPrefixPools })
+    bytec 7 // "p"
+    dig 1
+    concat
+    dup
+    bury 16
+    // smart_contracts/omnigem-kennel/contract.algo.ts:788
+    // const pool = this.pools(asset).value
+    box_get
+    swap
+    cover 5
+    assert // Box must have value
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    dup
+    cover 4
+    // smart_contracts/omnigem-kennel/contract.algo.ts:789
+    // const old = this.dogs(asset).value.traits
+    box_get
+    assert // Box must have value
+    extract 3 9
+    dup
+    bury 15
+    // smart_contracts/omnigem-kennel/contract.algo.ts:790
+    // const background = op.getByte(old, 0)
+    intc_0 // 0
+    getbyte
+    bury 12
+    // smart_contracts/omnigem-kennel/contract.algo.ts:791
+    // for (let i: uint64 = 0; i < DRAW_ATTEMPTS; i++) {
+    intc_0 // 0
+
+draw_while_top@11:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:791
+    // for (let i: uint64 = 0; i < DRAW_ATTEMPTS; i++) {
+    dup
+    intc_3 // 8
+    <
+    bz draw_after_while@20
+    // smart_contracts/omnigem-kennel/contract.algo.ts:792
+    // ensureBudget(7_000, OpUpFeeSource.GroupCredit)
+    pushint 7000
+    intc_0 // 0
+    callsub ensure_budget
+    // smart_contracts/omnigem-kennel/contract.algo.ts:793
+    // const drawn = this.drawCombo(background, pool, op.sha256(seed.concat(op.itob(i))), request)
+    dup
+    itob
+    dig 14
+    swap
+    concat
+    sha256
+    bury 18
+    // smart_contracts/omnigem-kennel/contract.algo.ts:337
+    // const boostSlot = request.boostSlot.asUint64()
+    dig 2
+    pushint 48
+    getbyte
+    bury 12
+    // smart_contracts/omnigem-kennel/contract.algo.ts:338
+    // let combo: bytes = op.setByte(op.bzero(SLOTS), 0, background)
+    pushint 9
+    bzero
+    intc_0 // 0
+    dig 14
+    setbyte
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:339
+    // for (let slot: uint64 = 1; slot < SLOTS; slot++) {
+    intc_1 // 1
+    cover 2
+
+draw_while_top@31:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:339
+    // for (let slot: uint64 = 1; slot < SLOTS; slot++) {
+    dig 2
+    pushint 9
+    <
+    bz draw_after_while@71
+    // smart_contracts/omnigem-kennel/contract.algo.ts:340
+    // const random = op.extractUint32(hash, (slot - 1) * 4)
+    dig 2
+    dup
+    intc_1 // 1
+    -
+    dup
+    cover 7
+    pushint 4
+    *
+    dig 22
+    swap
+    extract_uint32
+    cover 10
+    // smart_contracts/omnigem-kennel/contract.algo.ts:341
+    // const boost: uint64 = slot === boostSlot ? request.boostUnits : 0
+    dig 16
+    ==
+    bz draw_ternary_false@34
+    dig 4
+    pushint 50
+    extract_uint64
+    cover 4
+
+draw_ternary_merge@35:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:343
+    // if (slot === SLOT_EYES) {
+    dig 2
+    pushint 7
+    ==
+    bz draw_else_body@66
+    uncover 6
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:344
+    // const denied = this.eyesThatDoNotFit(op.getByte(combo, SLOT_HEAD), op.getByte(combo, SLOT_BODY))
+    dig 3
+    dup
+    pushint 6
+    getbyte
+    cover 4
+    pushint 5
+    getbyte
+    // smart_contracts/omnigem-kennel/contract.algo.ts:303
+    // let denied: uint64 = 0
+    intc_0 // 0
+    bury 17
+    // smart_contracts/omnigem-kennel/contract.algo.ts:304
+    // if (op.getBit(BODIES_NO_GOGGLES_OR_TECH, body)) denied = EYES_GOGGLES | EYES_TECH
+    pushint 8448
+    swap
+    getbit
+    bz draw_after_if_else@38
+    pushint 577536
+    bury 16
+
+draw_after_if_else@38:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:305
+    // if (op.getBit(HEADS_NO_GOGGLES, head)) denied = denied | EYES_GOGGLES
+    pushint 21359542280
+    dig 4
+    getbit
+    bz draw_after_if_else@40
+    dig 15
+    pushint 53248
+    |
+    bury 16
+
+draw_after_if_else@40:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:306
+    // if (op.getBit(HEADS_NO_TECH, head)) denied = denied | EYES_TECH
+    pushint 805306376
+    dig 4
+    getbit
+    bz draw_after_if_else@42
+    dig 15
+    pushint 524288
+    |
+    bury 16
+
+draw_after_if_else@42:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:307
+    // if (op.getBit(HEADS_NO_BUSHY, head)) denied = denied | EYES_BUSHY
+    pushint 2113536
+    dig 4
+    getbit
+    bz draw_after_if_else@44
+    dig 15
+    pushint 32
+    |
+    bury 16
+
+draw_after_if_else@44:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:308
+    // if (head === HEAD_BERET) denied = denied | EYES_SNORKEL
+    dig 3
+    intc_2 // 2
+    ==
+    bz draw_after_if_else@46
+    dig 15
+    pushint 16384
+    |
+    bury 16
+
+draw_after_if_else@46:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:309
+    // if (head === HEAD_BEANIE) denied = denied | EYES_BEANIE
+    uncover 3
+    pushint 22
+    ==
+    bz draw_after_if_else@48
+    dig 14
+    pushint 20480
+    |
+    bury 15
+
+draw_after_if_else@48:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:345
+    // trait = this.pickEyes(pool, random, request.boostTrait.asUint64(), boost, denied)
+    dig 5
+    pushint 49
+    getbyte
+    cover 7
+    // smart_contracts/omnigem-kennel/contract.algo.ts:324
+    // const count = op.getByte(pool, at)
+    dig 9
+    pushint 102
+    getbyte
+    cover 8
+    // smart_contracts/omnigem-kennel/contract.algo.ts:325
+    // let fitting = Bytes()
+    bytec_2 // 0x
+    cover 4
+    // smart_contracts/omnigem-kennel/contract.algo.ts:326
+    // for (let i: uint64 = 1; i <= count; i++) {
+    intc_1 // 1
+
+draw_while_top@49:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:326
+    // for (let i: uint64 = 1; i <= count; i++) {
+    dup
+    dig 11
+    <=
+    bz draw_after_while@53
+    // smart_contracts/omnigem-kennel/contract.algo.ts:327
+    // if (!op.getBit(denied, op.getByte(pool, at + i))) fitting = fitting.concat(op.extract(pool, at + i, 1))
+    pushint 102
+    dig 1
+    +
+    dup
+    bury 19
+    dig 13
+    swap
+    getbyte
+    dig 19
+    swap
+    getbit
+    bnz draw_after_if_else@52
+    dig 24
+    dig 18
+    intc_1 // 1
+    box_extract
+    uncover 6
+    swap
+    concat
+    cover 5
+
+draw_after_if_else@52:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:326
+    // for (let i: uint64 = 1; i <= count; i++) {
+    intc_1 // 1
+    +
+    b draw_while_top@49
+
+draw_after_while@53:
+    pop
+    uncover 9
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:329
+    // if (fitting.length === 0) return 255
+    dig 4
+    len
+    dup
+    cover 8
+    bnz draw_after_if_else@55
+    uncover 4
+    pop
+    uncover 4
+    pop
+    uncover 5
+    pop
+    uncover 6
+    pop
+    uncover 8
+    pop
+    intc 5 // 255
+    cover 3
+
+draw_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.pickEyes@63:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:346
+    // if (trait === 255) return Bytes()
+    dig 3
+    intc 5 // 255
+    ==
+    bz draw_after_if_else@70
+    uncover 2
+    pop
+    uncover 2
+    pop
+    uncover 2
+    pop
+    bytec_2 // 0x
+    cover 2
+
+draw_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.drawCombo@72:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:794
+    // if (drawn.length === 0) continue
+    dig 2
+    len
+    dup
+    bury 11
+    bz draw_block@19
+    // smart_contracts/omnigem-kennel/contract.algo.ts:795
+    // const combo = drawn.toFixed({ length: 9 })
+    dig 9
+    pushint 9
+    ==
+    assert // Length must be 9
+    // smart_contracts/omnigem-kennel/contract.algo.ts:162
+    // combos = BoxMap<bytes<9>, uint64>({ keyPrefix: BoxPrefixCombos })
+    bytec 10 // "c"
+    dig 3
+    concat
+    dup
+    bury 18
+    // smart_contracts/omnigem-kennel/contract.algo.ts:796
+    // if (this.combos(combo).exists) continue
+    box_len
+    bury 1
+    bnz draw_block@19
+    popn 2
+    uncover 4
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:798
+    // if (!request.first) {
+    dig 1
+    pushint 464
+    getbit
+    bnz draw_after_if_else@18
+    // smart_contracts/omnigem-kennel/contract.algo.ts:162
+    // combos = BoxMap<bytes<9>, uint64>({ keyPrefix: BoxPrefixCombos })
+    bytec 10 // "c"
+    dig 13
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:799
+    // this.combos(old).delete()
+    box_del
+    pop
+
+draw_after_if_else@18:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:801
+    // this.combos(combo).value = asset.id
+    dig 13
+    uncover 3
+    dup
+    cover 2
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:802
+    // this.dogs(asset).value.traits = combo
+    uncover 3
+    dup
+    pushint 3
+    uncover 4
+    dup
+    cover 4
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:803
+    // this.dogs(asset).value.artDue = true
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    pushint 3
+    intc_1 // 1
+    setbit
+    dig 1
+    intc_2 // 2
+    uncover 2
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:804
+    // this.dogs(asset).value.pending = false
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    intc_2 // 2
+    intc_0 // 0
+    setbit
+    intc_2 // 2
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:805
+    // this.revenue.value += request.fee
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:155
+    // revenue = GlobalState<uint64>({ key: 'revenue', initialValue: 0 })
+    bytec 4 // "revenue"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:805
+    // this.revenue.value += request.fee
+    app_global_get_ex
+    assert // check GlobalState exists
+    uncover 3
+    dup
+    cover 2
+    pushint 40
+    extract_uint64
+    +
+    // smart_contracts/omnigem-kennel/contract.algo.ts:155
+    // revenue = GlobalState<uint64>({ key: 'revenue', initialValue: 0 })
+    bytec 4 // "revenue"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:805
+    // this.revenue.value += request.fee
+    swap
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:806
+    // this.closeRequest(asset, request.requester)
+    extract 8 32
+    uncover 3
+    swap
+    callsub closeRequest
+    // smart_contracts/omnigem-kennel/contract.algo.ts:807
+    // emit<Shuffled>({ asset: asset.id, traits: combo, changed: true })
+    concat
+    bytec 24 // 0x80
+    concat
+    bytec 37 // method "Shuffled(uint64,byte[9],bool)"
+    swap
+    concat
+    log
+    // smart_contracts/omnigem-kennel/contract.algo.ts:772
+    // draw(asset: Asset): void {
+    b draw_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.draw@29
+
+draw_block@19:
+    uncover 2
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:791
+    // for (let i: uint64 = 0; i < DRAW_ATTEMPTS; i++) {
+    intc_1 // 1
+    +
+    b draw_while_top@11
+
+draw_after_if_else@70:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:350
+    // combo = op.setByte(combo, slot, trait)
+    uncover 4
+    uncover 3
+    dup
+    cover 2
+    uncover 5
+    setbyte
+    cover 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:339
+    // for (let slot: uint64 = 1; slot < SLOTS; slot++) {
+    intc_1 // 1
+    +
+    cover 2
+    b draw_while_top@31
+
+draw_after_if_else@55:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:330
+    // const extra: uint64 = boost > 0 && !op.getBit(denied, boostTrait) ? boost : 0
+    dig 5
+    bz draw_bool_false@58
+    dig 17
+    dig 10
+    getbit
+    bnz draw_bool_false@58
+    intc_1 // 1
+
+draw_bool_merge@59:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:330
+    // const extra: uint64 = boost > 0 && !op.getBit(denied, boostTrait) ? boost : 0
+    intc_0 // 0
+    uncover 7
+    uncover 2
+    select
+    // smart_contracts/omnigem-kennel/contract.algo.ts:331
+    // const index: uint64 = random % (fitting.length + extra)
+    uncover 7
+    dup
+    uncover 2
+    +
+    uncover 12
+    swap
+    %
+    dup
+    cover 6
+    // smart_contracts/omnigem-kennel/contract.algo.ts:332
+    // return index < fitting.length ? op.getByte(fitting, index) : boostTrait
+    >
+    bz draw_ternary_false@61
+    uncover 8
+    pop
+    uncover 5
+    uncover 5
+    getbyte
+
+draw_ternary_merge@62:
+    cover 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:345
+    // trait = this.pickEyes(pool, random, request.boostTrait.asUint64(), boost, denied)
+    b draw_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.pickEyes@63
+
+draw_ternary_false@61:
+    uncover 4
+    pop
+    uncover 4
+    pop
+    uncover 6
+    b draw_ternary_merge@62
+
+draw_bool_false@58:
+    intc_0 // 0
+    b draw_bool_merge@59
+
+draw_else_body@66:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:348
+    // trait = this.pick(pool, slot, random, request.boostTrait.asUint64(), boost)
+    dig 5
+    pushint 49
+    getbyte
+    cover 8
+    // smart_contracts/omnigem-kennel/contract.algo.ts:315
+    // const at: uint64 = (slot - 1) * POOL_SLOT_SIZE
+    uncover 6
+    pushint 17
+    *
+    dup
+    cover 5
+    // smart_contracts/omnigem-kennel/contract.algo.ts:316
+    // const count = op.getByte(pool, at)
+    dig 11
+    swap
+    getbyte
+    // smart_contracts/omnigem-kennel/contract.algo.ts:317
+    // const index: uint64 = random % (count + boost)
+    dup
+    uncover 7
+    +
+    uncover 12
+    swap
+    %
+    dup
+    cover 6
+    // smart_contracts/omnigem-kennel/contract.algo.ts:318
+    // return index < count ? op.getByte(pool, at + 1 + index) : boostTrait
+    >
+    bz draw_ternary_false@68
+    uncover 8
+    pop
+    uncover 5
+    intc_1 // 1
+    +
+    uncover 5
+    +
+    dig 8
+    swap
+    getbyte
+    cover 3
+    b draw_after_if_else@70
+
+draw_ternary_false@68:
+    uncover 4
+    pop
+    uncover 4
+    pop
+    uncover 6
+    cover 3
+    b draw_after_if_else@70
+
+draw_ternary_false@34:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:341
+    // const boost: uint64 = slot === boostSlot ? request.boostUnits : 0
+    intc_0 // 0
+    cover 4
+    b draw_ternary_merge@35
+
+draw_after_while@71:
+    uncover 2
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:793
+    // const drawn = this.drawCombo(background, pool, op.sha256(seed.concat(op.itob(i))), request)
+    b draw_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.drawCombo@72
+
+draw_after_while@20:
+    pop
+    uncover 4
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:811
+    // if (request.first) {
+    dig 1
+    pushint 464
+    getbit
+    bz draw_after_if_else@22
+    bury 1
+    bury 1
+    bury 1
+    bury 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:812
+    // this.requests(asset).value.round = this.commitRound()
+    callsub commitRound
+    itob
+    intc_0 // 0
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:772
+    // draw(asset: Asset): void {
+    b draw_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.draw@29
+
+draw_after_if_else@22:
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:816
+    // this.dogs(asset).value.pending = false
+    uncover 2
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    intc_2 // 2
+    intc_0 // 0
+    setbit
+    intc_2 // 2
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:817
+    // if (request.fee > 0) {
+    dup
+    pushint 40
+    extract_uint64
+    dup
+    bury 5
+    bz draw_after_if_else@28
+    // smart_contracts/omnigem-kennel/contract.algo.ts:818
+    // const akta = Asset(getAkitaAssets(this.akitaDAO.value).akta)
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:818
+    // const akta = Asset(getAkitaAssets(this.akitaDAO.value).akta)
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:267
+    // const akitaAssetsBytes = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysAkitaAssets))[0]
+    bytec 16 // "akita_assets"
+    app_global_get_ex
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:818
+    // const akta = Asset(getAkitaAssets(this.akitaDAO.value).akta)
+    intc_0 // 0
+    extract_uint64
+    dup
+    cover 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:820
+    // if (request.requester.isOptedIn(akta)) {
+    dig 1
+    extract 8 32
+    dup
+    uncover 2
+    asset_holding_get AssetBalance
+    bury 1
+    bz draw_else_body@26
+    // smart_contracts/omnigem-kennel/contract.algo.ts:821
+    // itxn.assetTransfer({ xferAsset: akta, assetReceiver: request.requester, assetAmount: request.fee }).submit()
+    itxn_begin
+    dig 5
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    uncover 2
+    itxn_field XferAsset
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+draw_after_if_else@28:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:826
+    // this.closeRequest(asset, request.requester)
+    extract 8 32
+    uncover 2
+    swap
+    callsub closeRequest
+    // smart_contracts/omnigem-kennel/contract.algo.ts:827
+    // emit<Shuffled>({ asset: asset.id, traits: old, changed: false })
+    dig 8
+    concat
+    bytec 8 // 0x00
+    concat
+    bytec 37 // method "Shuffled(uint64,byte[9],bool)"
+    swap
+    concat
+    log
+    // smart_contracts/omnigem-kennel/contract.algo.ts:772
+    // draw(asset: Asset): void {
+    b draw_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.draw@29
+
+draw_else_body@26:
+    pop
+    uncover 2
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:823
+    // this.revenue.value += request.fee
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:155
+    // revenue = GlobalState<uint64>({ key: 'revenue', initialValue: 0 })
+    bytec 4 // "revenue"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:823
+    // this.revenue.value += request.fee
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 4
+    +
+    // smart_contracts/omnigem-kennel/contract.algo.ts:155
+    // revenue = GlobalState<uint64>({ key: 'revenue', initialValue: 0 })
+    bytec 4 // "revenue"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:823
+    // this.revenue.value += request.fee
+    swap
+    app_global_put
+    b draw_after_if_else@28
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.markPublished[routing]() -> void:
+markPublished:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:838
+    // markPublished(asset: Asset, traits: bytes<9>): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    pushint 9
+    ==
+    assert // invalid number of bytes for arc4.static_array<arc4.uint8, 9>
+    // smart_contracts/omnigem-kennel/contract.algo.ts:839
+    // const plugin = this.config.value.artPlugin
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:151
+    // config = GlobalState<KennelConfig>({ key: 'config' })
+    bytec_3 // "config"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:839
+    // const plugin = this.config.value.artPlugin
+    app_global_get_ex
+    assert // check GlobalState exists
+    pushint 32
+    extract_uint64
+    dup
+    cover 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:840
+    // loggedAssert(plugin !== 0 && Global.callerApplicationId === plugin, errNotArtPlugin)
+    bz markPublished_bool_false@4
+    global CallerApplicationID
+    dig 3
+    ==
+    bz markPublished_bool_false@4
+    intc_1 // 1
+
+markPublished_bool_merge@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:840
+    // loggedAssert(plugin !== 0 && Global.callerApplicationId === plugin, errNotArtPlugin)
+    bnz markPublished_after_assert@7
+    pushbytes "ERR:errKap"
+    log
+    err // ERR:errKap
+
+markPublished_after_assert@7:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:841
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.artDue, errNoPictureDue)
+    swap
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:841
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.artDue, errNoPictureDue)
+    box_len
+    bury 1
+    bz markPublished_bool_false@10
+    dup
+    box_get
+    assert // Box must have value
+    pushint 19
+    getbit
+    bz markPublished_bool_false@10
+    intc_1 // 1
+
+markPublished_bool_merge@11:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:841
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.artDue, errNoPictureDue)
+    bnz markPublished_after_assert@13
+    pushbytes "ERR:errKnx"
+    log
+    err // ERR:errKnx
+
+markPublished_after_assert@13:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:842
+    // loggedAssert(this.dogs(asset).value.traits === traits, errTraitsMismatch)
+    dup
+    box_get
+    assert // Box must have value
+    extract 3 9
+    uncover 2
+    ==
+    bnz markPublished_after_assert@15
+    bytec 38 // "ERR:errKtm"
+    log
+    err // ERR:errKtm
+
+markPublished_after_assert@15:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:843
+    // this.dogs(asset).value.artDue = false
+    dup
+    intc_2 // 2
+    intc_1 // 1
+    box_extract
+    pushint 3
+    intc_0 // 0
+    setbit
+    intc_2 // 2
+    swap
+    box_replace // on error: index out of bounds
+    // smart_contracts/omnigem-kennel/contract.algo.ts:838
+    // markPublished(asset: Asset, traits: bytes<9>): void {
+    intc_1 // 1
+    return
+
+markPublished_bool_false@10:
+    intc_0 // 0
+    b markPublished_bool_merge@11
+
+markPublished_bool_false@4:
+    intc_0 // 0
+    b markPublished_bool_merge@5
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.sweepRevenue[routing]() -> void:
+sweepRevenue:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:848
+    // const amount = this.revenue.value
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:155
+    // revenue = GlobalState<uint64>({ key: 'revenue', initialValue: 0 })
+    bytec 4 // "revenue"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:848
+    // const amount = this.revenue.value
+    app_global_get_ex
+    swap
+    dup
+    uncover 2
+    assert // check GlobalState exists
+    // smart_contracts/omnigem-kennel/contract.algo.ts:155
+    // revenue = GlobalState<uint64>({ key: 'revenue', initialValue: 0 })
+    bytec 4 // "revenue"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:849
+    // this.revenue.value = 0
+    intc_0 // 0
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:850
+    // this.sendToAkitaEscrow(Asset(getAkitaAssets(this.akitaDAO.value).akta), amount)
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:850
+    // this.sendToAkitaEscrow(Asset(getAkitaAssets(this.akitaDAO.value).akta), amount)
+    app_global_get_ex
+    assert // check GlobalState exists
+    // smart_contracts/utils/functions.ts:267
+    // const akitaAssetsBytes = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysAkitaAssets))[0]
+    bytec 16 // "akita_assets"
+    app_global_get_ex
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:850
+    // this.sendToAkitaEscrow(Asset(getAkitaAssets(this.akitaDAO.value).akta), amount)
+    intc_0 // 0
+    extract_uint64
+    swap
+    // smart_contracts/utils/base-contracts/base.ts:147
+    // if (amount === 0) {
+    bz sweepRevenue_after_inlined_smart_contracts/utils/base-contracts/base.ts::AkitaBaseFeeGeneratorContract.sendToAkitaEscrow@8
+    // smart_contracts/utils/base-contracts/base.ts:151
+    // const escrow = this.akitaDAOEscrow.value.app.address
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/base.ts:48
+    // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
+    bytec 5 // "akita_escrow"
+    // smart_contracts/utils/base-contracts/base.ts:151
+    // const escrow = this.akitaDAOEscrow.value.app.address
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 2
+    extract_uint64
+    app_params_get AppAddress
+    assert // application exists
+    // smart_contracts/utils/base-contracts/base.ts:153
+    // if (asset.id === 0) {
+    dig 1
+    bnz sweepRevenue_after_if_else@5
+    // smart_contracts/utils/base-contracts/base.ts:154
+    // itxn.payment({ receiver: escrow, amount }).submit()
+    itxn_begin
+    dig 2
+    itxn_field Amount
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+sweepRevenue_after_inlined_smart_contracts/utils/base-contracts/base.ts::AkitaBaseFeeGeneratorContract.sendToAkitaEscrow@8:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:847
+    // sweepRevenue(): void {
+    intc_1 // 1
+    return
+
+sweepRevenue_after_if_else@5:
+    // smart_contracts/utils/base-contracts/base.ts:158
+    // if (escrow.isOptedIn(asset)) {
+    dup
+    dig 2
+    asset_holding_get AssetBalance
+    bury 1
+    bz sweepRevenue_after_if_else@7
+    // smart_contracts/utils/base-contracts/base.ts:159
+    // itxn.assetTransfer({ assetReceiver: escrow, assetAmount: amount, xferAsset: asset }).submit()
+    itxn_begin
+    dig 1
+    itxn_field XferAsset
+    dig 2
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:850
+    // this.sendToAkitaEscrow(Asset(getAkitaAssets(this.akitaDAO.value).akta), amount)
+    b sweepRevenue_after_inlined_smart_contracts/utils/base-contracts/base.ts::AkitaBaseFeeGeneratorContract.sendToAkitaEscrow@8
+
+sweepRevenue_after_if_else@7:
+    pop
+    // smart_contracts/utils/base-contracts/base.ts:163
+    // return this.optAkitaEscrowInAndSend(asset, amount)
+    dup
+    dig 2
+    callsub optAkitaEscrowInAndSend
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:850
+    // this.sendToAkitaEscrow(Asset(getAkitaAssets(this.akitaDAO.value).akta), amount)
+    b sweepRevenue_after_inlined_smart_contracts/utils/base-contracts/base.ts::AkitaBaseFeeGeneratorContract.sendToAkitaEscrow@8
+
+
+// smart_contracts/utils/base-contracts/base.ts::AkitaBaseFeeGeneratorContractWithoutAkitaOptIn.updateAkitaDAOEscrow[routing]() -> void:
+updateAkitaDAOEscrow:
+    // smart_contracts/utils/base-contracts/base.ts:50
+    // updateAkitaDAOEscrow(config: EscrowConfig): void {
+    txna ApplicationArgs 1
+    dupn 2
+    len
+    dig 1
+    intc_0 // 0
+    extract_uint16 // on error: invalid tuple encoding
+    dup
+    pushint 10
+    ==
+    assert // invalid tail pointer at index 0 of ((len+utf8[]),uint64)
+    uncover 2
+    swap
+    dig 2
+    substring3
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 12
+    +
+    ==
+    assert // invalid number of bytes for smart_contracts/utils/base-contracts/base.ts::EscrowConfig
+    // smart_contracts/utils/base-contracts/base.ts:51
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 6 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/base.ts:51
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz updateAkitaDAOEscrow_after_assert@3
+    bytec 14 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+updateAkitaDAOEscrow_after_assert@3:
+    // smart_contracts/utils/base-contracts/base.ts:48
+    // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
+    bytec 5 // "akita_escrow"
+    // smart_contracts/utils/base-contracts/base.ts:52
+    // this.akitaDAOEscrow.value = clone(config)
+    swap
+    app_global_put
+    // smart_contracts/utils/base-contracts/base.ts:50
+    // updateAkitaDAOEscrow(config: EscrowConfig): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/utils/base-contracts/upgradeable.ts::UpgradeableAkitaBaseContract.update[routing]() -> void:
+update:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    txna ApplicationArgs 1
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    intc_2 // 2
+    +
+    dig 1
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:37
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 6 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:37
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz update_after_assert@3
+    bytec 14 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+update_after_assert@3:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:38
+    // const [plugins] = op.AppGlobal.getExBytes(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysPluginAppList))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:38
+    // const [plugins] = op.AppGlobal.getExBytes(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysPluginAppList))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 39 // "pal"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:39
+    // const updatePlugin = decodeArc4<PluginAppList>(plugins).update
+    pushint 16
+    extract_uint64
+    // smart_contracts/utils/base-contracts/upgradeable.ts:40
+    // loggedAssert(Global.callerApplicationId === updatePlugin, errInvalidUpgrade)
+    global CallerApplicationID
+    ==
+    bnz update_after_assert@5
+    pushbytes "ERR:errIupg"
+    log
+    err // ERR:errIupg
+
+update_after_assert@5:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:14
+    // version = GlobalState<string>({ key: GlobalStateKeyVersion })
+    bytec 29 // "version"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:41
+    // this.version.value = newVersion
+    swap
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:35
+    // @abimethod({ allowActions: ['UpdateApplication'] })
+    intc_1 // 1
+    return
+
+
+// smart_contracts/utils/base-contracts/upgradeable.ts::AkitaBaseContract.updateAkitaDAO[routing]() -> void:
+updateAkitaDAO:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:25
+    // updateAkitaDAO(akitaDAO: Application): void {
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_3 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/utils/base-contracts/upgradeable.ts:26
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    txn Sender
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    bytec 6 // "wallet"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/upgradeable.ts:26
+    // loggedAssert(Txn.sender === this.getAkitaDAOWallet().address, errNotAkitaDao)
+    app_params_get AppAddress
+    assert // application exists
+    ==
+    bnz updateAkitaDAO_after_assert@3
+    bytec 14 // "ERR:errNdao"
+    log
+    err // ERR:errNdao
+
+updateAkitaDAO_after_assert@3:
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:27
+    // this.akitaDAO.value = akitaDAO
+    swap
+    app_global_put
+    // smart_contracts/utils/base-contracts/upgradeable.ts:25
+    // updateAkitaDAO(akitaDAO: Application): void {
+    intc_1 // 1
+    return
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.requireOperator() -> void:
+requireOperator:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:177
+    // loggedAssert(Txn.sender === this.config.value.operator, errNotOperator)
+    txn Sender
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:151
+    // config = GlobalState<KennelConfig>({ key: 'config' })
+    bytec_3 // "config"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:177
+    // loggedAssert(Txn.sender === this.config.value.operator, errNotOperator)
+    app_global_get_ex
+    assert // check GlobalState exists
+    extract 0 32
+    ==
+    bnz requireOperator_after_assert@2
+    pushbytes "ERR:errKop"
+    log
+    err // ERR:errKop
+
+requireOperator_after_assert@2:
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.requireLive() -> void:
+requireLive:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:181
+    // loggedAssert(!this.config.value.paused, errPaused)
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:151
+    // config = GlobalState<KennelConfig>({ key: 'config' })
+    bytec_3 // "config"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:181
+    // loggedAssert(!this.config.value.paused, errPaused)
+    app_global_get_ex
+    assert // check GlobalState exists
+    pushint 320
+    getbit
+    bz requireLive_after_assert@2
+    pushbytes "ERR:errKpa"
+    log
+    err // ERR:errKpa
+
+requireLive_after_assert@2:
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.requireHolder(asset: uint64) -> void:
+requireHolder:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:184
+    // private requireHolder(asset: Asset): void {
+    proto 1 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:185
+    // const [balance] = op.AssetHolding.assetBalance(Txn.sender, asset)
+    txn Sender
+    frame_dig -1
+    asset_holding_get AssetBalance
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:186
+    // loggedAssert(balance === 1, errNotHolder)
+    intc_1 // 1
+    ==
+    bnz requireHolder_after_assert@2
+    bytec 34 // "ERR:errKnh"
+    log
+    err // ERR:errKnh
+
+requireHolder_after_assert@2:
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.settle(deposit: uint64, before: uint64, reserve: uint64) -> void:
+settle:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:196
+    // private settle(deposit: gtxn.PaymentTxn, before: uint64, reserve: uint64): void {
+    proto 3 0
+    bytec_2 // ""
+    dup
+    // smart_contracts/utils/functions.ts:68
+    // loggedAssert(txn.closeRemainderTo === Global.zeroAddress, errCloseForbidden)
+    frame_dig -3
+    gtxns CloseRemainderTo
+    global ZeroAddress
+    ==
+    bnz settle_after_assert@10
+    bytec 27 // "ERR:errNcls"
+    log
+    err // ERR:errNcls
+
+settle_after_assert@10:
+    // smart_contracts/utils/functions.ts:69
+    // loggedAssert(txn.rekeyTo === Global.zeroAddress, errRekeyForbidden)
+    frame_dig -3
+    gtxns RekeyTo
+    global ZeroAddress
+    ==
+    bnz settle_after_assert@12
+    bytec 28 // "ERR:errNrky"
+    log
+    err // ERR:errNrky
+
+settle_after_assert@12:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:198
+    // loggedAssert(deposit.receiver === Global.currentApplicationAddress, errInvalidPaymentReceiver)
+    frame_dig -3
+    gtxns Receiver
+    global CurrentApplicationAddress
+    ==
+    bnz settle_after_assert@2
+    pushbytes "ERR:errIpmr"
+    log
+    err // ERR:errIpmr
+
+settle_after_assert@2:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:199
+    // const have: uint64 = before + deposit.amount
+    frame_dig -3
+    gtxns Amount
+    frame_dig -2
+    +
+    dup
+    frame_bury 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:190
+    // return Global.currentApplicationAddress.minBalance
+    global CurrentApplicationAddress
+    acct_params_get AcctMinBalance
+    assert // account funded
+    // smart_contracts/omnigem-kennel/contract.algo.ts:200
+    // const need: uint64 = this.minBalance() + reserve
+    frame_dig -1
+    +
+    dup
+    frame_bury 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:201
+    // loggedAssert(have >= need, errDepositTooSmall)
+    >=
+    bnz settle_after_assert@4
+    pushbytes "ERR:errKds"
+    log
+    err // ERR:errKds
+
+settle_after_assert@4:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:202
+    // if (have > need) {
+    frame_dig 0
+    frame_dig 1
+    >
+    bz settle_after_if_else@7
+    // smart_contracts/omnigem-kennel/contract.algo.ts:203
+    // itxn.payment({ receiver: deposit.sender, amount: have - need }).submit()
+    itxn_begin
+    frame_dig -3
+    gtxns Sender
+    frame_dig 0
+    frame_dig 1
+    -
+    itxn_field Amount
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+settle_after_if_else@7:
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.serialOf(asset: uint64) -> uint64:
+serialOf:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:210
+    // private serialOf(asset: Asset): uint64 {
+    proto 1 1
+    bytec_2 // ""
+    // smart_contracts/omnigem-kennel/contract.algo.ts:211
+    // loggedAssert(asset.creator === this.omnigemCreator.value, errNotOmnigem)
+    frame_dig -1
+    asset_params_get AssetCreator
+    assert // asset exists
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:150
+    // omnigemCreator = GlobalState<Account>({ key: 'creator' })
+    bytec 30 // "creator"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:211
+    // loggedAssert(asset.creator === this.omnigemCreator.value, errNotOmnigem)
+    app_global_get_ex
+    assert // check GlobalState exists
+    ==
+    bnz serialOf_after_assert@2
+    bytec 21 // "ERR:errKno"
+    log
+    err // ERR:errKno
+
+serialOf_after_assert@2:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:212
+    // const unit = asset.unitName
+    frame_dig -1
+    asset_params_get AssetUnitName
+    swap
+    dup
+    uncover 2
+    assert // asset exists
+    // smart_contracts/omnigem-kennel/contract.algo.ts:213
+    // loggedAssert(unit.length === 7 && unit.slice(0, 3) === Bytes(UNIT_PREFIX), errNotOmnigem)
+    len
+    dup
+    frame_bury 0
+    pushint 7
+    ==
+    bz serialOf_bool_false@5
+    intc_0 // 0
+    frame_dig 0
+    dup
+    cover 2
+    >=
+    intc_0 // 0
+    dig 2
+    uncover 2
+    select
+    pushint 3
+    dig 2
+    >=
+    pushint 3
+    uncover 3
+    uncover 2
+    select
+    dig 2
+    cover 2
+    substring3
+    pushbytes "AOG"
+    ==
+    bz serialOf_bool_false@5
+    intc_1 // 1
+
+serialOf_bool_merge@6:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:213
+    // loggedAssert(unit.length === 7 && unit.slice(0, 3) === Bytes(UNIT_PREFIX), errNotOmnigem)
+    bnz serialOf_after_assert@8
+    bytec 21 // "ERR:errKno"
+    log
+    err // ERR:errKno
+
+serialOf_after_assert@8:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:215
+    // for (let i: uint64 = 3; i < 7; i++) {
+    pushint 3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:214
+    // let serial: uint64 = 0
+    intc_0 // 0
+
+serialOf_while_top@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:215
+    // for (let i: uint64 = 3; i < 7; i++) {
+    dig 1
+    pushint 7
+    <
+    bz serialOf_after_while@17
+    // smart_contracts/omnigem-kennel/contract.algo.ts:216
+    // const digit = op.getByte(unit, i)
+    dig 2
+    dig 2
+    getbyte
+    dup
+    cover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:217
+    // loggedAssert(digit >= 48 && digit <= 57, errNotOmnigem)
+    pushint 48
+    >=
+    bz serialOf_bool_false@13
+    dig 1
+    pushint 57
+    <=
+    bz serialOf_bool_false@13
+    intc_1 // 1
+
+serialOf_bool_merge@14:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:217
+    // loggedAssert(digit >= 48 && digit <= 57, errNotOmnigem)
+    bnz serialOf_after_assert@16
+    bytec 21 // "ERR:errKno"
+    log
+    err // ERR:errKno
+
+serialOf_after_assert@16:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:218
+    // serial = serial * 10 + digit - 48
+    pushint 10
+    *
+    +
+    pushint 48
+    -
+    // smart_contracts/omnigem-kennel/contract.algo.ts:215
+    // for (let i: uint64 = 3; i < 7; i++) {
+    swap
+    intc_1 // 1
+    +
+    swap
+    b serialOf_while_top@9
+
+serialOf_bool_false@13:
+    intc_0 // 0
+    b serialOf_bool_merge@14
+
+serialOf_after_while@17:
+    bury 1
+    bury 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:220
+    // loggedAssert(serial >= 1 && serial <= LAST_SERIAL, errNotOmnigem)
+    dup
+    bz serialOf_bool_false@20
+    dup
+    pushint 5000
+    <=
+    bz serialOf_bool_false@20
+    intc_1 // 1
+
+serialOf_bool_merge@21:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:220
+    // loggedAssert(serial >= 1 && serial <= LAST_SERIAL, errNotOmnigem)
+    bnz serialOf_after_assert@23
+    bytec 21 // "ERR:errKno"
+    log
+    err // ERR:errKno
+
+serialOf_after_assert@23:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:221
+    // return serial
+    swap
+    retsub
+
+serialOf_bool_false@20:
+    intc_0 // 0
+    b serialOf_bool_merge@21
+
+serialOf_bool_false@5:
+    intc_0 // 0
+    b serialOf_bool_merge@6
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.claimSerial(serial: uint64) -> void:
+claimSerial:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:224
+    // private claimSerial(serial: uint64): void {
+    proto 1 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:225
+    // const at: uint64 = serial / 8
+    frame_dig -1
+    intc_3 // 8
+    /
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:172
+    // serials = Box<bytes>({ key: BoxKeySerials })
+    bytec 9 // "serials"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:226
+    // const byte = this.serials.extract(at, 1)
+    swap
+    intc_1 // 1
+    box_extract
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:227
+    // loggedAssert(!op.getBit(byte, serial % 8), errAlreadyRegistered)
+    frame_dig -1
+    intc_3 // 8
+    %
+    dup
+    cover 2
+    getbit
+    bz claimSerial_after_assert@2
+    pushbytes "ERR:errKar"
+    log
+    err // ERR:errKar
+
+claimSerial_after_assert@2:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:228
+    // this.serials.replace(at, op.setBit(byte, serial % 8, 1))
+    intc_1 // 1
+    setbit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:172
+    // serials = Box<bytes>({ key: BoxKeySerials })
+    bytec 9 // "serials"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:228
+    // this.serials.replace(at, op.setBit(byte, serial % 8, 1))
+    cover 2
+    box_replace
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.tierOf(background: uint64) -> uint64:
+tierOf:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:236
+    // private tierOf(background: uint64): uint64 {
+    proto 1 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:237
+    // if (background === BACKGROUND_EMERALD) return TIER_EMERALD
+    frame_dig -1
+    pushint 4
+    ==
+    bz tierOf_after_if_else@2
+    intc_1 // 1
+    retsub
+
+tierOf_after_if_else@2:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:238
+    // if (background === BACKGROUND_RUBY) return TIER_RUBY
+    frame_dig -1
+    pushint 12
+    ==
+    bz tierOf_after_if_else@4
+    intc_2 // 2
+    retsub
+
+tierOf_after_if_else@4:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:239
+    // if (background === BACKGROUND_SAPPHIRE) return TIER_SAPPHIRE
+    frame_dig -1
+    pushint 13
+    ==
+    bz tierOf_after_if_else@6
+    pushint 3
+    retsub
+
+tierOf_after_if_else@6:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:240
+    // if (background === BACKGROUND_TOPAZ) return TIER_TOPAZ
+    frame_dig -1
+    pushint 16
+    ==
+    bz tierOf_after_if_else@8
+    pushint 4
+    retsub
+
+tierOf_after_if_else@8:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:241
+    // if (background === BACKGROUND_DIAMOND) return TIER_DIAMOND
+    frame_dig -1
+    pushint 3
+    ==
+    bz tierOf_after_if_else@10
+    pushint 5
+    retsub
+
+tierOf_after_if_else@10:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:242
+    // return TIER_NORMAL
+    intc_0 // 0
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.createDog(asset: uint64, traits: bytes, artDue: uint64) -> void:
+createDog:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:245
+    // private createDog(asset: Asset, traits: bytes<9>, artDue: boolean): void {
+    proto 3 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:247
+    // tier: new Uint8(this.tierOf(op.getByte(traits, 0))),
+    frame_dig -2
+    intc_0 // 0
+    getbyte
+    callsub tierOf
+    itob
+    dup
+    bitlen
+    intc_3 // 8
+    <=
+    assert // overflow
+    extract 7 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:248
+    // credits: new Uint8(0),
+    bytec 8 // 0x00
+    // smart_contracts/omnigem-kennel/contract.algo.ts:246-255
+    // this.dogs(asset).value = {
+    //   tier: new Uint8(this.tierOf(op.getByte(traits, 0))),
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: false,
+    //   pending: false,
+    //   artDue,
+    //   blank: false,
+    //   traits,
+    // }
+    concat
+    bytec 8 // 0x00
+    pushint 3
+    frame_dig -1
+    setbit
+    pushint 4
+    // smart_contracts/omnigem-kennel/contract.algo.ts:253
+    // blank: false,
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:246-255
+    // this.dogs(asset).value = {
+    //   tier: new Uint8(this.tierOf(op.getByte(traits, 0))),
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: false,
+    //   pending: false,
+    //   artDue,
+    //   blank: false,
+    //   traits,
+    // }
+    setbit
+    concat
+    frame_dig -2
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:246
+    // this.dogs(asset).value = {
+    frame_dig -3
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:246-255
+    // this.dogs(asset).value = {
+    //   tier: new Uint8(this.tierOf(op.getByte(traits, 0))),
+    //   credits: new Uint8(0),
+    //   unlocked: false,
+    //   used: false,
+    //   pending: false,
+    //   artDue,
+    //   blank: false,
+    //   traits,
+    // }
+    swap
+    box_put
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.loadDog(asset: uint64, traits: bytes) -> bytes:
+loadDog:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:259
+    // private loadDog(asset: Asset, traits: bytes<9>): Dog {
+    proto 2 1
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:260
+    // if (!this.dogs(asset).exists) {
+    frame_dig -2
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:260
+    // if (!this.dogs(asset).exists) {
+    box_len
+    bury 1
+    bnz loadDog_after_if_else@8
+    // smart_contracts/omnigem-kennel/contract.algo.ts:162
+    // combos = BoxMap<bytes<9>, uint64>({ keyPrefix: BoxPrefixCombos })
+    bytec 10 // "c"
+    frame_dig -1
+    concat
+    dup
+    frame_bury 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:261
+    // loggedAssert(this.combos(traits).exists && this.combos(traits).value === asset.id, errTraitsMismatch)
+    box_len
+    bury 1
+    bz loadDog_bool_false@4
+    frame_dig 0
+    box_get
+    assert // Box must have value
+    btoi
+    frame_dig -2
+    ==
+    bz loadDog_bool_false@4
+    intc_1 // 1
+
+loadDog_bool_merge@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:261
+    // loggedAssert(this.combos(traits).exists && this.combos(traits).value === asset.id, errTraitsMismatch)
+    bnz loadDog_after_assert@7
+    bytec 38 // "ERR:errKtm"
+    log
+    err // ERR:errKtm
+
+loadDog_after_assert@7:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:262
+    // this.createDog(asset, traits, false)
+    frame_dig -2
+    frame_dig -1
+    intc_0 // 0
+    callsub createDog
+
+loadDog_after_if_else@8:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:264
+    // return clone(this.dogs(asset).value)
+    box_get
+    assert // Box must have value
+    swap
+    retsub
+
+loadDog_bool_false@4:
+    intc_0 // 0
+    b loadDog_bool_merge@5
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.addTrait(pool: bytes, slot: uint64, trait: uint64) -> bytes:
+addTrait:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:270
+    // private addTrait(pool: bytes<136>, slot: uint64, trait: uint64): bytes<136> {
+    proto 3 1
+    // smart_contracts/omnigem-kennel/contract.algo.ts:271
+    // const at: uint64 = (slot - 1) * POOL_SLOT_SIZE
+    frame_dig -2
+    intc_1 // 1
+    -
+    pushint 17
+    *
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:272
+    // const count = op.getByte(pool, at)
+    frame_dig -3
+    swap
+    getbyte
+    swap
+    // smart_contracts/omnigem-kennel/contract.algo.ts:273
+    // for (let i: uint64 = 1; i <= count; i++) {
+    intc_1 // 1
+
+addTrait_while_top@1:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:273
+    // for (let i: uint64 = 1; i <= count; i++) {
+    dup
+    dig 3
+    <=
+    bz addTrait_after_while@5
+    // smart_contracts/omnigem-kennel/contract.algo.ts:274
+    // if (op.getByte(pool, at + i) === trait) return pool
+    dup2
+    +
+    frame_dig -3
+    swap
+    getbyte
+    frame_dig -1
+    ==
+    bz addTrait_after_if_else@4
+    frame_dig -3
+    frame_bury 0
+    retsub
+
+addTrait_after_if_else@4:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:273
+    // for (let i: uint64 = 1; i <= count; i++) {
+    intc_1 // 1
+    +
+    b addTrait_while_top@1
+
+addTrait_after_while@5:
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:276
+    // loggedAssert(count < POOL_CHOICES, errPoolFull)
+    dig 1
+    pushint 16
+    <
+    bnz addTrait_after_assert@7
+    pushbytes "ERR:errKpf"
+    log
+    err // ERR:errKpf
+
+addTrait_after_assert@7:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:277
+    // return op.setByte(op.setByte(pool, at + count + 1, trait), at, count + 1).toFixed({ length: 136 })
+    dup
+    uncover 2
+    dup
+    cover 2
+    +
+    intc_1 // 1
+    +
+    frame_dig -3
+    swap
+    frame_dig -1
+    setbyte
+    swap
+    intc_1 // 1
+    +
+    swap
+    cover 2
+    setbyte
+    dup
+    len
+    intc 4 // 136
+    ==
+    assert // Length must be 136
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.addTraits(pool: bytes, tier: uint64, traits: bytes) -> bytes:
+addTraits:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:290
+    // private addTraits(pool: bytes<136>, tier: uint64, traits: bytes<9>): bytes<136> {
+    proto 3 1
+    bytec_2 // ""
+    // smart_contracts/omnigem-kennel/contract.algo.ts:292
+    // for (let slot: uint64 = 1; slot < SLOTS; slot++) {
+    intc_1 // 1
+    frame_dig -3
+
+addTraits_while_top@1:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:292
+    // for (let slot: uint64 = 1; slot < SLOTS; slot++) {
+    dig 1
+    pushint 9
+    <
+    bz addTraits_after_while@6
+    // smart_contracts/omnigem-kennel/contract.algo.ts:293
+    // const trait = op.getByte(traits, slot)
+    frame_dig -1
+    dig 2
+    getbyte
+    frame_bury 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:294
+    // if (tier !== TIER_NORMAL || !op.getBit(this.gemOnly(slot), trait)) {
+    frame_dig -2
+    bnz addTraits_if_body@4
+    // smart_contracts/omnigem-kennel/contract.algo.ts:281
+    // if (slot === 2) return GEM_ONLY_BACK
+    dig 1
+    intc_2 // 2
+    ==
+    bz addTraits_after_if_else@9
+    pushint 1024
+
+addTraits_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.gemOnly@18:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:294
+    // if (tier !== TIER_NORMAL || !op.getBit(this.gemOnly(slot), trait)) {
+    frame_dig 0
+    getbit
+    bnz addTraits_after_if_else@5
+
+addTraits_if_body@4:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:295
+    // result = this.addTrait(result, slot, trait)
+    dig 1
+    frame_dig 0
+    callsub addTrait
+
+addTraits_after_if_else@5:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:292
+    // for (let slot: uint64 = 1; slot < SLOTS; slot++) {
+    swap
+    intc_1 // 1
+    +
+    swap
+    b addTraits_while_top@1
+
+addTraits_after_if_else@9:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:282
+    // if (slot === SLOT_FUR) return GEM_ONLY_FUR
+    dig 1
+    pushint 3
+    ==
+    bz addTraits_after_if_else@11
+    pushint 1442048
+    // smart_contracts/omnigem-kennel/contract.algo.ts:294
+    // if (tier !== TIER_NORMAL || !op.getBit(this.gemOnly(slot), trait)) {
+    b addTraits_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.gemOnly@18
+
+addTraits_after_if_else@11:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:283
+    // if (slot === SLOT_BODY) return GEM_ONLY_BODY
+    dig 1
+    pushint 5
+    ==
+    bz addTraits_after_if_else@13
+    pushint 17263757312
+    // smart_contracts/omnigem-kennel/contract.algo.ts:294
+    // if (tier !== TIER_NORMAL || !op.getBit(this.gemOnly(slot), trait)) {
+    b addTraits_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.gemOnly@18
+
+addTraits_after_if_else@13:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:284
+    // if (slot === SLOT_HEAD) return GEM_ONLY_HEAD
+    dig 1
+    pushint 6
+    ==
+    bz addTraits_after_if_else@15
+    pushint 33288355840
+    // smart_contracts/omnigem-kennel/contract.algo.ts:294
+    // if (tier !== TIER_NORMAL || !op.getBit(this.gemOnly(slot), trait)) {
+    b addTraits_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.gemOnly@18
+
+addTraits_after_if_else@15:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:285
+    // if (slot === 8) return GEM_ONLY_SNOUT
+    dig 1
+    intc_3 // 8
+    ==
+    bz addTraits_after_if_else@17
+    pushint 33554432
+    // smart_contracts/omnigem-kennel/contract.algo.ts:294
+    // if (tier !== TIER_NORMAL || !op.getBit(this.gemOnly(slot), trait)) {
+    b addTraits_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.gemOnly@18
+
+addTraits_after_if_else@17:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:286
+    // return 0
+    intc_0 // 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:294
+    // if (tier !== TIER_NORMAL || !op.getBit(this.gemOnly(slot), trait)) {
+    b addTraits_after_inlined_smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.gemOnly@18
+
+addTraits_after_while@6:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:298
+    // return result
+    frame_bury 0
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.commitRound() -> uint64:
+commitRound:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:359
+    // return (Global.round + DRAW_DELAY_ROUNDS + BEACON_ROUND_INTERVAL - 1) / BEACON_ROUND_INTERVAL * BEACON_ROUND_INTERVAL
+    global Round
+    pushint 16
+    +
+    intc_1 // 1
+    -
+    intc_3 // 8
+    /
+    intc_3 // 8
+    *
+    retsub
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.closeRequest(asset: uint64, requester: bytes) -> void:
+closeRequest:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:362
+    // private closeRequest(asset: Asset, requester: Account): void {
+    proto 2 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:363
+    // this.requests(asset).delete()
+    frame_dig -2
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:165
+    // requests = BoxMap<Asset, ShuffleRequest>({ keyPrefix: BoxPrefixRequests })
+    bytec 20 // "r"
+    swap
+    concat
+    // smart_contracts/omnigem-kennel/contract.algo.ts:363
+    // this.requests(asset).delete()
+    box_del
+    pop
+    // smart_contracts/utils/functions.ts:130
+    // const [, funded] = op.AcctParams.acctBalance(receiver)
+    frame_dig -1
+    acct_params_get AcctBalance
+    bury 1
+    // smart_contracts/utils/functions.ts:131
+    // return funded || amount >= Global.minBalance
+    bnz closeRequest_bool_true@6
+    // smart_contracts/omnigem-kennel/contract.algo.ts:365
+    // if (canReceiveAlgo(requester, REQUEST_MBR)) {
+    intc 6 // 29700
+    // smart_contracts/utils/functions.ts:131
+    // return funded || amount >= Global.minBalance
+    global MinBalance
+    >=
+    bz closeRequest_bool_false@7
+
+closeRequest_bool_true@6:
+    intc_1 // 1
+
+closeRequest_bool_merge@8:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:365
+    // if (canReceiveAlgo(requester, REQUEST_MBR)) {
+    bz closeRequest_after_if_else@3
+    // smart_contracts/omnigem-kennel/contract.algo.ts:366
+    // itxn.payment({ receiver: requester, amount: REQUEST_MBR }).submit()
+    itxn_begin
+    intc 6 // 29700
+    itxn_field Amount
+    frame_dig -1
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+
+closeRequest_after_if_else@3:
+    retsub
+
+closeRequest_bool_false@7:
+    intc_0 // 0
+    b closeRequest_bool_merge@8
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.applyTraits(card: uint64, asset: uint64) -> void:
+applyTraits:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:370
+    // private applyTraits(card: Asset, asset: Asset): void {
+    proto 2 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:371
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.unlocked, errLocked)
+    frame_dig -1
+    itob
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:163
+    // dogs = BoxMap<Asset, Dog>({ keyPrefix: BoxPrefixDogs })
+    bytec_1 // "d"
+    swap
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:371
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.unlocked, errLocked)
+    box_len
+    bury 1
+    bz applyTraits_bool_false@3
+    dup
+    box_get
+    assert // Box must have value
+    pushint 16
+    getbit
+    bz applyTraits_bool_false@3
+    intc_1 // 1
+
+applyTraits_bool_merge@4:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:371
+    // loggedAssert(this.dogs(asset).exists && this.dogs(asset).value.unlocked, errLocked)
+    bnz applyTraits_after_assert@6
+    bytec 36 // "ERR:errKlk"
+    log
+    err // ERR:errKlk
+
+applyTraits_after_assert@6:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:372
+    // loggedAssert(!this.dogs(asset).value.pending, errPending)
+    dup
+    box_get
+    assert // Box must have value
+    pushint 18
+    getbit
+    bz applyTraits_after_assert@8
+    bytec 17 // "ERR:errKpe"
+    log
+    err // ERR:errKpe
+
+applyTraits_after_assert@8:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:373
+    // this.requireHolder(asset)
+    frame_dig -1
+    callsub requireHolder
+    // smart_contracts/omnigem-kennel/contract.algo.ts:164
+    // pools = BoxMap<Asset, bytes<136>>({ keyPrefix: BoxPrefixPools })
+    bytec 7 // "p"
+    uncover 2
+    concat
+    dup
+    // smart_contracts/omnigem-kennel/contract.algo.ts:375
+    // const pool = this.pools(asset).value
+    box_get
+    assert // Box must have value
+    // smart_contracts/omnigem-kennel/contract.algo.ts:376
+    // const next = this.addTraits(pool, this.dogs(asset).value.tier.asUint64(), this.cards(card).value)
+    uncover 2
+    box_get
+    assert // Box must have value
+    intc_0 // 0
+    getbyte
+    frame_dig -2
+    itob
+    // smart_contracts/omnigem-kennel/contract.algo.ts:167
+    // cards = BoxMap<Asset, bytes<9>>({ keyPrefix: BoxPrefixCards })
+    bytec 11 // "k"
+    swap
+    concat
+    dup
+    cover 4
+    // smart_contracts/omnigem-kennel/contract.algo.ts:376
+    // const next = this.addTraits(pool, this.dogs(asset).value.tier.asUint64(), this.cards(card).value)
+    box_get
+    assert // Box must have value
+    dig 2
+    cover 2
+    callsub addTraits
+    dup
+    uncover 2
+    // smart_contracts/omnigem-kennel/contract.algo.ts:377
+    // loggedAssert(next !== pool, errCardAddsNothing)
+    !=
+    bnz applyTraits_after_assert@10
+    pushbytes "ERR:errKcn"
+    log
+    err // ERR:errKcn
+
+applyTraits_after_assert@10:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:378
+    // this.pools(asset).value = next
+    box_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:380
+    // this.cards(card).delete()
+    box_del
+    pop
+    // smart_contracts/omnigem-kennel/contract.algo.ts:381
+    // itxn.assetConfig({ configAsset: card }).submit()
+    itxn_begin
+    frame_dig -2
+    itxn_field ConfigAsset
+    pushint 3
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    retsub
+
+applyTraits_bool_false@3:
+    intc_0 // 0
+    b applyTraits_bool_merge@4
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.setConfigValue(config: bytes, cardUrl: bytes) -> bytes:
+setConfigValue:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:402
+    // private setConfigValue(config: KennelConfig, cardUrl: string): void {
+    proto 2 1
+    bytec_2 // ""
+    // smart_contracts/omnigem-kennel/contract.algo.ts:404
+    // config.gemUnlock > 0 && config.gemUnlock < 256 && config.normalUnlock > 0 && config.normalUnlock < 256,
+    frame_dig -2
+    pushint 81
+    extract_uint64
+    dup
+    bz setConfigValue_bool_false@5
+    frame_dig 1
+    pushint 256
+    <
+    bz setConfigValue_bool_false@5
+    frame_dig -2
+    pushint 89
+    extract_uint64
+    dup
+    frame_bury 0
+    bz setConfigValue_bool_false@5
+    frame_dig 0
+    pushint 256
+    <
+    bz setConfigValue_bool_false@5
+    intc_1 // 1
+
+setConfigValue_bool_merge@6:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:403-406
+    // loggedAssert(
+    //   config.gemUnlock > 0 && config.gemUnlock < 256 && config.normalUnlock > 0 && config.normalUnlock < 256,
+    //   errBadConfig,
+    // )
+    bnz setConfigValue_after_assert@8
+    pushbytes "ERR:errKcf"
+    log
+    err // ERR:errKcf
+
+setConfigValue_after_assert@8:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:151
+    // config = GlobalState<KennelConfig>({ key: 'config' })
+    bytec_3 // "config"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:407
+    // this.config.value = clone(config)
+    frame_dig -2
+    app_global_put
+    // smart_contracts/omnigem-kennel/contract.algo.ts:153
+    // cardUrl = GlobalState<string>({ key: 'card_url' })
+    bytec 32 // "card_url"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:408
+    // this.cardUrl.value = cardUrl
+    frame_dig -1
+    app_global_put
+    frame_dig -2
+    frame_bury 0
+    retsub
+
+setConfigValue_bool_false@5:
+    intc_0 // 0
+    b setConfigValue_bool_merge@6
+
+
+// smart_contracts/omnigem-kennel/contract.algo.ts::OmnigemKennel.sendAndOptOut(asset: uint64, receiver: bytes) -> void:
+sendAndOptOut:
+    // smart_contracts/omnigem-kennel/contract.algo.ts:502
+    // private sendAndOptOut(asset: Asset, receiver: Account): void {
+    proto 2 0
+    // smart_contracts/omnigem-kennel/contract.algo.ts:503
+    // itxn.assetTransfer({ xferAsset: asset, assetReceiver: receiver, assetAmount: 1, assetCloseTo: receiver }).submit()
+    itxn_begin
+    frame_dig -1
+    itxn_field AssetCloseTo
+    intc_1 // 1
+    itxn_field AssetAmount
+    frame_dig -1
+    itxn_field AssetReceiver
+    frame_dig -2
+    itxn_field XferAsset
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    // smart_contracts/omnigem-kennel/contract.algo.ts:504
+    // itxn.payment({ receiver: this.akitaDAOEscrow.value.app.address, amount: Global.assetOptInMinBalance }).submit()
+    itxn_begin
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/base.ts:48
+    // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
+    bytec 5 // "akita_escrow"
+    // smart_contracts/omnigem-kennel/contract.algo.ts:504
+    // itxn.payment({ receiver: this.akitaDAOEscrow.value.app.address, amount: Global.assetOptInMinBalance }).submit()
+    app_global_get_ex
+    assert // check GlobalState exists
+    intc_2 // 2
+    extract_uint64
+    app_params_get AppAddress
+    assert // application exists
+    global AssetOptInMinBalance
+    itxn_field Amount
+    itxn_field Receiver
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    retsub
+
+
+// smart_contracts/utils/base-contracts/base.ts::AkitaBaseFeeGeneratorContract.optAkitaEscrowInAndSend(asset: uint64, amount: uint64) -> uint64:
+optAkitaEscrowInAndSend:
+    // smart_contracts/utils/base-contracts/base.ts:82
+    // protected optAkitaEscrowInAndSend(asset: Asset, amount: uint64): uint64 {
+    proto 2 1
+    bytec_2 // ""
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    app_global_get_ex
+    assert // check GlobalState exists
+    dup
+    bytec 6 // "wallet"
+    app_global_get_ex
+    pop
+    swap
+    // smart_contracts/utils/functions.ts:216
+    // const [pluginAppListBytes] = op.AppGlobal.getExBytes(akitaDAO, Bytes(AkitaDAOGlobalStateKeysPluginAppList))
+    dup
+    bytec 39 // "pal"
+    app_global_get_ex
+    pop
+    // smart_contracts/utils/base-contracts/base.ts:85
+    // const { revenueManager } = getPluginAppList(this.akitaDAO.value)
+    dup
+    extract 8 8
+    cover 2
+    intc_3 // 8
+    extract_uint64
+    cover 3
+    // smart_contracts/utils/base-contracts/base.ts:87
+    // const escrow = clone(this.akitaDAOEscrow.value)
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/base.ts:48
+    // akitaDAOEscrow = GlobalState<EscrowConfig>({ key: GlobalStateKeyAkitaEscrow })
+    bytec 5 // "akita_escrow"
+    // smart_contracts/utils/base-contracts/base.ts:87
+    // const escrow = clone(this.akitaDAOEscrow.value)
+    app_global_get_ex
+    swap
+    dup
+    cover 2
+    cover 3
+    assert // check GlobalState exists
+    // smart_contracts/utils/base-contracts/base.ts:88
+    // const { id } = this.getEscrow(escrow.name)
+    dup
+    intc_0 // 0
+    extract_uint16
+    dig 1
+    len
+    substring3
+    dup
+    cover 3
+    extract 2 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:19
+    // const [walletID] = op.AppGlobal.getExUint64(this.akitaDAO.value, Bytes(AkitaDAOGlobalStateKeysWallet))
+    swap
+    bytec 6 // "wallet"
+    app_global_get_ex
+    pop
+    swap
+    // smart_contracts/utils/base-contracts/base.ts:62-65
+    // const escrow = abiCall<typeof AbstractedAccount.prototype.arc58_getEscrows>({
+    //   appId,
+    //   args: [[name]],
+    // }).returnValue[0]
+    itxn_begin
+    // smart_contracts/utils/base-contracts/base.ts:64
+    // args: [[name]],
+    intc_1 // 1
+    itob
+    cover 2
+    dup
+    len
+    itob
+    extract 6 2
+    swap
+    concat
+    pushbytes 0x00010002
+    swap
+    concat
+    swap
+    itxn_field ApplicationID
+    // smart_contracts/utils/base-contracts/base.ts:62-65
+    // const escrow = abiCall<typeof AbstractedAccount.prototype.arc58_getEscrows>({
+    //   appId,
+    //   args: [[name]],
+    // }).returnValue[0]
+    pushbytes 0x3ab2895b // method "arc58_getEscrows(string[])(uint64,address,bool)[]"
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    itxn_submit
+    itxn LastLog
+    dup
+    extract 4 0
+    dig 1
+    extract 0 4
+    bytec 19 // 0x151f7c75
+    ==
+    assert // Bytes has valid prefix
+    dup
+    intc_0 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 41
+    *
+    intc_2 // 2
+    +
+    swap
+    len
+    ==
+    assert // invalid number of bytes for arc4.dynamic_array<smart_contracts/arc58/account/types.ts::EscrowInfo>
+    // smart_contracts/utils/base-contracts/base.ts:67
+    // loggedAssert(escrow.id !== 0, errEscrowDoesNotExist)
+    extract 6 41
+    intc_0 // 0
+    extract_uint64
+    dup
+    bnz optAkitaEscrowInAndSend_after_assert@11
+    pushbytes "ERR:errNesc"
+    log
+    err // ERR:errNesc
+
+optAkitaEscrowInAndSend_after_assert@11:
+    // smart_contracts/utils/base-contracts/base.ts:89
+    // loggedAssert(id === escrow.app.id, errWrongEscrowForOperation)
+    uncover 2
+    intc_2 // 2
+    extract_uint64
+    dup
+    frame_bury 0
+    ==
+    bnz optAkitaEscrowInAndSend_after_assert@2
+    pushbytes "ERR:errWesc"
+    log
+    err // ERR:errWesc
+
+optAkitaEscrowInAndSend_after_assert@2:
+    // smart_contracts/utils/base-contracts/base.ts:91-100
+    // itxnCompose.begin<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>({
+    //   appId: wallet,
+    //   args: [
+    //     revenueManager,
+    //     CallerTypeGlobal,
+    //     escrow.name,
+    //     [0], // all the akita escrows have method restrictions with optin being index 0
+    //     []
+    //   ],
+    // })
+    itxn_begin
+    uncover 3
+    dup
+    itxn_field ApplicationID
+    pushbytes 0x5adf338f // method "arc58_rekeyToPlugin(uint64,uint64,string,uint64[],(uint64,uint64)[])void"
+    itxn_field ApplicationArgs
+    uncover 3
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    // smart_contracts/utils/base-contracts/base.ts:97
+    // [0], // all the akita escrows have method restrictions with optin being index 0
+    pushbytes 0x00010000000000000000
+    itxn_field ApplicationArgs
+    // smart_contracts/utils/base-contracts/base.ts:98
+    // []
+    bytec 35 // 0x0000
+    itxn_field ApplicationArgs
+    // smart_contracts/utils/base-contracts/base.ts:91-100
+    // itxnCompose.begin<typeof AbstractedAccount.prototype.arc58_rekeyToPlugin>({
+    //   appId: wallet,
+    //   args: [
+    //     revenueManager,
+    //     CallerTypeGlobal,
+    //     escrow.name,
+    //     [0], // all the akita escrows have method restrictions with optin being index 0
+    //     []
+    //   ],
+    // })
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/utils/base-contracts/base.ts:103
+    // this.akitaDAO.value,
+    intc_0 // 0
+    // smart_contracts/utils/base-contracts/upgradeable.ts:16
+    // akitaDAO = GlobalState<Application>({ key: GlobalStateKeyAkitaDAO })
+    bytec_0 // "akita_dao"
+    // smart_contracts/utils/base-contracts/base.ts:103
+    // this.akitaDAO.value,
+    app_global_get_ex
+    bury 1
+    assert // check GlobalState exists
+    // smart_contracts/utils/base-contracts/base.ts:104
+    // escrow.app.address,
+    frame_dig 0
+    dup
+    app_params_get AppAddress
+    assert // application exists
+    // smart_contracts/utils/functions.ts:916
+    // return escrow.isOptedIn(asset) ? 0 : 1
+    frame_dig -2
+    asset_holding_get AssetBalance
+    bury 1
+    !
+    // smart_contracts/utils/base-contracts/base.ts:108
+    // const mbrAmount: uint64 = Global.assetOptInMinBalance * optInCount
+    global AssetOptInMinBalance
+    *
+    dup
+    cover 3
+    // smart_contracts/utils/base-contracts/base.ts:110-121
+    // itxnCompose.next<typeof RevenueManagerPluginStub.prototype.optIn>({
+    //   appId: revenueManager,
+    //   args: [
+    //     wallet,
+    //     true,
+    //     [asset.id],
+    //     itxn.payment({
+    //       receiver: escrow.app.address,
+    //       amount: mbrAmount
+    //     })
+    //   ]
+    // })
+    itxn_next
+    // smart_contracts/utils/base-contracts/base.ts:117
+    // receiver: escrow.app.address,
+    swap
+    app_params_get AppAddress
+    assert // application exists
+    itxn_field Receiver
+    itxn_field Amount
+    // smart_contracts/utils/base-contracts/base.ts:116-119
+    // itxn.payment({
+    //   receiver: escrow.app.address,
+    //   amount: mbrAmount
+    // })
+    intc_1 // 1
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/utils/base-contracts/base.ts:110-121
+    // itxnCompose.next<typeof RevenueManagerPluginStub.prototype.optIn>({
+    //   appId: revenueManager,
+    //   args: [
+    //     wallet,
+    //     true,
+    //     [asset.id],
+    //     itxn.payment({
+    //       receiver: escrow.app.address,
+    //       amount: mbrAmount
+    //     })
+    //   ]
+    // })
+    itxn_next
+    // smart_contracts/utils/base-contracts/base.ts:113
+    // wallet,
+    dup
+    itob
+    // smart_contracts/utils/base-contracts/base.ts:115
+    // [asset.id],
+    frame_dig -2
+    itob
+    pushbytes 0x0001
+    swap
+    concat
+    uncover 4
+    itxn_field ApplicationID
+    // smart_contracts/utils/base-contracts/base.ts:110-121
+    // itxnCompose.next<typeof RevenueManagerPluginStub.prototype.optIn>({
+    //   appId: revenueManager,
+    //   args: [
+    //     wallet,
+    //     true,
+    //     [asset.id],
+    //     itxn.payment({
+    //       receiver: escrow.app.address,
+    //       amount: mbrAmount
+    //     })
+    //   ]
+    // })
+    pushbytes 0x6835e3bc // method "optIn(uint64,bool,uint64[],pay)void"
+    itxn_field ApplicationArgs
+    swap
+    itxn_field ApplicationArgs
+    // smart_contracts/utils/base-contracts/base.ts:114
+    // true,
+    bytec 24 // 0x80
+    itxn_field ApplicationArgs
+    itxn_field ApplicationArgs
+    // smart_contracts/utils/base-contracts/base.ts:110-121
+    // itxnCompose.next<typeof RevenueManagerPluginStub.prototype.optIn>({
+    //   appId: revenueManager,
+    //   args: [
+    //     wallet,
+    //     true,
+    //     [asset.id],
+    //     itxn.payment({
+    //       receiver: escrow.app.address,
+    //       amount: mbrAmount
+    //     })
+    //   ]
+    // })
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/utils/base-contracts/base.ts:123
+    // itxnCompose.next<typeof AbstractedAccount.prototype.arc58_verifyAuthAddress>({ appId: wallet })
+    itxn_next
+    itxn_field ApplicationID
+    pushbytes 0x6cc3f606 // method "arc58_verifyAuthAddress()void"
+    itxn_field ApplicationArgs
+    pushint 6 // appl
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/utils/base-contracts/base.ts:125
+    // if (amount > 0) {
+    frame_dig -1
+    bz optAkitaEscrowInAndSend_after_if_else@4
+    // smart_contracts/utils/base-contracts/base.ts:126-132
+    // itxnCompose.next(
+    //   itxn.assetTransfer({
+    //     assetReceiver: escrow.app.address,
+    //     assetAmount: amount,
+    //     xferAsset: asset,
+    //   })
+    // )
+    itxn_next
+    // smart_contracts/utils/base-contracts/base.ts:128
+    // assetReceiver: escrow.app.address,
+    frame_dig 0
+    app_params_get AppAddress
+    assert // application exists
+    frame_dig -2
+    itxn_field XferAsset
+    frame_dig -1
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    // smart_contracts/utils/base-contracts/base.ts:127-131
+    // itxn.assetTransfer({
+    //   assetReceiver: escrow.app.address,
+    //   assetAmount: amount,
+    //   xferAsset: asset,
+    // })
+    pushint 4
+    itxn_field TypeEnum
+    intc_0 // 0
+    itxn_field Fee
+
+optAkitaEscrowInAndSend_after_if_else@4:
+    // smart_contracts/utils/base-contracts/base.ts:135
+    // itxnCompose.submit()
+    itxn_submit
+    // smart_contracts/utils/base-contracts/base.ts:137
+    // return mbrAmount
+    swap
+    retsub
